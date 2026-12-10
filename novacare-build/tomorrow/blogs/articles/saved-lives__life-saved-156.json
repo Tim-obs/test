@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-156",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-156",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-156)",
+      "src/html/blogs__saved-lives__life-saved-156.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2025-12-09T07:13:00-04:00",
+    "live_updated": "2026-04-12T08:26:01-03:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/5_e372f44f-bdca-45c3-9b76-50570b76196b.png",
+      "live_filename": "5_e372f44f-bdca-45c3-9b76-50570b76196b.png",
+      "nova_filename": "5_e372f44f-bdca-45c3-9b76-50570b76196b.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/5_e372f44f-bdca-45c3-9b76-50570b76196b.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025912556",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "live SEO title/description are Shopify defaults (article title / excerpt or content text) -> nothing to set"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "Life Saved #156",
+      "handle": "life-saved-156",
+      "body": "<p style=\"margin-bottom: 10.0pt;\" class=\"MsoNormal\"> </p>\n<p style=\"margin-bottom: 10.0pt;\" class=\"MsoNormal\"><strong><span style=\"mso-fareast-font-family: Arial;\"><span style=\"font-size: 11.0pt; font-family: 'Arial',sans-serif; mso-fareast-font-family: Arial; mso-ansi-language: EN-US; mso-fareast-language: ZH-CN; mso-bidi-language: AR-SA;\">On December 9th, 2025,</span> a 78-year-old man living alone choked on a piece of steak during dinner. He used NovaCare on himself and successfully cleared the obstruction.</span></strong></p>\n<p style=\"margin: 0in .5in 5.0pt .5in;\" class=\"MsoNormal\"><i><span style=\"mso-fareast-font-family: Arial; color: #333333;\">\"I've lived alone since my wife passed three years ago. I was eating dinner — a piece of steak — and it got stuck. I couldn't breathe. I tried pushing myself against the chair like they say to do, but it didn't work. I could feel myself getting dizzy. My daughter bought me the NovaCare for Christmas and showed me how to use it. I grabbed it off the table, put it over my mouth, and pressed. The steak came right out. I sat there for ten minutes just breathing. If I didn't have that device sitting right there, I don't know how this Life Saved would have ended. When you live alone, there's nobody to help you. This thing saved my life.\"</span></i></p>\n<p style=\"margin: 0in 0in 10.0pt .5in;\" class=\"MsoNormal\"><b><span style=\"mso-fareast-font-family: Arial; color: #1f4f7a;\">— Harold B.</span></b></p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2025-12-09T11:13:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/5_e372f44f-bdca-45c3-9b76-50570b76196b.png",
+        "altText": "Life Saved #156"
+      },
+      "templateSuffix": null
+    }
+  }
+}

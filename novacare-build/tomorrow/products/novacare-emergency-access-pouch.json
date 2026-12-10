@@ -1,0 +1,231 @@
+{
+  "_meta": {
+    "handle": "novacare-emergency-access-pouch",
+    "live_url": "https://novacareus.com/products/novacare-emergency-access-pouch",
+    "live_product_id": 9342148673769,
+    "live_published_at": "2026-07-12T04:17:11-03:00",
+    "sources": [
+      "src/json/product_novacare-emergency-access-pouch.js.json",
+      "src/html/products__novacare-emergency-access-pouch.html",
+      "src/apps/offers/*.json (inventoryPolicy per variant)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "template": "product.pouch.json",
+    "inferred_or_guessed": [
+      "variant Default Title inventoryPolicy DENY: from Kaching storefront capture (public data)",
+      "inventoryItem.tracked=false: live variant JSON has inventory_management=null (not tracked) [inferred]",
+      "requiresShipping/taxable/sku/weight: from live /products/<handle>.js variant fields",
+      "inventoryQuantities omitted: inventory is not tracked live; Kaching shows a capped placeholder 100"
+    ],
+    "not_available_publicly": [
+      "metafields",
+      "collections membership",
+      "product category (taxonomy)",
+      "cost per item",
+      "HS codes",
+      "inventory quantities",
+      "-> copy from the SOURCE store tomorrow (Products query in PLAN.md step S2)"
+    ],
+    "notes": [
+      "seo.description: custom live value (differs from the description text).",
+      "seo.title: custom live <title> \"NovaCare Emergency Access Pouch | Quick-Grab Storage Bag\" (product title is \"NovaCare Emergency Access Pouch\")."
+    ],
+    "remap_report": {
+      "images": 0,
+      "domain_text_replaced": 0,
+      "links_rewritten": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "productSet",
+  "variables": {
+    "synchronous": true,
+    "input": {
+      "title": "NovaCare Emergency Access Pouch",
+      "handle": "novacare-emergency-access-pouch",
+      "descriptionHtml": "<div class=\"_chunkWrapper_6ta1u_30\">\n<div class=\"_chunkWrapper_6ta1u_30\">\n<div class=\"_chunkWrapper_6ta1u_30\">\n<h4 class=\"font-claude-response-body break-words whitespace-normal\">\n<strong><span data-newtext-seq=\"2\" class=\"_animating_6ta1u_10\">In a choking emergency, every second counts. Can you find your device in 3?</span><span></span></strong><span></span>\n</h4>\n</div>\n<div class=\"_chunkWrapper_6ta1u_30\">\n<p class=\"font-claude-response-body break-words whitespace-normal\"><span data-newtext-seq=\"0\" class=\"_animating_6ta1u_10\">Like a fire blanket for choking </span><span data-newtext-seq=\"32\" class=\"_animating_6ta1u_10\">emergencies — the </span><span data-newtext-seq=\"50\" class=\"_animating_6ta1u_10\">NovaCare Emergency Access Pouch keeps </span><span data-newtext-seq=\"88\" class=\"_animating_6ta1u_10\">your device visible, protected, and </span><span data-newtext-seq=\"124\" class=\"_animating_6ta1u_10\">exactly where you can grab it. Not </span><span data-newtext-seq=\"159\" class=\"_animating_6ta1u_10\">buried in a drawer. Not loose in the </span><span data-newtext-seq=\"196\" class=\"_animating_6ta1u_10\">car. Right where you need it, when you </span><span data-newtext-seq=\"235\" class=\"_animating_6ta1u_10\">need it.</span></p>\n</div>\n<div class=\"_chunkWrapper_6ta1u_30\">\n<p class=\"font-claude-response-body break-words whitespace-normal\"><span data-newtext-seq=\"0\" class=\"_animating_6ta1u_10\">🧯 </span><strong><span data-newtext-seq=\"5\" class=\"_animating_6ta1u_10\">Hang it with your emergency gear</span><span></span></strong><span data-newtext-seq=\"5\" class=\"_animating_6ta1u_10\"> — </span><span data-newtext-seq=\"42\" class=\"_animating_6ta1u_10\">right next to your fire extinguisher, </span><span data-newtext-seq=\"80\" class=\"_animating_6ta1u_10\">fire blanket, and first aid kit. One </span><span data-newtext-seq=\"117\" class=\"_animating_6ta1u_10\">glance, one grab.</span></p>\n</div>\n<div class=\"_chunkWrapper_6ta1u_30\">\n<p class=\"font-claude-response-body break-words whitespace-normal\"><span data-newtext-seq=\"0\" class=\"_animating_6ta1u_10\">🚗 </span><strong><span data-newtext-seq=\"5\" class=\"_animating_6ta1u_10\">Or take it with you</span><span></span></strong><span data-newtext-seq=\"5\" class=\"_animating_6ta1u_10\"> — car headrest, </span><span data-newtext-seq=\"43\" class=\"_animating_6ta1u_10\">diaper bag, backpack, travel luggage. </span><span data-newtext-seq=\"81\" class=\"_animating_6ta1u_10\">Protection goes where your family goes.</span></p>\n</div>\n<div class=\"_chunkWrapper_6ta1u_30\">\n<p class=\"font-claude-response-body break-words whitespace-normal\"><span data-newtext-seq=\"0\" class=\"_animating_6ta1u_10\">👀 </span><strong><span data-newtext-seq=\"0\" class=\"_animating_6ta1u_10\">Designed to be seen</span><span></span></strong><span data-newtext-seq=\"0\" class=\"_animating_6ta1u_10\"> — signature </span><span data-newtext-seq=\"39\" class=\"_animating_6ta1u_10\">Emergency Blue with bold NovaCare </span><span data-newtext-seq=\"73\" class=\"_animating_6ta1u_10\">marking. Stands out in any room, so </span><span data-newtext-seq=\"109\" class=\"_animating_6ta1u_10\">everyone in the family spots it </span><span data-newtext-seq=\"141\" class=\"_animating_6ta1u_10\">instantly — even in a panic.</span></p>\n</div>\n<div class=\"_chunkWrapper_6ta1u_30\">\n<p class=\"font-claude-response-body break-words whitespace-normal\"><span data-newtext-seq=\"0\" class=\"_animating_6ta1u_10\">📦 </span><strong><span data-newtext-seq=\"5\" class=\"_animating_6ta1u_10\">Fits everything</span><span></span></strong><span data-newtext-seq=\"5\" class=\"_animating_6ta1u_10\"> — device, guide </span><span data-newtext-seq=\"39\" class=\"_animating_6ta1u_10\">tube, and both masks in one place.</span></p>\n</div>\n<div class=\"_chunkWrapper_6ta1u_30\">\n<p class=\"font-claude-response-body break-words whitespace-normal\"><span data-newtext-seq=\"0\" class=\"_animating_6ta1u_10\">💪 </span><strong><span data-newtext-seq=\"5\" class=\"_animating_6ta1u_10\">Built to last</span><span></span></strong><span data-newtext-seq=\"5\" class=\"_animating_6ta1u_10\"> — durable, </span><span data-newtext-seq=\"32\" class=\"_animating_6ta1u_10\">mold-resistant material that won't </span><span data-newtext-seq=\"67\" class=\"_animating_6ta1u_10\">tear, fray, or wear out. Stays ready </span><span data-newtext-seq=\"104\" class=\"_animating_6ta1u_10\">for years, so your device is protected </span><span data-newtext-seq=\"143\" class=\"_animating_6ta1u_10\">until the day you need it.<br></span><strong><span data-newtext-seq=\"2\" class=\"_animating_6ta1u_10\"><br></span></strong><span data-newtext-seq=\"2\" class=\"_animating_6ta1u_10\"><em>📸 Note: All product photos are taken of the actual item. Slight color variation may occur due to lighting and screen settings.</em></span><strong><span data-newtext-seq=\"2\" class=\"_animating_6ta1u_10\"><br></span></strong></p>\n</div>\n</div>\n</div>",
+      "vendor": "NovaCare",
+      "productType": "",
+      "tags": [],
+      "status": "ACTIVE",
+      "templateSuffix": "pouch",
+      "seo": {
+        "title": "NovaCare Emergency Access Pouch | Quick-Grab Storage Bag",
+        "description": "Keep your NovaCare anti-choking device visible and within reach. Hang it with your emergency gear — grab it in 3 seconds when it matters most."
+      },
+      "productOptions": [
+        {
+          "name": "Title",
+          "position": 1,
+          "values": [
+            {
+              "name": "Default Title"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "optionValues": [
+            {
+              "optionName": "Title",
+              "name": "Default Title"
+            }
+          ],
+          "position": 1,
+          "price": "15.00",
+          "taxable": false,
+          "inventoryPolicy": "DENY",
+          "inventoryItem": {
+            "tracked": false,
+            "requiresShipping": true,
+            "sku": "QJ1053-bag"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "count": 4,
+    "order_note": "Live media order. Attach in this order, then verify with the product media query and, if the order differs, run productReorderMedia with moves [{id, newPosition}] (0-based).",
+    "items": [
+      {
+        "position": 1,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/NovaCareEmergencyAccessPouch.png?v=1783841293",
+        "live_filename": "NovaCareEmergencyAccessPouch.png",
+        "nova_filename": "NovaCareEmergencyAccessPouch.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/NovaCareEmergencyAccessPouch.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670300279020",
+        "alt": null,
+        "live_media_id": 40228147822825
+      },
+      {
+        "position": 2,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/01cd5b5d-7689-45ee-a910-577b580a746a.png?v=1783852803",
+        "live_filename": "01cd5b5d-7689-45ee-a910-577b580a746a.png",
+        "nova_filename": "01cd5b5d-7689-45ee-a910-577b580a746a.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/01cd5b5d-7689-45ee-a910-577b580a746a.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062514412",
+        "alt": null,
+        "live_media_id": 40228741447913
+      },
+      {
+        "position": 3,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/808b5ecf-7cd8-4902-90a6-8033e4013d98_6785180e-aeb7-4b01-a2db-bdb3c6307c0e.png?v=1783852767",
+        "live_filename": "808b5ecf-7cd8-4902-90a6-8033e4013d98_6785180e-aeb7-4b01-a2db-bdb3c6307c0e.png",
+        "nova_filename": "808b5ecf-7cd8-4902-90a6-8033e4013d98_6785180e-aeb7-4b01-a2db-bdb3c6307c0e.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/808b5ecf-7cd8-4902-90a6-8033e4013d98_6785180e-aeb7-4b01-a2db-bdb3c6307c0e.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670086435052",
+        "alt": null,
+        "live_media_id": 40228739743977
+      },
+      {
+        "position": 4,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/eee12d4f-e6f3-4512-b77e-5bd58108f7be_f089158e-f000-410a-90a7-e22daaea33d0.png?v=1783852767",
+        "live_filename": "eee12d4f-e6f3-4512-b77e-5bd58108f7be_f089158e-f000-410a-90a7-e22daaea33d0.png",
+        "nova_filename": "eee12d4f-e6f3-4512-b77e-5bd58108f7be_f089158e-f000-410a-90a7-e22daaea33d0.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/eee12d4f-e6f3-4512-b77e-5bd58108f7be_f089158e-f000-410a-90a7-e22daaea33d0.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670337929452",
+        "alt": null,
+        "live_media_id": 40228739678441
+      }
+    ],
+    "preferred_attach_existing": {
+      "mutation": "fileUpdate",
+      "variables": {
+        "files": [
+          {
+            "id": "gid://shopify/MediaImage/47670300279020",
+            "referencesToAdd": [
+              "<<GID:product:novacare-emergency-access-pouch>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062514412",
+            "referencesToAdd": [
+              "<<GID:product:novacare-emergency-access-pouch>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670086435052",
+            "referencesToAdd": [
+              "<<GID:product:novacare-emergency-access-pouch>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670337929452",
+            "referencesToAdd": [
+              "<<GID:product:novacare-emergency-access-pouch>>"
+            ]
+          }
+        ]
+      },
+      "why": "Nova already holds these files (uploaded earlier); attaching them avoids duplicate files."
+    },
+    "reorder_if_needed": {
+      "mutation": "productReorderMedia",
+      "variables": {
+        "id": "<<GID:product:novacare-emergency-access-pouch>>",
+        "moves": [
+          {
+            "id": "gid://shopify/MediaImage/47670300279020",
+            "newPosition": "0"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062514412",
+            "newPosition": "1"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670086435052",
+            "newPosition": "2"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670337929452",
+            "newPosition": "3"
+          }
+        ]
+      },
+      "why": "Only if the media order read back differs from the live order. Media ids on the product are the file ids for files attached via fileUpdate (verify). newPosition is 0-based."
+    },
+    "files_alternative_for_productSet": [
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/NovaCareEmergencyAccessPouch.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/01cd5b5d-7689-45ee-a910-577b580a746a.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/808b5ecf-7cd8-4902-90a6-8033e4013d98_6785180e-aeb7-4b01-a2db-bdb3c6307c0e.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/eee12d4f-e6f3-4512-b77e-5bd58108f7be_f089158e-f000-410a-90a7-e22daaea33d0.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      }
+    ],
+    "files_alternative_note": "Fallback only (creates NEW duplicate files in Nova): add as input.files to the productSet input (FileSetInput: originalSource, alt, contentType)."
+  },
+  "publish": {
+    "mutation": "publishablePublish",
+    "variables": {
+      "id": "<<GID:product:novacare-emergency-access-pouch>>",
+      "input": [
+        {
+          "publicationId": "<<GID:publication:online-store>>"
+        }
+      ]
+    },
+    "why": "productSet does not publish to sales channels; without this the product 404s on the storefront. Add every other publication the source product is published to (Shop, Google, ...)."
+  }
+}

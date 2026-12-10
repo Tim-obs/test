@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-170",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-170",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-170)",
+      "src/html/blogs__saved-lives__life-saved-170.html (featured image, hero alt, SEO)",
+      "body taken from the live page (div.article-template__content = article.content): identical to the feed content except blank lines, which the feed collapses"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-03-25T07:11:00-03:00",
+    "live_updated": "2026-11-19T02:50:44-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/19_70962873-cb29-466e-bc19-3ce9605e12d8.png",
+      "live_filename": "19_70962873-cb29-466e-bc19-3ce9605e12d8.png",
+      "nova_filename": "19_70962873-cb29-466e-bc19-3ce9605e12d8.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/19_70962873-cb29-466e-bc19-3ce9605e12d8.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025650412",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom meta description on live"
+    ],
+    "notes": [
+      "Body contains <script> tags (1 JSON-LD block(s)). Read the body back after articleCreate to confirm Shopify stored it unchanged."
+    ],
+    "remap_report": {
+      "images": 1,
+      "videos": 0,
+      "links_made_relative": 1,
+      "links_rewritten": [
+        [
+          "/products/novacare-one-button-anti-choking-device",
+          "/products/novacare-anti-choking-device"
+        ]
+      ],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [
+        "/blogs/news/best-anti-choking-device-toddlers",
+        "/blogs/news/choking-first-aid",
+        "/blogs/news/foods-that-cause-choking",
+        "/blogs/saved-lives",
+        "/blogs/saved-lives/life-saved-170",
+        "/products/novacare-anti-choking-device"
+      ],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #170",
+      "handle": "life-saved-170",
+      "body": "<!-- ========================================\n     QUICK FACTS (AEO结构化数据)\n     ======================================== -->\n\n<div style=\"background:#f5f7fa; border-left:4px solid #1F4F7A; padding:20px; margin:20px 0; border-radius:4px;\">\n\n<h3 style=\"margin-top:0; color:#1F4F7A;\">📋 Quick Facts</h3>\n\n<ul style=\"list-style:none; padding:0; margin:0; line-height:2;\">\n<li>\n<strong>Date:</strong> March 25, 2026</li>\n<li>\n<strong>Location:</strong> Private home, United States</li>\n<li>\n<strong>Victim:</strong> 8-month-old baby boy</li>\n<li>\n<strong>Rescuer:</strong> Mother (who is a trained nurse)</li>\n<li>\n<strong>Obstruction:</strong> Piece of teething biscuit</li>\n<li>\n<strong>Scenario:</strong> Playdate with another mom-baby pair</li>\n<li>\n<strong>Device Used:</strong> NovaCare (provided by friend's diaper bag)</li>\n<li>\n<strong>Time to Clear Airway:</strong> First press, immediate</li>\n<li>\n<strong>Outcome:</strong> ✅ Successful rescue</li>\n<li>\n<strong>Critical Note:</strong> Nurse-trained mom froze — training isn't the same as readiness</li>\n</ul>\n\n</div>\n\n<!-- ========================================\n     OPENING SUMMARY\n     ======================================== -->\n\n<p><strong>On March 25, 2026, an 8-month-old baby choked on a piece of teething biscuit during a playdate. His mother — a trained nurse — froze in panic. Her friend Megan handed her a NovaCare from the diaper bag. One press cleared the obstruction.</strong></p>\n\n<!-- ========================================\n     FULL STORY\n     ======================================== -->\n\n<h2>The Story</h2>\n\n<p>It was a normal playdate. Two moms, two babies, coffee on the kitchen counter. One of the babies was chewing on a teething biscuit — a common soothing tool during the teething stage.</p>\n\n<p>A chunk broke off. The 8-month-old went completely silent.</p>\n\n<p>His mother — a nurse, trained in choking response — <strong>panicked</strong>. Not because she didn't know what to do, but because the person choking was her own baby. Years of medical training evaporated in the instant of maternal terror.</p>\n\n<p>Megan, her friend, grabbed the NovaCare from her own diaper bag and handed it to the panicked mother. She pressed. The biscuit came out.</p>\n\n<p>The baby started crying — his mother collapsed onto the floor, holding him, sobbing.</p>\n\n<p>Later, the nurse-mom said something every healthcare professional can relate to: <strong>\"I'm trained in choking response. But in that moment, with my own baby, I couldn't think straight.\"</strong></p>\n\n<p>She ordered two NovaCare units that same night.</p>\n\n<!-- ========================================\n     TESTIMONIAL\n     ======================================== -->\n\n<div style=\"border-left:4px solid #1F4F7A; padding:24px 20px; margin:40px 0; background:#fafbfc;\">\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">\"My friend and I were having a playdate with our babies. Her son was chewing on a teething biscuit and a chunk broke off and got stuck. He went completely silent. She panicked.</p>\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">I grabbed the NovaCare from my diaper bag and handed it to her. She pressed and the biscuit came out on the first try. Her son started crying and she just collapsed on the floor holding him.</p>\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">She's a nurse. She told me later that she's trained in choking response but in that moment, with her own baby, she couldn't think straight.</p>\n\n<p style=\"font-style:italic; margin:0 0 20px 0; line-height:1.7;\">She said NovaCare took the thinking out of it. One press. That's all she had to do. She ordered two that same night.\"</p>\n\n<p style=\"font-weight:bold; margin:0; color:#1F4F7A;\">— Megan A. and Taylor C.</p>\n\n</div>\n\n<!-- ========================================\n     KEY TAKEAWAYS\n     ======================================== -->\n\n<h2>Key Takeaways</h2>\n\n<ul>\n<li>\n<strong>Teething biscuits are a serious choking hazard</strong> — pieces can break off unexpectedly and lodge in small airways</li>\n<li>\n<strong>Medical training doesn't prevent panic</strong> — a nurse froze when her own baby was choking. Emotional stakes overwhelm technical training</li>\n<li>\n<strong>The friend with the diaper bag saved the life</strong> — not the mom. Having a device nearby matters more than who is holding it</li>\n<li>\n<strong>One-button design eliminates decision paralysis</strong> — when your brain freezes, \"press this button\" is all anyone needs</li>\n<li>\n<strong>Personal experience converts fast</strong> — the rescued mom ordered 2 units the same night</li>\n</ul>\n\n<!-- ========================================\n     WHY IT MATTERS\n     ======================================== -->\n\n<h2>Why This Story Matters</h2>\n\n<p>Emergency nurses, pediatricians, and EMTs are <strong>not immune to parental panic</strong>. Ask any medical professional what happens when their own child is in crisis — most will tell you their clinical composure disappears.</p>\n\n<p>This is why devices matter more than training for the people closest to the victim. <strong>The professional caregiver at the hospital has emotional distance. The parent does not.</strong></p>\n\n<p>NovaCare was designed for exactly this moment: when the person most capable of helping is also the most emotionally overwhelmed. <strong>One button requires no decision-making.</strong></p>\n\n<p>Megan's diaper bag carried the device. A different mom had the training. Between them, a life was saved.</p>\n\n<!-- ========================================\n     CALL TO ACTION\n     ======================================== -->\n\n<hr>\n\n<h2>Could NovaCare Help Your Family?</h2>\n\n<p>If you're a mom, dad, grandparent, nanny, daycare worker, or friend of any of the above — <strong>you are someone's potential rescuer</strong>.</p>\n\n<ul>\n<li>✅ <strong>Keep one in your diaper bag</strong> — travels with you everywhere</li>\n<li>✅ <strong>One button</strong> — no decisions needed under panic</li>\n<li>✅ <strong>Anyone can use it</strong> — even untrained friends or strangers</li>\n<li>✅ <strong>Reusable</strong> — one device, many potential saves</li>\n</ul>\n\n<p><a href=\"/products/novacare-anti-choking-device\"><strong>→ Get NovaCare — $63.98 single · $119.98 2-pack (free shipping)</strong></a></p>\n\n<p><em>Most families buy 2: one for home + one for the diaper bag or car.</em></p>\n\n<hr>\n\n<!-- ========================================\n     RELATED STORIES\n     ======================================== -->\n\n<p>📖 Read more life-saving stories: <a href=\"/blogs/saved-lives\">All NovaCare Life Saves</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/best-anti-choking-device-toddlers\">Best Anti-Choking Device for Toddlers</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/foods-that-cause-choking\">10 Worst Choking Hazard Foods</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/choking-first-aid\">Choking First Aid: Complete Guide</a></p>\n\n<!-- ========================================\n     SCHEMA MARKUP\n     ======================================== -->\n\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"NewsArticle\",\n  \"headline\": \"Life Saved #170 — Friend's NovaCare Saves 8-Month-Old from Teething Biscuit Choking\",\n  \"datePublished\": \"2026-03-25\",\n  \"author\": {\n    \"@type\": \"Organization\",\n    \"name\": \"NovaCare\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"NovaCare\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Untitled_design_15.jpg\"\n    }\n  },\n  \"description\": \"On March 25, 2026, an 8-month-old baby choked on a teething biscuit during a playdate. His nurse-trained mother panicked, but her friend handed her a NovaCare from the diaper bag. One press saved his life.\",\n  \"mainEntityOfPage\": \"/blogs/saved-lives/life-saved-170\",\n  \"about\": {\n    \"@type\": \"Thing\",\n    \"name\": \"Anti-choking device rescue — infant teething biscuit\"\n  }\n}\n</script>",
+      "summary": "<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"14\">\n<div class=\"flex-1 flex items-start pl-0 pr-2 group-data-[scrollable]/overlay:pr-6 min-w-0 font-mono\"><code class=\"font-mono text-xs break-all\">On March 25, 2026, an 8-month-old choked on a teething biscuit during a playdate. His mother — a trained nurse — froze in panic. Her friend handed her a NovaCare from the diaper bag. One press saved his life.</code></div>\n</div>\n<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"15\"></div>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-03-25T10:11:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/19_70962873-cb29-466e-bc19-3ce9605e12d8.png",
+        "altText": "LIFE SAVED #170"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "Real rescue: March 25, 2026 — nurse-trained mom panicked when her 8-month-old choked on a teething biscuit. Her friend's NovaCare from a diaper bag saved his life. Why medical training isn't enough."
+        }
+      ]
+    }
+  }
+}

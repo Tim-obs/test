@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-169",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-169",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-169)",
+      "src/html/blogs__saved-lives__life-saved-169.html (featured image, hero alt, SEO)",
+      "body taken from the live page (div.article-template__content = article.content): identical to the feed content except blank lines, which the feed collapses"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-03-18T07:11:00-03:00",
+    "live_updated": "2026-11-19T02:50:44-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/18_2ced9ec4-9bb9-4af0-954a-3caa9f2e3912.png",
+      "live_filename": "18_2ced9ec4-9bb9-4af0-954a-3caa9f2e3912.png",
+      "nova_filename": "18_2ced9ec4-9bb9-4af0-954a-3caa9f2e3912.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/18_2ced9ec4-9bb9-4af0-954a-3caa9f2e3912.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025617644",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom meta description on live"
+    ],
+    "notes": [
+      "Body contains <script> tags (1 JSON-LD block(s)). Read the body back after articleCreate to confirm Shopify stored it unchanged."
+    ],
+    "remap_report": {
+      "images": 1,
+      "videos": 0,
+      "links_made_relative": 1,
+      "links_rewritten": [
+        [
+          "/products/novacare-one-button-anti-choking-device",
+          "/products/novacare-anti-choking-device"
+        ]
+      ],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [
+        "/blogs/news/best-anti-choking-device-toddlers",
+        "/blogs/news/choking-first-aid",
+        "/blogs/news/foods-that-cause-choking",
+        "/blogs/saved-lives",
+        "/blogs/saved-lives/life-saved-169",
+        "/products/novacare-anti-choking-device"
+      ],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #169",
+      "handle": "life-saved-169",
+      "body": "<!-- ========================================\n     QUICK FACTS (AEO结构化数据)\n     ======================================== -->\n\n<div style=\"background:#f5f7fa; border-left:4px solid #1F4F7A; padding:20px; margin:20px 0; border-radius:4px;\">\n\n<h3 style=\"margin-top:0; color:#1F4F7A;\">📋 Quick Facts</h3>\n\n<ul style=\"list-style:none; padding:0; margin:0; line-height:2;\">\n<li>\n<strong>Date:</strong> March 18, 2026</li>\n<li>\n<strong>Location:</strong> 5th birthday party, United States</li>\n<li>\n<strong>Victim:</strong> 5-year-old boy</li>\n<li>\n<strong>Rescuer:</strong> Mother</li>\n<li>\n<strong>Obstruction:</strong> Jawbreaker hard candy</li>\n<li>\n<strong>Scenario:</strong> Birthday party — 8 kids and 6 adults in the house</li>\n<li>\n<strong>Device Used:</strong> NovaCare One-Button Anti-Choking Device</li>\n<li>\n<strong>Time to Clear Airway:</strong> First press, 2 seconds</li>\n<li>\n<strong>Outcome:</strong> ✅ Successful rescue</li>\n<li>\n<strong>Critical Note:</strong> 6 adults present — none could have done what NovaCare did</li>\n</ul>\n\n</div>\n\n<!-- ========================================\n     OPENING SUMMARY\n     ======================================== -->\n\n<p><strong>On March 18, 2026, a 5-year-old boy choked on a jawbreaker hard candy at his own birthday party. With 8 kids and 6 adults in the house screaming in panic, his mother ran to the kitchen, grabbed the NovaCare, and cleared the obstruction in 2 seconds.</strong></p>\n\n<!-- ========================================\n     FULL STORY\n     ======================================== -->\n\n<h2>The Story</h2>\n\n<p>It was his 5th birthday. Eight children, six adults, the house full of birthday party chaos — balloons, cake, gifts, noise.</p>\n\n<p>Another kid gave him a jawbreaker candy. It got stuck.</p>\n\n<p>He was turning purple.</p>\n\n<p>The adults in the room were <strong>screaming</strong>. Panic spread faster than action. Five-year-olds nearby started crying. The scene was chaos.</p>\n\n<p>But his mother didn't scream. She ran to the kitchen, grabbed the NovaCare, and pressed. The candy shot out. He threw up. He started crying.</p>\n\n<p>The whole room went silent. Then everyone started hugging each other.</p>\n\n<p>6 adults in that room. <strong>None of them could have done what NovaCare did in two seconds.</strong></p>\n\n<!-- ========================================\n     TESTIMONIAL\n     ======================================== -->\n\n<div style=\"border-left:4px solid #1F4F7A; padding:24px 20px; margin:40px 0; background:#fafbfc;\">\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">\"It was his fifth birthday. Eight kids, six adults in the house. Another kid gave him a jawbreaker and it got stuck in his throat. He was turning purple. Everyone was screaming.</p>\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">I didn't scream. I ran to the kitchen, grabbed the NovaCare, and pressed. The candy shot out. He threw up and started crying. The whole room went silent. Then everyone started hugging each other.</p>\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">There were six adults in that room. None of them could have done what NovaCare did in two seconds.</p>\n\n<p style=\"font-style:italic; margin:0 0 20px 0; line-height:1.7;\">It doesn't matter how many people are around you. In a choking emergency, you need the right tool. Not more hands. The right tool.\"</p>\n\n<p style=\"font-weight:bold; margin:0; color:#1F4F7A;\">— Chris and Amanda V.</p>\n\n</div>\n\n<!-- ========================================\n     KEY TAKEAWAYS\n     ======================================== -->\n\n<h2>Key Takeaways</h2>\n\n<ul>\n<li>\n<strong>Hard candy is among the most dangerous choking hazards for children</strong> — it's slippery, round, and lodges completely in a small airway</li>\n<li>\n<strong>Birthday parties and playdates are high-risk settings</strong> — other kids share foods, adults are distracted, and chaos slows response time</li>\n<li>\n<strong>More adults doesn't mean more safety</strong> — 6 adults were screaming. Only one had the tool that mattered</li>\n<li>\n<strong>The right tool beats the right training</strong> — CPR classes teach technique, but technique takes 10+ seconds. A button takes 2</li>\n<li>\n<strong>Jawbreakers should not be given to young children</strong> — their name is a warning</li>\n</ul>\n\n<!-- ========================================\n     WHY IT MATTERS\n     ======================================== -->\n\n<h2>Why This Story Matters</h2>\n\n<p>Hard candy is responsible for <strong>19% of all food-related choking deaths in the United States</strong>, according to the AAP. Children under 6 are the highest-risk group — their airways are small, and they lack the swallowing control of older kids.</p>\n\n<p>Jawbreakers, gobstoppers, and similarly-sized candies should be avoided for children under 6. But mistakes happen — birthday parties, candy jars at grandma's house, Halloween bags.</p>\n\n<p>The mother's final observation is the core message: <strong>\"In a choking emergency, you need the right tool. Not more hands. The right tool.\"</strong></p>\n\n<p>Crowd panic can actually slow rescue. Everyone assumes someone else will act. Everyone freezes together. The person with the tool acts alone.</p>\n\n<!-- ========================================\n     CALL TO ACTION\n     ======================================== -->\n\n<hr>\n\n<h2>Could NovaCare Help Your Family?</h2>\n\n<p>If you host kids' birthday parties, have hard candies in the house, or simply have young children — <strong>keep a NovaCare where your kitchen meets the action</strong>.</p>\n\n<ul>\n<li>✅ <strong>2-second rescue</strong> — faster than any Heimlich attempt</li>\n<li>✅ <strong>Works while everyone else panics</strong> — one person, one device, over</li>\n<li>✅ <strong>Safe for children aged 1+</strong> — tested for pediatric use</li>\n<li>✅ <strong>Reusable</strong> — ready for the next party</li>\n</ul>\n\n<p><a href=\"/products/novacare-anti-choking-device\"><strong>→ Get NovaCare — $63.98 single · $119.98 2-pack (free shipping)</strong></a></p>\n\n<p><em>Most families buy 2: one for home + one for travel, car, or grandparents' house.</em></p>\n\n<hr>\n\n<!-- ========================================\n     RELATED STORIES\n     ======================================== -->\n\n<p>📖 Read more life-saving stories: <a href=\"/blogs/saved-lives\">All NovaCare Life Saves</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/best-anti-choking-device-toddlers\">Best Anti-Choking Device for Toddlers</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/foods-that-cause-choking\">10 Worst Choking Hazard Foods</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/choking-first-aid\">Choking First Aid: Complete Guide</a></p>\n\n<!-- ========================================\n     SCHEMA MARKUP\n     ======================================== -->\n\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"NewsArticle\",\n  \"headline\": \"Life Saved #169 — Mother Saves 5-Year-Old from Jawbreaker Choking at Birthday Party\",\n  \"datePublished\": \"2026-03-18\",\n  \"author\": {\n    \"@type\": \"Organization\",\n    \"name\": \"NovaCare\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"NovaCare\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Untitled_design_15.jpg\"\n    }\n  },\n  \"description\": \"On March 18, 2026, a 5-year-old boy choked on a jawbreaker candy at his own birthday party. With 8 kids and 6 adults in the house, only his mother acted. NovaCare cleared the candy in 2 seconds.\",\n  \"mainEntityOfPage\": \"/blogs/saved-lives/life-saved-169\",\n  \"about\": {\n    \"@type\": \"Thing\",\n    \"name\": \"Anti-choking device rescue — child hard candy choking\"\n  }\n}\n</script>",
+      "summary": "<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"53\">\n<div class=\"flex-1 flex items-start pl-0 pr-2 group-data-[scrollable]/overlay:pr-6 min-w-0 font-mono\"><code class=\"font-mono text-xs break-all\">On March 18, 2026, a 5-year-old choked on a jawbreaker at his own birthday party. With 8 kids and 6 adults in the house, his mother ran to the kitchen, grabbed the NovaCare, and cleared the obstruction in 2 seconds. Read the full story.</code></div>\n</div>\n<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"54\"></div>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-03-18T10:11:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/18_2ced9ec4-9bb9-4af0-954a-3caa9f2e3912.png",
+        "altText": "LIFE SAVED #169"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "Real rescue: March 18, 2026 — 5-year-old birthday boy choked on a jawbreaker. 6 adults screamed. His mother acted. NovaCare cleared the candy in 2 seconds. The right tool beats more hands."
+        }
+      ]
+    }
+  }
+}

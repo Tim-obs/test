@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-167",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-167",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-167)",
+      "src/html/blogs__saved-lives__life-saved-167.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-03-05T04:30:00-04:00",
+    "live_updated": "2026-04-12T08:22:52-03:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/16.png",
+      "live_filename": "16.png",
+      "nova_filename": "16.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/16.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025453804",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "live SEO title/description are Shopify defaults (article title / excerpt or content text) -> nothing to set"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #167",
+      "handle": "life-saved-167",
+      "body": "<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"> </p>\n<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"><strong><span style=\"mso-fareast-font-family: Arial;\">On March 5th, 2026, a 3-year-old girl choked on a grape at a restaurant. Her mother used NovaCare and removed the obstruction immediately.</span></strong></p>\n<p class=\"MsoNormal\" style=\"margin: 0in .5in 5.0pt .5in;\"><i><span style=\"mso-fareast-font-family: Arial; color: #333333;\">\"We were at a restaurant for dinner with friends. My daughter grabbed a whole grape from the appetizer plate before I could cut it. She went completely silent. Everyone at the table froze. I pulled the NovaCare out of my purse — I carry it everywhere — and pressed. The grape came out in one second. She started coughing and then crying. The entire restaurant went quiet and then people started clapping. A waiter asked me what the device was. I told him. He wrote it down. I don’t care if people think I’m paranoid for carrying it in my purse. One press saved my daughter in a room full of people. Nobody else could have done anything that fast. Nobody.\"</span></i></p>\n<p class=\"MsoNormal\" style=\"margin: 0in 0in 10.0pt .5in;\"><b><span style=\"mso-fareast-font-family: Arial; color: #1f4f7a;\">— Lauren P.</span></b></p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-03-05T08:30:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/16.png",
+        "altText": "LIFE SAVED #167"
+      },
+      "templateSuffix": null
+    }
+  }
+}

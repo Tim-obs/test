@@ -1,0 +1,232 @@
+{
+  "_meta": {
+    "handle": "novacare-first-aid-kit",
+    "live_url": "https://novacareus.com/products/novacare-first-aid-kit",
+    "live_product_id": 9348090495209,
+    "live_published_at": "2026-07-18T10:05:03-03:00",
+    "sources": [
+      "src/json/product_novacare-first-aid-kit.js.json",
+      "src/html/products__novacare-first-aid-kit.html",
+      "src/apps/offers/*.json (inventoryPolicy per variant)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "template": "product.first-aid-kit.json",
+    "inferred_or_guessed": [
+      "variant Default Title inventoryPolicy DENY: from Kaching storefront capture (public data)",
+      "inventoryItem.tracked=false: live variant JSON has inventory_management=null (not tracked) [inferred]",
+      "requiresShipping/taxable/sku/weight: from live /products/<handle>.js variant fields",
+      "inventoryQuantities omitted: inventory is not tracked live; Kaching shows a capped placeholder 100"
+    ],
+    "not_available_publicly": [
+      "metafields",
+      "collections membership",
+      "product category (taxonomy)",
+      "cost per item",
+      "HS codes",
+      "inventory quantities",
+      "-> copy from the SOURCE store tomorrow (Products query in PLAN.md step S2)"
+    ],
+    "notes": [
+      "seo.description: the live meta description is Shopify's automatic fallback (description text, cut at 320 chars). Kept explicit so Nova renders the same; you may drop seo.description to let Nova generate it from the description instead.",
+      "seo.title: live <title> \"NovaCare™ 74-in-1 First Aid Kit\" minus the theme suffix \" – NovaCare\" (= product title).",
+      "Internal links in description: ['/products/novacare-family-safety-kit']",
+      "Description links to /products/novacare-family-safety-kit which does not exist on live (old handle of the Family Hero Kit, presumably auto-redirected there). Kept verbatim; redirects.json adds /products/novacare-family-safety-kit -> /products/novacare-family-hero-kit."
+    ],
+    "remap_report": {
+      "images": 0,
+      "domain_text_replaced": 0,
+      "links_rewritten": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "productSet",
+  "variables": {
+    "synchronous": true,
+    "input": {
+      "title": "NovaCare™ 74-in-1 First Aid Kit",
+      "handle": "novacare-first-aid-kit",
+      "descriptionHtml": "<p><strong>Cuts, burns, scrapes — handled in seconds, not after digging through drawers.</strong></p>\n\n<p>Everything for everyday family injuries in one grab-and-go pouch — organized so you find what you need the first time, with one hand, while comforting a crying kid with the other.</p>\n\n<h3>What's Inside — 74 Pieces</h3>\n<ul>\n<li>\n<strong>Adhesive Bandages</strong> — 10 pkts, multiple sizes for everyday cuts</li>\n<li>\n<strong>Sterile Gauze Sponges</strong> — 2 pkts, for cleaning and covering wounds</li>\n<li>\n<strong>PBT Bandage Roll</strong> — flexible wrap for sprains and securing dressings</li>\n<li>\n<strong>Triangular Bandage</strong> — arm sling or large-area wrap</li>\n<li>\n<strong>Silicone Tourniquet</strong> — for serious bleeding control</li>\n<li>\n<strong>Adhesive Tape</strong> — 1 roll, holds everything in place</li>\n<li>\n<strong>Alcohol Pads ×10 + Povidone-Iodine Prep Pads ×4</strong> — wound cleaning and disinfection</li>\n<li>\n<strong>Cotton Swabs</strong> — 30 pkts, for applying antiseptic precisely</li>\n<li>\n<strong>Scissors, Tweezers &amp; Safety Pins ×10</strong> — the tools you always need and never find</li>\n<li>\n<strong>Illustrated First Aid Guide</strong> — quick-reference steps, no medical background needed</li>\n<li>\n<strong>Compact Zip Pouch</strong> — fits a kitchen drawer, car glovebox, or diaper bag</li>\n</ul>\n\n<p><strong>Restock-friendly:</strong> standard-size supplies, easy to refill from any pharmacy.</p>\n\n<p>💡 <em>Complete your home safety setup: get this inside the <a href=\"/products/novacare-family-safety-kit\">Family Safety Kit</a> and save $33.</em></p>\n\n<p style=\"text-align: center;\">✅ 90-Day Money-Back Guarantee | 🇺🇸 US-Based Brand</p>",
+      "vendor": "NovaCare",
+      "productType": "",
+      "tags": [],
+      "status": "ACTIVE",
+      "templateSuffix": "first-aid-kit",
+      "seo": {
+        "title": "NovaCare™ 74-in-1 First Aid Kit",
+        "description": "Cuts, burns, scrapes — handled in seconds, not after digging through drawers. Everything for everyday family injuries in one grab-and-go pouch — organized so you find what you need the first time, with one hand, while comforting a crying kid with the other. What's Inside — 74 Pieces Adhesive Bandages — 10 pkts, multipl"
+      },
+      "productOptions": [
+        {
+          "name": "Title",
+          "position": 1,
+          "values": [
+            {
+              "name": "Default Title"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "optionValues": [
+            {
+              "optionName": "Title",
+              "name": "Default Title"
+            }
+          ],
+          "position": 1,
+          "price": "37.00",
+          "taxable": true,
+          "inventoryPolicy": "DENY",
+          "inventoryItem": {
+            "tracked": false,
+            "requiresShipping": true
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "count": 4,
+    "order_note": "Live media order. Attach in this order, then verify with the product media query and, if the order differs, run productReorderMedia with moves [{id, newPosition}] (0-based).",
+    "items": [
+      {
+        "position": 1,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/c2614e90-3170-4395-b017-552c432702b4.png?v=1784378835",
+        "live_filename": "c2614e90-3170-4395-b017-552c432702b4.png",
+        "nova_filename": "c2614e90-3170-4395-b017-552c432702b4.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/c2614e90-3170-4395-b017-552c432702b4.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670337732844",
+        "alt": null,
+        "live_media_id": 40273969971433
+      },
+      {
+        "position": 2,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/c1e56fbd-1c06-4bcf-923c-7d3dcacb0ff7.png?v=1784379621",
+        "live_filename": "c1e56fbd-1c06-4bcf-923c-7d3dcacb0ff7.png",
+        "nova_filename": "c1e56fbd-1c06-4bcf-923c-7d3dcacb0ff7.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/c1e56fbd-1c06-4bcf-923c-7d3dcacb0ff7.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670337700076",
+        "alt": null,
+        "live_media_id": 40274030493929
+      },
+      {
+        "position": 3,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/5a7b3dcb-5021-404d-96ea-e040b09e7578.png?v=1784379453",
+        "live_filename": "5a7b3dcb-5021-404d-96ea-e040b09e7578.png",
+        "nova_filename": "5a7b3dcb-5021-404d-96ea-e040b09e7578.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/5a7b3dcb-5021-404d-96ea-e040b09e7578.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670086336748",
+        "alt": null,
+        "live_media_id": 40274018304233
+      },
+      {
+        "position": 4,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/96c61f5e-d96e-4344-8a95-207b96f3917b.png?v=1784379453",
+        "live_filename": "96c61f5e-d96e-4344-8a95-207b96f3917b.png",
+        "nova_filename": "96c61f5e-d96e-4344-8a95-207b96f3917b.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/96c61f5e-d96e-4344-8a95-207b96f3917b.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670086467820",
+        "alt": null,
+        "live_media_id": 40274018369769
+      }
+    ],
+    "preferred_attach_existing": {
+      "mutation": "fileUpdate",
+      "variables": {
+        "files": [
+          {
+            "id": "gid://shopify/MediaImage/47670337732844",
+            "referencesToAdd": [
+              "<<GID:product:novacare-first-aid-kit>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670337700076",
+            "referencesToAdd": [
+              "<<GID:product:novacare-first-aid-kit>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670086336748",
+            "referencesToAdd": [
+              "<<GID:product:novacare-first-aid-kit>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670086467820",
+            "referencesToAdd": [
+              "<<GID:product:novacare-first-aid-kit>>"
+            ]
+          }
+        ]
+      },
+      "why": "Nova already holds these files (uploaded earlier); attaching them avoids duplicate files."
+    },
+    "reorder_if_needed": {
+      "mutation": "productReorderMedia",
+      "variables": {
+        "id": "<<GID:product:novacare-first-aid-kit>>",
+        "moves": [
+          {
+            "id": "gid://shopify/MediaImage/47670337732844",
+            "newPosition": "0"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670337700076",
+            "newPosition": "1"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670086336748",
+            "newPosition": "2"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670086467820",
+            "newPosition": "3"
+          }
+        ]
+      },
+      "why": "Only if the media order read back differs from the live order. Media ids on the product are the file ids for files attached via fileUpdate (verify). newPosition is 0-based."
+    },
+    "files_alternative_for_productSet": [
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/c2614e90-3170-4395-b017-552c432702b4.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/c1e56fbd-1c06-4bcf-923c-7d3dcacb0ff7.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/5a7b3dcb-5021-404d-96ea-e040b09e7578.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/96c61f5e-d96e-4344-8a95-207b96f3917b.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      }
+    ],
+    "files_alternative_note": "Fallback only (creates NEW duplicate files in Nova): add as input.files to the productSet input (FileSetInput: originalSource, alt, contentType)."
+  },
+  "publish": {
+    "mutation": "publishablePublish",
+    "variables": {
+      "id": "<<GID:product:novacare-first-aid-kit>>",
+      "input": [
+        {
+          "publicationId": "<<GID:publication:online-store>>"
+        }
+      ]
+    },
+    "why": "productSet does not publish to sales channels; without this the product 404s on the storefront. Add every other publication the source product is published to (Shop, Google, ...)."
+  }
+}

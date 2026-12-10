@@ -1,0 +1,152 @@
+{
+  "_meta": {
+    "handle": "universal-guide-tube",
+    "live_url": "https://novacareus.com/products/universal-guide-tube",
+    "live_product_id": 9192783184105,
+    "live_published_at": "2026-02-09T11:08:59-04:00",
+    "sources": [
+      "src/json/product_universal-guide-tube.js.json",
+      "src/html/products__universal-guide-tube.html",
+      "src/apps/offers/*.json (inventoryPolicy per variant)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "template": "product.accessory.json",
+    "inferred_or_guessed": [
+      "variant Default Title inventoryPolicy DENY: from Kaching storefront capture (public data)",
+      "inventoryItem.tracked=false: live variant JSON has inventory_management=null (not tracked) [inferred]",
+      "requiresShipping/taxable/sku/weight: from live /products/<handle>.js variant fields",
+      "inventoryQuantities omitted: inventory is not tracked live; Kaching shows a capped placeholder 100"
+    ],
+    "not_available_publicly": [
+      "metafields",
+      "collections membership",
+      "product category (taxonomy)",
+      "cost per item",
+      "HS codes",
+      "inventory quantities",
+      "-> copy from the SOURCE store tomorrow (Products query in PLAN.md step S2)"
+    ],
+    "notes": [
+      "seo.description: the live meta description is Shopify's automatic fallback (description text). Kept explicit so Nova renders the same; you may drop seo.description to let Nova generate it from the description instead.",
+      "seo.title: live <title> \"Universal Guide Tube – NovaCare\" minus the theme suffix \" – NovaCare\" (= product title)."
+    ],
+    "remap_report": {
+      "images": 0,
+      "domain_text_replaced": 0,
+      "links_rewritten": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "productSet",
+  "variables": {
+    "synchronous": true,
+    "input": {
+      "title": "Universal Guide Tube",
+      "handle": "universal-guide-tube",
+      "descriptionHtml": "<p>Universal Guide Tube — fits any size mask</p>",
+      "vendor": "NovaCare",
+      "productType": "",
+      "tags": [],
+      "status": "ACTIVE",
+      "templateSuffix": "accessory",
+      "seo": {
+        "title": "Universal Guide Tube",
+        "description": "Universal Guide Tube — fits any size mask"
+      },
+      "productOptions": [
+        {
+          "name": "Title",
+          "position": 1,
+          "values": [
+            {
+              "name": "Default Title"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "optionValues": [
+            {
+              "optionName": "Title",
+              "name": "Default Title"
+            }
+          ],
+          "position": 1,
+          "price": "16.99",
+          "taxable": true,
+          "inventoryPolicy": "DENY",
+          "inventoryItem": {
+            "tracked": false,
+            "requiresShipping": true
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "count": 1,
+    "order_note": "Live media order. Attach in this order, then verify with the product media query and, if the order differs, run productReorderMedia with moves [{id, newPosition}] (0-based).",
+    "items": [
+      {
+        "position": 1,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/4_5ef28dc0-5448-4942-9bf4-5db4b2d2cdba.png?v=1782802809",
+        "live_filename": "4_5ef28dc0-5448-4942-9bf4-5db4b2d2cdba.png",
+        "nova_filename": "4_5ef28dc0-5448-4942-9bf4-5db4b2d2cdba.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/4_5ef28dc0-5448-4942-9bf4-5db4b2d2cdba.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670086205676",
+        "alt": null,
+        "live_media_id": 40125690740969
+      }
+    ],
+    "preferred_attach_existing": {
+      "mutation": "fileUpdate",
+      "variables": {
+        "files": [
+          {
+            "id": "gid://shopify/MediaImage/47670086205676",
+            "referencesToAdd": [
+              "<<GID:product:universal-guide-tube>>"
+            ]
+          }
+        ]
+      },
+      "why": "Nova already holds these files (uploaded earlier); attaching them avoids duplicate files."
+    },
+    "reorder_if_needed": {
+      "mutation": "productReorderMedia",
+      "variables": {
+        "id": "<<GID:product:universal-guide-tube>>",
+        "moves": [
+          {
+            "id": "gid://shopify/MediaImage/47670086205676",
+            "newPosition": "0"
+          }
+        ]
+      },
+      "why": "Only if the media order read back differs from the live order. Media ids on the product are the file ids for files attached via fileUpdate (verify). newPosition is 0-based."
+    },
+    "files_alternative_for_productSet": [
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/4_5ef28dc0-5448-4942-9bf4-5db4b2d2cdba.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      }
+    ],
+    "files_alternative_note": "Fallback only (creates NEW duplicate files in Nova): add as input.files to the productSet input (FileSetInput: originalSource, alt, contentType)."
+  },
+  "publish": {
+    "mutation": "publishablePublish",
+    "variables": {
+      "id": "<<GID:product:universal-guide-tube>>",
+      "input": [
+        {
+          "publicationId": "<<GID:publication:online-store>>"
+        }
+      ]
+    },
+    "why": "productSet does not publish to sales channels; without this the product 404s on the storefront. Add every other publication the source product is published to (Shop, Google, ...)."
+  }
+}

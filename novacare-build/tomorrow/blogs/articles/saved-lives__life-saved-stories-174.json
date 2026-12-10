@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-stories-174",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-stories-174",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-stories-174)",
+      "src/html/blogs__saved-lives__life-saved-stories-174.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-04-24T09:58:00-03:00",
+    "live_updated": "2026-11-19T02:51:06-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/LIFE_SAVED_STORY_be239283-5944-4cf3-91e0-74eb46e816f4.png",
+      "live_filename": "LIFE_SAVED_STORY_be239283-5944-4cf3-91e0-74eb46e816f4.png",
+      "nova_filename": "LIFE_SAVED_STORY_be239283-5944-4cf3-91e0-74eb46e816f4.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/LIFE_SAVED_STORY_be239283-5944-4cf3-91e0-74eb46e816f4.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670026371308",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom meta description on live"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [
+        [
+          "/products/novacare-one-button-anti-choking-device",
+          "/products/novacare-anti-choking-device"
+        ]
+      ],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [
+        "/blogs/news/best-anti-choking-device-toddlers",
+        "/blogs/news/choking-first-aid",
+        "/blogs/news/foods-that-cause-choking",
+        "/blogs/saved-lives",
+        "/products/novacare-anti-choking-device"
+      ],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "Life Saved Stories #174",
+      "handle": "life-saved-stories-174",
+      "body": "<!-- ========================================\n     QUICK FACTS (AEO结构化数据)\n     ======================================== -->\n<div style=\"background: #f5f7fa; border-left: 4px solid #1F4F7A; padding: 20px; margin: 20px 0; border-radius: 4px;\">\n<h3 style=\"margin-top: 0; color: #1f4f7a;\">📋 Quick Facts</h3>\n<ul style=\"list-style: none; padding: 0; margin: 0; line-height: 2;\">\n<li>\n<strong>Date:</strong> April 24, 2026</li>\n<li>\n<strong>Location:</strong> Family home, Phoenix, Arizona, United States</li>\n<li>\n<strong>Victim:</strong> 11-month-old baby girl</li>\n<li>\n<strong>Rescuer:</strong> James R. — Father, home alone with baby</li>\n<li>\n<strong>Obstruction:</strong> Piece of banana</li>\n<li>\n<strong>Scenario:</strong> Morning feeding — father alone while mother at work</li>\n<li>\n<strong>Device Used:</strong> NovaCare (kept on kitchen counter)</li>\n<li>\n<strong>Time to Clear Airway:</strong> Immediate, one press</li>\n<li>\n<strong>Outcome:</strong> ✅ Successful rescue</li>\n<li>\n<strong>Family Note:</strong> Father was alone — no second adult to perform Heimlich or call 911</li>\n</ul>\n</div>\n<!-- ========================================\n     OPENING SUMMARY\n     ======================================== -->\n<p><span style=\"text-decoration: underline;\">Note: This family has chosen to share their story while keeping their daughter's identity private. We respect and support their decision</span><strong><span style=\"text-decoration: underline;\">.</span><br><br>On April 24, 2026, an 11-month-old baby girl choked on a piece of banana during her morning feeding in Phoenix, Arizona. Her father James was home alone with her while his wife was at work. He grabbed the NovaCare from the kitchen counter and cleared the obstruction with one press.</strong></p>\n<!-- ========================================\n     FULL STORY\n     ======================================== -->\n<h2>The Story</h2>\n<p>Thursday morning. James was feeding his 11-month-old daughter breakfast — soft banana pieces, cut small, the way the pediatrician recommended.</p>\n<p>She had been eating fine for the first few bites. Then she grabbed a piece from the tray and shoved it into her mouth before James could react.</p>\n<p>She gagged once. Then silence.</p>\n<p>Her eyes went wide. No sound. No coughing. Her lips started turning blue.</p>\n<p>James was alone. His wife had left for work an hour earlier. There was no one to call, no one to help, no time to wait.</p>\n<p>He grabbed the NovaCare from the kitchen counter — his wife had bought it two weeks ago after seeing an ad on Facebook. One press over his daughter's mouth. The banana came out immediately.</p>\n<p>She screamed. The loudest, most beautiful scream he had ever heard.</p>\n<p>James sat on the kitchen floor holding her for twenty minutes. His hands wouldn't stop shaking.</p>\n<p>When his wife came home that evening, he told her what happened. She cried. He cried. Their daughter was already asleep, perfectly fine, like nothing had happened.</p>\n<p>The NovaCare has not moved from that kitchen counter since.</p>\n<!-- ========================================\n     TESTIMONIAL\n     ======================================== -->\n<div style=\"border-left: 4px solid #1F4F7A; padding: 24px 20px; margin: 40px 0; background: #fafbfc;\">\n<p style=\"font-style: italic; margin: 0 0 16px 0; line-height: 1.7;\">\"I was feeding her banana pieces. Small ones, the way you're supposed to. She grabbed one off the tray and shoved it in before I could stop her. She gagged once and then went completely silent. Her lips started turning blue.</p>\n<p style=\"font-style: italic; margin: 0 0 16px 0; line-height: 1.7;\">I was alone. My wife was at work. I didn't have time to call anyone. I didn't have time to think.</p>\n<p style=\"font-style: italic; margin: 0 0 16px 0; line-height: 1.7;\">I grabbed the NovaCare off the counter and pressed it over her mouth. The banana came out immediately. She screamed so loud. I have never been so happy to hear my daughter scream.</p>\n<p style=\"font-style: italic; margin: 0 0 16px 0; line-height: 1.7;\">My wife bought it two weeks ago after seeing it on Facebook. I didn't think much of it at the time. Now I tell every parent I know — buy one. Put it where you can reach it in two seconds. You will never regret it.</p>\n<p style=\"font-style: italic; margin: 0 0 20px 0; line-height: 1.7;\">I don't want to think about what would have happened if we didn't have it.\"</p>\n<p style=\"font-weight: bold; margin: 0; color: #1f4f7a;\">— James R., Father, Phoenix, AZ</p>\n</div>\n<!-- ========================================\n     KEY TAKEAWAYS\n     ======================================== -->\n<h2>Key Takeaways</h2>\n<ul>\n<li>\n<strong>Bananas are a hidden choking hazard for babies</strong> — soft and sticky, they can form a plug that seals the airway completely</li>\n<li>\n<strong>Cutting food small is not enough</strong> — babies grab, shove, and swallow unpredictably regardless of portion size</li>\n<li>\n<strong>Alone with a choking baby is the worst scenario</strong> — you cannot perform the Heimlich on an infant by yourself, and calling 911 means leaving the child</li>\n<li>\n<strong>Placement matters</strong> — NovaCare on the kitchen counter meant James reached it in under 2 seconds</li>\n<li>\n<strong>Facebook ads save lives</strong> — his wife saw the ad, bought the device, and two weeks later it saved their daughter</li>\n</ul>\n<!-- ========================================\n     WHY IT MATTERS\n     ======================================== -->\n<h2>Why This Story Matters for Parents</h2>\n<p>Every parent has been in this exact position: <strong>alone with their baby during a meal</strong>. Morning feedings while a spouse is at work. Weekend breakfast while the other parent sleeps in. A snack in the car seat during errands.</p>\n<p>Choking doesn't wait for both parents to be home. It doesn't announce itself. And when you're alone with an infant, your options are terrifyingly limited:</p>\n<ol>\n<li>\n<strong>Back blows on an infant</strong> — requires specific technique most parents haven't practiced</li>\n<li>\n<strong>Call 911</strong> — average response time is 7-10 minutes. A blocked airway causes brain damage in 4</li>\n<li>\n<strong>NovaCare</strong> — one hand, one press, immediate result</li>\n</ol>\n<p>James didn't need to remember a technique. He didn't need a second pair of hands. He didn't need to wait for help. <strong>He needed one device within arm's reach.</strong></p>\n<!-- ========================================\n     CALL TO ACTION\n     ======================================== --><hr>\n<h2>Could NovaCare Help Your Family?</h2>\n<p>If you've ever been alone with your baby during a meal — <strong>this story is for you</strong>.</p>\n<ul>\n<li>✅ <strong>One button</strong> — no technique to remember under panic</li>\n<li>✅ <strong>One hand</strong> — hold your baby with the other</li>\n<li>✅ <strong>Works on infants</strong> — designed for babies, toddlers, children, and adults</li>\n<li>✅ <strong>Reusable</strong> — one purchase, lifetime protection</li>\n</ul>\n<p><a href=\"/products/novacare-anti-choking-device\"><strong>→ Get NovaCare — $63.98 single · $119.98 2-pack (free shipping)</strong></a></p>\n<p><em>Most families buy 2: one for the kitchen counter + one for the diaper bag or car.</em></p>\n<hr><!-- ========================================\n     RELATED STORIES\n     ======================================== -->\n<p>📖 Read more life-saving stories: <a href=\"/blogs/saved-lives\">All NovaCare Life Saves</a></p>\n<p>📖 Related: <a href=\"/blogs/news/best-anti-choking-device-toddlers\">Best Anti-Choking Device for Toddlers</a></p>\n<p>📖 Related: <a href=\"/blogs/news/foods-that-cause-choking\">10 Worst Choking Hazard Foods</a></p>\n<p>📖 Related: <a href=\"/blogs/news/choking-first-aid\">Choking First Aid: Complete Guide</a></p>\n<!-- ========================================\n     SCHEMA MARKUP\n     ======================================== -->\n<p> </p>",
+      "summary": "<p>On April 24, 2026, a father saved his 11-month-old daughter from choking on a banana while home alone using NovaCare. One press. Airway cleared. Read the full story.</p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-04-24T12:58:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/LIFE_SAVED_STORY_be239283-5944-4cf3-91e0-74eb46e816f4.png",
+        "altText": "Life Saved Stories #174"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "An 11-month-old baby girl choked on a banana during breakfast. Her father was home alone. He grabbed NovaCare from the kitchen counter and cleared the airway with one press. Read the full story."
+        }
+      ]
+    }
+  }
+}

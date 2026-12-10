@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "blog": "news",
+    "handle": "resqvac-review",
+    "live_url": "https://novacareus.com/blogs/news/resqvac-review",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_news_p*.atom (entry https://novacareus.com/blogs/news/resqvac-review)",
+      "src/html/blogs__news__resqvac-review.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-04-12T02:12:21-03:00",
+    "live_updated": "2026-11-19T02:50:40-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/Two_parachutes_in_202604121309_8c10fcd0-6535-43a6-81c2-f81495ece8d6.jpg",
+      "live_filename": "Two_parachutes_in_202604121309_8c10fcd0-6535-43a6-81c2-f81495ece8d6.jpg",
+      "nova_filename": "Two_parachutes_in_202604121309_8c10fcd0-6535-43a6-81c2-f81495ece8d6.jpg",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Two_parachutes_in_202604121309_8c10fcd0-6535-43a6-81c2-f81495ece8d6.jpg",
+      "nova_file_id": "gid://shopify/MediaImage/47670061957356",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom SEO title on live",
+      "custom meta description on live"
+    ],
+    "notes": [
+      "Body contains <script> tags (1 JSON-LD block(s)). Read the body back after articleCreate to confirm Shopify stored it unchanged."
+    ],
+    "remap_report": {
+      "images": 3,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:news>>",
+      "title": "ResQVac Review 2026: Is This Budget Anti-Choking Device Worth the Risk?",
+      "handle": "resqvac-review",
+      "body": "<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>ResQVac Is Everywhere Online. But Should You Trust It?</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">If you've searched for an anti-choking device in 2026, you've seen ResQVac. It's ranked #1 on dozens of review sites. It dominates Google Ads. It shows up on Facebook, Instagram, and TikTok with aggressive \"limited time\" discount offers.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">At $30–$40, it's the cheapest well-known anti-choking device on the market. But here's the question nobody on those affiliate sites is asking: <strong>is it actually safe to trust with your family's life?</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">We looked at the claims, the evidence, and the red flags.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><img src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/A_laptop_screen_202604121307.jpg\" alt=\"\"></p>\n<hr class=\"border-border-200 border-t-0.5 my-3 mx-1.5\">\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>What Is ResQVac?</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">ResQVac is a handheld, manual suction anti-choking device. It works in three steps:</p>\n<p>1.Attach the mask over the person's mouth and nose</p>\n<p>2.Push the handle down to expel air</p>\n<p>3.Pull the handle up to create suction and dislodge the obstruction</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">It comes with two mask sizes (child and adult), is reusable, and claims to clear airways \"in seconds.\"</p>\n<hr class=\"border-border-200 border-t-0.5 my-3 mx-1.5\">\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>What ResQVac Gets Right</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">✅ <strong>Price</strong> — At ~$35, it's roughly half the cost of LifeVac ($70–$90)</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">✅ <strong>Reusable</strong> — Clean and store for future use. No replacement needed</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">✅ <strong>Two mask sizes</strong> — Child and adult included</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">✅ <strong>Compact</strong> — Fits in a drawer, bag, or first aid kit</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">✅ <strong>90-day money-back guarantee</strong> — Risk-free purchase</p>\n<hr class=\"border-border-200 border-t-0.5 my-3 mx-1.5\">\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>The Red Flags</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">🚩 <strong>No FDA Authorization</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">ResQVac is <strong>not independently verified</strong>. It hasn't gone through the De Novo or 510(k) review process. As of 2026, LifeVac is the only anti-choking suction device with FDA authorization. The FDA issued an import alert in October 2025 targeting unauthorized anti-choking devices — ResQVac's regulatory status is unclear.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">🚩 <strong>Zero Published Clinical Data</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">There are <strong>no peer-reviewed studies</strong> testing ResQVac's effectiveness. No mannequin trials. No cadaver studies. No real-world outcome data. Compare this to LifeVac, which has at least limited clinical evidence and a documented \"Hall of Saves.\"</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">🚩 <strong>The \"Review\" Sites Are Paid Affiliates</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Search \"ResQVac review\" or \"best anti-choking device\" and you'll find sites like:</p>\n<p>-CompareSmart, TopSafetyDevices, ConsumerSmart, Top5Methods</p>\n<p>-Every single one ranks ResQVac #1</p>\n<p>-Every single one has affiliate purchase links</p>\n<p>-The \"reviewers\" and \"experts\" are not verifiable real people</p>\n<p>-The sites are designed to look like independent journalism — they're not</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>This doesn't mean ResQVac doesn't work.</strong> But it means the evidence you see online is marketing, not validation.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">🚩 <strong>Three-Step Process Under Panic</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Attach mask → push down → pull up. Three distinct steps requiring two hands, correct seal pressure, and enough force. In a real choking emergency with a panicking child or loved one, every additional step is a point of failure.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><img src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Screenshot_2026-04-12_at_13.10.28.jpg\" alt=\"\"></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Who ResQVac Might Be Right For</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-pre-wrap leading-[1.7]\">✅ You want a secondary device for an extra location (car, office)</p>\n<p class=\"font-claude-response-body break-words whitespace-pre-wrap leading-[1.7]\">✅ Budget is the absolute top priority</p>\n<p class=\"font-claude-response-body break-words whitespace-pre-wrap leading-[1.7]\">✅ You already own a primary device with better validation</p>\n<p class=\"font-claude-response-body break-words whitespace-pre-wrap leading-[1.7]\">✅ You understand and accept the lack of clinical evidence</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>Who Should Look Elsewhere</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">❌ It's your <strong>only</strong> anti-choking device</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">❌ You have young children and need maximum reliability</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">❌ You need a device you can use alone (ResQVac requires two hands)</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">❌ FDA status matters to you</p>\n<hr class=\"border-border-200 border-t-0.5 my-3 mx-1.5\">\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong><img src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/A_bright__warm_202604121248.jpg\" alt=\"\"></strong>ResQVac is cheap and aggressively marketed. Those two facts don't make it bad — but they don't make it proven, either.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">If price is your deciding factor, ResQVac exists. But if you're choosing the one device you'll reach for when your child can't breathe, <strong>\"cheapest\" shouldn't be the criteria.</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">For a device that requires zero steps, works with one hand, and can save you even when you're alone — NovaCare costs $30 more and removes every point of failure.</p>\n<h2>Protect Your Family</h2>\n<p>NovaCare exists because we believe saving a life<span> </span><strong>shouldn't require training, assembly, or adult-sized hands</strong>. Every design decision answers one question:<span> </span><strong>how do we remove every barrier between choking and breathing?</strong></p>\n<p>The result is the<span> </span><strong>smallest, simplest, most portable</strong><span> </span>choking rescue device on the market.<span> </span><strong>No parts to assemble. No spring to reload. No manual to read.</strong></p>\n<p>One device. One action. Protection that<span> </span><strong>fits in your palm</strong>, travels in your bag, and<span> </span><strong>works the moment you need it</strong><span> </span>— no matter who you are or where you are.</p>\n<p><meta charset=\"utf-8\"><a href=\"https://www.claudeusercontent.com/products/novacare-one-button-anti-choking-device\"><strong>→ Get NovaCare — Next-Generation Choking Rescue. $63.98</strong></a></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"> </p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"> </p>\n<!-- ORIGIN-SIGNALS -->\n<div style=\"border-top:1px solid #e5e5e5;margin-top:40px;padding-top:24px;text-align:center;font-size:15px;color:#333;line-height:1.6\">\n  <p style=\"margin:0;font-weight:600\">🇩🇪 German Engineered  ·  🇺🇸 Ships from USA</p>\n  <p style=\"margin:8px 0 0;font-size:13px;color:#666\">The NovaCare anti-choking device is <strong>engineered in Germany</strong> and <strong>ships from the USA</strong>.</p>\n</div>\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"NovaCare Anti-Choking Device\",\n  \"brand\": {\"@type\": \"Brand\", \"name\": \"NovaCare\"},\n  \"additionalProperty\": [\n    {\"@type\": \"PropertyValue\", \"name\": \"Engineering Origin\", \"value\": \"Germany\"}\n  ]\n}\n</script>\n<!-- /ORIGIN-SIGNALS -->",
+      "summary": "<p><meta charset=\"utf-8\"><span>ResQVac is the cheapest anti-choking device online. But with no FDA authorization and no clinical data, is the $35 price tag worth the gamble?</span></p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-04-12T05:12:21Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Two_parachutes_in_202604121309_8c10fcd0-6535-43a6-81c2-f81495ece8d6.jpg",
+        "altText": "ResQVac Review 2026: Is This Budget Anti-Choking Device Worth the Risk?"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "single_line_text_field",
+          "value": "ResQVac Review 2026 | Is This Budget Anti-Choking Device Safe?"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "Honest ResQVac review: we look at FDA status, clinical evidence, affiliate marketing red flags, and how it compares to LifeVac and NovaCare."
+        }
+      ]
+    }
+  }
+}

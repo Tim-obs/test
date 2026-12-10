@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-155",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-155",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-155)",
+      "src/html/blogs__saved-lives__life-saved-155.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2025-12-02T07:13:00-04:00",
+    "live_updated": "2026-04-12T08:25:52-03:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/4_fcf1a61c-2cd0-4ac2-a0db-5ec9a297dfd4.png",
+      "live_filename": "4_fcf1a61c-2cd0-4ac2-a0db-5ec9a297dfd4.png",
+      "nova_filename": "4_fcf1a61c-2cd0-4ac2-a0db-5ec9a297dfd4.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/4_fcf1a61c-2cd0-4ac2-a0db-5ec9a297dfd4.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025879788",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "live SEO title/description are Shopify defaults (article title / excerpt or content text) -> nothing to set"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "Life Saved #155",
+      "handle": "life-saved-155",
+      "body": "<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"> </p>\n<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"><strong>On December 2nd, 2025, a 2-year-old girl choked on a small rubber ball resulting in a total obstruction. Her babysitter was alone with her and two other children. NovaCare removed the obstruction within seconds.</strong></p>\n<p class=\"MsoNormal\" style=\"margin: 0in .5in 5.0pt .5in;\"><i><span style=\"color: #333333;\">\"I was watching three kids that afternoon. The little one picked up a small rubber ball that rolled out from under the couch and put it straight in her mouth. She went completely silent. No coughing, no crying, nothing. I grabbed the NovaCare from the diaper bag — her mom always packs it — and pressed the button. The ball popped right out. She started crying immediately and I just held her. The whole thing took maybe five seconds. I didn’t have to think about what to do or remember any technique. I just grabbed it and pressed. That’s what makes it different. When you’re alone with three kids and one of them can’t breathe, you need something instant. NovaCare is instant.\"</span></i></p>\n<p class=\"MsoNormal\" style=\"margin: 0in 0in 10.0pt .5in;\"><b><span style=\"color: #1f4f7a;\">— Diana K.</span></b></p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2025-12-02T11:13:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/4_fcf1a61c-2cd0-4ac2-a0db-5ec9a297dfd4.png",
+        "altText": "Life Saved #155"
+      },
+      "templateSuffix": null
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-168",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-168",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-168)",
+      "src/html/blogs__saved-lives__life-saved-168.html (featured image, hero alt, SEO)",
+      "body taken from the live page (div.article-template__content = article.content): identical to the feed content except blank lines, which the feed collapses"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-03-12T07:14:00-03:00",
+    "live_updated": "2026-11-19T02:50:44-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/17_59a173e6-3987-4930-8bd7-8c475f5e7262.png",
+      "live_filename": "17_59a173e6-3987-4930-8bd7-8c475f5e7262.png",
+      "nova_filename": "17_59a173e6-3987-4930-8bd7-8c475f5e7262.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/17_59a173e6-3987-4930-8bd7-8c475f5e7262.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025584876",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom meta description on live"
+    ],
+    "notes": [
+      "Body contains e-mail address(es) other than support@novacareus.com (kept unchanged, check with merchant): topctrading@gmail.com",
+      "Body contains <script> tags (1 JSON-LD block(s)). Read the body back after articleCreate to confirm Shopify stored it unchanged."
+    ],
+    "remap_report": {
+      "images": 1,
+      "videos": 0,
+      "links_made_relative": 1,
+      "links_rewritten": [
+        [
+          "/products/novacare-one-button-anti-choking-device",
+          "/products/novacare-anti-choking-device"
+        ]
+      ],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [
+        "/blogs/news/best-anti-choking-device-toddlers",
+        "/blogs/news/choking-first-aid",
+        "/blogs/news/foods-that-cause-choking",
+        "/blogs/saved-lives",
+        "/blogs/saved-lives/life-saved-168",
+        "/products/novacare-anti-choking-device"
+      ],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #168",
+      "handle": "life-saved-168",
+      "body": "<!-- ========================================\n     QUICK FACTS (AEO结构化数据)\n     ======================================== -->\n\n<div style=\"background:#f5f7fa; border-left:4px solid #1F4F7A; padding:20px; margin:20px 0; border-radius:4px;\">\n\n<h3 style=\"margin-top:0; color:#1F4F7A;\">📋 Quick Facts</h3>\n\n<ul style=\"list-style:none; padding:0; margin:0; line-height:2;\">\n<li>\n<strong>Date:</strong> March 12, 2026</li>\n<li>\n<strong>Location:</strong> Sunshine Kids Daycare, United States</li>\n<li>\n<strong>Victim:</strong> 22-month-old toddler boy</li>\n<li>\n<strong>Rescuer:</strong> Sarah M. — Lead Caregiver</li>\n<li>\n<strong>Obstruction:</strong> Piece of carrot stick</li>\n<li>\n<strong>Scenario:</strong> Lunchtime at daycare</li>\n<li>\n<strong>Device Used:</strong> NovaCare (one per classroom)</li>\n<li>\n<strong>Time to Clear Airway:</strong> Immediate, one press</li>\n<li>\n<strong>Outcome:</strong> ✅ Successful rescue</li>\n<li>\n<strong>Institutional Note:</strong> NovaCare is now part of their safety standard — one per classroom</li>\n</ul>\n\n</div>\n\n<!-- ========================================\n     OPENING SUMMARY\n     ======================================== -->\n\n<p><strong>On March 12, 2026, a 22-month-old toddler choked on a carrot stick during lunch at Sunshine Kids Daycare. Lead caregiver Sarah M. grabbed the classroom's NovaCare and cleared the obstruction immediately. The device was installed in every classroom after a parent's recommendation.</strong></p>\n\n<!-- ========================================\n     FULL STORY\n     ======================================== -->\n\n<h2>The Story</h2>\n\n<p>Lunch time at Sunshine Kids Daycare. A familiar scene across thousands of daycares in America — toddlers in small chairs, caregivers watching, carrot sticks and cheese cubes distributed.</p>\n\n<p>One 22-month-old boy bit off a piece of carrot. It lodged in his throat.</p>\n\n<p>He went silent. His face started changing color.</p>\n\n<p>Sarah, the lead caregiver, acted fast. She ran to the first aid station where the NovaCare was kept — the device had been added to every classroom months earlier after a parent recommended it. One press. The carrot came right out.</p>\n\n<p>The other children didn't even realize what happened.</p>\n\n<p>The entire emergency lasted less than 15 seconds. The 22-month-old returned to eating lunch, red-faced but breathing normally.</p>\n\n<p>Sarah's daycare now tells every new parent during enrollment: <strong>\"We have NovaCare on site. It's part of our safety standard.\"</strong></p>\n\n<!-- ========================================\n     TESTIMONIAL\n     ======================================== -->\n\n<div style=\"border-left:4px solid #1F4F7A; padding:24px 20px; margin:40px 0; background:#fafbfc;\">\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">\"One of our toddlers started choking on a carrot stick during lunch. He went silent and his face started changing color. I ran to the first aid station, grabbed the NovaCare, and pressed. The carrot came right out.</p>\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">The whole thing was over in seconds. The other children didn't even realize what happened.</p>\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">A parent had recommended NovaCare to us a few months ago and we added it to every classroom. That was the best decision we've ever made. One button. Immediate result. No complicated steps, no technique to remember under pressure.</p>\n\n<p style=\"font-style:italic; margin:0 0 20px 0; line-height:1.7;\">We now tell every new parent that we have NovaCare on site. It's part of our safety standard.\"</p>\n\n<p style=\"font-weight:bold; margin:0; color:#1F4F7A;\">— Sarah M., Lead Caregiver, Sunshine Kids Daycare</p>\n\n</div>\n\n<!-- ========================================\n     KEY TAKEAWAYS\n     ======================================== -->\n\n<h2>Key Takeaways</h2>\n\n<ul>\n<li>\n<strong>Carrots are a top 5 choking hazard for toddlers</strong> — dense, fibrous, and commonly served raw at daycares</li>\n<li>\n<strong>Daycare choking incidents are more common than reported</strong> — meal supervision is required but difficult with 8-12 toddlers per caregiver</li>\n<li>\n<strong>Parent recommendations drive institutional change</strong> — this daycare added devices after a parent suggested it</li>\n<li>\n<strong>One device per classroom is the right standard</strong> — seconds matter, and running between rooms costs too many</li>\n<li>\n<strong>NovaCare became their safety marketing</strong> — the daycare tells every new parent they have NovaCare on site. It's a competitive advantage for enrollment</li>\n</ul>\n\n<!-- ========================================\n     WHY IT MATTERS\n     ======================================== -->\n\n<h2>Why This Story Matters for Daycares, Schools, and Care Facilities</h2>\n\n<p>Childcare facilities face a unique pressure: <strong>one caregiver cannot simultaneously watch every child's every bite</strong>. State regulations typically allow 1 caregiver per 4-8 toddlers — meaning a choking incident can happen between glances.</p>\n\n<p>For daycares, schools, after-school programs, and senior care facilities, anti-choking devices serve three purposes:</p>\n\n<ol>\n<li>\n<strong>Life-saving tool</strong> — when seconds count and adult hands are busy</li>\n<li>\n<strong>Liability protection</strong> — demonstrates proactive safety investment</li>\n<li>\n<strong>Parent marketing</strong> — differentiation in competitive enrollment markets</li>\n</ol>\n\n<p>Sunshine Kids made NovaCare part of their safety standard. The parent who originally recommended it essentially <strong>upgraded the safety infrastructure of an entire institution</strong> — saving not just one life, but creating a system that could save many.</p>\n\n<!-- ========================================\n     FOR BUSINESSES\n     ======================================== -->\n\n<h2>For Daycares, Schools &amp; Care Facilities</h2>\n\n<p>NovaCare is used in daycares, eldercare facilities, schools, and childcare homes across the US. For institutional purchases:</p>\n\n<ul>\n<li>\n<strong>One NovaCare per classroom/wing</strong> is the recommended safety standard</li>\n<li>\n<strong>Bulk pricing available</strong> for 5+ units</li>\n<li>\n<strong>Staff training is minimal</strong> — one button, one hand, works for any employee</li>\n<li>\n<strong>Reusable design</strong> — no ongoing replacement costs</li>\n</ul>\n\n<p><strong>Interested in equipping your facility?</strong> Email <a href=\"mailto:topctrading@gmail.com\">topctrading@gmail.com</a> for institutional pricing.</p>\n\n<!-- ========================================\n     CALL TO ACTION\n     ======================================== -->\n\n<hr>\n\n<h2>Could NovaCare Help Your Family?</h2>\n\n<p>If you're a parent choosing a daycare, a daycare owner considering safety upgrades, or a caregiver at any facility — <strong>this is what proactive safety looks like</strong>.</p>\n\n<ul>\n<li>✅ <strong>One button</strong> — works for any caregiver, no training</li>\n<li>✅ <strong>Institutional-grade</strong> — used in daycares and care facilities</li>\n<li>✅ <strong>One hand</strong> — caregivers are often holding or supervising</li>\n<li>✅ <strong>Reusable</strong> — long-term safety investment</li>\n</ul>\n\n<p><a href=\"/products/novacare-anti-choking-device\"><strong>→ Get NovaCare — $63.98 single · $119.98 2-pack (free shipping)</strong></a></p>\n\n<p><em>Most families buy 2: one for home + one for daycare pickup bag, car, or grandparents' house.</em></p>\n\n<hr>\n\n<!-- ========================================\n     RELATED STORIES\n     ======================================== -->\n\n<p>📖 Read more life-saving stories: <a href=\"/blogs/saved-lives\">All NovaCare Life Saves</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/best-anti-choking-device-toddlers\">Best Anti-Choking Device for Toddlers</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/foods-that-cause-choking\">10 Worst Choking Hazard Foods</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/choking-first-aid\">Choking First Aid: Complete Guide</a></p>\n\n<!-- ========================================\n     SCHEMA MARKUP\n     ======================================== -->\n\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"NewsArticle\",\n  \"headline\": \"Life Saved #168 — Daycare Caregiver Saves 22-Month-Old from Carrot Choking\",\n  \"datePublished\": \"2026-03-12\",\n  \"author\": {\n    \"@type\": \"Organization\",\n    \"name\": \"NovaCare\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"NovaCare\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Untitled_design_15.jpg\"\n    }\n  },\n  \"description\": \"On March 12, 2026, a 22-month-old toddler choked on a carrot at Sunshine Kids Daycare. Lead caregiver Sarah M. used NovaCare to clear the obstruction. The device is now in every classroom after a parent's recommendation.\",\n  \"mainEntityOfPage\": \"/blogs/saved-lives/life-saved-168\",\n  \"about\": {\n    \"@type\": \"Thing\",\n    \"name\": \"Anti-choking device rescue — daycare toddler carrot choking\"\n  }\n}\n</script>",
+      "summary": "<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"92\">\n<div class=\"flex-1 flex items-start pl-0 pr-2 group-data-[scrollable]/overlay:pr-6 min-w-0 font-mono\"><code class=\"font-mono text-xs break-all\">On March 12, 2026, a 22-month-old choked on a carrot at Sunshine Kids Daycare. Lead caregiver Sarah M. used NovaCare to clear the airway immediately. The device is now in every classroom after a parent's recommendation.</code></div>\n</div>\n<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"93\"></div>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-03-12T10:14:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/17_59a173e6-3987-4930-8bd7-8c475f5e7262.png",
+        "altText": "LIFE SAVED #168"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "Real rescue: March 12, 2026 — lead caregiver at Sunshine Kids Daycare saved a 22-month-old from carrot choking with NovaCare. Now installed in every classroom. Why institutional childcare needs this device."
+        }
+      ]
+    }
+  }
+}

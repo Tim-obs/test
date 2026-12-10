@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-158",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-158",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-158)",
+      "src/html/blogs__saved-lives__life-saved-158.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2025-12-24T07:11:00-04:00",
+    "live_updated": "2026-04-12T08:25:15-03:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/7.png",
+      "live_filename": "7.png",
+      "nova_filename": "7.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/7.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025978092",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "live SEO title/description are Shopify defaults (article title / excerpt or content text) -> nothing to set"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #158",
+      "handle": "life-saved-158",
+      "body": "<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"> </p>\n<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"><strong>On December 24th, 2025, a 3-year-old boy choked on a gummy bear resulting in a full obstruction. His grandmother was babysitting alone. She used NovaCare and cleared the airway immediately.</strong></p>\n<p class=\"MsoNormal\" style=\"margin: 0in .5in 5.0pt .5in;\"><i><span style=\"color: #333333;\">\"My grandson asked for gummy bears and I gave him a few. One got stuck and he couldn’t breathe. He was grabbing at his throat with both hands, eyes wide open. I’m 67 years old. My daughter left the NovaCare on the counter before work and showed me exactly what to do. I picked it up, placed it over his mouth, and pressed. The gummy bear flew out. Just like that. He started crying and I held him until my daughter got home. At my age, alone with a small child choking — I don’t have the strength or the training to do anything else. All I had to do was press one button. That’s what NovaCare is. One button. One press. Done.\"</span></i></p>\n<p class=\"MsoNormal\" style=\"margin: 0in 0in 10.0pt .5in;\"><b><span style=\"color: #1f4f7a;\">— Patricia W.</span></b></p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2025-12-24T11:11:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/7.png",
+        "altText": "LIFE SAVED #158"
+      },
+      "templateSuffix": null
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "blog": "news",
+    "handle": "how-to-use-anti-choking-device",
+    "live_url": "https://novacareus.com/blogs/news/how-to-use-anti-choking-device",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_news_p*.atom (entry https://novacareus.com/blogs/news/how-to-use-anti-choking-device)",
+      "src/html/blogs__news__how-to-use-anti-choking-device.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-04-16T04:25:38-03:00",
+    "live_updated": "2026-11-19T02:50:59-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/remove_the_spring_202604161549_4f9412ef-253f-45d0-8029-1b151ff1d16d.jpg",
+      "live_filename": "remove_the_spring_202604161549_4f9412ef-253f-45d0-8029-1b151ff1d16d.jpg",
+      "nova_filename": "remove_the_spring_202604161549_4f9412ef-253f-45d0-8029-1b151ff1d16d.jpg",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/remove_the_spring_202604161549_4f9412ef-253f-45d0-8029-1b151ff1d16d.jpg",
+      "nova_file_id": "gid://shopify/MediaImage/47670062317804",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom SEO title on live",
+      "custom meta description on live"
+    ],
+    "notes": [
+      "Body contains <script> tags (1 JSON-LD block(s)). Read the body back after articleCreate to confirm Shopify stored it unchanged."
+    ],
+    "remap_report": {
+      "images": 2,
+      "videos": 1,
+      "links_made_relative": 0,
+      "links_rewritten": [],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:news>>",
+      "title": "How to Use an Anti-Choking Device: Step-by-Step Guide Every Family Needs",
+      "handle": "how-to-use-anti-choking-device",
+      "body": "<h2>How to Use an Anti-Choking Device: The Step-by-Step Guide Every Family Should Know</h2>\n<p>Owning an anti-choking device is only half the battle. <strong>Knowing how to use it before you need it</strong> is what saves lives. In a real emergency, you have <strong>3-5 seconds of clear thinking</strong> before panic takes over — so muscle memory matters.</p>\n<p>This guide walks through the correct sequence: <strong>before, during, and after</strong> a choking emergency. Print it. Save it. Share it with everyone in your household.</p>\n<hr>\n<h2><br></h2>\n<h2><img alt=\"\" src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Close-up_portrait_of_202604161747.jpg\"></h2>\n<h2>Before Anything: Recognize Choking First</h2>\n<p>Not every cough is choking. Know the signs:</p>\n<h3>✅ Partial Airway Obstruction (Can Still Breathe)</h3>\n<ul>\n<li>\n<strong>Coughing forcefully</strong> — this is good, let them cough</li>\n<li>Making high-pitched sounds when breathing</li>\n<li>Red face but still breathing</li>\n</ul>\n<p><strong>What to do:</strong> Encourage them to keep coughing. Do not interfere. Call 911 if it doesn't clear in 1 minute.</p>\n<h3>🚨 Complete Airway Obstruction (Cannot Breathe)</h3>\n<ul>\n<li>\n<strong>Silent</strong> — cannot cough, speak, or cry</li>\n<li>\n<strong>Universal choking sign</strong> — hands clutched to throat</li>\n<li>Blue lips or face</li>\n<li>Loss of consciousness approaching</li>\n</ul>\n<p><strong>This is when you act immediately.</strong></p>\n<hr>\n<h2>Step 1: Try the Heimlich First</h2>\n<p>Every major health organization — the FDA, American Red Cross, American Heart Association — agrees: <strong>try traditional techniques first</strong>.</p>\n<h3>For Adults &amp; Children Over 1:</h3>\n<ol>\n<li><strong>Stand behind the person</strong></li>\n<li>\n<strong>Make a fist</strong> and place it above the belly button (below the rib cage)</li>\n<li><strong>Grab your fist with your other hand</strong></li>\n<li>\n<strong>Thrust inward and upward</strong> — quick, forceful motion</li>\n<li>\n<strong>Repeat</strong> until the object is dislodged or the person becomes unresponsive</li>\n</ol>\n<h3>For Infants Under 1:</h3>\n<ol>\n<li>\n<strong>5 back blows</strong> between shoulder blades (face down on your forearm)</li>\n<li>\n<strong>5 chest thrusts</strong> with two fingers on breastbone</li>\n<li>\n<strong>Alternate</strong> until obstruction clears</li>\n</ol>\n<p><strong>Call 911 immediately — while attempting the Heimlich, not after.</strong> Use speakerphone or have someone else call.</p>\n<hr>\n<h2><video style=\"max-width: 800px;\" width=\"100%\" controls=\"controls\">\n  <source type=\"video/mp4\" src=\"https://cdn.shopify.com/videos/c/o/v/799ed5b6f64641b48eb445c744a2ccc7.mp4\">\n  Your browser does not support the video tag.\n</source></video></h2>\n<h2>Step 2: If the Heimlich Fails, Use the Device</h2>\n<p><meta charset=\"utf-8\"><span>The Heimlich fails </span><strong>20-25% of the time</strong><span>. When it does, every second counts. This is when your anti-choking device becomes essential.</span></p>\n<ol>\n<li>\n<meta charset=\"utf-8\">\n<h3>Basic Steps (Using NovaCare):</h3>\n<ol>\n<li>\n<strong>Position the person:</strong><span> </span>Lay them on their back on a firm surface. Tilt their head back slightly to open the airway.</li>\n<li>\n<strong>Place the mask:</strong><span> </span>Press the NovaCare mask firmly over the mouth AND nose. Create a complete seal — no air should escape around the edges.<span> </span><strong>This is the most critical step.</strong>\n</li>\n<li>\n<strong>Press the button:</strong><span> </span>One action. The device generates immediate suction to clear the airway.</li>\n<li>\n<strong>Check the airway:</strong><span> </span>After suction, check the mouth for the expelled object. If visible, sweep it out with your finger.<span> </span><strong>Never do a blind finger sweep</strong><span> </span>— you could push the obstruction deeper.</li>\n<li>\n<strong>Repeat if needed:</strong><span> </span>If the person is still not breathing, press the button again. NovaCare is<span> </span><strong>ready for instant re-use</strong><span> </span>— no spring to reload, no downtime.</li>\n</ol>\n</li>\n</ol>\n<hr>\n<h2>Critical Mistakes to Avoid</h2>\n<h3>🚫 Don't: Skip the Heimlich</h3>\n<p>The FDA specifically warns against using a device as the first response. Always start with traditional techniques — they work 70-80% of the time.</p>\n<h3>🚫 Don't: Break the Seal</h3>\n<p>An incomplete seal = no suction = no rescue. This is the #1 reason these devices fail in real emergencies. Press down firmly around both mouth and nose.</p>\n<h3>🚫 Don't: Waste Time Reading Instructions</h3>\n<p>If your device requires reading a manual under panic — it's the wrong device. Practice with it when things are calm.</p>\n<h3>🚫 Don't: Forget to Call 911</h3>\n<p>Even if you successfully clear the airway, medical evaluation is essential. Suction can cause minor tissue damage that needs to be checked.</p>\n<hr>\n<h2>Practice Before You Need It</h2>\n<p>Muscle memory saves lives. Here's how to practice:</p>\n<ul>\n<li>\n<strong>Unbox and handle the device</strong><span> </span>— know its weight, shape, and feel</li>\n<li>\n<strong>Practice the mask seal</strong><span> </span>on a stuffed animal or CPR training mannequin</li>\n<li>\n<strong>Time yourself</strong><span> </span>— can you go from \"grab device\" to \"ready to use\" in under 10 seconds?</li>\n<li>\n<strong>Train every family member</strong><span> </span>— spouses, teenagers, babysitters, grandparents</li>\n<li>\n<strong>Store it where you'll find it fast</strong><span> </span>— NOT buried in a closet</li>\n</ul>\n<h3>Best Storage Locations:</h3>\n<ul>\n<li>\n<strong>Kitchen drawer</strong><span> </span>— #1 choking location in the home</li>\n<li>\n<strong>Diaper bag</strong><span> </span>— for restaurants, parks, travel</li>\n<li>\n<strong>Car glove box</strong><span> </span>— long drives with snacks</li>\n<li>\n<strong>Bedside table</strong><span> </span>— for bedtime snacking emergencies</li>\n</ul>\n<hr>\n<h2>Who Should Learn This?</h2>\n<p>Everyone in your household who is old enough to understand the steps. This includes:</p>\n<ul>\n<li>\n<strong>Both parents</strong><span> </span>— either could be the one at home when it happens</li>\n<li>\n<strong>Teenagers</strong><span> </span>— capable of saving a younger sibling or parent</li>\n<li>\n<strong>Grandparents</strong><span> </span>— frequent caregivers, often alone with the child</li>\n<li>\n<strong>Babysitters and nannies</strong><span> </span>— show them the device during every visit</li>\n<li>\n<strong>Older children (8+)</strong><span> </span>— even limited understanding can help</li>\n</ul>\n<p>One of the biggest advantages of a simple one-button device is that<span> </span><strong>a 10-year-old can potentially save their parent's life</strong>. With complex devices that require spring reloading or multiple steps, that's not realistic.</p>\n<hr>\n<h2><img alt=\"\" src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Photo_of_an_202604161540.jpg\"></h2>\n<h2>Why NovaCare?</h2>\n<p>NovaCare exists because we believe saving a life<span> </span><strong>shouldn't require training, assembly, or adult-sized hands</strong>.</p>\n<p>Every design decision answers one question:<br><strong>How do we remove every barrier between choking and breathing?</strong></p>\n<p>The result is the<span> </span><strong>smallest, simplest, most portable</strong><span> </span>choking rescue device on the market.</p>\n<ul>\n<li><strong>No parts to assemble.</strong></li>\n<li><strong>No spring to reload.</strong></li>\n<li><strong>No manual to read.</strong></li>\n</ul>\n<p>One device. One action.<br>Protection that<span> </span><strong>fits in your palm</strong>, travels in your bag, and<span> </span><strong>works the moment you need it</strong><span> </span>— no matter who you are or where you are.</p>\n<p><a href=\"https://www.claudeusercontent.com/products/novacare-one-button-anti-choking-device\"><strong>→ Get NovaCare — Next-Generation Choking Rescue. $63.98</strong></a></p>\n<p>📖 Read more:<span> </span><a href=\"https://www.claudeusercontent.com/blogs/news/anti-choking-device\">The Complete Anti-Choking Device Buyer's Guide (7 Devices Compared)</a></p>\n<p>📖 Related:<span> </span><a href=\"https://www.claudeusercontent.com/blogs/news/do-anti-choking-devices-work\">Do Anti-Choking Devices Actually Work?</a></p>\n<p>📖 Related:<span> </span><a href=\"https://www.claudeusercontent.com/blogs/news/are-anti-choking-devices-worth-it\">Are Anti-Choking Devices Worth It &amp; Safe for Babies?</a></p>\n<!-- ORIGIN-SIGNALS -->\n<div style=\"border-top:1px solid #e5e5e5;margin-top:40px;padding-top:24px;text-align:center;font-size:15px;color:#333;line-height:1.6\">\n  <p style=\"margin:0;font-weight:600\">🇩🇪 German Engineered  ·  🇺🇸 Ships from USA</p>\n  <p style=\"margin:8px 0 0;font-size:13px;color:#666\">The NovaCare anti-choking device is <strong>engineered in Germany</strong> and <strong>ships from the USA</strong>.</p>\n</div>\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"NovaCare Anti-Choking Device\",\n  \"brand\": {\"@type\": \"Brand\", \"name\": \"NovaCare\"},\n  \"additionalProperty\": [\n    {\"@type\": \"PropertyValue\", \"name\": \"Engineering Origin\", \"value\": \"Germany\"}\n  ]\n}\n</script>\n<!-- /ORIGIN-SIGNALS -->",
+      "summary": "<p><meta charset=\"utf-8\"><span>In a choking emergency, you have 3-5 seconds of clear thinking. This step-by-step guide walks you through recognition, Heimlich, and device use — so muscle memory saves lives.</span></p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-04-16T07:25:38Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/remove_the_spring_202604161549_4f9412ef-253f-45d0-8029-1b151ff1d16d.jpg",
+        "altText": "How to Use an Anti-Choking Device: Step-by-Step Guide Every Family Needs"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "single_line_text_field",
+          "value": "How to Use an Anti-Choking Device 2026 | Step-by-Step Emergency Guide"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "Learn exactly how to use an anti-choking device: when to use it, how to position the mask, common mistakes, and the difference between LifeVac, Sonmol & NovaCare."
+        }
+      ]
+    }
+  }
+}

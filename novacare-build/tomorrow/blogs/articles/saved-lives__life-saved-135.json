@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-135",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-135",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-135)",
+      "src/html/blogs__saved-lives__life-saved-135.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2025-11-13T07:13:00-04:00",
+    "live_updated": "2026-04-12T08:20:34-03:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/2_eb39f46c-cfb7-4149-a63e-69961243ff3a.png",
+      "live_filename": "2_eb39f46c-cfb7-4149-a63e-69961243ff3a.png",
+      "nova_filename": "2_eb39f46c-cfb7-4149-a63e-69961243ff3a.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/2_eb39f46c-cfb7-4149-a63e-69961243ff3a.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025814252",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "live SEO title/description are Shopify defaults (article title / excerpt or content text) -> nothing to set"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "Life Saved #153",
+      "handle": "life-saved-135",
+      "body": "<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"> </p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><strong>On  November 13th, 2025, a 2-year-old girl choked on a piece of grape resulting in a total obstruction. Her mother was home alone with her when it happened. NovaCare cleared the obstruction on its first attempt.</strong></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>\"My daughter grabbed a grape off the table before I could cut it. Within seconds, she couldn't breathe — her face was turning red and she was completely silent. I was home alone, no one to help with the Heimlich. I grabbed the NovaCare and placed it over her mouth. One push of the button and the grape came right out. She started crying immediately and I just held her. If I didn't have the NovaCare sitting on my counter that day, I don't know what would have happened. Being alone in that moment was the scariest part — but NovaCare worked when I couldn't rely on anyone else. Thank you for giving parents like me a way to act fast.\"</em></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">— Jessica M.</p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2025-11-13T11:13:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/2_eb39f46c-cfb7-4149-a63e-69961243ff3a.png",
+        "altText": "Life Saved #153"
+      },
+      "templateSuffix": null
+    }
+  }
+}

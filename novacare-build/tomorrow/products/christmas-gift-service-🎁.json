@@ -1,0 +1,231 @@
+{
+  "_meta": {
+    "handle": "christmas-gift-service-🎁",
+    "live_url": "https://novacareus.com/products/christmas-gift-service-🎁",
+    "live_product_id": 15466462806249,
+    "live_published_at": "2026-11-12T04:17:08-04:00",
+    "sources": [
+      "src/json/product_christmas-gift-service-🎁.js.json",
+      "src/html/products__christmas-gift-service-_F0_9F_8E_81.html",
+      "src/apps/offers/*.json (inventoryPolicy per variant)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "template": "product.json (default; templateSuffix null)",
+    "inferred_or_guessed": [
+      "variant Default Title inventoryPolicy CONTINUE: from Kaching storefront capture (public data)",
+      "inventoryItem.tracked=false: live variant JSON has inventory_management=null (not tracked) [inferred]",
+      "requiresShipping/taxable/sku/weight: from live /products/<handle>.js variant fields",
+      "inventoryQuantities omitted: inventory is not tracked live; Kaching shows a capped placeholder 100"
+    ],
+    "not_available_publicly": [
+      "metafields",
+      "collections membership",
+      "product category (taxonomy)",
+      "cost per item",
+      "HS codes",
+      "inventory quantities",
+      "-> copy from the SOURCE store tomorrow (Products query in PLAN.md step S2)"
+    ],
+    "notes": [
+      "seo.description: the live meta description is Shopify's automatic fallback (description text). Kept explicit so Nova renders the same; you may drop seo.description to let Nova generate it from the description instead.",
+      "seo.title: live <title> \"Christmas Gift Service 🎁 – NovaCare\" minus the theme suffix \" – NovaCare\" (= product title).",
+      "Handle contains an emoji (live URL /products/christmas-gift-service-%F0%9F%8E%81). After productSet, read back product.handle: if Shopify normalised it (e.g. to christmas-gift-service), add a redirect from the emoji path (see redirects.json, conditional entry) and tell the theme team."
+    ],
+    "remap_report": {
+      "images": 0,
+      "domain_text_replaced": 0,
+      "links_rewritten": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "productSet",
+  "variables": {
+    "synchronous": true,
+    "input": {
+      "title": "Christmas Gift Service 🎁",
+      "handle": "christmas-gift-service-🎁",
+      "descriptionHtml": "<p>Limited Christmas Gift Edition 🎄 Each gift set includes a festive NovaCare gift box, a Christmas carry pouch, a holiday canvas tote bag and a limited-edition keychain — packed ready to give, with no prices on the package. Add one gift set per device.</p>",
+      "vendor": "NovaCare",
+      "productType": "",
+      "tags": [],
+      "status": "ACTIVE",
+      "templateSuffix": null,
+      "seo": {
+        "title": "Christmas Gift Service 🎁",
+        "description": "Limited Christmas Gift Edition 🎄 Each gift set includes a festive NovaCare gift box, a Christmas carry pouch, a holiday canvas tote bag and a limited-edition keychain — packed ready to give, with no prices on the package. Add one gift set per device."
+      },
+      "productOptions": [
+        {
+          "name": "Title",
+          "position": 1,
+          "values": [
+            {
+              "name": "Default Title"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "optionValues": [
+            {
+              "optionName": "Title",
+              "name": "Default Title"
+            }
+          ],
+          "position": 1,
+          "price": "11.00",
+          "taxable": true,
+          "inventoryPolicy": "CONTINUE",
+          "inventoryItem": {
+            "tracked": false,
+            "requiresShipping": true
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "count": 4,
+    "order_note": "Live media order. Attach in this order, then verify with the product media query and, if the order differs, run productReorderMedia with moves [{id, newPosition}] (0-based).",
+    "items": [
+      {
+        "position": 1,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/NovaCare_Festive_Product_Collection.png?v=1794480581",
+        "live_filename": "NovaCare_Festive_Product_Collection.png",
+        "nova_filename": "NovaCare_Festive_Product_Collection.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/NovaCare_Festive_Product_Collection.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670300377324",
+        "alt": null,
+        "live_media_id": 46745526370537
+      },
+      {
+        "position": 2,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/2_bd6dd307-c85c-4006-97ee-f1c6534d78bb.png?v=1794471366",
+        "live_filename": "2_bd6dd307-c85c-4006-97ee-f1c6534d78bb.png",
+        "nova_filename": "2_bd6dd307-c85c-4006-97ee-f1c6534d78bb.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/2_bd6dd307-c85c-4006-97ee-f1c6534d78bb.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670063169772",
+        "alt": null,
+        "live_media_id": 46741981233385
+      },
+      {
+        "position": 3,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/NovaCare_Christmas_Tote_in_Festive_Setting.png?v=1794470705",
+        "live_filename": "NovaCare_Christmas_Tote_in_Festive_Setting.png",
+        "nova_filename": "NovaCare_Christmas_Tote_in_Festive_Setting.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/NovaCare_Christmas_Tote_in_Festive_Setting.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670300311788",
+        "alt": null,
+        "live_media_id": 46741885157609
+      },
+      {
+        "position": 4,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/NovaCare_Festive_Emergency_Pouch.png?v=1794470705",
+        "live_filename": "NovaCare_Festive_Emergency_Pouch.png",
+        "nova_filename": "NovaCare_Festive_Emergency_Pouch.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/NovaCare_Festive_Emergency_Pouch.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670300344556",
+        "alt": null,
+        "live_media_id": 46741885124841
+      }
+    ],
+    "preferred_attach_existing": {
+      "mutation": "fileUpdate",
+      "variables": {
+        "files": [
+          {
+            "id": "gid://shopify/MediaImage/47670300377324",
+            "referencesToAdd": [
+              "<<GID:product:christmas-gift-service-🎁>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670063169772",
+            "referencesToAdd": [
+              "<<GID:product:christmas-gift-service-🎁>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670300311788",
+            "referencesToAdd": [
+              "<<GID:product:christmas-gift-service-🎁>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670300344556",
+            "referencesToAdd": [
+              "<<GID:product:christmas-gift-service-🎁>>"
+            ]
+          }
+        ]
+      },
+      "why": "Nova already holds these files (uploaded earlier); attaching them avoids duplicate files."
+    },
+    "reorder_if_needed": {
+      "mutation": "productReorderMedia",
+      "variables": {
+        "id": "<<GID:product:christmas-gift-service-🎁>>",
+        "moves": [
+          {
+            "id": "gid://shopify/MediaImage/47670300377324",
+            "newPosition": "0"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670063169772",
+            "newPosition": "1"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670300311788",
+            "newPosition": "2"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670300344556",
+            "newPosition": "3"
+          }
+        ]
+      },
+      "why": "Only if the media order read back differs from the live order. Media ids on the product are the file ids for files attached via fileUpdate (verify). newPosition is 0-based."
+    },
+    "files_alternative_for_productSet": [
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/NovaCare_Festive_Product_Collection.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/2_bd6dd307-c85c-4006-97ee-f1c6534d78bb.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/NovaCare_Christmas_Tote_in_Festive_Setting.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/NovaCare_Festive_Emergency_Pouch.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      }
+    ],
+    "files_alternative_note": "Fallback only (creates NEW duplicate files in Nova): add as input.files to the productSet input (FileSetInput: originalSource, alt, contentType)."
+  },
+  "publish": {
+    "mutation": "publishablePublish",
+    "variables": {
+      "id": "<<GID:product:christmas-gift-service-🎁>>",
+      "input": [
+        {
+          "publicationId": "<<GID:publication:online-store>>"
+        }
+      ]
+    },
+    "why": "productSet does not publish to sales channels; without this the product 404s on the storefront. Add every other publication the source product is published to (Shop, Google, ...)."
+  }
+}

@@ -1,0 +1,596 @@
+{
+  "_meta": {
+    "what": "Update of the EXISTING Nova product (supplier import) to the live content. Nova handle: novacare-anti-choking-device; live handle: novacare-one-button-anti-choking-device. Its id is not known today: run lookup.query first and substitute <<GID:product:novacare-anti-choking-device>> and <<GID:variant:novacare-anti-choking-device:first>> (the FIRST variant, position 1 = \"1PCS\").",
+    "live_url": "https://novacareus.com/products/novacare-one-button-anti-choking-device",
+    "live_product_id": 9185476215017,
+    "sources": [
+      "src/json/product_novacare-one-button-anti-choking-device.js.json",
+      "src/html/products__novacare-one-button-anti-choking-device.html"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "template": "product.json (default) -> templateSuffix null",
+    "price_rule": "Set ONLY the first variant price to 69.99 (the bundle offer = first variant x quantity: 1 = $69.99, 2 = $139.98, 4 = $279.96). Do NOT touch the supplier's other variants (2PCS / 3PCS), options, SKUs or inventory.",
+    "live_first_variant_reference": {
+      "price": "69.99",
+      "compareAtPrice": null,
+      "sku": "QJ1053-NovaCare",
+      "taxable": true,
+      "requiresShipping": true,
+      "weight_grams": 1000,
+      "inventoryPolicy (live)": "CONTINUE",
+      "inventory tracked (live)": false
+    },
+    "optional_after_review": [
+      "compareAtPrice: live has none (null). If Nova's first variant has a supplier compare-at price the theme will show a sale badge/strike-through the live site does not show -> set compareAtPrice null on the FIRST variant only if the merchant agrees.",
+      "weight: live variant weighs 1000 g; if Nova's first variant weight differs and shipping rates are weight based, align it (inventoryItem.measurement.weight).",
+      "vendor: live vendor is \"My Store\" (Shopify placeholder) -> leave Nova's vendor as is unless asked.",
+      "supplier media: after the 13 live media are attached and ordered first, detach the supplier images (fileUpdate referencesToRemove: [productId]) only with the merchant's OK; check none of them is a variant image first."
+    ],
+    "seo_note": "seo.description is Shopify's automatic fallback on live (= description text); kept explicit.",
+    "remap_report": {
+      "images": 0,
+      "domain_text_replaced": 0,
+      "unmapped": []
+    },
+    "unmapped_media": []
+  },
+  "lookup": {
+    "query": "query NovaMainProduct { products(first: 1, query: \"handle:novacare-anti-choking-device\") { nodes { id title handle status vendor templateSuffix seo { title description } options { id name optionValues { id name } } variants(first: 20) { nodes { id title position price compareAtPrice sku taxable inventoryPolicy selectedOptions { name value } inventoryItem { id tracked requiresShipping measurement { weight { unit value } } } } } media(first: 50) { nodes { id alt mediaContentType status } } resourcePublicationsV2(first: 10) { nodes { publication { id name } isPublished } } } } }",
+    "pick": "product id -> <<GID:product:novacare-anti-choking-device>>; variant with position 1 -> <<GID:variant:novacare-anti-choking-device:first>>"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "name": "Update title, description, SEO, template",
+      "mutation": "productUpdate",
+      "variables": {
+        "product": {
+          "id": "<<GID:product:novacare-anti-choking-device>>",
+          "title": "NovaCare™ One-Button Anti-Choking Device",
+          "descriptionHtml": "<p>📐 <strong>Device:</strong> 6.3 in tall · 3.35 in diameter<br>😷 <strong>Adult Mask:</strong> 5.12\" × 3.15\"<br>👶 <strong>Child Mask:</strong> 3.94\" × 2.76\"<br>💨 <strong>Suction:</strong>  40 kPa (Precision-engineered)<br>⚡ <strong>Power:</strong> No batteries — pure spring mechanism<br>♻️ <strong>Reusable:</strong> 100% — rinse, wipe dry, done<br>✋ <strong>Quality:</strong> Every unit hand-inspected before it ships<br></p>",
+          "seo": {
+            "title": "NovaCare™ One-Button Anti-Choking Device",
+            "description": "📐 Device: 6.3 in tall · 3.35 in diameter😷 Adult Mask: 5.12\" × 3.15\"👶 Child Mask: 3.94\" × 2.76\"💨 Suction:  40 kPa (Precision-engineered)⚡ Power: No batteries — pure spring mechanism♻️ Reusable: 100% — rinse, wipe dry, done✋ Quality: Every unit hand-inspected before it ships"
+          },
+          "templateSuffix": null
+        }
+      }
+    },
+    {
+      "step": 2,
+      "name": "First variant price 69.99 (other variants untouched)",
+      "mutation": "productVariantsBulkUpdate",
+      "variables": {
+        "productId": "<<GID:product:novacare-anti-choking-device>>",
+        "variants": [
+          {
+            "id": "<<GID:variant:novacare-anti-choking-device:first>>",
+            "price": "69.99"
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "Attach the 13 live media (12 images + 1 video) from Nova Files, in live order",
+      "mutation": "fileUpdate",
+      "variables": {
+        "files": [
+          {
+            "id": "gid://shopify/MediaImage/47670300934380",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ],
+            "alt": "NovaCare anti-choking device with a clear face mask attached, shown on a white background with promotional text reading 'World's First One Button Anti-Choking Device' and 'Engineered in Germany'."
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670373941484",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374007020",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ],
+            "alt": "Medical alert message about brain damage and ambulance response time on a black background."
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374072556",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ],
+            "alt": "Child using a NovaCare device in a living room with text about its quick use."
+          },
+          {
+            "id": "gid://shopify/Video/47670513631468",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374105324",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670087090412",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670087057644",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670373974252",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374039788",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670300410092",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670301163756",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670337831148",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "Put the live media first, in live order (after reading media ids back)",
+      "mutation": "productReorderMedia",
+      "variables": {
+        "id": "<<GID:product:novacare-anti-choking-device>>",
+        "moves": [
+          {
+            "id": "gid://shopify/MediaImage/47670300934380",
+            "newPosition": "0"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670373941484",
+            "newPosition": "1"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374007020",
+            "newPosition": "2"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374072556",
+            "newPosition": "3"
+          },
+          {
+            "id": "gid://shopify/Video/47670513631468",
+            "newPosition": "4"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374105324",
+            "newPosition": "5"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670087090412",
+            "newPosition": "6"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670087057644",
+            "newPosition": "7"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670373974252",
+            "newPosition": "8"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374039788",
+            "newPosition": "9"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670300410092",
+            "newPosition": "10"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670301163756",
+            "newPosition": "11"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670337831148",
+            "newPosition": "12"
+          }
+        ]
+      },
+      "note": "Moves the 13 live media to positions 0-12 (before any supplier media). Media ids on the product are the file ids for MediaImage/Video files attached via fileUpdate - verify with the lookup query and swap in the ids read back if they differ. newPosition is 0-based (UnsignedInt64 as string)."
+    }
+  ],
+  "media": {
+    "count": 13,
+    "order_note": "Live media order. Attach in this order, then verify with the product media query and, if the order differs, run productReorderMedia with moves [{id, newPosition}] (0-based).",
+    "items": [
+      {
+        "position": 1,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/Product_Hero_Image_2.png?v=1787216474",
+        "live_filename": "Product_Hero_Image_2.png",
+        "nova_filename": "Product_Hero_Image_2.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Product_Hero_Image_2.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670300934380",
+        "alt": "NovaCare anti-choking device with a clear face mask attached, shown on a white background with promotional text reading 'World's First One Button Anti-Choking Device' and 'Engineered in Germany'.",
+        "live_media_id": 40606710497513
+      },
+      {
+        "position": 2,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/vs_0919906b-0bd2-4761-8ef2-c049daa32795.png?v=1773324388",
+        "live_filename": "vs_0919906b-0bd2-4761-8ef2-c049daa32795.png",
+        "nova_filename": "vs_0919906b-0bd2-4761-8ef2-c049daa32795.png",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/vs_0919906b-0bd2-4761-8ef2-c049daa32795.png",
+        "nova_file_id": "gid://shopify/MediaImage/47670373941484",
+        "alt": null,
+        "live_media_id": 39133727457513
+      },
+      {
+        "position": 3,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/vs_2_33a8ed43-6440-479f-8c5e-d98acc001bbb.png?v=1773324388",
+        "live_filename": "vs_2_33a8ed43-6440-479f-8c5e-d98acc001bbb.png",
+        "nova_filename": "vs_2_33a8ed43-6440-479f-8c5e-d98acc001bbb.png",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/vs_2_33a8ed43-6440-479f-8c5e-d98acc001bbb.png",
+        "nova_file_id": "gid://shopify/MediaImage/47670374007020",
+        "alt": "Medical alert message about brain damage and ambulance response time on a black background.",
+        "live_media_id": 39133726474473
+      },
+      {
+        "position": 4,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/vs_3_c81717f7-c5c9-45cc-8142-a66a77dc9fb7.png?v=1773324388",
+        "live_filename": "vs_3_c81717f7-c5c9-45cc-8142-a66a77dc9fb7.png",
+        "nova_filename": "vs_3_c81717f7-c5c9-45cc-8142-a66a77dc9fb7.png",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/vs_3_c81717f7-c5c9-45cc-8142-a66a77dc9fb7.png",
+        "nova_file_id": "gid://shopify/MediaImage/47670374072556",
+        "alt": "Child using a NovaCare device in a living room with text about its quick use.",
+        "live_media_id": 39133727523049
+      },
+      {
+        "position": 5,
+        "type": "VIDEO",
+        "live_video_id": "8520a9148d8e49dfb2a1a836118dbe38",
+        "live_preview": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/preview_images/8520a9148d8e49dfb2a1a836118dbe38.thumbnail.0000000000.jpg?v=1773333962",
+        "nova_filename": "8520a9148d8e49dfb2a1a836118dbe38.mp4",
+        "nova_file_id": "gid://shopify/Video/47670513631468",
+        "nova_original_url": "https://cdn.shopify.com/videos/c/o/v/354b43f57ab74285adb91d4b52d1fc8c.mp4",
+        "nova_preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/354b43f57ab74285adb91d4b52d1fc8c.thumbnail.0000000000.jpg?v=1796942256",
+        "alt": null,
+        "live_media_id": 39134873682153
+      },
+      {
+        "position": 6,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/vs_eaedb05e-094e-41b7-b898-6b14bb83349c.png?v=1777287166",
+        "live_filename": "vs_eaedb05e-094e-41b7-b898-6b14bb83349c.png",
+        "nova_filename": "vs_eaedb05e-094e-41b7-b898-6b14bb83349c.png",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/vs_eaedb05e-094e-41b7-b898-6b14bb83349c.png",
+        "nova_file_id": "gid://shopify/MediaImage/47670374105324",
+        "alt": null,
+        "live_media_id": 39536537567465
+      },
+      {
+        "position": 7,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/CERTIFIED_BY_BV_2.png?v=1776525604",
+        "live_filename": "CERTIFIED_BY_BV_2.png",
+        "nova_filename": "CERTIFIED_BY_BV_2.png",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/CERTIFIED_BY_BV_2.png",
+        "nova_file_id": "gid://shopify/MediaImage/47670087090412",
+        "alt": null,
+        "live_media_id": 39466917626089
+      },
+      {
+        "position": 8,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/CERTIFIED_BY_BV.png?v=1776525603",
+        "live_filename": "CERTIFIED_BY_BV.png",
+        "nova_filename": "CERTIFIED_BY_BV.png",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/CERTIFIED_BY_BV.png",
+        "nova_file_id": "gid://shopify/MediaImage/47670087057644",
+        "alt": null,
+        "live_media_id": 39466917593321
+      },
+      {
+        "position": 9,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/vs_2_1.png?v=1779331797",
+        "live_filename": "vs_2_1.png",
+        "nova_filename": "vs_2_1.png",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/vs_2_1.png",
+        "nova_file_id": "gid://shopify/MediaImage/47670373974252",
+        "alt": null,
+        "live_media_id": 39788207898857
+      },
+      {
+        "position": 10,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/vs_3_1.png?v=1779331884",
+        "live_filename": "vs_3_1.png",
+        "nova_filename": "vs_3_1.png",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/vs_3_1.png",
+        "nova_file_id": "gid://shopify/MediaImage/47670374039788",
+        "alt": null,
+        "live_media_id": 39788210323689
+      },
+      {
+        "position": 11,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/NovaCare_Festive_Product_Collection_71d27dd6-03cb-495f-8573-6cdfd5be6329.png?v=1794895633",
+        "live_filename": "NovaCare_Festive_Product_Collection_71d27dd6-03cb-495f-8573-6cdfd5be6329.png",
+        "nova_filename": "NovaCare_Festive_Product_Collection_71d27dd6-03cb-495f-8573-6cdfd5be6329.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/NovaCare_Festive_Product_Collection_71d27dd6-03cb-495f-8573-6cdfd5be6329.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670300410092",
+        "alt": null,
+        "live_media_id": 46884213391593
+      },
+      {
+        "position": 12,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/Storage_f8f925ff-10c6-4ff1-b307-96cc6764bea7.png?v=1773333973",
+        "live_filename": "Storage_f8f925ff-10c6-4ff1-b307-96cc6764bea7.png",
+        "nova_filename": "Storage_f8f925ff-10c6-4ff1-b307-96cc6764bea7.png",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Storage_f8f925ff-10c6-4ff1-b307-96cc6764bea7.png",
+        "nova_file_id": "gid://shopify/MediaImage/47670301163756",
+        "alt": null,
+        "live_media_id": 39133727490281
+      },
+      {
+        "position": 13,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/doctor_review_1_60066fff-8d84-4404-84a1-a715c91e7c5c.png?v=1777286353",
+        "live_filename": "doctor_review_1_60066fff-8d84-4404-84a1-a715c91e7c5c.png",
+        "nova_filename": "doctor_review_1_60066fff-8d84-4404-84a1-a715c91e7c5c.png",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/doctor_review_1_60066fff-8d84-4404-84a1-a715c91e7c5c.png",
+        "nova_file_id": "gid://shopify/MediaImage/47670337831148",
+        "alt": null,
+        "live_media_id": 39536397320425
+      }
+    ],
+    "preferred_attach_existing": {
+      "mutation": "fileUpdate",
+      "variables": {
+        "files": [
+          {
+            "id": "gid://shopify/MediaImage/47670300934380",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ],
+            "alt": "NovaCare anti-choking device with a clear face mask attached, shown on a white background with promotional text reading 'World's First One Button Anti-Choking Device' and 'Engineered in Germany'."
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670373941484",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374007020",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ],
+            "alt": "Medical alert message about brain damage and ambulance response time on a black background."
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374072556",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ],
+            "alt": "Child using a NovaCare device in a living room with text about its quick use."
+          },
+          {
+            "id": "gid://shopify/Video/47670513631468",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374105324",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670087090412",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670087057644",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670373974252",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374039788",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670300410092",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670301163756",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670337831148",
+            "referencesToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          }
+        ]
+      },
+      "why": "Nova already holds these files (uploaded earlier); attaching them avoids duplicate files."
+    },
+    "reorder_if_needed": {
+      "mutation": "productReorderMedia",
+      "variables": {
+        "id": "<<GID:product:novacare-anti-choking-device>>",
+        "moves": [
+          {
+            "id": "gid://shopify/MediaImage/47670300934380",
+            "newPosition": "0"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670373941484",
+            "newPosition": "1"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374007020",
+            "newPosition": "2"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374072556",
+            "newPosition": "3"
+          },
+          {
+            "id": "gid://shopify/Video/47670513631468",
+            "newPosition": "4"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374105324",
+            "newPosition": "5"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670087090412",
+            "newPosition": "6"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670087057644",
+            "newPosition": "7"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670373974252",
+            "newPosition": "8"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670374039788",
+            "newPosition": "9"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670300410092",
+            "newPosition": "10"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670301163756",
+            "newPosition": "11"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670337831148",
+            "newPosition": "12"
+          }
+        ]
+      },
+      "why": "Only if the media order read back differs from the live order. Media ids on the product are the file ids for files attached via fileUpdate (verify). newPosition is 0-based."
+    },
+    "files_alternative_for_productSet": [
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Product_Hero_Image_2.jpg",
+        "alt": "NovaCare anti-choking device with a clear face mask attached, shown on a white background with promotional text reading 'World's First One Button Anti-Choking Device' and 'Engineered in Germany'.",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/vs_0919906b-0bd2-4761-8ef2-c049daa32795.png",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/vs_2_33a8ed43-6440-479f-8c5e-d98acc001bbb.png",
+        "alt": "Medical alert message about brain damage and ambulance response time on a black background.",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/vs_3_c81717f7-c5c9-45cc-8142-a66a77dc9fb7.png",
+        "alt": "Child using a NovaCare device in a living room with text about its quick use.",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/videos/c/o/v/354b43f57ab74285adb91d4b52d1fc8c.mp4",
+        "alt": "",
+        "contentType": "VIDEO"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/vs_eaedb05e-094e-41b7-b898-6b14bb83349c.png",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/CERTIFIED_BY_BV_2.png",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/CERTIFIED_BY_BV.png",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/vs_2_1.png",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/vs_3_1.png",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/NovaCare_Festive_Product_Collection_71d27dd6-03cb-495f-8573-6cdfd5be6329.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Storage_f8f925ff-10c6-4ff1-b307-96cc6764bea7.png",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/doctor_review_1_60066fff-8d84-4404-84a1-a715c91e7c5c.png",
+        "alt": "",
+        "contentType": "IMAGE"
+      }
+    ],
+    "files_alternative_note": "Fallback only (creates NEW duplicate files in Nova): add as input.files to the productSet input (FileSetInput: originalSource, alt, contentType)."
+  }
+}

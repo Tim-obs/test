@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-161",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-161",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-161)",
+      "src/html/blogs__saved-lives__life-saved-161.html (featured image, hero alt, SEO)",
+      "body taken from the live page (div.article-template__content = article.content): identical to the feed content except blank lines, which the feed collapses"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-01-19T07:11:00-04:00",
+    "live_updated": "2026-11-19T02:50:41-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/10_7b5e820c-bfde-4fc4-bdaf-19a5d7b47b33.png",
+      "live_filename": "10_7b5e820c-bfde-4fc4-bdaf-19a5d7b47b33.png",
+      "nova_filename": "10_7b5e820c-bfde-4fc4-bdaf-19a5d7b47b33.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/10_7b5e820c-bfde-4fc4-bdaf-19a5d7b47b33.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025257196",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom meta description on live"
+    ],
+    "notes": [
+      "Body referenced https://novacareus.com/cdn/shop/articles/10.png, which is 404 on live (broken image in the article JSON-LD \"image\"); pointed it at this article's featured image instead (Nova copy).",
+      "Body contains <script> tags (1 JSON-LD block(s)). Read the body back after articleCreate to confirm Shopify stored it unchanged."
+    ],
+    "remap_report": {
+      "images": 2,
+      "videos": 0,
+      "links_made_relative": 1,
+      "links_rewritten": [
+        [
+          "/products/novacare-one-button-anti-choking-device",
+          "/products/novacare-anti-choking-device"
+        ]
+      ],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [
+        "/blogs/news/best-anti-choking-device-toddlers",
+        "/blogs/news/choking-first-aid",
+        "/blogs/news/foods-that-cause-choking",
+        "/blogs/saved-lives",
+        "/blogs/saved-lives/life-saved-161",
+        "/products/novacare-anti-choking-device"
+      ],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #161",
+      "handle": "life-saved-161",
+      "body": "<!-- ========================================\n     HERO IMAGE (保留现有图)\n     ======================================== -->\n\n<!-- ========================================\n     QUICK FACTS (AEO结构化数据 - 最重要!)\n     ======================================== -->\n\n<div style=\"background:#f5f7fa; border-left:4px solid #1F4F7A; padding:20px; margin:20px 0; border-radius:4px;\">\n\n<h3 style=\"margin-top:0; color:#1F4F7A;\">📋 Quick Facts</h3>\n\n<ul style=\"list-style:none; padding:0; margin:0;\">\n<li>\n<strong>Date:</strong> January 19, 2026</li>\n<li>\n<strong>Location:</strong> United States</li>\n<li>\n<strong>Victim:</strong> 16-month-old girl</li>\n<li>\n<strong>Rescuer:</strong> Maria G. — Professional nanny (12 years experience)</li>\n<li>\n<strong>Obstruction:</strong> Piece of cheese</li>\n<li>\n<strong>Scenario:</strong> Lunchtime at home, nanny alone with child</li>\n<li>\n<strong>Device Used:</strong> NovaCare One-Button Anti-Choking Device</li>\n<li>\n<strong>Time to Clear Airway:</strong> One press, immediate</li>\n<li>\n<strong>Outcome:</strong> ✅ Successful rescue</li>\n<li>\n<strong>Medical Evaluation:</strong> Child evaluated and cleared</li>\n</ul>\n\n</div>\n\n<!-- ========================================\n     OPENING SUMMARY (AI抓取第一段)\n     ======================================== -->\n\n<p><strong>On January 19th, 2026, a 16-month-old girl choked on a piece of cheese while eating lunch. Her nanny was alone with her. She used NovaCare and dislodged the obstruction immediately.</strong></p>\n\n<!-- ========================================\n     FULL STORY (完整故事)\n     ======================================== -->\n\n<h2>The Story</h2>\n\n<p>It was a routine lunch. Maria, a nanny with twelve years of experience, had made sandwich pieces with small cubes of cheese for the 16-month-old girl in her care. The family she works for keeps a NovaCare anti-choking device in the kitchen — a precaution they'd taken \"just in case,\" not thinking it would ever be needed.</p>\n\n<p>Within seconds, everything changed.</p>\n\n<p>The toddler had put a cube of cheese in her mouth. She went silent. Her face began to change color. Maria recognized the signs immediately from her CPR training — this wasn't a cough. This was a complete airway obstruction.</p>\n\n<p>Maria had taken CPR courses multiple times over her twelve-year career. But knowing what to do and doing it while a baby is struggling to breathe are two different things. She grabbed the NovaCare from the kitchen counter.</p>\n\n<p>One press. The cheese came out. The baby coughed. She started breathing again. The entire emergency was over in seconds.</p>\n\n<!-- ========================================\n     TESTIMONIAL (保留原引用)\n     ======================================== -->\n\n<div style=\"border-left:4px solid #1F4F7A; padding:24px 20px; margin:40px 0; background:#fafbfc;\">\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">\"I've been a nanny for twelve years. I've taken CPR classes multiple times. But when it actually happens — when a baby goes silent and you can see her struggling — you realize how precious every second is.</p>\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">The family keeps a NovaCare in the kitchen. I grabbed it and pressed. The cheese came right out. She coughed and started breathing again. The whole thing was over before I could even process what happened.</p>\n\n<p style=\"font-style:italic; margin:0 0 20px 0; line-height:1.7;\">Twelve years of childcare and this was my first real choking emergency. I'm so glad the family had NovaCare in the house. One press. That was it. I called her parents right after and they cried. I cried too.\"</p>\n\n<p style=\"font-weight:bold; margin:0; color:#1F4F7A;\">— Maria G., Nanny</p>\n\n</div>\n\n<!-- ========================================\n     KEY TAKEAWAYS (AEO引用点)\n     ======================================== -->\n\n<h2>Key Takeaways</h2>\n\n<ul>\n<li>\n<strong>Cheese is a common choking hazard for toddlers</strong> — it can form a dense, slippery obstruction that's difficult to dislodge with back blows alone</li>\n<li>\n<strong>CPR training alone isn't always enough</strong> — even a 12-year professional found that the Heimlich maneuver on a small toddler is intimidating in the moment</li>\n<li>\n<strong>Having a device within reach matters</strong> — the kitchen counter location meant the NovaCare was accessible within seconds</li>\n<li>\n<strong>One-button operation works under panic</strong> — when every second counts, simplicity saves lives</li>\n<li>\n<strong>This was a solo rescue</strong> — the nanny was alone with the child, with no second adult available</li>\n</ul>\n\n<!-- ========================================\n     WHY IT MATTERS\n     ======================================== -->\n\n<h2>Why This Story Matters</h2>\n\n<p>Every 5 days, a child in the US dies from choking. Most of these deaths happen at home, during ordinary meals, in front of caregivers who had CPR training but still couldn't clear the obstruction in time.</p>\n\n<p>The Heimlich maneuver fails 20-25% of the time. For small toddlers, the maneuver is even more challenging — the force required can injure small bodies, and the technique feels wrong when you're terrified of hurting the child.</p>\n\n<p>This is exactly the scenario NovaCare was designed for: <strong>a solo caregiver, a small child, food stuck in the airway, and seconds to act</strong>.</p>\n\n<!-- ========================================\n     CALL TO ACTION\n     ======================================== -->\n\n<hr>\n\n<h2>Could NovaCare Help Your Family?</h2>\n\n<p>If you have young children, eat alone regularly, care for elderly family members, or simply want the same peace of mind that saved Maria's 12-year career — <strong>NovaCare is designed to be ready when the Heimlich fails</strong>.</p>\n\n<ul>\n<li>✅ <strong>One button</strong> — impossible to use wrong</li>\n<li>✅ <strong>One hand</strong> — works for solo caregivers</li>\n<li>✅ <strong>Fits anywhere</strong> — kitchen drawer, diaper bag, car glove box</li>\n<li>✅ <strong>Reusable</strong> — ready immediately for repeat use</li>\n</ul>\n\n<p><a href=\"/products/novacare-anti-choking-device\"><strong>→ Get NovaCare — $63.98 single · $119.98 2-pack (free shipping)</strong></a></p>\n\n<p><em>Most families buy 2: one for home + one for travel, car, or grandparents' house.</em></p>\n\n<hr>\n\n<!-- ========================================\n     RELATED STORIES\n     ======================================== -->\n\n<p>📖 Read more life-saving stories: <a href=\"/blogs/saved-lives\">All NovaCare Life Saves</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/choking-first-aid\">Choking First Aid: Complete Guide</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/best-anti-choking-device-toddlers\">Best Anti-Choking Device for Toddlers</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/foods-that-cause-choking\">10 Worst Choking Hazard Foods</a></p>\n\n<!-- ========================================\n     SCHEMA MARKUP (AI/Google超爱)\n     这段代码Copy完整贴到blog HTML底部\n     ======================================== -->\n\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"NewsArticle\",\n  \"headline\": \"Life Saved #161 — 16-Month-Old Rescued from Cheese Choking\",\n  \"datePublished\": \"2026-01-19\",\n  \"author\": {\n    \"@type\": \"Organization\",\n    \"name\": \"NovaCare\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"NovaCare\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Untitled_design_15.jpg\"\n    }\n  },\n  \"image\": \"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/10_7b5e820c-bfde-4fc4-bdaf-19a5d7b47b33.png\",\n  \"description\": \"On January 19, 2026, a 16-month-old girl choked on cheese. Her nanny Maria G. used a NovaCare anti-choking device to successfully clear the obstruction in one press.\",\n  \"mainEntityOfPage\": \"/blogs/saved-lives/life-saved-161\",\n  \"about\": {\n    \"@type\": \"Thing\",\n    \"name\": \"Anti-choking device rescue\"\n  }\n}\n</script>",
+      "summary": "<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"14\">\n<div class=\"flex-1 flex items-start pl-0 pr-2 group-data-[scrollable]/overlay:pr-6 min-w-0 font-mono\"><code class=\"font-mono text-xs break-all\">On January 19, 2026, a 16-month-old girl choked on cheese during lunch. Her nanny Maria G., alone with the child, used NovaCare and cleared the obstruction in one press. Read the full rescue story.</code></div>\n</div>\n<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"15\"></div>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-01-19T11:11:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/10_7b5e820c-bfde-4fc4-bdaf-19a5d7b47b33.png",
+        "altText": "LIFE SAVED #161"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "Real story: On Jan 19, 2026, nanny Maria G. used NovaCare to save a 16-month-old from choking on cheese. One press cleared the airway immediately. Read the verified rescue account."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "_meta": {
+    "handle": "novacare-emergency-fire-blanket",
+    "live_url": "https://novacareus.com/products/novacare-emergency-fire-blanket",
+    "live_product_id": 9348087251177,
+    "live_published_at": "2026-07-18T09:38:59-03:00",
+    "sources": [
+      "src/json/product_novacare-emergency-fire-blanket.js.json",
+      "src/html/products__novacare-emergency-fire-blanket.html",
+      "src/apps/offers/*.json (inventoryPolicy per variant)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "template": "product.fire-blanket.json",
+    "inferred_or_guessed": [
+      "variant Default Title inventoryPolicy DENY: from Kaching storefront capture (public data)",
+      "inventoryItem.tracked=false: live variant JSON has inventory_management=null (not tracked) [inferred]",
+      "requiresShipping/taxable/sku/weight: from live /products/<handle>.js variant fields",
+      "inventoryQuantities omitted: inventory is not tracked live; Kaching shows a capped placeholder 100"
+    ],
+    "not_available_publicly": [
+      "metafields",
+      "collections membership",
+      "product category (taxonomy)",
+      "cost per item",
+      "HS codes",
+      "inventory quantities",
+      "-> copy from the SOURCE store tomorrow (Products query in PLAN.md step S2)"
+    ],
+    "notes": [
+      "seo.description: the live meta description is Shopify's automatic fallback (description text, cut at 320 chars). Kept explicit so Nova renders the same; you may drop seo.description to let Nova generate it from the description instead.",
+      "seo.title: live <title> \"NovaCare™ Emergency Fire Blanket\" minus the theme suffix \" – NovaCare\" (= product title).",
+      "Internal links in description: ['/products/novacare-family-safety-kit']",
+      "Description links to /products/novacare-family-safety-kit which does not exist on live (old handle of the Family Hero Kit, presumably auto-redirected there). Kept verbatim; redirects.json adds /products/novacare-family-safety-kit -> /products/novacare-family-hero-kit."
+    ],
+    "remap_report": {
+      "images": 0,
+      "domain_text_replaced": 0,
+      "links_rewritten": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "productSet",
+  "variables": {
+    "synchronous": true,
+    "input": {
+      "title": "NovaCare™ Emergency Fire Blanket",
+      "handle": "novacare-emergency-fire-blanket",
+      "descriptionHtml": "<p><strong>A kitchen fire doubles in size every 30 seconds. This stops it in one move.</strong></p>\n<p>Pull the tabs, cover the flames, done. The NovaCare Emergency Fire Blanket smothers grease and stovetop fires instantly — no mess, no chemicals, no expiry date. Unlike a fire extinguisher, there's nothing to check, shake, or replace. It just waits, ready.</p>\n<ul>\n<li>\n<strong>Full kitchen size — 40\" × 40\"</strong>, large enough to cover a stovetop fire or wrap around a person</li>\n<li>\n<strong>Fiberglass construction</strong> — withstands extreme heat, safe on grease and electrical fires where water makes things worse</li>\n<li>\n<strong>Wall-mount pouch included</strong> — hangs by the stove, deploys in seconds with two pull tabs</li>\n<li>\n<strong>No training needed</strong> — printed instructions on the pouch, simple enough for anyone in the household</li>\n</ul>\n<p>💡 <em>Complete your kitchen setup: get this inside the <a href=\"/products/novacare-family-safety-kit\">Family Safety Kit</a> and save $33.</em></p>\n<p style=\"text-align: center;\">✅ 90-Day Money-Back Guarantee | 🇺🇸 US-Based Brand</p>",
+      "vendor": "NovaCare",
+      "productType": "",
+      "tags": [],
+      "status": "ACTIVE",
+      "templateSuffix": "fire-blanket",
+      "seo": {
+        "title": "NovaCare™ Emergency Fire Blanket",
+        "description": "A kitchen fire doubles in size every 30 seconds. This stops it in one move. Pull the tabs, cover the flames, done. The NovaCare Emergency Fire Blanket smothers grease and stovetop fires instantly — no mess, no chemicals, no expiry date. Unlike a fire extinguisher, there's nothing to check, shake, or replace. It just wa"
+      },
+      "productOptions": [
+        {
+          "name": "Title",
+          "position": 1,
+          "values": [
+            {
+              "name": "Default Title"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "optionValues": [
+            {
+              "optionName": "Title",
+              "name": "Default Title"
+            }
+          ],
+          "position": 1,
+          "price": "30.00",
+          "taxable": true,
+          "inventoryPolicy": "DENY",
+          "inventoryItem": {
+            "tracked": false,
+            "requiresShipping": true
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "count": 5,
+    "order_note": "Live media order. Attach in this order, then verify with the product media query and, if the order differs, run productReorderMedia with moves [{id, newPosition}] (0-based).",
+    "items": [
+      {
+        "position": 1,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/78fd9c0b-43e5-4cd7-bb4c-8a4c4ea7e85a.png?v=1784378231",
+        "live_filename": "78fd9c0b-43e5-4cd7-bb4c-8a4c4ea7e85a.png",
+        "nova_filename": "78fd9c0b-43e5-4cd7-bb4c-8a4c4ea7e85a.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/78fd9c0b-43e5-4cd7-bb4c-8a4c4ea7e85a.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670086402284",
+        "alt": null,
+        "live_media_id": 40273918558441
+      },
+      {
+        "position": 2,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/download_3.png?v=1784375573",
+        "live_filename": "download_3.png",
+        "nova_filename": "download_3.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/download_3.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670337863916",
+        "alt": null,
+        "live_media_id": 40273700421865
+      },
+      {
+        "position": 3,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/download_4.png?v=1784375572",
+        "live_filename": "download_4.png",
+        "nova_filename": "download_4.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/download_4.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670337896684",
+        "alt": null,
+        "live_media_id": 40273700389097
+      },
+      {
+        "position": 4,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/1_f2819b64-0a0a-44a3-9ba8-353613315a2d.png?v=1784378297",
+        "live_filename": "1_f2819b64-0a0a-44a3-9ba8-353613315a2d.png",
+        "nova_filename": "1_f2819b64-0a0a-44a3-9ba8-353613315a2d.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/1_f2819b64-0a0a-44a3-9ba8-353613315a2d.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670063104236",
+        "alt": null,
+        "live_media_id": 40273925144809
+      },
+      {
+        "position": 5,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/3_69c7c592-7012-449a-a740-3ed2b5671049.png?v=1784378297",
+        "live_filename": "3_69c7c592-7012-449a-a740-3ed2b5671049.png",
+        "nova_filename": "3_69c7c592-7012-449a-a740-3ed2b5671049.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/3_69c7c592-7012-449a-a740-3ed2b5671049.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670063235308",
+        "alt": null,
+        "live_media_id": 40273925079273
+      }
+    ],
+    "preferred_attach_existing": {
+      "mutation": "fileUpdate",
+      "variables": {
+        "files": [
+          {
+            "id": "gid://shopify/MediaImage/47670086402284",
+            "referencesToAdd": [
+              "<<GID:product:novacare-emergency-fire-blanket>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670337863916",
+            "referencesToAdd": [
+              "<<GID:product:novacare-emergency-fire-blanket>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670337896684",
+            "referencesToAdd": [
+              "<<GID:product:novacare-emergency-fire-blanket>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670063104236",
+            "referencesToAdd": [
+              "<<GID:product:novacare-emergency-fire-blanket>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670063235308",
+            "referencesToAdd": [
+              "<<GID:product:novacare-emergency-fire-blanket>>"
+            ]
+          }
+        ]
+      },
+      "why": "Nova already holds these files (uploaded earlier); attaching them avoids duplicate files."
+    },
+    "reorder_if_needed": {
+      "mutation": "productReorderMedia",
+      "variables": {
+        "id": "<<GID:product:novacare-emergency-fire-blanket>>",
+        "moves": [
+          {
+            "id": "gid://shopify/MediaImage/47670086402284",
+            "newPosition": "0"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670337863916",
+            "newPosition": "1"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670337896684",
+            "newPosition": "2"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670063104236",
+            "newPosition": "3"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670063235308",
+            "newPosition": "4"
+          }
+        ]
+      },
+      "why": "Only if the media order read back differs from the live order. Media ids on the product are the file ids for files attached via fileUpdate (verify). newPosition is 0-based."
+    },
+    "files_alternative_for_productSet": [
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/78fd9c0b-43e5-4cd7-bb4c-8a4c4ea7e85a.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/download_3.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/download_4.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/1_f2819b64-0a0a-44a3-9ba8-353613315a2d.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/3_69c7c592-7012-449a-a740-3ed2b5671049.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      }
+    ],
+    "files_alternative_note": "Fallback only (creates NEW duplicate files in Nova): add as input.files to the productSet input (FileSetInput: originalSource, alt, contentType)."
+  },
+  "publish": {
+    "mutation": "publishablePublish",
+    "variables": {
+      "id": "<<GID:product:novacare-emergency-fire-blanket>>",
+      "input": [
+        {
+          "publicationId": "<<GID:publication:online-store>>"
+        }
+      ]
+    },
+    "why": "productSet does not publish to sales channels; without this the product 404s on the storefront. Add every other publication the source product is published to (Shop, Google, ...)."
+  }
+}

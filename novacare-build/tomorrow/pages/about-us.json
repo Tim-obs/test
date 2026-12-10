@@ -1,0 +1,42 @@
+{
+  "_meta": {
+    "handle": "about-us",
+    "live_url": "https://novacareus.com/pages/about-us",
+    "source": "src/html/pages__about-us.html -> inner HTML of div.rte inside the main section (page.content), theme wrapper and <h1> title excluded",
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "template": "page.json (default, renders page.content)",
+    "seo": [
+      "custom meta description on live"
+    ],
+    "forms_and_endpoints": [],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [],
+      "domain_text_replaced": 5,
+      "internal_link_targets": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "pageCreate",
+  "variables": {
+    "page": {
+      "title": "About us",
+      "handle": "about-us",
+      "body": "<!-- ORIGIN-STORY -->\n<div style=\"background:#f9f9f9;border-left:4px solid #d4af37;padding:20px 24px;margin:24px 0;border-radius:4px\">\n  <h3 style=\"margin:0 0 10px;font-size:18px;color:#222\">🇩🇪 German Engineered · 🇺🇸 Ships from USA</h3>\n  <p style=\"margin:0;font-size:15px;line-height:1.6;color:#444\">The NovaCare anti-choking device is <strong>engineered in Germany</strong> to precision medical-grade standards and <strong>ships from the USA</strong>. Every device reflects German engineering discipline — built for families who refuse to leave choking safety to chance.</p>\n</div>\n<!-- /ORIGIN-STORY -->\n<p>About Us | Top C Group LLC — The Company Behind NovaCare</p>\n<p>Top C Group LLC is the authorized distributor of the NovaCare Anti-Choking Device in the United States. We are a family safety company headquartered in Wilmington, Delaware, dedicated to putting life-saving technology into the hands of everyday families.</p>\n<p>---</p>\n<p>WHO WE ARE</p>\n<p>Top C Group LLC was founded with one mission: to make sure no family ever feels helpless during a choking emergency.</p>\n<p>We believe that every parent, grandparent, caregiver, and teacher deserves access to a simple, effective tool that works when seconds matter most. That belief led us to NovaCare — a one-button anti-choking device designed to clear airway obstructions instantly, even when you're alone.</p>\n<p>Today, Top C Group LLC serves thousands of families across the United States through our online store at novahcare.us. Every device we ship is hand-inspected by our quality team before it leaves our facility.</p>\n<p>---</p>\n<p>OUR MISSION</p>\n<p>Choking is the #1 cause of accidental death in children under 5. It kills over 5,000 Americans every year. And in most cases, it happens at home — during a meal, during playtime, during an ordinary moment that turns into an emergency in seconds.</p>\n<p>Top C Group LLC exists to change that. We distribute NovaCare because we believe:</p>\n<p>- Every home should have an anti-choking device — just like every home has a fire extinguisher<br>- Emergency tools should be simple enough for anyone to use under panic<br>- No parent should ever have to watch their child choke and feel powerless</p>\n<p>---</p>\n<p>WHAT WE DO</p>\n<p>Top C Group LLC is the exclusive authorized distributor of the NovaCare Anti-Choking Device in the United States. We handle:</p>\n<p>- Product quality inspection — every device is hand-checked before shipping<br>- Direct-to-consumer sales through novahcare.us<br>- Customer support and product education<br>- Post-purchase care including usage guides and warranty support<br>- Institutional sales to daycares, schools, and care facilities</p>\n<p>---</p>\n<p>THE NOVACARE DEVICE</p>\n<p>NovaCare is an anti-choking device designed to remove airway obstructions using controlled suction. Key features:</p>\n<p>- One-button operation — no training required<br>- Works on infants, children, and adults<br>- Portable and reusable<br>- Includes adult and child masks and guide tubes<br>- 2-year warranty included with every purchase</p>\n<p>NovaCare is distributed exclusively in the US by Top C Group LLC.</p>\n<p>---</p>\n<p>OUR IMPACT</p>\n<p>Since launching, NovaCare has protected thousands of families across all 50 states. Our Life Saved Stories program documents real emergencies where NovaCare made the difference — with over 174 verified life saves and counting.</p>\n<p>Read real stories from real families: novahcare.us/blogs/saved-lives</p>\n<p>---</p>\n<p>COMPANY INFORMATION</p>\n<p>Legal Entity: Top C Group LLC<br>Location: Wilmington, Delaware, United States<br>Website: novahcare.us<br>Customer Support: support@novacareus.com<br>Founded: 2026<br>EIN: 32-0850424</p>\n<p>---</p>\n<p>CONTACT US</p>\n<p>For customer support, product questions, or institutional inquiries:</p>\n<p>Top C Group LLC<br>Email: support@novacareus.com<br>Website: novahcare.us<br>Location: Wilmington, Delaware, United States<br></p>",
+      "isPublished": true,
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "Top C Group LLC is the authorized US distributor of the NovaCare Anti-Choking Device. Based in Wilmington, Delaware. Protecting families with one-button life-saving technology."
+        }
+      ]
+    }
+  }
+}

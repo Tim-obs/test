@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-173",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-173",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-173)",
+      "src/html/blogs__saved-lives__life-saved-173.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-04-10T07:14:00-03:00",
+    "live_updated": "2026-11-19T02:50:48-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/22_db70b4b9-1655-459e-a931-5100faee347d.png",
+      "live_filename": "22_db70b4b9-1655-459e-a931-5100faee347d.png",
+      "nova_filename": "22_db70b4b9-1655-459e-a931-5100faee347d.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/22_db70b4b9-1655-459e-a931-5100faee347d.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025781484",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom meta description on live"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [
+        [
+          "/products/novacare-one-button-anti-choking-device",
+          "/products/novacare-anti-choking-device"
+        ]
+      ],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [
+        "/blogs/news/best-anti-choking-device-toddlers",
+        "/blogs/news/choking-first-aid",
+        "/blogs/news/foods-that-cause-choking",
+        "/blogs/saved-lives",
+        "/products/novacare-anti-choking-device"
+      ],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #173",
+      "handle": "life-saved-173",
+      "body": "<!-- ========================================\n     QUICK FACTS (AEO结构化数据)\n     ======================================== -->\n<div style=\"background: #f5f7fa; border-left: 4px solid #1F4F7A; padding: 20px; margin: 20px 0; border-radius: 4px;\">\n<h3 style=\"margin-top: 0; color: #1f4f7a;\">📋 Quick Facts</h3>\n<ul style=\"list-style: none; padding: 0; margin: 0; line-height: 2;\">\n<li>\n<strong>Date:</strong> April 10, 2026</li>\n<li>\n<strong>Location:</strong> McDonald's, United States</li>\n<li>\n<strong>Victim:</strong> 17-month-old toddler</li>\n<li>\n<strong>Rescuer:</strong> Father (alone with child)</li>\n<li>\n<strong>Obstruction:</strong> Piece of chicken nugget</li>\n<li>\n<strong>Scenario:</strong> Lunch at McDonald's, father feeding toddler</li>\n<li>\n<strong>Device Used:</strong> NovaCare One-Button Anti-Choking Device</li>\n<li>\n<strong>Time to Clear Airway:</strong> One press, immediate</li>\n<li>\n<strong>Outcome:</strong> ✅ Successful rescue</li>\n</ul>\n</div>\n<!-- ========================================\n     OPENING SUMMARY\n     ======================================== -->\n<p><strong>In April 10, 2026, a 17-month-old toddler choked on a piece of chicken nugget while eating lunch at McDonald's. His father was alone with him. He used NovaCare and cleared the obstruction with a single press.</strong></p>\n<!-- ========================================\n     FULL STORY\n     ======================================== -->\n<h2>The Story</h2>\n<p>It was supposed to be a simple lunch. A father and his 17-month-old son had stopped at McDonald's — one of those everyday moments that millions of American families have every day.</p>\n<p>The toddler was eating a chicken nugget, happily kicking his feet in the high chair.</p>\n<p>Then, in an instant, everything stopped.</p>\n<p>The child went silent. His eyes widened. His small hands reached toward his throat. A piece of chicken nugget had lodged in his airway — <strong>complete obstruction</strong>.</p>\n<p>The father recognized the signs immediately. The Heimlich maneuver on a 17-month-old is terrifying — they're too small for full abdominal thrusts, and every second feels like an hour when your child can't breathe. He didn't hesitate.</p>\n<p>He kept a NovaCare in the diaper bag — exactly for this kind of moment. He grabbed it. One press. The chicken nugget came out. His son coughed, cried, and started breathing again.</p>\n<p>The whole emergency lasted less than 30 seconds. But in those 30 seconds, a father's world had stopped.</p>\n<!-- ========================================\n     KEY TAKEAWAYS\n     ======================================== -->\n<h2>Key Takeaways</h2>\n<ul>\n<li>\n<strong>Chicken nuggets are a top choking hazard for toddlers</strong> — they're the right size and density to completely block a small airway</li>\n<li>\n<strong>Restaurants are high-risk locations</strong> — you're outside your home, you don't have your full rescue toolkit, and other customers can't always help fast enough</li>\n<li>\n<strong>Toddlers are physically difficult to save</strong> — the Heimlich maneuver on a 17-month-old requires extreme precision to avoid injury</li>\n<li>\n<strong>Solo parents need a reliable device</strong> — this father was alone with his son; no second adult was there to help</li>\n<li>\n<strong>Having NovaCare in the diaper bag saved minutes</strong> — not having to run to a car or home meant the rescue happened in seconds</li>\n</ul>\n<!-- ========================================\n     WHY IT MATTERS\n     ======================================== -->\n<h2>Why This Story Matters</h2>\n<p>Hot dogs, grapes, and chicken nuggets are the <strong>top 3 choking hazards for toddlers in the United States</strong>. Emergency rooms see choking incidents on these foods every single day.</p>\n<p>The CDC reports that food choking sends a child to the emergency room <strong>every 2 hours</strong> in America. Many of these incidents happen <strong>outside the home</strong> — at restaurants, daycares, parks, and grandparents' houses.</p>\n<p>For parents with young children, the answer isn't \"just don't take them to restaurants.\" The answer is <strong>being prepared everywhere you go</strong>.</p>\n<p>This is why NovaCare was designed to fit in a diaper bag.</p>\n<!-- ========================================\n     CALL TO ACTION\n     ======================================== --><hr>\n<h2>Could NovaCare Help Your Family?</h2>\n<p>If you have young children who eat at restaurants, in cars, at daycare, or anywhere outside your home — <strong>the diaper bag is where NovaCare belongs</strong>.</p>\n<ul>\n<li>✅ <strong>Compact enough for a diaper bag</strong> — fits alongside snacks and wipes</li>\n<li>✅ <strong>One-button operation</strong> — works for panicked parents</li>\n<li>✅ <strong>One-hand use</strong> — parents often only have one free hand</li>\n<li>✅ <strong>Reusable</strong> — ready for repeat use if needed</li>\n</ul>\n<p><a href=\"/products/novacare-anti-choking-device\"><strong>→ Get NovaCare — $63.98 single · $119.98 2-pack (free shipping)</strong></a></p>\n<p><em>Most families buy 2: one for home + one for the diaper bag or car.</em></p>\n<hr><!-- ========================================\n     RELATED STORIES\n     ======================================== -->\n<p>📖 Read more life-saving stories: <a href=\"/blogs/saved-lives\">All NovaCare Life Saves</a></p>\n<p>📖 Related: <a href=\"/blogs/news/best-anti-choking-device-toddlers\">Best Anti-Choking Device for Toddlers</a></p>\n<p>📖 Related: <a href=\"/blogs/news/foods-that-cause-choking\">10 Worst Choking Hazard Foods</a></p>\n<p>📖 Related: <a href=\"/blogs/news/choking-first-aid\">Choking First Aid: Complete Guide</a></p>\n<!-- ========================================\n     SCHEMA MARKUP\n     ======================================== -->\n<p> </p>",
+      "summary": "<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"14\">\n<div class=\"flex-1 flex items-start pl-0 pr-2 group-data-[scrollable]/overlay:pr-6 min-w-0 font-mono\"><code class=\"font-mono text-xs break-all\">In<strong> </strong>April 10,2026, a 17-month-old toddler choked on a chicken nugget at McDonald's. His father, alone with him, grabbed the NovaCare from the diaper bag and cleared the obstruction in one press. Read the full story.</code></div>\n</div>\n<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"15\"><br></div>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-04-10T10:14:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/22_db70b4b9-1655-459e-a931-5100faee347d.png",
+        "altText": "LIFE SAVED #173"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "Real rescue: April 2026 — a father used NovaCare from his diaper bag to save his 17-month-old son from choking on a chicken nugget at McDonald's. One press saved a life."
+        }
+      ]
+    }
+  }
+}

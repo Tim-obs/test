@@ -1,0 +1,152 @@
+{
+  "_meta": {
+    "handle": "express-shipping-protection",
+    "live_url": "https://novacareus.com/products/express-shipping-protection",
+    "live_product_id": 9279505039593,
+    "live_published_at": "2026-05-13T12:25:57-03:00",
+    "sources": [
+      "src/json/product_express-shipping-protection.js.json",
+      "src/html/products__express-shipping-protection.html",
+      "src/apps/offers/*.json (inventoryPolicy per variant)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "template": "product.accessory.json",
+    "inferred_or_guessed": [
+      "variant Default Title inventoryPolicy DENY: from Kaching storefront capture (public data)",
+      "inventoryItem.tracked=false: live variant JSON has inventory_management=null (not tracked) [inferred]",
+      "requiresShipping/taxable/sku/weight: from live /products/<handle>.js variant fields",
+      "inventoryQuantities omitted: inventory is not tracked live; Kaching shows a capped placeholder 100"
+    ],
+    "not_available_publicly": [
+      "metafields",
+      "collections membership",
+      "product category (taxonomy)",
+      "cost per item",
+      "HS codes",
+      "inventory quantities",
+      "-> copy from the SOURCE store tomorrow (Products query in PLAN.md step S2)"
+    ],
+    "notes": [
+      "seo.description: the live meta description is Shopify's automatic fallback (description text). Kept explicit so Nova renders the same; you may drop seo.description to let Nova generate it from the description instead.",
+      "seo.title: live <title> \"Express Shipping Protection – NovaCare\" minus the theme suffix \" – NovaCare\" (= product title)."
+    ],
+    "remap_report": {
+      "images": 0,
+      "domain_text_replaced": 0,
+      "links_rewritten": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "productSet",
+  "variables": {
+    "synchronous": true,
+    "input": {
+      "title": "Express Shipping Protection",
+      "handle": "express-shipping-protection",
+      "descriptionHtml": "<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">⚡ Ships within 24 hours with full protection for lost, stolen, or damaged packages.<br>Because something this important to your family shouldn't be left to chance. Lost, stolen, or damaged? We'll reship or refund — no questions asked.</p>",
+      "vendor": "NovaCare",
+      "productType": "",
+      "tags": [],
+      "status": "ACTIVE",
+      "templateSuffix": "accessory",
+      "seo": {
+        "title": "Express Shipping Protection",
+        "description": "⚡ Ships within 24 hours with full protection for lost, stolen, or damaged packages.Because something this important to your family shouldn't be left to chance. Lost, stolen, or damaged? We'll reship or refund — no questions asked."
+      },
+      "productOptions": [
+        {
+          "name": "Title",
+          "position": 1,
+          "values": [
+            {
+              "name": "Default Title"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "optionValues": [
+            {
+              "optionName": "Title",
+              "name": "Default Title"
+            }
+          ],
+          "position": 1,
+          "price": "4.99",
+          "taxable": true,
+          "inventoryPolicy": "DENY",
+          "inventoryItem": {
+            "tracked": false,
+            "requiresShipping": true
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "count": 1,
+    "order_note": "Live media order. Attach in this order, then verify with the product media query and, if the order differs, run productReorderMedia with moves [{id, newPosition}] (0-based).",
+    "items": [
+      {
+        "position": 1,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/0dd25e5d-7641-4961-bf5a-b9510f3d33c9_afd8ae17-8754-4e3f-a9d4-c4f3d7c1988f_1.png?v=1778830067",
+        "live_filename": "0dd25e5d-7641-4961-bf5a-b9510f3d33c9_afd8ae17-8754-4e3f-a9d4-c4f3d7c1988f_1.png",
+        "nova_filename": "0dd25e5d-7641-4961-bf5a-b9510f3d33c9_afd8ae17-8754-4e3f-a9d4-c4f3d7c1988f_1.png",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/0dd25e5d-7641-4961-bf5a-b9510f3d33c9_afd8ae17-8754-4e3f-a9d4-c4f3d7c1988f_1.png",
+        "nova_file_id": "gid://shopify/MediaImage/47670062973164",
+        "alt": null,
+        "live_media_id": 39728129081577
+      }
+    ],
+    "preferred_attach_existing": {
+      "mutation": "fileUpdate",
+      "variables": {
+        "files": [
+          {
+            "id": "gid://shopify/MediaImage/47670062973164",
+            "referencesToAdd": [
+              "<<GID:product:express-shipping-protection>>"
+            ]
+          }
+        ]
+      },
+      "why": "Nova already holds these files (uploaded earlier); attaching them avoids duplicate files."
+    },
+    "reorder_if_needed": {
+      "mutation": "productReorderMedia",
+      "variables": {
+        "id": "<<GID:product:express-shipping-protection>>",
+        "moves": [
+          {
+            "id": "gid://shopify/MediaImage/47670062973164",
+            "newPosition": "0"
+          }
+        ]
+      },
+      "why": "Only if the media order read back differs from the live order. Media ids on the product are the file ids for files attached via fileUpdate (verify). newPosition is 0-based."
+    },
+    "files_alternative_for_productSet": [
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/0dd25e5d-7641-4961-bf5a-b9510f3d33c9_afd8ae17-8754-4e3f-a9d4-c4f3d7c1988f_1.png",
+        "alt": "",
+        "contentType": "IMAGE"
+      }
+    ],
+    "files_alternative_note": "Fallback only (creates NEW duplicate files in Nova): add as input.files to the productSet input (FileSetInput: originalSource, alt, contentType)."
+  },
+  "publish": {
+    "mutation": "publishablePublish",
+    "variables": {
+      "id": "<<GID:product:express-shipping-protection>>",
+      "input": [
+        {
+          "publicationId": "<<GID:publication:online-store>>"
+        }
+      ]
+    },
+    "why": "productSet does not publish to sales channels; without this the product 404s on the storefront. Add every other publication the source product is published to (Shop, Google, ...)."
+  }
+}

@@ -1,0 +1,36 @@
+[
+ {
+  "id": 1001,
+  "handle": "all",
+  "title": "Products",
+  "description": "",
+  "products": [
+   "novacare-anti-choking-device",
+   "adult-mask-child-mask",
+   "christmas-gift-service-🎁",
+   "express-shipping-protection",
+   "free-2-years-warranty",
+   "novacare-emergency-access-pouch",
+   "novacare-2-in-1-day-night-anti-glare-visor",
+   "novacare-first-aid-kit",
+   "novacare-emergency-fire-blanket",
+   "novacare-family-hero-kit",
+   "novacare-fire-guard",
+   "xl-mask-extended-coverage",
+   "universal-guide-tube"
+  ],
+  "image": null,
+  "sort_order": "manual"
+ },
+ {
+  "id": 1002,
+  "handle": "frontpage",
+  "title": "Home page",
+  "description": "",
+  "products": [
+   "novacare-anti-choking-device"
+  ],
+  "image": null,
+  "sort_order": "manual"
+ }
+]

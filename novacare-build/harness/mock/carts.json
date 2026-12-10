@@ -1,0 +1,58 @@
+{
+ "empty": {
+  "description": "Empty cart",
+  "lines": []
+ },
+ "device1": {
+  "description": "1 x device (1PCS variant)",
+  "lines": [
+   {
+    "variant_id": 68781809860844,
+    "quantity": 1
+   }
+  ]
+ },
+ "device2gifts": {
+  "description": "2 x device (1PCS) + free gift lines at $0 (properties._nc_gift = \"true\"); gifts drop out with --missing-gifts",
+  "lines": [
+   {
+    "variant_id": 68781809860844,
+    "quantity": 2
+   },
+   {
+    "variant_id": 51510576939241,
+    "quantity": 2,
+    "properties": {
+     "_nc_gift": "true"
+    }
+   },
+   {
+    "variant_id": 50108147859689,
+    "quantity": 2,
+    "properties": {
+     "_nc_gift": "true"
+    }
+   },
+   {
+    "variant_id": 50108148154601,
+    "quantity": 2,
+    "properties": {
+     "_nc_gift": "true"
+    }
+   },
+   {
+    "variant_id": 50107807269097,
+    "quantity": 1,
+    "properties": {
+     "_nc_gift": "true"
+    }
+   }
+  ],
+  "gift_notes": [
+   "novacare-emergency-access-pouch (+ FREE 2 NovaCare Pouch)",
+   "adult-mask-child-mask (+ FREE 2 Adult + Child Mask)",
+   "universal-guide-tube (+ FREE 4 Universal Guide Tube)",
+   "free-2-years-warranty ({{product}})"
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-162",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-162",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-162)",
+      "src/html/blogs__saved-lives__life-saved-162.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-01-28T07:11:00-04:00",
+    "live_updated": "2026-04-12T08:24:35-03:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/11_f6d9c302-26cd-4937-a570-a0f967a38e99.png",
+      "live_filename": "11_f6d9c302-26cd-4937-a570-a0f967a38e99.png",
+      "nova_filename": "11_f6d9c302-26cd-4937-a570-a0f967a38e99.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/11_f6d9c302-26cd-4937-a570-a0f967a38e99.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025289964",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "live SEO title/description are Shopify defaults (article title / excerpt or content text) -> nothing to set"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #162",
+      "handle": "life-saved-162",
+      "body": "<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"> </p>\n<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"><span style=\"mso-fareast-font-family: Arial;\"><strong>On January 28th, 2026, a 72-year-old woman choked on a hard candy while watching television alone at home. She used NovaCare on herself and cleared the obstruction</strong>.</span></p>\n<p class=\"MsoNormal\" style=\"text-align: justify; text-justify: inter-ideograph; margin: 0in .5in 5.0pt .5in;\"><i><span style=\"mso-fareast-font-family: Arial; color: #333333;\">\"I was sucking on a butterscotch and it slipped to the back of my throat. I couldn’t breathe at all. I live alone. My phone was across the room and even if I could reach it, I couldn’t speak. My son gave me the NovaCare last Thanksgiving and told me to keep it on the coffee table next to my chair. I grabbed it and pressed. The candy came out. One press. I sat there for twenty minutes before I could stand up. I’m 72, I live alone, and I nearly died from a piece of candy in my own living room. There was nothing else I could have done. No one to call. No one to help. NovaCare is the reason I’m still here.\"</span></i></p>\n<p class=\"MsoNormal\" style=\"margin: 0in 0in 10.0pt .5in;\"><b><span style=\"mso-fareast-font-family: Arial; color: #1f4f7a;\">— Dorothy F.</span></b></p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-01-28T11:11:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/11_f6d9c302-26cd-4937-a570-a0f967a38e99.png",
+        "altText": "LIFE SAVED #162"
+      },
+      "templateSuffix": null
+    }
+  }
+}

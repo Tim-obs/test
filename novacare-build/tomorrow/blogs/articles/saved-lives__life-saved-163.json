@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-163",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-163",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-163)",
+      "src/html/blogs__saved-lives__life-saved-163.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-02-04T07:11:00-04:00",
+    "live_updated": "2026-04-12T07:55:58-03:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/12_fac6aece-67dc-403e-8ab3-4f45565fd6d3.png",
+      "live_filename": "12_fac6aece-67dc-403e-8ab3-4f45565fd6d3.png",
+      "nova_filename": "12_fac6aece-67dc-403e-8ab3-4f45565fd6d3.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/12_fac6aece-67dc-403e-8ab3-4f45565fd6d3.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025322732",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "live SEO title/description are Shopify defaults (article title / excerpt or content text) -> nothing to set"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #163",
+      "handle": "life-saved-163",
+      "body": "<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"> </p>\n<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"><strong><span style=\"mso-fareast-font-family: Arial;\">On February 4th, 2026, a 2-year-old boy choked on a cherry tomato at dinner. His mother was home alone with him and his sleeping newborn. She used NovaCare and cleared the obstruction on the first press.</span></strong></p>\n<p class=\"MsoNormal\" style=\"margin: 0in .5in 5.0pt .5in;\"><i><span style=\"mso-fareast-font-family: Arial; color: #333333;\">\"I had just put the baby down and was feeding my toddler dinner. I cut the cherry tomato in half but he shoved both pieces in at once. He started gagging and then went completely quiet. The baby was asleep upstairs. It was just me. I grabbed the NovaCare from the counter — I keep it right next to the paper towels so it’s always there — and pressed. The tomato came out. He cried, the baby woke up, and I stood in the kitchen with both of them screaming and just thanked God. One button. That’s all it took. Being a mom alone with two kids and having a choking emergency is the most terrifying thing. But NovaCare made it simple. Grab it. Press it. Done.\"</span></i></p>\n<p class=\"MsoNormal\" style=\"margin: 0in 0in 10.0pt .5in;\"><b><span style=\"mso-fareast-font-family: Arial; color: #1f4f7a;\">— Brittany S.</span></b></p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-02-04T11:11:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/12_fac6aece-67dc-403e-8ab3-4f45565fd6d3.png",
+        "altText": "LIFE SAVED #163"
+      },
+      "templateSuffix": null
+    }
+  }
+}

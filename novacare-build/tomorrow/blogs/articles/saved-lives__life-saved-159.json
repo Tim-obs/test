@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-159",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-159",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-159)",
+      "src/html/blogs__saved-lives__life-saved-159.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-01-03T07:11:00-04:00",
+    "live_updated": "2026-04-12T08:25:05-03:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/8_9ef20b4f-00f4-4536-998d-75048165c595.png",
+      "live_filename": "8_9ef20b4f-00f4-4536-998d-75048165c595.png",
+      "nova_filename": "8_9ef20b4f-00f4-4536-998d-75048165c595.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/8_9ef20b4f-00f4-4536-998d-75048165c595.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670026010860",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "live SEO title/description are Shopify defaults (article title / excerpt or content text) -> nothing to set"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #159",
+      "handle": "life-saved-159",
+      "body": "<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"> </p>\n<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"><strong>On January 3rd, 2026, a 10-month-old baby choked on a piece of banana while being fed in her high chair. Her mother was home alone. She used NovaCare and removed the obstruction instantly.</strong></p>\n<p class=\"MsoNormal\" style=\"margin: 0in .5in 5.0pt .5in;\"><i><span style=\"color: #333333;\">\"She was eating mashed banana — I thought it was soft enough. But a bigger chunk broke off and she started choking. No sound. No cry. Nothing. I was completely alone. My husband was at work, my parents live in another state. I grabbed the NovaCare from the drawer next to the fridge and used it. One press. The banana came right out and she started wailing. I sat on the kitchen floor holding her and crying. The whole thing lasted maybe eight seconds. Everyone thinks soft food is safe. It’s not. And when you’re alone, you don’t have time to think. You need something you can grab and use in one motion. That’s exactly what NovaCare is.\"</span></i></p>\n<p class=\"MsoNormal\" style=\"margin: 0in 0in 10.0pt .5in;\"><b><span style=\"color: #1f4f7a;\">— Ashley N.</span></b></p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-01-03T11:11:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/8_9ef20b4f-00f4-4536-998d-75048165c595.png",
+        "altText": "LIFE SAVED #159"
+      },
+      "templateSuffix": null
+    }
+  }
+}

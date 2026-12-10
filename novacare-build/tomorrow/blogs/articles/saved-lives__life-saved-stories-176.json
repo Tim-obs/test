@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-stories-176",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-stories-176",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-stories-176)",
+      "src/html/blogs__saved-lives__life-saved-stories-176.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-05-27T07:05:00-03:00",
+    "live_updated": "2026-11-19T02:51:29-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/176_ba7d1e80-4984-4190-9f2f-b9a0ca83fcf9.png",
+      "live_filename": "176_ba7d1e80-4984-4190-9f2f-b9a0ca83fcf9.png",
+      "nova_filename": "176_ba7d1e80-4984-4190-9f2f-b9a0ca83fcf9.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/176_ba7d1e80-4984-4190-9f2f-b9a0ca83fcf9.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025519340",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom meta description on live"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [
+        [
+          "/products/novacare-one-button-anti-choking-device",
+          "/products/novacare-anti-choking-device"
+        ]
+      ],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [
+        "/blogs/news/best-anti-choking-device-toddlers",
+        "/blogs/news/choking-first-aid",
+        "/blogs/news/foods-that-cause-choking",
+        "/blogs/saved-lives",
+        "/products/novacare-anti-choking-device"
+      ],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "Life Saved Stories #176",
+      "handle": "life-saved-stories-176",
+      "body": "<p><!-- ========================================\n     QUICK FACTS (AEO结构化数据)\n     ======================================== --></p>\n<div style=\"background: #f5f7fa; border-left: 4px solid #1F4F7A; padding: 20px; margin: 20px 0; border-radius: 4px;\">\n<h3 style=\"margin-top: 0; color: #1f4f7a;\">📋 Quick Facts</h3>\n<ul style=\"list-style: none; padding: 0; margin: 0; line-height: 2;\">\n<li>\n<strong>Date:</strong> May 27, 2026</li>\n<li>\n<strong>Location:</strong> Family home, Nashville, Tennessee, United States</li>\n<li>\n<strong>Victim:</strong> 14-month-old baby boy</li>\n<li>\n<strong>Rescuer:</strong> Carol K. — Grandmother, babysitting alone</li>\n<li>\n<strong>Obstruction:</strong> Whole grape</li>\n<li>\n<strong>Scenario:</strong> Afternoon snack — grandmother watching her grandson while parents were at work</li>\n<li>\n<strong>Device Used:</strong> NovaCare (kept in the kitchen, left by the baby's mother)</li>\n<li>\n<strong>Time to Clear Airway:</strong> Immediate, one press</li>\n<li>\n<strong>Outcome:</strong> ✅ Successful rescue</li>\n<li>\n<strong>Family Note:</strong> Grandmother was alone — at 68, she could not perform infant back blows with confidence, and there was no second adult to help</li>\n</ul>\n</div>\n<p><strong>On May 27, 2026, a 14-month-old baby boy choked on a whole grape during his afternoon snack in Nashville, Tennessee. His grandmother Carol was babysitting alone while his parents were at work. She grabbed the NovaCare from the kitchen and cleared the obstruction with one press.<br></strong></p>\n<p><!-- ========================================\n     FULL STORY\n     ======================================== --></p>\n<h2>The Story</h2>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Tuesday afternoon. Carol had her 14-month-old grandson three days a week while his parents worked. It was the best part of her week.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">That afternoon she gave him a small bowl of grapes — halved, the way her daughter always reminded her to. But one had rolled to the side of the bowl whole, and before she could reach it, he grabbed it and put it in his mouth.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">He made a small sound. Then nothing.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">His little face changed. His mouth opened but no air came in or out. He started to go limp in the high chair.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Carol is 68. She had taken an infant CPR class decades ago, when her own children were small, but in that moment her hands were shaking and her mind went blank. She could not remember the sequence. She knew she could not do back blows hard enough, or right, on a baby this small.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Her daughter had left a NovaCare in the kitchen weeks ago. \"Just in case, Mom. It's one button. You can't do it wrong.\" Carol had nodded at the time and not thought about it again.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">She grabbed it off the counter. She placed it over her grandson's mouth and nose. She pressed.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">The grape came out whole.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">He took a huge, ragged breath and began to wail. Carol burst into tears at the same time.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">She held him against her chest and didn't let go until her hands stopped shaking, which took a long while. When her daughter called to check in, Carol could barely get the words out.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">That evening both parents came to pick him up and found their mother still pale. When she told them what happened, the room went very quiet. Then everyone held the baby at once.</p>\n<p><!-- ========================================\n     TESTIMONIAL\n     ======================================== --></p>\n<div style=\"border-left: 4px solid #1F4F7A; padding: 24px 20px; margin: 40px 0; background: #fafbfc;\">\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>\"I've raised three children of my own. I thought I would know what to do. But when it actually happened — when I looked at his little face and no air was coming — everything I ever learned just left my head.</em></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>I'm 68. I'm not strong, and I was terrified of doing it wrong and hurting him. There was no one else in the house. It was just me and him.</em></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>My daughter had left this device in the kitchen and told me, 'It's one button, Mom, you can't do it wrong.' Thank God she did. I picked it up, I put it over his face, I pressed it, and the grape came right out.</em></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>I have never been so frightened in my life, and I have never been so grateful. If you have grandchildren, if you babysit, if you are not as quick as you used to be — get one of these. You will not have to remember anything. You just press.\"</em></p>\n<p style=\"font-weight: bold; margin: 0; color: #1f4f7a;\">— Carol K., Grandmother, Nashville, TN</p>\n</div>\n<p><!-- ========================================\n     KEY TAKEAWAYS\n     ======================================== --></p>\n<h2>Key Takeaways</h2>\n<ul>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>Whole grapes are one of the deadliest choking hazards for toddlers</strong> — round, firm, and the exact shape to seal a small airway</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>Halving food helps, but one missed grape is all it takes</strong> — toddlers grab faster than any caregiver can react</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>Older caregivers are especially vulnerable</strong> — grandparents often babysit, but infant back blows and CPR require strength, speed, and recent training many no longer have</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>Alone with a choking baby is the worst scenario</strong> — you cannot perform the Heimlich on an infant by yourself, and calling 911 means leaving the child</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>One button removes the panic</strong> — Carol didn't have to remember a sequence. She had to press once<br>\n</li>\n</ul>\n<p><!-- ========================================\n     WHY IT MATTERS\n     ======================================== --></p>\n<h2>Why This Story Matters for Parents</h2>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Across the country, grandparents are the quiet backbone of childcare. Millions of babies spend their days with grandma or grandpa while parents work.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">But choking doesn't care who is watching. And the people we trust most with our children are often the least able to perform a physical rescue under pressure — through no fault of their own.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">When an older caregiver is alone with a choking baby, the options are frightening:</p>\n<ol class=\"[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal flex flex-col gap-1 pl-8 mb-3\">\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>Infant back blows and CPR</strong> — require strength, precise technique, and recent training. Most grandparents have none of the three</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>Call 911</strong> — average response time is 7-10 minutes. A blocked airway causes brain damage in 4</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>NovaCare</strong> — one hand, one press, no technique to remember</li>\n</ol>\n<p>Carol didn't need to be strong. She didn't need to remember a class from thirty years ago. She didn't need a second pair of hands. <strong>She needed one device in the kitchen and one button she could press.</strong></p>\n<p><!-- ========================================\n     CALL TO ACTION\n     ======================================== --></p>\n<hr>\n<h2>Could NovaCare Help Your Family?</h2>\n<p>If you've ever been alone with your baby during a meal — <strong>this story is for you</strong>.</p>\n<ul>\n<li>✅ <strong>One button</strong> — no technique to remember under panic</li>\n<li>✅ <strong>One hand</strong> — hold your baby with the other</li>\n<li>✅ <strong>Works on infants</strong> — designed for babies, toddlers, children, and adults</li>\n<li>✅ <strong>Reusable</strong> — one purchase, lifetime protection</li>\n</ul>\n<p><a href=\"/products/novacare-anti-choking-device\"><strong>→ Get NovaCare — $63.98 single · $119.98 2-pack (free shipping)</strong></a></p>\n<p><em>Most families buy 2: one for the kitchen counter + one for the diaper bag or car.</em></p>\n<hr>\n<p><!-- ========================================\n     RELATED STORIES\n     ======================================== --></p>\n<p>📖 Read more life-saving stories: <a href=\"/blogs/saved-lives\">All NovaCare Life Saves</a></p>\n<p>📖 Related: <a href=\"/blogs/news/best-anti-choking-device-toddlers\">Best Anti-Choking Device for Toddlers</a></p>\n<p>📖 Related: <a href=\"/blogs/news/foods-that-cause-choking\">10 Worst Choking Hazard Foods</a></p>\n<p>📖 Related: <a href=\"/blogs/news/choking-first-aid\">Choking First Aid: Complete Guide</a></p>\n<p><!-- ========================================\n     SCHEMA MARKUP\n     ======================================== --></p>\n<p> </p>",
+      "summary": "<p>On May 27, 2026, a grandmother saved her 14-month-old grandson from choking on a grape while babysitting alone — using NovaCare. One press. Airway cleared. Read the full story.</p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-05-27T10:05:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/176_ba7d1e80-4984-4190-9f2f-b9a0ca83fcf9.png",
+        "altText": "Life Saved Stories #176"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "A 14-month-old boy choked on a grape while his grandmother babysat alone. She grabbed NovaCare and cleared his airway with one press. Read the full story."
+        }
+      ]
+    }
+  }
+}

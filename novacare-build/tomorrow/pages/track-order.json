@@ -1,0 +1,22 @@
+{
+  "_meta": {
+    "handle": "track-order",
+    "what": "NEW page (not on live): native order-tracking page that replaces the live Synctrack app page /apps/track-my-order. Rendered by templates/page.track-order.json in the new theme.",
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "notes": [
+      "Body intentionally empty - the template renders the tracking UI.",
+      "Menus point \"Order Tracking\" here; redirects.json sends /apps/track-my-order here."
+    ]
+  },
+  "mutation": "pageCreate",
+  "variables": {
+    "page": {
+      "title": "Order Tracking",
+      "handle": "track-order",
+      "body": "",
+      "isPublished": true,
+      "templateSuffix": "track-order"
+    }
+  }
+}

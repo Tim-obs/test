@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-171",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-171",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-171)",
+      "src/html/blogs__saved-lives__life-saved-171.html (featured image, hero alt, SEO)",
+      "body taken from the live page (div.article-template__content = article.content): identical to the feed content except blank lines, which the feed collapses"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-03-31T07:14:00-03:00",
+    "live_updated": "2026-11-19T02:50:44-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/20_cdf2fe97-6233-41f6-9b33-8c8efcea87f9.png",
+      "live_filename": "20_cdf2fe97-6233-41f6-9b33-8c8efcea87f9.png",
+      "nova_filename": "20_cdf2fe97-6233-41f6-9b33-8c8efcea87f9.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/20_cdf2fe97-6233-41f6-9b33-8c8efcea87f9.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025715948",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom meta description on live"
+    ],
+    "notes": [
+      "Body contains <script> tags (1 JSON-LD block(s)). Read the body back after articleCreate to confirm Shopify stored it unchanged."
+    ],
+    "remap_report": {
+      "images": 1,
+      "videos": 0,
+      "links_made_relative": 1,
+      "links_rewritten": [
+        [
+          "/products/novacare-one-button-anti-choking-device",
+          "/products/novacare-anti-choking-device"
+        ]
+      ],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [
+        "/blogs/news/choking-first-aid",
+        "/blogs/news/foods-that-cause-choking",
+        "/blogs/news/heimlich-maneuver",
+        "/blogs/saved-lives",
+        "/blogs/saved-lives/life-saved-171",
+        "/products/novacare-anti-choking-device"
+      ],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #171",
+      "handle": "life-saved-171",
+      "body": "<!-- ========================================\n     QUICK FACTS (AEO结构化数据)\n     ======================================== -->\n\n<div style=\"background:#f5f7fa; border-left:4px solid #1F4F7A; padding:20px; margin:20px 0; border-radius:4px;\">\n\n<h3 style=\"margin-top:0; color:#1F4F7A;\">📋 Quick Facts</h3>\n\n<ul style=\"list-style:none; padding:0; margin:0; line-height:2;\">\n<li>\n<strong>Date:</strong> March 31, 2026</li>\n<li>\n<strong>Location:</strong> Backyard barbecue, United States</li>\n<li>\n<strong>Victim:</strong> Jason W. — 34-year-old man (healthy adult)</li>\n<li>\n<strong>Rescuer:</strong> A friend (had never used the device before)</li>\n<li>\n<strong>Obstruction:</strong> Piece of steak</li>\n<li>\n<strong>Scenario:</strong> Backyard barbecue, host's wife kept NovaCare in kitchen</li>\n<li>\n<strong>Device Used:</strong> NovaCare One-Button Anti-Choking Device</li>\n<li>\n<strong>Time to Clear Airway:</strong> First try, one press</li>\n<li>\n<strong>Outcome:</strong> ✅ Successful rescue</li>\n<li>\n<strong>Critical Note:</strong> Rescuer had never seen the device before — figured it out instantly</li>\n</ul>\n\n</div>\n\n<!-- ========================================\n     OPENING SUMMARY\n     ======================================== -->\n\n<p><strong>On March 31, 2026, 34-year-old Jason W. choked on a piece of steak at a friend's barbecue. A fellow guest who had never used an anti-choking device before grabbed the host's NovaCare from the kitchen and cleared the obstruction on the first try.</strong></p>\n\n<!-- ========================================\n     FULL STORY\n     ======================================== -->\n\n<h2>The Story</h2>\n\n<p>Jason was 34. Healthy. Active. At a backyard barbecue with friends.</p>\n\n<p>He took a bite of steak. It didn't go down.</p>\n\n<p>In seconds, the entire world narrowed. He couldn't breathe. He couldn't speak. He was starting to see spots at the edges of his vision — his brain was running out of oxygen.</p>\n\n<p>Someone noticed and ran inside the house. The host's wife kept a NovaCare in the kitchen — she'd bought it months earlier \"just in case.\" Nobody had ever used it before.</p>\n\n<p>The friend came back, held the device to Jason's face, looked at the one button, and pressed.</p>\n\n<p>The steak came out.</p>\n\n<p>Jason dropped to his knees, gasping, breathing again. His friend — a complete stranger to the device — had saved his life on the first try.</p>\n\n<p><strong>The next day, Jason bought two NovaCares for his own home.</strong></p>\n\n<!-- ========================================\n     TESTIMONIAL\n     ======================================== -->\n\n<div style=\"border-left:4px solid #1F4F7A; padding:24px 20px; margin:40px 0; background:#fafbfc;\">\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">\"I was at a buddy's barbecue and swallowed a piece of steak that didn't go down. I couldn't breathe at all. I was starting to see spots.</p>\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">Someone ran inside and grabbed the NovaCare that the host's wife kept in the kitchen. He put it on my face and pressed. The steak came out. I dropped to my knees and just gasped.</p>\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">The guy who used it on me said he'd never even seen one before — he just picked it up, saw the one button, and pressed. That's how simple it is. A complete stranger to the device saved my life with it on the first try.</p>\n\n<p style=\"font-style:italic; margin:0 0 20px 0; line-height:1.7;\">I'm a healthy 34-year-old and I almost died at a barbecue. I bought two units the next day.\"</p>\n\n<p style=\"font-weight:bold; margin:0; color:#1F4F7A;\">— Jason W., 34</p>\n\n</div>\n\n<!-- ========================================\n     KEY TAKEAWAYS\n     ======================================== -->\n\n<h2>Key Takeaways</h2>\n\n<ul>\n<li>\n<strong>Choking doesn't only happen to kids and seniors</strong> — healthy 34-year-olds die every year from choking on ordinary food</li>\n<li>\n<strong>Steak is one of the top choking hazards for adults</strong> — tough, stringy, and easy to swallow before fully chewing</li>\n<li>\n<strong>Social settings make choking worse</strong> — laughing, talking, drinking alcohol while eating all impair the swallowing reflex</li>\n<li>\n<strong>The Heimlich maneuver is hard when you've never practiced</strong> — the friend didn't even try it. He grabbed the device and it worked</li>\n<li>\n<strong>NovaCare is intuitive</strong> — a person who had never seen the device used it correctly on the first try with zero training</li>\n<li>\n<strong>Personal experience is the #1 conversion</strong> — Jason bought two units the next day. When you've felt your airway close, you don't wait</li>\n</ul>\n\n<!-- ========================================\n     WHY IT MATTERS\n     ======================================== -->\n\n<h2>Why This Story Matters</h2>\n\n<p>The CDC reports that <strong>adults aged 18-64 account for roughly 40% of choking deaths</strong> in the US — not just children and seniors. Common culprits: steak, hot dogs, bread, hard candy, and alcohol-related intoxication.</p>\n\n<p>What's different about adult choking is that <strong>bystanders often freeze</strong>. They don't have experience with choking emergencies. The Heimlich maneuver is something they learned years ago — if at all — and they can't remember how it works when seconds count.</p>\n\n<p>This story proves something every device designer should care about: <strong>if your product requires training, it fails when the untrained person is the only one there</strong>.</p>\n\n<p>NovaCare was designed to pass what engineers call \"the grandmother test\" — can a person with no training, no manual, and rising panic figure it out in 3 seconds?</p>\n\n<p>In Jason's case, the answer was yes. A complete stranger to the device saved his life.</p>\n\n<!-- ========================================\n     CALL TO ACTION\n     ======================================== -->\n\n<hr>\n\n<h2>Could NovaCare Help Your Family?</h2>\n\n<p>If you host barbecues, dinner parties, or any kind of gathering where adults eat — <strong>having a NovaCare in the kitchen isn't just for children</strong>.</p>\n\n<ul>\n<li>✅ <strong>Works for adults</strong> — choking isn't age-specific</li>\n<li>✅ <strong>Zero training required</strong> — untrained people figure it out on first try</li>\n<li>✅ <strong>One button</strong> — no manual, no assembly, no panic steps</li>\n<li>✅ <strong>Host's insurance</strong> — keep one in your kitchen for any guest emergency</li>\n</ul>\n\n<p><a href=\"/products/novacare-anti-choking-device\"><strong>→ Get NovaCare — $63.98 single · $119.98 2-pack (free shipping)</strong></a></p>\n\n<p><em>Most families buy 2: one for home + one for travel, car, or guest gatherings.</em></p>\n\n<hr>\n\n<!-- ========================================\n     RELATED STORIES\n     ======================================== -->\n\n<p>📖 Read more life-saving stories: <a href=\"/blogs/saved-lives\">All NovaCare Life Saves</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/heimlich-maneuver\">Heimlich Maneuver Complete 2026 Guide</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/foods-that-cause-choking\">10 Worst Choking Hazard Foods</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/choking-first-aid\">Choking First Aid: Complete Guide</a></p>\n\n<!-- ========================================\n     SCHEMA MARKUP\n     ======================================== -->\n\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"NewsArticle\",\n  \"headline\": \"Life Saved #171 — Friend Saves 34-Year-Old from Steak Choking at Barbecue\",\n  \"datePublished\": \"2026-03-31\",\n  \"author\": {\n    \"@type\": \"Organization\",\n    \"name\": \"NovaCare\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"NovaCare\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Untitled_design_15.jpg\"\n    }\n  },\n  \"description\": \"On March 31, 2026, 34-year-old Jason W. choked on steak at a barbecue. A friend who had never used an anti-choking device before grabbed NovaCare and cleared the airway on first try. Healthy adults aren't immune to choking.\",\n  \"mainEntityOfPage\": \"/blogs/saved-lives/life-saved-171\",\n  \"about\": {\n    \"@type\": \"Thing\",\n    \"name\": \"Anti-choking device rescue — adult steak choking\"\n  }\n}\n</script>",
+      "summary": "<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"14\">\n<div class=\"flex-1 flex items-start pl-0 pr-2 group-data-[scrollable]/overlay:pr-6 min-w-0 font-mono\"><code class=\"font-mono text-xs break-all\">On March 31, 2026, Jason W., a healthy 34-year-old, choked on steak at a backyard barbecue. A fellow guest who had never used an anti-choking device before saved his life with NovaCare on the first try. Jason bought two units the next day.</code></div>\n</div>\n<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"15\"></div>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-03-31T10:14:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/20_cdf2fe97-6233-41f6-9b33-8c8efcea87f9.png",
+        "altText": "LIFE SAVED #171"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "Real rescue: March 31, 2026 — healthy 34-year-old almost died choking on steak at a BBQ. A friend who had never seen NovaCare before saved his life on first try. Why untrained users can still save lives."
+        }
+      ]
+    }
+  }
+}

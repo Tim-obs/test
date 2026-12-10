@@ -6,3 +6,6 @@ harness/shots/
 harness/.cache/
 *.tmp
 *.lock
+__pycache__/
+*.pyc
+install.log

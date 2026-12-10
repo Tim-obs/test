@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-172",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-172",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-172)",
+      "src/html/blogs__saved-lives__life-saved-172.html (featured image, hero alt, SEO)",
+      "body taken from the live page (div.article-template__content = article.content): identical to the feed content except blank lines, which the feed collapses"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-04-05T07:14:00-03:00",
+    "live_updated": "2026-11-19T02:50:48-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/21_26874ca6-957a-4a57-bb9a-652a4a160de1.png",
+      "live_filename": "21_26874ca6-957a-4a57-bb9a-652a4a160de1.png",
+      "nova_filename": "21_26874ca6-957a-4a57-bb9a-652a4a160de1.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/21_26874ca6-957a-4a57-bb9a-652a4a160de1.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025748716",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom meta description on live"
+    ],
+    "notes": [
+      "Body contains <script> tags (1 JSON-LD block(s)). Read the body back after articleCreate to confirm Shopify stored it unchanged."
+    ],
+    "remap_report": {
+      "images": 1,
+      "videos": 0,
+      "links_made_relative": 1,
+      "links_rewritten": [
+        [
+          "/products/novacare-one-button-anti-choking-device",
+          "/products/novacare-anti-choking-device"
+        ]
+      ],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [
+        "/blogs/news/best-anti-choking-device-toddlers",
+        "/blogs/news/choking-first-aid",
+        "/blogs/news/foods-that-cause-choking",
+        "/blogs/saved-lives",
+        "/blogs/saved-lives/life-saved-172",
+        "/products/novacare-anti-choking-device"
+      ],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #172",
+      "handle": "life-saved-172",
+      "body": "<!-- ========================================\n     QUICK FACTS (AEO结构化数据)\n     ======================================== -->\n\n<div style=\"background:#f5f7fa; border-left:4px solid #1F4F7A; padding:20px; margin:20px 0; border-radius:4px;\">\n\n<h3 style=\"margin-top:0; color:#1F4F7A;\">📋 Quick Facts</h3>\n\n<ul style=\"list-style:none; padding:0; margin:0; line-height:2;\">\n<li>\n<strong>Date:</strong> April 5, 2026</li>\n<li>\n<strong>Location:</strong> Family home, United States</li>\n<li>\n<strong>Victim:</strong> 2-year-old girl</li>\n<li>\n<strong>Rescuer:</strong> Nicole E. — Aunt</li>\n<li>\n<strong>Obstruction:</strong> Piece of rice cake</li>\n<li>\n<strong>Scenario:</strong> Family gathering, 15 people in the house</li>\n<li>\n<strong>Device Used:</strong> NovaCare One-Button Anti-Choking Device</li>\n<li>\n<strong>Time to Clear Airway:</strong> One press, immediate</li>\n<li>\n<strong>Outcome:</strong> ✅ Successful rescue</li>\n<li>\n<strong>Critical Note:</strong> 15 adults present — no one noticed until the child was already blue</li>\n</ul>\n\n</div>\n\n<!-- ========================================\n     OPENING SUMMARY\n     ======================================== -->\n\n<p><strong>On April 5, 2026, a 2-year-old girl choked on a piece of rice cake during a family gathering. Her aunt Nicole E. used NovaCare and cleared the obstruction immediately.</strong></p>\n\n<!-- ========================================\n     FULL STORY\n     ======================================== -->\n\n<h2>The Story</h2>\n\n<p>It was a family lunch — maybe 15 people in the house. Conversations overlapping. Food being passed around. Kids running between rooms. The kind of gathering where everyone is too busy catching up to notice the small things.</p>\n\n<p>The 2-year-old was in her high chair, eating a rice cake.</p>\n\n<p>Nicole, her aunt, happened to glance over.</p>\n\n<p>Her niece's mouth was open. But no sound was coming out. Her lips were turning blue.</p>\n\n<p>In a room full of adults, <strong>no one else had noticed</strong>.</p>\n\n<p>Nicole screamed. She grabbed the NovaCare from the kitchen — the same device she had <strong>told her brother to buy</strong> a few months earlier. One press. The rice cake came out. The toddler started crying — the most beautiful sound in the world at that moment.</p>\n\n<p>Within seconds, 15 adults were standing around her, all asking what had happened. But it was already over.</p>\n\n<!-- ========================================\n     TESTIMONIAL\n     ======================================== -->\n\n<div style=\"border-left:4px solid #1F4F7A; padding:24px 20px; margin:40px 0; background:#fafbfc;\">\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">\"We were at a family lunch — maybe fifteen people in the house. I happened to look over at my niece in her high chair and noticed she wasn't making any sound. Her mouth was open but she wasn't breathing. Her lips were turning blue.</p>\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">I screamed and grabbed the NovaCare from the kitchen — I'm the one who told my brother to buy it. I pressed and the rice cake came right out. One press. She started screaming and everyone rushed over.</p>\n\n<p style=\"font-style:italic; margin:0 0 16px 0; line-height:1.7;\">Fifteen people in that room and nobody even noticed she was choking until she was already blue. That's what people don't understand. Choking is silent. You don't hear it. You have to see it.</p>\n\n<p style=\"font-style:italic; margin:0 0 20px 0; line-height:1.7;\">And when you see it, you have seconds. NovaCare gives you those seconds.\"</p>\n\n<p style=\"font-weight:bold; margin:0; color:#1F4F7A;\">— Nicole E., Aunt</p>\n\n</div>\n\n<!-- ========================================\n     KEY TAKEAWAYS\n     ======================================== -->\n\n<h2>Key Takeaways</h2>\n\n<ul>\n<li>\n<strong>Choking is silent</strong> — there's no cough, no scream, no warning sound. A child can be choking in a room full of adults and go unnoticed</li>\n<li>\n<strong>Rice cakes are a serious choking hazard</strong> — they're dry, dense, and can stick to the airway</li>\n<li>\n<strong>Family gatherings are high-risk moments</strong> — more adults does NOT mean more safety. Distraction + noise = children get overlooked</li>\n<li>\n<strong>Visual recognition saves lives</strong> — Nicole noticed because she looked, not because she heard</li>\n<li>\n<strong>The person who bought the device wasn't even the parent</strong> — this aunt recommended NovaCare, and that recommendation saved a life months later</li>\n</ul>\n\n<!-- ========================================\n     WHY IT MATTERS\n     ======================================== -->\n\n<h2>Why This Story Matters</h2>\n\n<p>Most people assume they would <strong>hear</strong> choking. Hollywood shows us dramatic gasping, loud coughing, people grabbing their throat. <strong>Real choking is silent.</strong></p>\n\n<p>When the airway is completely blocked, <strong>no air means no sound</strong>. No cough. No cry. No scream for help. Just silence — and a child whose face is slowly changing color.</p>\n\n<p>In this rescue, 15 adults were present. They were all paying attention — just not to the right child at the right moment. This is normal. Parents can't watch every bite their child takes. <strong>That's why the device matters.</strong></p>\n\n<p>When someone does notice, <strong>seconds matter</strong>. A device that takes 30 seconds of fumbling is already too slow. NovaCare's one-button design exists for exactly this reason.</p>\n\n<!-- ========================================\n     CALL TO ACTION\n     ======================================== -->\n\n<hr>\n\n<h2>Could NovaCare Help Your Family?</h2>\n\n<p>If you have young children, host family gatherings, or know someone who does — <strong>NovaCare is the device Nicole recommended to her brother, and it saved her niece's life</strong>.</p>\n\n<ul>\n<li>✅ <strong>One button</strong> — anyone in the room can use it, not just parents</li>\n<li>✅ <strong>One hand</strong> — works even when you're panicking</li>\n<li>✅ <strong>Stays in the kitchen</strong> — visible, accessible, ready</li>\n<li>✅ <strong>Reusable</strong> — no replacements needed</li>\n</ul>\n\n<p><a href=\"/products/novacare-anti-choking-device\"><strong>→ Get NovaCare — $63.98 single · $119.98 2-pack (free shipping)</strong></a></p>\n\n<p><em>Most families buy 2: one for home + one for the diaper bag, car, or grandparents' house.</em></p>\n\n<hr>\n\n<!-- ========================================\n     RELATED STORIES\n     ======================================== -->\n\n<p>📖 Read more life-saving stories: <a href=\"/blogs/saved-lives\">All NovaCare Life Saves</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/best-anti-choking-device-toddlers\">Best Anti-Choking Device for Toddlers</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/foods-that-cause-choking\">10 Worst Choking Hazard Foods</a></p>\n\n<p>📖 Related: <a href=\"/blogs/news/choking-first-aid\">Choking First Aid: Complete Guide</a></p>\n\n<!-- ========================================\n     SCHEMA MARKUP\n     ======================================== -->\n\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"NewsArticle\",\n  \"headline\": \"Life Saved #172 — Aunt Rescues 2-Year-Old from Rice Cake Choking at Family Gathering\",\n  \"datePublished\": \"2026-04-05\",\n  \"author\": {\n    \"@type\": \"Organization\",\n    \"name\": \"NovaCare\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"NovaCare\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Untitled_design_15.jpg\"\n    }\n  },\n  \"description\": \"On April 5, 2026, a 2-year-old girl choked silently on a rice cake during a family gathering with 15 people. Her aunt Nicole E. used NovaCare to clear the obstruction in one press. The story behind the silent danger of childhood choking.\",\n  \"mainEntityOfPage\": \"/blogs/saved-lives/life-saved-172\",\n  \"about\": {\n    \"@type\": \"Thing\",\n    \"name\": \"Anti-choking device rescue — toddler rice cake silent choking\"\n  }\n}\n</script>",
+      "summary": "<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"14\">\n<div class=\"flex-1 flex items-start pl-0 pr-2 group-data-[scrollable]/overlay:pr-6 min-w-0 font-mono\"><code class=\"font-mono text-xs break-all\">On April 5, 2026, a 2-year-old girl choked silently on a rice cake during a family lunch with 15 people. Her aunt Nicole E. was the only one who noticed. One press of NovaCare saved her life. Read the full story.</code></div>\n</div>\n<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"15\"></div>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-04-05T10:14:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/21_26874ca6-957a-4a57-bb9a-652a4a160de1.png",
+        "altText": "LIFE SAVED #172"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "Real rescue: April 5, 2026 — 15 adults in the room, but only aunt Nicole noticed 2-year-old silently choking on a rice cake. NovaCare cleared the airway in one press. Why choking is silent."
+        }
+      ]
+    }
+  }
+}

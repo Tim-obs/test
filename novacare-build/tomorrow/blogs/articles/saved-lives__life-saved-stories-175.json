@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-stories-175",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-stories-175",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-stories-175)",
+      "src/html/blogs__saved-lives__life-saved-stories-175.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-05-13T06:29:00-03:00",
+    "live_updated": "2026-11-19T02:51:29-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/175_2.png",
+      "live_filename": "175_2.png",
+      "nova_filename": "175_2.jpg",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/175_2.jpg",
+      "nova_file_id": "gid://shopify/MediaImage/47670025486572",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom meta description on live"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [
+        [
+          "/products/novacare-one-button-anti-choking-device",
+          "/products/novacare-anti-choking-device"
+        ]
+      ],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [
+        "/blogs/news/best-anti-choking-device-toddlers",
+        "/blogs/news/choking-first-aid",
+        "/blogs/news/foods-that-cause-choking",
+        "/blogs/saved-lives",
+        "/products/novacare-anti-choking-device"
+      ],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "Life Saved Stories #175",
+      "handle": "life-saved-stories-175",
+      "body": "<p><!-- ========================================\n     QUICK FACTS (AEO结构化数据)\n     ======================================== --></p>\n<div style=\"background: #f5f7fa; border-left: 4px solid #1F4F7A; padding: 20px; margin: 20px 0; border-radius: 4px;\">\n<h3 style=\"margin-top: 0; color: #1f4f7a;\">📋 Quick Facts</h3>\n<ul style=\"list-style: none; padding: 0; margin: 0; line-height: 2;\">\n<li>\n<strong>Date:</strong> May 13, 2026</li>\n<li>\n<strong>Location:</strong>  Family home, Columbus, Ohio, United States</li>\n<li>\n<strong>Victim:</strong> 5-year-old boy</li>\n<li>\n<strong>Rescuer:</strong>  Himself — used NovaCare alone while his mother was in another room</li>\n<li>\n<strong>Obstruction:</strong> Hard candy</li>\n<li>\n<strong>Scenario:</strong> Afternoon snack — mother stepped away to the laundry room</li>\n<li>\n<strong>Device Used:</strong> NovaCare (kept on the living room shelf, within the child's reach)</li>\n<li>\n<strong>Time to Clear Airway:</strong> Immediate, one press</li>\n<li>\n<strong>Outcome:</strong> ✅ Successful rescue</li>\n<li>\n<strong>Family Note:</strong> Choking is silent — his mother heard nothing. He saved himself because the device is simple enough for a child to use.</li>\n</ul>\n</div>\n<p><strong><br>On May 13, 2026, a 5-year-old boy choked on a hard candy during his afternoon snack in Columbus, Ohio. His mother had stepped into the laundry room for two minutes. He made no sound. He reached for the NovaCare on the living room shelf — the one his mom had shown him how to use the week before — and cleared the obstruction himself with one press.<br></strong></p>\n<p><!-- ========================================\n     FULL STORY\n     ======================================== --></p>\n<h2>The Story</h2>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Wednesday afternoon. Snack time. Her son was on the living room floor with a small bowl of hard candies — the kind she usually rationed out one at a time.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">She stepped away for two minutes. The laundry buzzer had gone off. The washing machine was just down the hall.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Her son popped a candy in his mouth, the way kids do — too fast, too eager. It slipped to the back of his throat and lodged there.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">He couldn't cough. He couldn't call out. He couldn't make a single sound.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">A choking child is silent. From the laundry room, his mother heard nothing at all.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">But a week earlier, she had done something she almost didn't bother with. She had sat her son down and shown him the NovaCare — \"If you ever can't breathe, you grab this, you put it on your mouth, and you press. Just press.\" She made him practice the motion twice. It took thirty seconds. He thought it was a game.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">On the floor, unable to breathe, her son remembered the game. He crawled to the shelf, pulled the NovaCare down with both hands, pressed it over his own mouth, and pushed the button.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">The candy shot out onto the carpet.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">He started crying — loud, gasping, beautiful crying. That was the sound his mother finally heard.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">She ran in to find her son sitting on the floor, the device in his lap, a hard candy on the carpet in front of him, tears running down his face. It took her a few seconds to understand what had just happened.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">He had saved himself.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">She held him for a long time. She didn't put the candy bowl out again that day. And the NovaCare went back on the shelf — exactly where he could reach it.</p>\n<p><!-- ========================================\n     TESTIMONIAL\n     ======================================== --></p>\n<div style=\"border-left: 4px solid #1F4F7A; padding: 24px 20px; margin: 40px 0; background: #fafbfc;\">\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>\"I was in the laundry room for maybe two minutes. The machine had beeped. That's all it was. Two minutes.</em></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>When I came back he was on the floor crying with the NovaCare in his hands and a candy on the carpet. I didn't understand at first. Then it hit me — he choked, he couldn't make a sound, and I never heard a thing.</em></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>I had shown him how to use it the week before. Honestly I almost didn't bother — I thought, he's five, he'll never need it, he won't remember. I made him press it twice, like a game, and put it on the shelf.</em></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>He remembered. My five-year-old saved his own life because the only thing he had to do was press one button.</em></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>I think about it every single day. If it had been anything more complicated — anything he had to figure out — he wouldn't be here. There is no version of this where a five-year-old does the Heimlich on himself.</em></p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\"><em>Buy it. Show your kids how. It takes thirty seconds and one day it might be the only thing in the room that can help them.\"</em></p>\n<p style=\"font-weight: bold; margin: 0; color: #1f4f7a;\">— Sarah M., Mother, Columbus, OH</p>\n</div>\n<p><!-- ========================================\n     KEY TAKEAWAYS\n     ======================================== --></p>\n<h2>Key Takeaways</h2>\n<ul>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>Hard candy is one of the deadliest choking hazards for young children</strong> — smooth, round, and the perfect size to seal a child's airway completely</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>Choking is silent</strong> — a child who can't breathe can't cough, can't scream, and can't call for help. A parent in the next room hears nothing</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>You cannot watch every second</strong> — every parent steps away to do laundry, use the bathroom, or take a call. Supervision is not a guarantee</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>Most rescue methods are impossible for a child to perform alone</strong> — a 5-year-old cannot do abdominal thrusts on himself, and cannot speak to call 911</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>One button means even a child can use it</strong> — NovaCare is simple enough that a 5-year-old, taught once, can save his own life<br>\n</li>\n</ul>\n<p><!-- ========================================\n     WHY IT MATTERS\n     ======================================== --></p>\n<h2 class=\"text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold\">Why This Story Matters for Parents</h2>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Every parent believes they are watching. And every parent, at some point, steps away — for the laundry buzzer, the doorbell, a phone call, a sibling crying in the next room.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Choking doesn't wait for you to be in the room. And it makes no sound to bring you back.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">When a child is choking alone, his options are almost nonexistent:</p>\n<ol class=\"[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal flex flex-col gap-1 pl-8 mb-3\">\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>Abdominal thrusts on himself</strong> — a young child does not have the strength, technique, or presence of mind to do this</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>Call 911</strong> — a choking child cannot speak, and average response time is 7-10 minutes. A blocked airway causes brain damage in 4</li>\n<li class=\"font-claude-response-body whitespace-normal break-words pl-2\">\n<strong>NovaCare</strong> — one hand, one press, a motion a child can learn in thirty seconds</li>\n</ol>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">This little boy didn't need an adult. He didn't need a technique. He didn't need to wait for help. <strong>He needed one device he could reach and one button he could press.</strong></p>\n<p><!-- ========================================\n     CALL TO ACTION\n     ======================================== --></p>\n<hr>\n<h2>Could NovaCare Help Your Family?</h2>\n<p>If you've ever been alone with your baby during a meal — <strong>this story is for you</strong>.</p>\n<ul>\n<li>✅ <strong>One button</strong> — no technique to remember under panic</li>\n<li>✅ <strong>One hand</strong> — hold your baby with the other</li>\n<li>✅ <strong>Works on infants</strong> — designed for babies, toddlers, children, and adults</li>\n<li>✅ <strong>Reusable</strong> — one purchase, lifetime protection</li>\n</ul>\n<p><a href=\"/products/novacare-anti-choking-device\"><strong>→ Get NovaCare — $63.98 single · $119.98 2-pack (free shipping)</strong></a></p>\n<p><em>Most families buy 2: one for the kitchen counter + one for the diaper bag or car.</em></p>\n<hr>\n<p><!-- ========================================\n     RELATED STORIES\n     ======================================== --></p>\n<p>📖 Read more life-saving stories: <a href=\"/blogs/saved-lives\">All NovaCare Life Saves</a></p>\n<p>📖 Related: <a href=\"/blogs/news/best-anti-choking-device-toddlers\">Best Anti-Choking Device for Toddlers</a></p>\n<p>📖 Related: <a href=\"/blogs/news/foods-that-cause-choking\">10 Worst Choking Hazard Foods</a></p>\n<p>📖 Related: <a href=\"/blogs/news/choking-first-aid\">Choking First Aid: Complete Guide</a></p>\n<p><!-- ========================================\n     SCHEMA MARKUP\n     ======================================== --></p>\n<p> </p>",
+      "summary": "<p>On May 13, 2026, a 5-year-old boy saved his own life from choking on a hard candy while his mom was in another room — using NovaCare by himself. One press. Airway cleared. Read the full story.</p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-05-13T09:29:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/175_2.jpg",
+        "altText": "Life Saved Stories #175"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "A 5-year-old boy choked on hard candy while his mom was in the next room. He grabbed NovaCare and cleared his own airway with one press. Read the full story."
+        }
+      ]
+    }
+  }
+}

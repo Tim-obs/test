@@ -1,0 +1,80 @@
+{
+  "_meta": {
+    "what": "Blogs for Nova. Create BEFORE the articles; articles reference <<GID:blog:<handle>>>.",
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "notes": [
+      "New Shopify stores already contain a blog \"News\" (handle news). Run the lookup first: if a blog with the handle exists, do NOT blogCreate it again (Shopify would make \"news-1\") - use its id (if_handle_already_exists.blogUpdate).",
+      "commentPolicy CLOSED is inferred: live article pages show no comment form, comment count or comment list. Confirm with the source Blogs query (commentPolicy) tomorrow and copy that value.",
+      "Live blog pages have no custom SEO (title tag = blog title, no meta description) -> nothing to set.",
+      "Live renders the two blogs with DIFFERENT blog templates (section ids {\"saved-lives\": [\"28546835611881\"], \"news\": [\"28546835644649\"]}) - one blog uses an alternate template (news has a newsletter section, saved-lives has not). The Nova theme ships one blog.json, so templateSuffix stays null for both; if the source Blogs query shows a templateSuffix, use it only if the Nova theme has that blog.<suffix>.json."
+    ]
+  },
+  "lookup": {
+    "query": "query NovaBlogs { blogs(first: 20) { nodes { id title handle commentPolicy templateSuffix } } }"
+  },
+  "items": [
+    {
+      "handle": "saved-lives",
+      "live_url": "https://novacareus.com/blogs/saved-lives",
+      "live_seo": {
+        "title_tag": "Life Saved Stories",
+        "meta_description": null
+      },
+      "live_template_ids": [
+        "28546835611881"
+      ],
+      "mutation": "blogCreate",
+      "variables": {
+        "blog": {
+          "title": "Life Saved Stories",
+          "handle": "saved-lives",
+          "commentPolicy": "CLOSED",
+          "templateSuffix": null
+        }
+      },
+      "if_handle_already_exists": {
+        "mutation": "blogUpdate",
+        "variables": {
+          "id": "<<GID:blog:saved-lives>>",
+          "blog": {
+            "title": "Life Saved Stories",
+            "commentPolicy": "CLOSED",
+            "templateSuffix": null
+          }
+        }
+      }
+    },
+    {
+      "handle": "news",
+      "live_url": "https://novacareus.com/blogs/news",
+      "live_seo": {
+        "title_tag": "News",
+        "meta_description": null
+      },
+      "live_template_ids": [
+        "28546835644649"
+      ],
+      "mutation": "blogCreate",
+      "variables": {
+        "blog": {
+          "title": "News",
+          "handle": "news",
+          "commentPolicy": "CLOSED",
+          "templateSuffix": null
+        }
+      },
+      "if_handle_already_exists": {
+        "mutation": "blogUpdate",
+        "variables": {
+          "id": "<<GID:blog:news>>",
+          "blog": {
+            "title": "News",
+            "commentPolicy": "CLOSED",
+            "templateSuffix": null
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "blog": "news",
+    "handle": "sonmol-review",
+    "live_url": "https://novacareus.com/blogs/news/sonmol-review",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_news_p*.atom (entry https://novacareus.com/blogs/news/sonmol-review)",
+      "src/html/blogs__news__sonmol-review.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-04-14T06:02:08-03:00",
+    "live_updated": "2026-11-19T02:50:48-04:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/Old_telephone_vs_202604141648_f3202c32-4b97-4c48-95ec-dfe40520828e.jpg",
+      "live_filename": "Old_telephone_vs_202604141648_f3202c32-4b97-4c48-95ec-dfe40520828e.jpg",
+      "nova_filename": "Old_telephone_vs_202604141648_f3202c32-4b97-4c48-95ec-dfe40520828e.jpg",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Old_telephone_vs_202604141648_f3202c32-4b97-4c48-95ec-dfe40520828e.jpg",
+      "nova_file_id": "gid://shopify/MediaImage/47670026436844",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "custom SEO title on live",
+      "custom meta description on live"
+    ],
+    "notes": [
+      "Body contains <script> tags (1 JSON-LD block(s)). Read the body back after articleCreate to confirm Shopify stored it unchanged."
+    ],
+    "remap_report": {
+      "images": 3,
+      "videos": 0,
+      "links_made_relative": 1,
+      "links_rewritten": [
+        [
+          "https://novacareus.com/products/novacare-one-button-anti-choking-device",
+          "/products/novacare-anti-choking-device"
+        ]
+      ],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [
+        "/products/novacare-anti-choking-device"
+      ],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:news>>",
+      "title": "Sonmol Review 2026: Is Bigger Really Better for a Choking Rescue Device?",
+      "handle": "sonmol-review",
+      "body": "<h2>Sonmol Review 2026 : Is Bigger Really Better?</h2>\n<p>Sonmol is an anti-choking device you may have seen on<span> </span><strong>Amazon or Walmart</strong>. They market themselves as an<span> </span><strong>\"Automatic Choking Rescue Device\"</strong><span> </span>— a big claim for a device with<span> </span><strong>5 steps and a spring-loaded trigger</strong>.</p>\n<p>So we looked at the device, the claims, and whether all that size and complexity actually helps — or gets in the way when<span> </span><strong>every second counts</strong>.</p>\n<hr>\n<h2>What Is Sonmol?</h2>\n<p>Sonmol is a<span> </span><strong>spring-loaded suction device</strong>. You select a mask, attach it, place it over the person's face, then<span> </span><strong>press a trigger button</strong><span> </span>to release a pre-loaded spring that generates suction.</p>\n<p><strong>Price:</strong><span> </span>~$40–$70 (varies by seller)<br><strong>FDA Status:</strong><span> </span>Claims FDA registration — verify independently<br><strong>Reusable:</strong><span> </span>Yes, but requires<span> </span><strong>manual spring reload</strong><span> </span>after each use<br><strong>Masks:</strong><span> </span>3 sizes (child, youth, adult)<br><strong>Not for:</strong><span> </span>Infants under 1 year</p>\n<hr>\n<h2>What Sonmol Gets Right</h2>\n<p>✅<span> </span><strong>3 mask sizes included</strong><span> </span>— covers more age ranges than most competitors</p>\n<p>✅<span> </span><strong>Spring mechanism</strong><span> </span>— no push-pull plunger motion like LifeVac</p>\n<p>✅<span> </span><strong>Wall mount included</strong><span> </span>— convenient for one fixed location</p>\n<p>✅<span> </span><strong>Available on Amazon &amp; Walmart</strong><span> </span>— easy to purchase</p>\n<p><img alt=\"\" src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Exploded_view_mechanical_202604141646.jpg\"></p>\n<h2>The Problems</h2>\n<h3>🚩 It's Huge</h3>\n<p>This is Sonmol's biggest issue. The device looks like<span> </span><strong>hospital equipment</strong><span> </span>— a large cylindrical body with an anti-triggering ring, trigger button, spring mechanism, and multiple detachable masks.</p>\n<p>And if a <strong>10-year-old is choking? </strong>The device is <strong>too bulky for small hands </strong>to grip and operate alone. A child <strong>struggling to breathe </strong>shouldn't also have to <strong>struggle with an oversized device.</strong></p>\n<p>Compare that to your kitchen drawer.<span> </span><strong>Would you store this next to your measuring spoons?</strong><span> </span>Probably not because it is too big. And a device you don't keep within arm's reach is a device you won't grab in time.</p>\n<h3>🚩 Too Many Parts</h3>\n<p>The Sonmol has:</p>\n<ul>\n<li>Main body with spring mechanism</li>\n<li>Anti-triggering ring (safety lock)</li>\n<li>Trigger button</li>\n<li>3 separate mask attachments to choose from</li>\n<li>Spring that needs manual reloading</li>\n</ul>\n<p>Every extra part is a<span> </span><strong>decision you have to make under panic</strong>. Which mask? Is the spring loaded? Is the safety ring off? When someone can't breathe,<span> </span><strong>you don't want a checklist — you want one action</strong>.</p>\n<h3>🚩 Not Portable</h3>\n<p>Sonmol comes with a wall mount — because it's<span> </span><strong>too big to carry</strong>. You can mount it in your kitchen. But what about:</p>\n<ul>\n<li>The<span> </span><strong>restaurant</strong><span> </span>where your toddler chokes on pasta?</li>\n<li>The<span> </span><strong>car ride</strong><span> </span>where grandma has trouble with a snack?</li>\n<li>\n<strong>Grandparents' house</strong><span> </span>where you're visiting for the weekend?</li>\n</ul>\n<p>A choking device that<span> </span><strong>only works at home, on one wall</strong>, leaves your family unprotected everywhere else.</p>\n<h3>🚩 Spring Reload Between Uses</h3>\n<p>The <strong>spring tension requires firm grip strength</strong> — which may be <strong>difficult for children or elderly users to handle on their own</strong>. If the first attempt doesn't clear the airway, a child trying to save a parent would need to reload a stiff spring before they can try again.</p>\n<p> </p>\n<p><img src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/sonmol_table_v3.jpg\" alt=\"\"></p>\n<h2>Who Sonmol Might Work For</h2>\n<p>✅ You want a<span> </span><strong>wall-mounted device</strong><span> </span>for one fixed location<br>✅ You prefer a spring trigger over a manual plunger<br>✅ You want<span> </span><strong>3 mask sizes</strong><span> </span>in one kit<br>✅ You don't need to carry it outside your home</p>\n<h2>Who Should Look at Something Simpler</h2>\n<p>❌ You want a device that<span> </span><strong>fits in a kitchen drawer, diaper bag, or glove box</strong><br>❌ You need something a<span> </span><strong>grandparent, babysitter, or teenager</strong><span> </span>can use without training<br>❌ You want the<span> </span><strong>fewest possible steps</strong><span> </span>between \"choking\" and \"saved\"<br>❌ You need<span> </span><strong>portability</strong><span> </span>— restaurants, travel, other people's homes<br>❌ You don't want to choose between 3 masks and reload a spring during a panic</p>\n<hr>\n<h2><br></h2>\n<h2><img alt=\"\" src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Anti-choking_device_in_202604141654.jpg\"></h2>\n<h2><br></h2>\n<h2>The Bottom Line: Simple Saves Lives</h2>\n<p>Sonmol built a device with<span> </span><strong>more parts, more size, and more complexity</strong>. That's great for a hospital supply room. Not great for a<span> </span><strong>panicking parent at 7pm on a Tuesday</strong>.</p>\n<p>In a choking emergency, the device that saves a life is the one that's<span> </span><strong>within reach, easy to grab, and requires the fewest decisions</strong>.</p>\n<p>NovaCare exists because we believe saving a life<span> </span><strong>shouldn't require training, assembly, or adult-sized hands</strong>. Every design decision answers one question:<span> </span><strong>how do we remove every barrier between choking and breathing?</strong><span> </span></p>\n<p>The result is the<span> </span><strong>smallest, simplest, most portable</strong><span> </span>choking rescue device on the market.<span> </span><strong>No parts to assemble. No spring to reload. No manual to read.</strong><span> </span>One device. One action. Protection that<span> </span><strong>fits in your palm</strong>, travels in your bag, and<span> </span><strong>works the moment you need it</strong><span> </span>— no matter who you are or where you are.</p>\n<p><span><meta charset=\"utf-8\"> <a href=\"/products/novacare-anti-choking-device\"><strong>→ Get NovaCare — One Button. No Training. $63.98</strong></a></span></p>\n<p> </p>\n<p> </p>\n<!-- ORIGIN-SIGNALS -->\n<div style=\"border-top:1px solid #e5e5e5;margin-top:40px;padding-top:24px;text-align:center;font-size:15px;color:#333;line-height:1.6\">\n  <p style=\"margin:0;font-weight:600\">🇩🇪 German Engineered  ·  🇺🇸 Ships from USA</p>\n  <p style=\"margin:8px 0 0;font-size:13px;color:#666\">The NovaCare anti-choking device is <strong>engineered in Germany</strong> and <strong>ships from the USA</strong>.</p>\n</div>\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"NovaCare Anti-Choking Device\",\n  \"brand\": {\"@type\": \"Brand\", \"name\": \"NovaCare\"},\n  \"additionalProperty\": [\n    {\"@type\": \"PropertyValue\", \"name\": \"Engineering Origin\", \"value\": \"Germany\"}\n  ]\n}\n</script>\n<!-- /ORIGIN-SIGNALS -->",
+      "summary": "<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"125\">\n<div class=\"flex-1 flex items-start pl-0 pr-2 group-data-[scrollable]/overlay:pr-6 min-w-0 font-mono\">\n<meta charset=\"utf-8\">\n<div class=\"group/line flex border-l-[3px] border-l-transparent\" data-diff-type=\"normal\" data-diff-line=\"125\">\n<div class=\"flex-1 flex items-start pl-0 pr-2 group-data-[scrollable]/overlay:pr-6 min-w-0 font-mono\">Sonmol needs 5 steps and two hands. Is there a simpler option?</div>\n</div>\n</div>\n</div>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-04-14T09:02:08Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Old_telephone_vs_202604141648_f3202c32-4b97-4c48-95ec-dfe40520828e.jpg",
+        "altText": "Sonmol Review 2026: Is Bigger Really Better for a Choking Rescue Device?"
+      },
+      "templateSuffix": null,
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "single_line_text_field",
+          "value": "Sonmol Review 2026: Is This Anti-Choking Device Worth It?"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "multi_line_text_field",
+          "value": "Sonmol anti-choking device review: We tested it. See honest pros, cons, and how it compares to LifeVac and NovaCare. Is bigger really better? 2026 verdict."
+        }
+      ]
+    }
+  }
+}

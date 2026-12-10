@@ -1,0 +1,9 @@
+{
+  "name": "novacare-theme-check",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local install of Shopify theme-check for linting /home/user/test/novacare-theme",
+  "dependencies": {
+    "@shopify/theme-check-node": "^4.1.0"
+  }
+}

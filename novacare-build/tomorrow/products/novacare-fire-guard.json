@@ -1,0 +1,361 @@
+{
+  "_meta": {
+    "handle": "novacare-fire-guard",
+    "live_url": "https://novacareus.com/products/novacare-fire-guard",
+    "live_product_id": 9355942199529,
+    "live_published_at": "2026-07-29T11:30:36-03:00",
+    "sources": [
+      "src/json/product_novacare-fire-guard.js.json",
+      "src/html/products__novacare-fire-guard.html",
+      "src/apps/offers/*.json (inventoryPolicy per variant)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "template": "product.fire-guard.json",
+    "inferred_or_guessed": [
+      "variant Default Title inventoryPolicy CONTINUE: from Kaching storefront capture (public data)",
+      "inventoryItem.tracked=false: live variant JSON has inventory_management=null (not tracked) [inferred]",
+      "requiresShipping/taxable/sku/weight: from live /products/<handle>.js variant fields",
+      "inventoryQuantities omitted: inventory is not tracked live; Kaching shows a capped placeholder 100"
+    ],
+    "not_available_publicly": [
+      "metafields",
+      "collections membership",
+      "product category (taxonomy)",
+      "cost per item",
+      "HS codes",
+      "inventory quantities",
+      "-> copy from the SOURCE store tomorrow (Products query in PLAN.md step S2)"
+    ],
+    "notes": [
+      "seo.description: the live meta description is Shopify's automatic fallback (description text, cut at 320 chars). Kept explicit so Nova renders the same; you may drop seo.description to let Nova generate it from the description instead.",
+      "seo.title: live <title> \"NovaCare™ Fire Guard — Self-Activating Fire Extinguisher\" minus the theme suffix \" – NovaCare\" (= product title)."
+    ],
+    "remap_report": {
+      "images": 0,
+      "domain_text_replaced": 0,
+      "links_rewritten": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "productSet",
+  "variables": {
+    "synchronous": true,
+    "input": {
+      "title": "NovaCare™ Fire Guard — Self-Activating Fire Extinguisher",
+      "handle": "novacare-fire-guard",
+      "descriptionHtml": "<div class=\"_chunkWrapper_yu34g_39\">\n<p class=\"font-claude-response-body break-words whitespace-normal\" dir=\"ltr\"><span class=\"_animating_yu34g_10\">📐 </span><strong><span class=\"_animating_yu34g_10\">Device:</span><span></span></strong><span class=\"_animating_yu34g_10\"> 3\" × 2\" </span><span class=\"_animating_yu34g_10\">× 0.8\" — </span><span class=\"_animating_yu34g_10\">thinner than </span><span class=\"_animating_yu34g_10\">your phone</span><br><span class=\"_animating_yu34g_10\">🌡️ </span><strong><span class=\"_animating_yu34g_10\">Activation:</span><span></span></strong><span class=\"_animating_yu34g_10\"> Fully </span><span class=\"_animating_yu34g_10\">automatic at 340°F </span><span class=\"_animating_yu34g_10\">— no button, no wiring, </span><span class=\"_animating_yu34g_10\">no power needed</span><br><span class=\"_animating_yu34g_10\">🔥 </span><strong><span class=\"_animating_yu34g_10\">Response:</span><span></span></strong><span class=\"_animating_yu34g_10\"> Twin </span><span class=\"_animating_yu34g_10\">nozzles flood the panel in under 6 </span><span class=\"_animating_yu34g_10\">seconds</span><br><span class=\"_animating_yu34g_10\">🛡️ </span><strong><span class=\"_animating_yu34g_10\">Coverage:</span><span></span></strong><span class=\"_animating_yu34g_10\"> Protects up </span><span class=\"_animating_yu34g_10\">to 14.1 cu ft — full </span><span class=\"_animating_yu34g_10\">residential breaker panel</span><br><span class=\"_animating_yu34g_10\">🧲 </span><strong><span class=\"_animating_yu34g_10\">Install:</span><span></span></strong><span class=\"_animating_yu34g_10\"> Industrial 3M VHB </span><span class=\"_animating_yu34g_10\">adhesive — stick it on, </span><span class=\"_animating_yu34g_10\">done in 30 seconds</span><br><span class=\"_animating_yu34g_10\">❄️ </span><strong><span class=\"_animating_yu34g_10\">All-weather:</span><span></span></strong><span class=\"_animating_yu34g_10\"> Works from -58°F </span><span class=\"_animating_yu34g_10\">to +194°F — garage, </span><span class=\"_animating_yu34g_10\">basement, attic</span><br><span class=\"_animating_yu34g_10\">⚡ </span><strong><span class=\"_animating_yu34g_10\">Power:</span><span></span></strong><span class=\"_animating_yu34g_10\"> Zero </span><span class=\"_animating_yu34g_10\">electricity — pure </span><span class=\"_animating_yu34g_10\">heat-activated, works during </span><span class=\"_animating_yu34g_10\">blackouts</span><br><span class=\"_animating_yu34g_10\">📅 </span><strong><span class=\"_animating_yu34g_10\">Lifespan:</span><span></span></strong><span class=\"_animating_yu34g_10\"> 10 years </span><span class=\"_animating_yu34g_10\">maintenance-free — install once, </span><span class=\"_animating_yu34g_10\">protected for a decade</span><br><span class=\"_animating_yu34g_10\">🇪🇺 </span><strong><span class=\"_animating_yu34g_10\">Certified:</span><span></span></strong><span class=\"_animating_yu34g_10\"> CE certified · EN </span><span class=\"_animating_yu34g_10\">15276 European fire safety </span><span class=\"_animating_yu34g_10\">standard</span><br><span class=\"_animating_yu34g_10\">✋ </span><strong><span class=\"_animating_yu34g_10\">Quality:</span><span></span></strong><span class=\"_animating_yu34g_10\"> Every </span><span class=\"_animating_yu34g_10\">unit hand-inspected before </span><span class=\"_animating_yu34g_10\">it ships</span></p>\n</div>",
+      "vendor": "NovaCare",
+      "productType": "",
+      "tags": [],
+      "status": "ACTIVE",
+      "templateSuffix": "fire-guard",
+      "seo": {
+        "title": "NovaCare™ Fire Guard — Self-Activating Fire Extinguisher",
+        "description": "📐 Device: 3\" × 2\" × 0.8\" — thinner than your phone🌡️ Activation: Fully automatic at 340°F — no button, no wiring, no power needed🔥 Response: Twin nozzles flood the panel in under 6 seconds🛡️ Coverage: Protects up to 14.1 cu ft — full residential breaker panel🧲 Install: Industrial 3M VHB adhesive — stick it on, done in "
+      },
+      "productOptions": [
+        {
+          "name": "Title",
+          "position": 1,
+          "values": [
+            {
+              "name": "Default Title"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "optionValues": [
+            {
+              "optionName": "Title",
+              "name": "Default Title"
+            }
+          ],
+          "position": 1,
+          "price": "37.99",
+          "taxable": true,
+          "inventoryPolicy": "CONTINUE",
+          "inventoryItem": {
+            "tracked": false,
+            "requiresShipping": true,
+            "sku": "QJ1099-NovaCare"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "count": 9,
+    "order_note": "Live media order. Attach in this order, then verify with the product media query and, if the order differs, run productReorderMedia with moves [{id, newPosition}] (0-based).",
+    "items": [
+      {
+        "position": 1,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/Fire_Guard_96c7bbc3-7579-4a20-b96e-daac46607d7a.png?v=1794740090",
+        "live_filename": "Fire_Guard_96c7bbc3-7579-4a20-b96e-daac46607d7a.png",
+        "nova_filename": "Fire_Guard_96c7bbc3-7579-4a20-b96e-daac46607d7a.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Fire_Guard_96c7bbc3-7579-4a20-b96e-daac46607d7a.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670087352556",
+        "alt": null,
+        "live_media_id": 46863615852777
+      },
+      {
+        "position": 2,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/02_f9db37e7-ae74-4a77-8318-5b3793c3b8b6.png?v=1794729468",
+        "live_filename": "02_f9db37e7-ae74-4a77-8318-5b3793c3b8b6.png",
+        "nova_filename": "02_f9db37e7-ae74-4a77-8318-5b3793c3b8b6.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/02_f9db37e7-ae74-4a77-8318-5b3793c3b8b6.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062579948",
+        "alt": null,
+        "live_media_id": 46859086659817
+      },
+      {
+        "position": 3,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/03_be4c64ae-abcd-4fed-b5b2-4205b61eb241.png?v=1794729467",
+        "live_filename": "03_be4c64ae-abcd-4fed-b5b2-4205b61eb241.png",
+        "nova_filename": "03_be4c64ae-abcd-4fed-b5b2-4205b61eb241.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/03_be4c64ae-abcd-4fed-b5b2-4205b61eb241.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062678252",
+        "alt": null,
+        "live_media_id": 46859086397673
+      },
+      {
+        "position": 4,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/04_42623869-d232-4496-9180-1a2fcb01041e.png?v=1794729468",
+        "live_filename": "04_42623869-d232-4496-9180-1a2fcb01041e.png",
+        "nova_filename": "04_42623869-d232-4496-9180-1a2fcb01041e.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/04_42623869-d232-4496-9180-1a2fcb01041e.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062743788",
+        "alt": null,
+        "live_media_id": 46859086627049
+      },
+      {
+        "position": 5,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/05.png?v=1794729843",
+        "live_filename": "05.png",
+        "nova_filename": "05.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/05.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062776556",
+        "alt": null,
+        "live_media_id": 46859180179689
+      },
+      {
+        "position": 6,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/Generated_image_1.png?v=1785309730",
+        "live_filename": "Generated_image_1.png",
+        "nova_filename": "Generated_image_1.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Generated_image_1.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670087385324",
+        "alt": null,
+        "live_media_id": 40362265706729
+      },
+      {
+        "position": 7,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/06.png?v=1794730803",
+        "live_filename": "06.png",
+        "nova_filename": "06.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/06.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062842092",
+        "alt": null,
+        "live_media_id": 46859503468777
+      },
+      {
+        "position": 8,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/11123123.jpg?v=1785336578",
+        "live_filename": "11123123.jpg",
+        "nova_filename": "11123123.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/11123123.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670063005932",
+        "alt": null,
+        "live_media_id": 40366690500841
+      },
+      {
+        "position": 9,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/Generated_image_1_9.png?v=1785336596",
+        "live_filename": "Generated_image_1_9.png",
+        "nova_filename": "Generated_image_1_9.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Generated_image_1_9.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670087418092",
+        "alt": null,
+        "live_media_id": 40366690894057
+      }
+    ],
+    "preferred_attach_existing": {
+      "mutation": "fileUpdate",
+      "variables": {
+        "files": [
+          {
+            "id": "gid://shopify/MediaImage/47670087352556",
+            "referencesToAdd": [
+              "<<GID:product:novacare-fire-guard>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062579948",
+            "referencesToAdd": [
+              "<<GID:product:novacare-fire-guard>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062678252",
+            "referencesToAdd": [
+              "<<GID:product:novacare-fire-guard>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062743788",
+            "referencesToAdd": [
+              "<<GID:product:novacare-fire-guard>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062776556",
+            "referencesToAdd": [
+              "<<GID:product:novacare-fire-guard>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670087385324",
+            "referencesToAdd": [
+              "<<GID:product:novacare-fire-guard>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062842092",
+            "referencesToAdd": [
+              "<<GID:product:novacare-fire-guard>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670063005932",
+            "referencesToAdd": [
+              "<<GID:product:novacare-fire-guard>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670087418092",
+            "referencesToAdd": [
+              "<<GID:product:novacare-fire-guard>>"
+            ]
+          }
+        ]
+      },
+      "why": "Nova already holds these files (uploaded earlier); attaching them avoids duplicate files."
+    },
+    "reorder_if_needed": {
+      "mutation": "productReorderMedia",
+      "variables": {
+        "id": "<<GID:product:novacare-fire-guard>>",
+        "moves": [
+          {
+            "id": "gid://shopify/MediaImage/47670087352556",
+            "newPosition": "0"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062579948",
+            "newPosition": "1"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062678252",
+            "newPosition": "2"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062743788",
+            "newPosition": "3"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062776556",
+            "newPosition": "4"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670087385324",
+            "newPosition": "5"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062842092",
+            "newPosition": "6"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670063005932",
+            "newPosition": "7"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670087418092",
+            "newPosition": "8"
+          }
+        ]
+      },
+      "why": "Only if the media order read back differs from the live order. Media ids on the product are the file ids for files attached via fileUpdate (verify). newPosition is 0-based."
+    },
+    "files_alternative_for_productSet": [
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Fire_Guard_96c7bbc3-7579-4a20-b96e-daac46607d7a.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/02_f9db37e7-ae74-4a77-8318-5b3793c3b8b6.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/03_be4c64ae-abcd-4fed-b5b2-4205b61eb241.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/04_42623869-d232-4496-9180-1a2fcb01041e.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/05.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Generated_image_1.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/06.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/11123123.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/Generated_image_1_9.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      }
+    ],
+    "files_alternative_note": "Fallback only (creates NEW duplicate files in Nova): add as input.files to the productSet input (FileSetInput: originalSource, alt, contentType)."
+  },
+  "publish": {
+    "mutation": "publishablePublish",
+    "variables": {
+      "id": "<<GID:product:novacare-fire-guard>>",
+      "input": [
+        {
+          "publicationId": "<<GID:publication:online-store>>"
+        }
+      ]
+    },
+    "why": "productSet does not publish to sales channels; without this the product 404s on the storefront. Add every other publication the source product is published to (Shop, Google, ...)."
+  }
+}

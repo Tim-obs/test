@@ -1,0 +1,435 @@
+{
+  "_meta": {
+    "handle": "novacare-2-in-1-day-night-anti-glare-visor",
+    "live_url": "https://novacareus.com/products/novacare-2-in-1-day-night-anti-glare-visor",
+    "live_product_id": 15492056482025,
+    "live_published_at": "2026-11-22T07:03:39-04:00",
+    "sources": [
+      "src/json/product_novacare-2-in-1-day-night-anti-glare-visor.js.json",
+      "src/html/products__novacare-2-in-1-day-night-anti-glare-visor.html",
+      "src/apps/offers/*.json (inventoryPolicy per variant)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "template": "product.visor.json",
+    "inferred_or_guessed": [
+      "variant 1 Visor inventoryPolicy DENY: from Kaching storefront capture (public data)",
+      "variant 2 Visors (Most Popular – driver + passenger) inventoryPolicy DENY: from Kaching storefront capture (public data)",
+      "variant 3 Visors (Best Value – one for every car) inventoryPolicy DENY: from Kaching storefront capture (public data)",
+      "inventoryItem.tracked=false: live variant JSON has inventory_management=null (not tracked) [inferred]",
+      "requiresShipping/taxable/sku/weight: from live /products/<handle>.js variant fields",
+      "inventoryQuantities omitted: inventory is not tracked live; Kaching shows a capped placeholder 100"
+    ],
+    "not_available_publicly": [
+      "metafields",
+      "collections membership",
+      "product category (taxonomy)",
+      "cost per item",
+      "HS codes",
+      "inventory quantities",
+      "-> copy from the SOURCE store tomorrow (Products query in PLAN.md step S2)"
+    ],
+    "notes": [
+      "seo.description: the live meta description is Shopify's automatic fallback (description text, cut at 320 chars). Kept explicit so Nova renders the same; you may drop seo.description to let Nova generate it from the description instead.",
+      "seo.title: live <title> \"NovaCare™ 2-in-1 Day & Night Anti-Glare Visor\" minus the theme suffix \" – NovaCare\" (= product title).",
+      "Keeps the e-mail support@novacareus.com unchanged (by convention)."
+    ],
+    "remap_report": {
+      "images": 0,
+      "domain_text_replaced": 0,
+      "links_rewritten": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "productSet",
+  "variables": {
+    "synchronous": true,
+    "input": {
+      "title": "NovaCare™ 2-in-1 Day & Night Anti-Glare Visor",
+      "handle": "novacare-2-in-1-day-night-anti-glare-visor",
+      "descriptionHtml": "<p>☀️ <strong>Day lens:</strong> grey smoked lens cuts low sun glare<br>\n🌙 <strong>Night lens:</strong> amber lens reduces oncoming headlight glare<br>\n🚗 <strong>Fit:</strong> clips onto the sun visor of most cars, SUVs and trucks<br>\n⏱️ <strong>Install:</strong> about 10 seconds, no tools<br>\n👓 <strong>Works with prescription glasses</strong><br>\n📏 <strong>Lens size:</strong> 12.6 × 4.7 in (32 × 12 cm)<br>\n📦 <strong>In the box:</strong> 1 visor with grey day lens, amber night lens and spring clip<br>\n⚠️ <strong>Do not use the grey lens at night</strong></p>\n<h3>How to use</h3>\n<p>Slide the clip onto your car's sun visor. Flip the grey lens down in bright sun. After dark, fold it up and bring the amber lens down. Fold both away when you don't need them. Do not use the grey lens at night.</p>\n<h3>30-day money-back guarantee</h3>\n<p>If your visor arrives damaged or defective, email us at support@novacareus.com within 30 days of delivery with your order number and we'll refund you.</p>\n<h3>Shipping</h3>\n<p>🚚 <strong>Shipping:</strong> Free shipping. Orders are processed within 1–5 business days. Delivery takes 7–15 business days to the US and can take longer to other countries.</p>\n<h3>FAQ</h3>\n<p><strong>Will it fit my car?</strong><br>\nIt clips onto the sun visor in most cars, SUVs and trucks. Very thick visors, or visors with a large built-in screen, may not fit.</p>\n<p><strong>How long is shipping?</strong><br>\nShipping is free. Orders are processed in 1–5 business days, then delivery takes 7–15 business days in the US.</p>\n<p><strong>What if it arrives damaged?</strong><br>\nYou're covered by our 30-day money-back guarantee. If your visor arrives damaged or defective, email us at support@novacareus.com within 30 days of delivery for a refund.</p>\n<p><strong>Does it work if I wear glasses?</strong><br>\nYes. Nothing sits on your face, so it works with prescription glasses.</p>\n<p><strong>How long does it take to put on?</strong><br>\nAbout 10 seconds. Slide the clip over your sun visor and flip down the lens you need. No tools.</p>\n<p><strong>Can I use the grey lens at night?</strong><br>\nNo. The grey lens is for daytime only. After dark, use the amber lens or fold both up.</p>\n<p><strong>Will it block my view?</strong><br>\nYou look through the lens, not around it, and both lenses fold flat against the visor when you don't need them. Set it so it never blocks your view of the road, and check your local rules on visor accessories.</p>",
+      "vendor": "NovaCare",
+      "productType": "",
+      "tags": [],
+      "status": "ACTIVE",
+      "templateSuffix": "visor",
+      "seo": {
+        "title": "NovaCare™ 2-in-1 Day & Night Anti-Glare Visor",
+        "description": "☀️ Day lens: grey smoked lens cuts low sun glare 🌙 Night lens: amber lens reduces oncoming headlight glare 🚗 Fit: clips onto the sun visor of most cars, SUVs and trucks ⏱️ Install: about 10 seconds, no tools 👓 Works with prescription glasses 📏 Lens size: 12.6 × 4.7 in (32 × 12 cm) 📦 In the box: 1 visor with grey day le"
+      },
+      "productOptions": [
+        {
+          "name": "Bundle",
+          "position": 1,
+          "values": [
+            {
+              "name": "1 Visor"
+            },
+            {
+              "name": "2 Visors (Most Popular – driver + passenger)"
+            },
+            {
+              "name": "3 Visors (Best Value – one for every car)"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "optionValues": [
+            {
+              "optionName": "Bundle",
+              "name": "1 Visor"
+            }
+          ],
+          "position": 1,
+          "price": "55.00",
+          "compareAtPrice": "55.00",
+          "taxable": true,
+          "inventoryPolicy": "DENY",
+          "inventoryItem": {
+            "tracked": false,
+            "requiresShipping": true,
+            "sku": "NC-VISOR-1"
+          }
+        },
+        {
+          "optionValues": [
+            {
+              "optionName": "Bundle",
+              "name": "2 Visors (Most Popular – driver + passenger)"
+            }
+          ],
+          "position": 2,
+          "price": "88.00",
+          "compareAtPrice": "109.00",
+          "taxable": true,
+          "inventoryPolicy": "DENY",
+          "inventoryItem": {
+            "tracked": false,
+            "requiresShipping": true,
+            "sku": "NC-VISOR-2"
+          }
+        },
+        {
+          "optionValues": [
+            {
+              "optionName": "Bundle",
+              "name": "3 Visors (Best Value – one for every car)"
+            }
+          ],
+          "position": 3,
+          "price": "110.00",
+          "compareAtPrice": "163.00",
+          "taxable": true,
+          "inventoryPolicy": "DENY",
+          "inventoryItem": {
+            "tracked": false,
+            "requiresShipping": true,
+            "sku": "NC-VISOR-3"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "count": 10,
+    "order_note": "Live media order. Attach in this order, then verify with the product media query and, if the order differs, run productReorderMedia with moves [{id, newPosition}] (0-based).",
+    "items": [
+      {
+        "position": 1,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/08.png?v=1795345275",
+        "live_filename": "08.png",
+        "nova_filename": "08.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/08.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062940396",
+        "alt": null,
+        "live_media_id": 46987138760937
+      },
+      {
+        "position": 2,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/07_0d47ef7f-7a93-4a51-bd4a-162dab1d473a.jpg?v=1795345036",
+        "live_filename": "07_0d47ef7f-7a93-4a51-bd4a-162dab1d473a.jpg",
+        "nova_filename": "07_0d47ef7f-7a93-4a51-bd4a-162dab1d473a.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/07_0d47ef7f-7a93-4a51-bd4a-162dab1d473a.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062907628",
+        "alt": null,
+        "live_media_id": 46987137745129
+      },
+      {
+        "position": 3,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/06_bb6b0206-1fda-4871-b0d6-a99e3c1c0664.jpg?v=1795345037",
+        "live_filename": "06_bb6b0206-1fda-4871-b0d6-a99e3c1c0664.jpg",
+        "nova_filename": "06_bb6b0206-1fda-4871-b0d6-a99e3c1c0664.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/06_bb6b0206-1fda-4871-b0d6-a99e3c1c0664.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062874860",
+        "alt": null,
+        "live_media_id": 46987137908969
+      },
+      {
+        "position": 4,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/03.jpg?v=1795345037",
+        "live_filename": "03.jpg",
+        "nova_filename": "03.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/03.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062612716",
+        "alt": null,
+        "live_media_id": 46987137843433
+      },
+      {
+        "position": 5,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/04.jpg?v=1795345037",
+        "live_filename": "04.jpg",
+        "nova_filename": "04.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/04.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062711020",
+        "alt": null,
+        "live_media_id": 46987137941737
+      },
+      {
+        "position": 6,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/05_75d91a5d-8462-4ecd-a506-d22911f2e9f7.jpg?v=1795345037",
+        "live_filename": "05_75d91a5d-8462-4ecd-a506-d22911f2e9f7.jpg",
+        "nova_filename": "05_75d91a5d-8462-4ecd-a506-d22911f2e9f7.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/05_75d91a5d-8462-4ecd-a506-d22911f2e9f7.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062809324",
+        "alt": null,
+        "live_media_id": 46987137777897
+      },
+      {
+        "position": 7,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/image_fe3720bd-a133-4930-9109-1ef59adbb8ee.png?v=1795417290",
+        "live_filename": "image_fe3720bd-a133-4930-9109-1ef59adbb8ee.png",
+        "nova_filename": "image_fe3720bd-a133-4930-9109-1ef59adbb8ee.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/image_fe3720bd-a133-4930-9109-1ef59adbb8ee.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670338093292",
+        "alt": null,
+        "live_media_id": 46998666805481
+      },
+      {
+        "position": 8,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/01.jpg?v=1795345037",
+        "live_filename": "01.jpg",
+        "nova_filename": "01.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/01.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670062416108",
+        "alt": null,
+        "live_media_id": 46987137876201
+      },
+      {
+        "position": 9,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/review_james_marcus.png?v=1795422288",
+        "live_filename": "review_james_marcus.png",
+        "nova_filename": "review_james_marcus.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/review_james_marcus.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670373777644",
+        "alt": "Customer review cards under the headline What Drivers Are Saying",
+        "live_media_id": 46999878041833
+      },
+      {
+        "position": 10,
+        "type": "IMAGE",
+        "live_url": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/review_andrea_robert.png?v=1795422288",
+        "live_filename": "review_andrea_robert.png",
+        "nova_filename": "review_andrea_robert.jpg",
+        "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/review_andrea_robert.jpg",
+        "nova_file_id": "gid://shopify/MediaImage/47670373744876",
+        "alt": "Additional customer review cards for the NovaCare anti-glare visor",
+        "live_media_id": 46999878074601
+      }
+    ],
+    "preferred_attach_existing": {
+      "mutation": "fileUpdate",
+      "variables": {
+        "files": [
+          {
+            "id": "gid://shopify/MediaImage/47670062940396",
+            "referencesToAdd": [
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062907628",
+            "referencesToAdd": [
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062874860",
+            "referencesToAdd": [
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062612716",
+            "referencesToAdd": [
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062711020",
+            "referencesToAdd": [
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062809324",
+            "referencesToAdd": [
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670338093292",
+            "referencesToAdd": [
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062416108",
+            "referencesToAdd": [
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
+            ]
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670373777644",
+            "referencesToAdd": [
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
+            ],
+            "alt": "Customer review cards under the headline What Drivers Are Saying"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670373744876",
+            "referencesToAdd": [
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
+            ],
+            "alt": "Additional customer review cards for the NovaCare anti-glare visor"
+          }
+        ]
+      },
+      "why": "Nova already holds these files (uploaded earlier); attaching them avoids duplicate files."
+    },
+    "reorder_if_needed": {
+      "mutation": "productReorderMedia",
+      "variables": {
+        "id": "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>",
+        "moves": [
+          {
+            "id": "gid://shopify/MediaImage/47670062940396",
+            "newPosition": "0"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062907628",
+            "newPosition": "1"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062874860",
+            "newPosition": "2"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062612716",
+            "newPosition": "3"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062711020",
+            "newPosition": "4"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062809324",
+            "newPosition": "5"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670338093292",
+            "newPosition": "6"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670062416108",
+            "newPosition": "7"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670373777644",
+            "newPosition": "8"
+          },
+          {
+            "id": "gid://shopify/MediaImage/47670373744876",
+            "newPosition": "9"
+          }
+        ]
+      },
+      "why": "Only if the media order read back differs from the live order. Media ids on the product are the file ids for files attached via fileUpdate (verify). newPosition is 0-based."
+    },
+    "files_alternative_for_productSet": [
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/08.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/07_0d47ef7f-7a93-4a51-bd4a-162dab1d473a.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/06_bb6b0206-1fda-4871-b0d6-a99e3c1c0664.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/03.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/04.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/05_75d91a5d-8462-4ecd-a506-d22911f2e9f7.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/image_fe3720bd-a133-4930-9109-1ef59adbb8ee.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/01.jpg",
+        "alt": "",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/review_james_marcus.jpg",
+        "alt": "Customer review cards under the headline What Drivers Are Saying",
+        "contentType": "IMAGE"
+      },
+      {
+        "originalSource": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/review_andrea_robert.jpg",
+        "alt": "Additional customer review cards for the NovaCare anti-glare visor",
+        "contentType": "IMAGE"
+      }
+    ],
+    "files_alternative_note": "Fallback only (creates NEW duplicate files in Nova): add as input.files to the productSet input (FileSetInput: originalSource, alt, contentType)."
+  },
+  "publish": {
+    "mutation": "publishablePublish",
+    "variables": {
+      "id": "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>",
+      "input": [
+        {
+          "publicationId": "<<GID:publication:online-store>>"
+        }
+      ]
+    },
+    "why": "productSet does not publish to sales channels; without this the product 404s on the storefront. Add every other publication the source product is published to (Shop, Google, ...)."
+  }
+}

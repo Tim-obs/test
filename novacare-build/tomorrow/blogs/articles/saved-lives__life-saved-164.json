@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "blog": "saved-lives",
+    "handle": "life-saved-164",
+    "live_url": "https://novacareus.com/blogs/saved-lives/life-saved-164",
+    "origin": "atom feed",
+    "sources": [
+      "src/json/blog_saved-lives_p*.atom (entry https://novacareus.com/blogs/saved-lives/life-saved-164)",
+      "src/html/blogs__saved-lives__life-saved-164.html (featured image, hero alt, SEO)"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "live_published": "2026-02-11T07:11:00-04:00",
+    "live_updated": "2026-04-12T08:23:38-03:00",
+    "tags": "Article tags are not public (no <category> in the feed, no tag links on the blog) -> [] here; copy them from the source Articles query tomorrow (PLAN step S2) before running this.",
+    "inferred_or_guessed": [],
+    "featured_image": {
+      "live_url": "https://novacareus.com/cdn/shop/articles/13.png",
+      "live_filename": "13.png",
+      "nova_filename": "13.png",
+      "nova_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/13.png",
+      "nova_file_id": "gid://shopify/MediaImage/47670025355500",
+      "alt_source": "hero <img alt> on the live article page"
+    },
+    "seo": [
+      "live SEO title/description are Shopify defaults (article title / excerpt or content text) -> nothing to set"
+    ],
+    "notes": [],
+    "remap_report": {
+      "images": 0,
+      "videos": 0,
+      "links_made_relative": 0,
+      "links_rewritten": [],
+      "domain_text_replaced": 0,
+      "internal_link_targets": [],
+      "unmapped": []
+    }
+  },
+  "mutation": "articleCreate",
+  "variables": {
+    "article": {
+      "blogId": "<<GID:blog:saved-lives>>",
+      "title": "LIFE SAVED #164",
+      "handle": "life-saved-164",
+      "body": "<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"> </p>\n<p class=\"MsoNormal\" style=\"margin-bottom: 10.0pt;\"><strong><span style=\"mso-fareast-font-family: Arial;\">On February 11th, 2026, a 13-month-old boy choked on a cracker during snack time. His mother was alone at home during a snowstorm. She used NovaCare and removed the obstruction within seconds.</span></strong></p>\n<p class=\"MsoNormal\" style=\"margin: 0in .5in 5.0pt .5in;\"><i><span style=\"mso-fareast-font-family: Arial; color: #333333;\">\"We were snowed in. Roads weren’t plowed. My husband was stuck at work. My son was eating crackers in his high chair and a piece got lodged in his throat. He couldn’t cough it out. Even if I called 911, they couldn’t reach us in the snow. I grabbed the NovaCare and pressed. The cracker came right out. He started crying immediately. I held him and rocked him for the next hour. The scariest part wasn’t the choking. It was knowing that nobody could get to us. No ambulance. No neighbor. No husband. Just me and NovaCare. And that was enough. One press was all it took.\"</span></i></p>\n<p class=\"MsoNormal\" style=\"margin: 0in 0in 10.0pt .5in;\"><b><span style=\"mso-fareast-font-family: Arial; color: #1f4f7a;\">— Stephanie H.</span></b></p>",
+      "author": {
+        "name": "Trading Top C"
+      },
+      "isPublished": true,
+      "publishDate": "2026-02-11T11:11:00Z",
+      "tags": [],
+      "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/13.png",
+        "altText": "LIFE SAVED #164"
+      },
+      "templateSuffix": null
+    }
+  }
+}
