@@ -15,15 +15,17 @@
   },
   "items": [
     {
-      "handle": "saved-lives",
-      "live_url": "https://novacareus.com/blogs/saved-lives",
-      "live_seo": {
-        "title_tag": "Life Saved Stories",
-        "meta_description": null
+      "_meta": {
+        "handle": "saved-lives",
+        "live_url": "https://novacareus.com/blogs/saved-lives",
+        "live_seo": {
+          "title_tag": "Life Saved Stories",
+          "meta_description": null
+        },
+        "live_template_ids": [
+          "28546835611881"
+        ]
       },
-      "live_template_ids": [
-        "28546835611881"
-      ],
       "mutation": "blogCreate",
       "variables": {
         "blog": {
@@ -46,15 +48,17 @@
       }
     },
     {
-      "handle": "news",
-      "live_url": "https://novacareus.com/blogs/news",
-      "live_seo": {
-        "title_tag": "News",
-        "meta_description": null
+      "_meta": {
+        "handle": "news",
+        "live_url": "https://novacareus.com/blogs/news",
+        "live_seo": {
+          "title_tag": "News",
+          "meta_description": null
+        },
+        "live_template_ids": [
+          "28546835644649"
+        ]
       },
-      "live_template_ids": [
-        "28546835644649"
-      ],
       "mutation": "blogCreate",
       "variables": {
         "blog": {

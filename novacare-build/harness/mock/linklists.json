@@ -1,6 +1,122 @@
 {
  "main-menu": {
   "title": "Main menu",
-  "links": []
+  "links": [
+   {
+    "title": "Home",
+    "url": "/",
+    "links": []
+   },
+   {
+    "title": "Product",
+    "url": "/collections/all",
+    "links": []
+   },
+   {
+    "title": "Order Tracking",
+    "url": "/pages/track-order",
+    "links": []
+   },
+   {
+    "title": "Life Saved Stories",
+    "url": "/blogs/saved-lives",
+    "links": []
+   },
+   {
+    "title": "News",
+    "url": "/blogs/news",
+    "links": []
+   },
+   {
+    "title": "Product Authentication",
+    "url": "/pages/register-warranty",
+    "links": []
+   },
+   {
+    "title": "Contact Us",
+    "url": "/pages/contact-us",
+    "links": []
+   },
+   {
+    "title": "Share Your Life Saved Story",
+    "url": "/pages/share-your-life-saved-story",
+    "links": []
+   }
+  ]
+ },
+ "footer": {
+  "title": "Customer Care",
+  "links": [
+   {
+    "title": "About us",
+    "url": "/pages/about-us",
+    "links": []
+   },
+   {
+    "title": "Order Tracking",
+    "url": "/pages/track-order",
+    "links": []
+   },
+   {
+    "title": "All products",
+    "url": "/products/novacare-anti-choking-device",
+    "links": []
+   },
+   {
+    "title": "Register Warranty",
+    "url": "/pages/register-warranty",
+    "links": []
+   }
+  ]
+ },
+ "customer-care": {
+  "title": "Customer Care",
+  "links": [
+   {
+    "title": "About us",
+    "url": "/pages/about-us",
+    "links": []
+   },
+   {
+    "title": "Order Tracking",
+    "url": "/pages/track-order",
+    "links": []
+   },
+   {
+    "title": "All products",
+    "url": "/products/novacare-anti-choking-device",
+    "links": []
+   },
+   {
+    "title": "Register Warranty",
+    "url": "/pages/register-warranty",
+    "links": []
+   }
+  ]
+ },
+ "terms": {
+  "title": "Terms",
+  "links": [
+   {
+    "title": "Legal Disclaimer",
+    "url": "/pages/legal-disclaimer",
+    "links": []
+   },
+   {
+    "title": "Regulatory Notice",
+    "url": "/pages/regulatory-notice",
+    "links": []
+   },
+   {
+    "title": "Terms & Conditions",
+    "url": "/pages/terms-conditions",
+    "links": []
+   },
+   {
+    "title": "Shipping & Refund Policy",
+    "url": "/pages/shipping-refund-policy",
+    "links": []
+   }
+  ]
  }
 }

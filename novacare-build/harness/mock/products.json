@@ -194,6 +194,7 @@
     "alt": null
    }
   ],
+  "template_suffix": null,
   "source": "Nova facts (tgt/products.json) + live media of /products/novacare-one-button-anti-choking-device mapped to the Nova CDN",
   "is_main": true,
   "live_handle": "novacare-one-button-anti-choking-device",
@@ -335,6 +336,7 @@
     "alt": "Additional customer review cards for the NovaCare anti-glare visor"
    }
   ],
+  "template_suffix": "visor",
   "source": "live /products/novacare-2-in-1-day-night-anti-glare-visor"
  },
  {
@@ -401,6 +403,7 @@
     "alt": null
    }
   ],
+  "template_suffix": null,
   "source": "live /products/christmas-gift-service-🎁"
  },
  {
@@ -497,6 +500,7 @@
     "alt": null
    }
   ],
+  "template_suffix": "fire-guard",
   "source": "live /products/novacare-fire-guard"
  },
  {
@@ -557,6 +561,7 @@
     "alt": null
    }
   ],
+  "template_suffix": "family-hero-kit",
   "source": "live /products/novacare-family-hero-kit"
  },
  {
@@ -623,6 +628,7 @@
     "alt": null
    }
   ],
+  "template_suffix": "first-aid-kit",
   "source": "live /products/novacare-first-aid-kit"
  },
  {
@@ -695,6 +701,7 @@
     "alt": null
    }
   ],
+  "template_suffix": "fire-blanket",
   "source": "live /products/novacare-emergency-fire-blanket"
  },
  {
@@ -761,6 +768,7 @@
     "alt": null
    }
   ],
+  "template_suffix": "pouch",
   "source": "live /products/novacare-emergency-access-pouch"
  },
  {
@@ -809,6 +817,7 @@
     "alt": null
    }
   ],
+  "template_suffix": "accessory",
   "source": "live /products/express-shipping-protection"
  },
  {
@@ -857,6 +866,7 @@
     "alt": null
    }
   ],
+  "template_suffix": "xl-mask",
   "source": "live /products/xl-mask-extended-coverage"
  },
  {
@@ -905,6 +915,7 @@
     "alt": null
    }
   ],
+  "template_suffix": "accessory",
   "source": "live /products/universal-guide-tube"
  },
  {
@@ -953,6 +964,7 @@
     "alt": null
    }
   ],
+  "template_suffix": "accessory",
   "source": "live /products/adult-mask-child-mask"
  },
  {
@@ -1001,6 +1013,7 @@
     "alt": null
    }
   ],
+  "template_suffix": "accessory",
   "source": "live /products/free-2-years-warranty"
  }
 ]

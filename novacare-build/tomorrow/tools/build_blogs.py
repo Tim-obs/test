@@ -128,10 +128,9 @@ def main():
         md = soup.find('meta', attrs={'name': 'description'})
         tmpl_ids = sorted(set(re.findall(r'template--(\d+)__main', raw)))
         item = {
-            'handle': blog,
-            'live_url': index.get('/blogs/' + blog, {}).get('final_url'),
-            'live_seo': {'title_tag': ttag, 'meta_description': md.get('content') if md else None},
-            'live_template_ids': tmpl_ids,
+            '_meta': {'handle': blog, 'live_url': index.get('/blogs/' + blog, {}).get('final_url'),
+                      'live_seo': {'title_tag': ttag, 'meta_description': md.get('content') if md else None},
+                      'live_template_ids': tmpl_ids},
             'mutation': 'blogCreate',
             'variables': {'blog': {'title': title, 'handle': blog, 'commentPolicy': 'CLOSED', 'templateSuffix': None}},
             'if_handle_already_exists': {
@@ -144,7 +143,7 @@ def main():
             item['variables']['blog']['metafields'] = [{'namespace': 'global', 'key': 'title_tag',
                                                         'type': 'single_line_text_field', 'value': ttag}]
         blog_items.append(item)
-    tmpl_by_blog = {b['handle']: b['live_template_ids'] for b in blog_items}
+    tmpl_by_blog = {b['_meta']['handle']: b['_meta']['live_template_ids'] for b in blog_items}
     if len({tuple(v) for v in tmpl_by_blog.values()}) > 1:
         blog_notes.append('Live renders the two blogs with DIFFERENT blog templates (section ids %s) - one blog uses an '
                           'alternate template (news has a newsletter section, saved-lives has not). The Nova theme ships '

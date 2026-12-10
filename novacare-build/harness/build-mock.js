@@ -70,8 +70,20 @@ function rewriteContent(html) {
 function rewriteUrl(u) {
   let url = String(u || '').replace(/^https?:\/\/(?:www\.)?novacareus\.com/, '') || '/';
   url = url.replace(`/products/${LIVE_MAIN_HANDLE}`, `/products/${MAIN_HANDLE}`);
+  // The live order-tracking app page is replaced by the native page /pages/track-order (CONVENTIONS).
+  if (/^\/apps\/track-my-order/.test(url)) url = '/pages/track-order';
   return url;
 }
+
+// Template suffixes Nova will assign tomorrow (CONVENTIONS "Template names").
+const PRODUCT_SUFFIX = {
+  'adult-mask-child-mask': 'accessory', 'universal-guide-tube': 'accessory', 'express-shipping-protection': 'accessory',
+  'free-2-years-warranty': 'accessory', 'novacare-fire-guard': 'fire-guard', 'novacare-family-hero-kit': 'family-hero-kit',
+  'novacare-emergency-access-pouch': 'pouch', 'novacare-emergency-fire-blanket': 'fire-blanket',
+  'novacare-first-aid-kit': 'first-aid-kit', 'xl-mask-extended-coverage': 'xl-mask',
+  'novacare-2-in-1-day-night-anti-glare-visor': 'visor',
+};
+const PAGE_SUFFIX = { 'contact-us': 'contact', 'track-order': 'track-order' };
 
 // Inner HTML of the element whose opening tag starts at `start` (balanced on the same tag name;
 // script/style/comment content is skipped while counting).
@@ -143,6 +155,7 @@ function convertProduct(js) {
       featured_image: v.featured_image && novaName(v.featured_image.src) ? { name: novaName(v.featured_image.src), alt: v.featured_image.alt || null } : null,
     })),
     media: convertMedia(js),
+    template_suffix: PRODUCT_SUFFIX[js.handle] || null,
     source: `live /products/${js.handle}`,
   };
 }
@@ -180,6 +193,7 @@ function buildProducts() {
         created_at: (tgt && tgt.created_at) || live.created_at,
         options: NOVA_MAIN.options,
         variants: NOVA_MAIN.variants.map((v) => ({ ...v, title: `${v.option1} / ${v.option2}`, option3: null, compare_at_price: null, available: true, requires_shipping: true, taxable: true, barcode: null, weight: 0, inventory_management: null, featured_image: null })),
+        template_suffix: null,
         is_main: true,
         live_handle: LIVE_MAIN_HANDLE,
         live_title: js.title,
@@ -280,7 +294,11 @@ function buildPages() {
     const h1 = main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
     const rteIdx = main.indexOf('<div class="rte"');
     const content = rteIdx >= 0 ? innerOf(main, rteIdx) : '';
-    pages.push({ id: hash32(`page/${handle}`), handle, title: h1 ? textOf(h1[1]) : handle, content: rewriteContent((content || '').trim()), template_suffix: null, published_at: null });
+    pages.push({ id: hash32(`page/${handle}`), handle, title: h1 ? textOf(h1[1]) : handle, content: rewriteContent((content || '').trim()), template_suffix: PAGE_SUFFIX[handle] || null, published_at: null });
+  }
+  if (!pages.some((p) => p.handle === 'track-order')) {
+    // Native replacement of the live /apps/track-my-order app page (page.track-order.json renders the form).
+    pages.push({ id: hash32('page/track-order'), handle: 'track-order', title: 'Track Your Order', content: '', template_suffix: 'track-order', published_at: null, note: 'not on the live site (app page there); created on Nova tomorrow' });
   }
   return pages;
 }
@@ -303,7 +321,7 @@ function buildPolicies() {
 function buildLinklists() {
   const html = read('html/home.html');
   const lists = {};
-  const nav = html.match(/<nav id="HeaderDrawer_Menu[^"]*"[^>]*>([\s\S]*?)<\/nav>/);
+  const nav = html.match(/<nav[^>]*\bid="HeaderDrawer_Menu[^"]*"[^>]*>([\s\S]*?)<\/nav>/) || html.match(/<nav class="header__inline-menu"[^>]*>([\s\S]*?)<\/nav>/);
   const links = [];
   if (nav) {
     for (const m of nav[1].matchAll(/<a[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)) links.push({ title: textOf(m[2]), url: rewriteUrl(decodeEntities(m[1])), links: [] });
@@ -312,7 +330,7 @@ function buildLinklists() {
   const fIdx = html.search(/id="shopify-section-sections--\d+__footer"/);
   const footer = fIdx >= 0 ? html.slice(fIdx) : '';
   const cols = [];
-  for (const m of footer.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>\s*<ul[^>]*>([\s\S]*?)<\/ul>/g)) {
+  for (const m of footer.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>\s*(?:<style[\s\S]*?<\/style>\s*)*<ul[^>]*>([\s\S]*?)<\/ul>/g)) {
     cols.push({ title: textOf(m[1]), links: [...m[2].matchAll(/<a[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((x) => ({ title: textOf(x[2]), url: rewriteUrl(decodeEntities(x[1])), links: [] })) });
   }
   if (cols[0]) {
