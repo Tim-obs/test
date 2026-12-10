@@ -1,0 +1,8 @@
+# dependencies and generated output of the offline preview harness
+node_modules/
+harness/out/
+harness/output/
+harness/shots/
+harness/.cache/
+*.tmp
+*.lock

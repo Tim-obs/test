@@ -1,0 +1,1023 @@
+[
+ {
+  "video_id": "1d56bd1f97954cc69f19f3baee391931",
+  "id": "gid://shopify/Video/47670513303788",
+  "filename": "1d56bd1f97954cc69f19f3baee391931.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/41baf49eb9a24b0ba122519d58d99d2e.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/41baf49eb9a24b0ba122519d58d99d2e/41baf49eb9a24b0ba122519d58d99d2e.SD-480p-0.9Mbps-104727760.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/41baf49eb9a24b0ba122519d58d99d2e/41baf49eb9a24b0ba122519d58d99d2e.HD-1080p-2.5Mbps-104727760.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/41baf49eb9a24b0ba122519d58d99d2e/41baf49eb9a24b0ba122519d58d99d2e.HD-720p-1.6Mbps-104727760.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/41baf49eb9a24b0ba122519d58d99d2e/41baf49eb9a24b0ba122519d58d99d2e.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/41baf49eb9a24b0ba122519d58d99d2e.thumbnail.0000000000.jpg?v=1796942257"
+ },
+ {
+  "video_id": "8520a9148d8e49dfb2a1a836118dbe38",
+  "id": "gid://shopify/Video/47670513631468",
+  "filename": "8520a9148d8e49dfb2a1a836118dbe38.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/354b43f57ab74285adb91d4b52d1fc8c.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/354b43f57ab74285adb91d4b52d1fc8c/354b43f57ab74285adb91d4b52d1fc8c.SD-480p-0.9Mbps-104727762.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/354b43f57ab74285adb91d4b52d1fc8c/354b43f57ab74285adb91d4b52d1fc8c.HD-1080p-2.5Mbps-104727762.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 1080
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/354b43f57ab74285adb91d4b52d1fc8c/354b43f57ab74285adb91d4b52d1fc8c.HD-720p-1.6Mbps-104727762.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 720
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/354b43f57ab74285adb91d4b52d1fc8c/354b43f57ab74285adb91d4b52d1fc8c.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 1080
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/354b43f57ab74285adb91d4b52d1fc8c.thumbnail.0000000000.jpg?v=1796942256"
+ },
+ {
+  "video_id": "27f8bc310f5a4277a22536cd625ce66b",
+  "id": "gid://shopify/Video/47670513697004",
+  "filename": "27f8bc310f5a4277a22536cd625ce66b.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/57727b81b63a48c4acecfedcfc4c8892.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/57727b81b63a48c4acecfedcfc4c8892/57727b81b63a48c4acecfedcfc4c8892.SD-480p-0.9Mbps-104727763.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/57727b81b63a48c4acecfedcfc4c8892/57727b81b63a48c4acecfedcfc4c8892.HD-1080p-2.5Mbps-104727763.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 1080
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/57727b81b63a48c4acecfedcfc4c8892/57727b81b63a48c4acecfedcfc4c8892.HD-720p-1.6Mbps-104727763.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 720
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/57727b81b63a48c4acecfedcfc4c8892/57727b81b63a48c4acecfedcfc4c8892.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 1080
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/57727b81b63a48c4acecfedcfc4c8892.thumbnail.0000000000.jpg?v=1796942256"
+ },
+ {
+  "video_id": "e7178e2ceeb64724bd4e577c73d4479e",
+  "id": "gid://shopify/Video/47670513729772",
+  "filename": "e7178e2ceeb64724bd4e577c73d4479e.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/615f482e63534710a9298cdf4aa94d7f.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/615f482e63534710a9298cdf4aa94d7f/615f482e63534710a9298cdf4aa94d7f.SD-480p-0.9Mbps-104727764.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/615f482e63534710a9298cdf4aa94d7f.thumbnail.0000000000.jpg?v=1796942248"
+ },
+ {
+  "video_id": "a4a57f9afc09468ab113a469d38a57a9",
+  "id": "gid://shopify/Video/47670513762540",
+  "filename": "a4a57f9afc09468ab113a469d38a57a9.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/02246ea63afc4d2ba75c221125e10175.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/02246ea63afc4d2ba75c221125e10175/02246ea63afc4d2ba75c221125e10175.SD-480p-0.9Mbps-104727765.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/02246ea63afc4d2ba75c221125e10175/02246ea63afc4d2ba75c221125e10175.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 480,
+    "width": 480
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/02246ea63afc4d2ba75c221125e10175.thumbnail.0000000000.jpg?v=1796942249"
+ },
+ {
+  "video_id": "c1c377b0846a45df9c3d12d86f818d7b",
+  "id": "gid://shopify/Video/47670513795308",
+  "filename": "c1c377b0846a45df9c3d12d86f818d7b.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/13da9fc328404385acb14bbcf35dc72a.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/13da9fc328404385acb14bbcf35dc72a/13da9fc328404385acb14bbcf35dc72a.SD-480p-0.9Mbps-104727767.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/13da9fc328404385acb14bbcf35dc72a/13da9fc328404385acb14bbcf35dc72a.HD-1080p-2.5Mbps-104727767.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 1080
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/13da9fc328404385acb14bbcf35dc72a/13da9fc328404385acb14bbcf35dc72a.HD-720p-1.6Mbps-104727767.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 720
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/13da9fc328404385acb14bbcf35dc72a/13da9fc328404385acb14bbcf35dc72a.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 1080
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/13da9fc328404385acb14bbcf35dc72a.thumbnail.0000000000.jpg?v=1796942256"
+ },
+ {
+  "video_id": "67597f2040a6463793f506dce153d7fb",
+  "id": "gid://shopify/Video/47670513828076",
+  "filename": "67597f2040a6463793f506dce153d7fb.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/a893e6ee9b964ef9b600b6ceee170f0f.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/a893e6ee9b964ef9b600b6ceee170f0f/a893e6ee9b964ef9b600b6ceee170f0f.SD-480p-0.9Mbps-104727768.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/a893e6ee9b964ef9b600b6ceee170f0f/a893e6ee9b964ef9b600b6ceee170f0f.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 480,
+    "width": 480
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/a893e6ee9b964ef9b600b6ceee170f0f.thumbnail.0000000000.jpg?v=1796942249"
+ },
+ {
+  "video_id": "3d01098b9f36493d84374a8dff6a0610",
+  "id": "gid://shopify/Video/47670513860844",
+  "filename": "3d01098b9f36493d84374a8dff6a0610.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/541edea98cf24bd491b2fb9916cbe1e5.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/541edea98cf24bd491b2fb9916cbe1e5/541edea98cf24bd491b2fb9916cbe1e5.SD-480p-0.9Mbps-104727769.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/541edea98cf24bd491b2fb9916cbe1e5/541edea98cf24bd491b2fb9916cbe1e5.HD-1080p-2.5Mbps-104727769.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 1080
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/541edea98cf24bd491b2fb9916cbe1e5/541edea98cf24bd491b2fb9916cbe1e5.HD-720p-1.6Mbps-104727769.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 720
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/541edea98cf24bd491b2fb9916cbe1e5/541edea98cf24bd491b2fb9916cbe1e5.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 1080
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/541edea98cf24bd491b2fb9916cbe1e5.thumbnail.0000000000.jpg?v=1796942257"
+ },
+ {
+  "video_id": "b55cefc503254334801ca34801ba893e",
+  "id": "gid://shopify/Video/47670513893612",
+  "filename": "b55cefc503254334801ca34801ba893e.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/33402151ed0a4468b7bec7a822649192.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/33402151ed0a4468b7bec7a822649192/33402151ed0a4468b7bec7a822649192.SD-480p-0.9Mbps-104727771.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/33402151ed0a4468b7bec7a822649192/33402151ed0a4468b7bec7a822649192.HD-1080p-2.5Mbps-104727771.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/33402151ed0a4468b7bec7a822649192/33402151ed0a4468b7bec7a822649192.HD-720p-1.6Mbps-104727771.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/33402151ed0a4468b7bec7a822649192/33402151ed0a4468b7bec7a822649192.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/33402151ed0a4468b7bec7a822649192.thumbnail.0000000000.jpg?v=1796942279"
+ },
+ {
+  "video_id": "e59e83edc69f4cadb1240b164089e424",
+  "id": "gid://shopify/Video/47670514090220",
+  "filename": "e59e83edc69f4cadb1240b164089e424.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/34674a9e9d6c4119b7528078a4e94816.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/34674a9e9d6c4119b7528078a4e94816/34674a9e9d6c4119b7528078a4e94816.SD-480p-0.9Mbps-104727772.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/34674a9e9d6c4119b7528078a4e94816/34674a9e9d6c4119b7528078a4e94816.HD-1080p-2.5Mbps-104727772.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/34674a9e9d6c4119b7528078a4e94816/34674a9e9d6c4119b7528078a4e94816.HD-720p-1.6Mbps-104727772.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/34674a9e9d6c4119b7528078a4e94816/34674a9e9d6c4119b7528078a4e94816.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/34674a9e9d6c4119b7528078a4e94816.thumbnail.0000000000.jpg?v=1796942288"
+ },
+ {
+  "video_id": "a3aa7be2a87f494885de8530ba4bb244",
+  "id": "gid://shopify/Video/47670514122988",
+  "filename": "a3aa7be2a87f494885de8530ba4bb244.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/2b4d047af8564d1b9a29bffe7e19bcee.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/2b4d047af8564d1b9a29bffe7e19bcee/2b4d047af8564d1b9a29bffe7e19bcee.SD-480p-0.9Mbps-104727773.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/2b4d047af8564d1b9a29bffe7e19bcee/2b4d047af8564d1b9a29bffe7e19bcee.HD-1080p-2.5Mbps-104727773.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/2b4d047af8564d1b9a29bffe7e19bcee/2b4d047af8564d1b9a29bffe7e19bcee.HD-720p-1.6Mbps-104727773.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/2b4d047af8564d1b9a29bffe7e19bcee/2b4d047af8564d1b9a29bffe7e19bcee.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/2b4d047af8564d1b9a29bffe7e19bcee.thumbnail.0000000000.jpg?v=1796942281"
+ },
+ {
+  "video_id": "4ecf712c540d4f88838dbe41444c5f0f",
+  "id": "gid://shopify/Video/47670514188524",
+  "filename": "4ecf712c540d4f88838dbe41444c5f0f.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/4e15f2e95cbc49679c50c0f538bc7d4a.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/4e15f2e95cbc49679c50c0f538bc7d4a/4e15f2e95cbc49679c50c0f538bc7d4a.SD-480p-0.9Mbps-104727774.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/4e15f2e95cbc49679c50c0f538bc7d4a/4e15f2e95cbc49679c50c0f538bc7d4a.HD-1080p-2.5Mbps-104727774.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/4e15f2e95cbc49679c50c0f538bc7d4a/4e15f2e95cbc49679c50c0f538bc7d4a.HD-720p-1.6Mbps-104727774.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/4e15f2e95cbc49679c50c0f538bc7d4a/4e15f2e95cbc49679c50c0f538bc7d4a.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/4e15f2e95cbc49679c50c0f538bc7d4a.thumbnail.0000000000.jpg?v=1796942278"
+ },
+ {
+  "video_id": "d238cd0fba134de5a3c181e97805103b",
+  "id": "gid://shopify/Video/47670514221292",
+  "filename": "d238cd0fba134de5a3c181e97805103b.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/e7f6152a0bfb464eb4e839094942103d.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/e7f6152a0bfb464eb4e839094942103d/e7f6152a0bfb464eb4e839094942103d.SD-480p-0.9Mbps-104727775.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/e7f6152a0bfb464eb4e839094942103d/e7f6152a0bfb464eb4e839094942103d.HD-1080p-2.5Mbps-104727775.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/e7f6152a0bfb464eb4e839094942103d/e7f6152a0bfb464eb4e839094942103d.HD-720p-1.6Mbps-104727775.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/e7f6152a0bfb464eb4e839094942103d/e7f6152a0bfb464eb4e839094942103d.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/e7f6152a0bfb464eb4e839094942103d.thumbnail.0000000000.jpg?v=1796942287"
+ },
+ {
+  "video_id": "a7df59e302844ab5a606246c6690978d",
+  "id": "gid://shopify/Video/47670514254060",
+  "filename": "a7df59e302844ab5a606246c6690978d.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/dc8b641acd4f497bad3954fccf0098af.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/dc8b641acd4f497bad3954fccf0098af/dc8b641acd4f497bad3954fccf0098af.SD-480p-0.9Mbps-104727776.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/dc8b641acd4f497bad3954fccf0098af.thumbnail.0000000000.jpg?v=1796942248"
+ },
+ {
+  "video_id": "01fa6b69513e413184f17a63dc0e0503",
+  "id": "gid://shopify/Video/47670514286828",
+  "filename": "01fa6b69513e413184f17a63dc0e0503.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/3aee97deace645ec9f26043863f08856.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/3aee97deace645ec9f26043863f08856/3aee97deace645ec9f26043863f08856.SD-480p-0.9Mbps-104727777.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/3aee97deace645ec9f26043863f08856/3aee97deace645ec9f26043863f08856.HD-720p-1.6Mbps-104727777.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/3aee97deace645ec9f26043863f08856/3aee97deace645ec9f26043863f08856.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 720,
+    "width": 404
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/3aee97deace645ec9f26043863f08856.thumbnail.0000000000.jpg?v=1796942264"
+ },
+ {
+  "video_id": "30d9d617142e456a985a57bd3bd74da8",
+  "id": "gid://shopify/Video/47670518677740",
+  "filename": "30d9d617142e456a985a57bd3bd74da8.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/799ed5b6f64641b48eb445c744a2ccc7.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/799ed5b6f64641b48eb445c744a2ccc7/799ed5b6f64641b48eb445c744a2ccc7.SD-480p-0.9Mbps-104727778.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/799ed5b6f64641b48eb445c744a2ccc7/799ed5b6f64641b48eb445c744a2ccc7.HD-1080p-2.5Mbps-104727778.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 1080
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/799ed5b6f64641b48eb445c744a2ccc7/799ed5b6f64641b48eb445c744a2ccc7.HD-720p-1.6Mbps-104727778.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 720
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/799ed5b6f64641b48eb445c744a2ccc7/799ed5b6f64641b48eb445c744a2ccc7.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 1080
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/799ed5b6f64641b48eb445c744a2ccc7.thumbnail.0000000000.jpg?v=1796942269"
+ },
+ {
+  "video_id": "d9cd7dba10a5418da73570470e1e878c",
+  "id": "gid://shopify/Video/47670518710508",
+  "filename": "d9cd7dba10a5418da73570470e1e878c.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/0d1c3f31aef64082b343fd64dad3ecbc.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/0d1c3f31aef64082b343fd64dad3ecbc/0d1c3f31aef64082b343fd64dad3ecbc.SD-480p-0.9Mbps-104727780.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/0d1c3f31aef64082b343fd64dad3ecbc/0d1c3f31aef64082b343fd64dad3ecbc.HD-720p-1.6Mbps-104727780.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 720
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/0d1c3f31aef64082b343fd64dad3ecbc/0d1c3f31aef64082b343fd64dad3ecbc.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 720,
+    "width": 720
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/0d1c3f31aef64082b343fd64dad3ecbc.thumbnail.0000000000.jpg?v=1796942268"
+ },
+ {
+  "video_id": "006b6f1ebac54e139a28adbc9299878d",
+  "id": "gid://shopify/Video/47670518743276",
+  "filename": "006b6f1ebac54e139a28adbc9299878d.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/9a2b3228052f4b34b3607665f7804a95.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/9a2b3228052f4b34b3607665f7804a95/9a2b3228052f4b34b3607665f7804a95.SD-480p-0.9Mbps-104727781.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/9a2b3228052f4b34b3607665f7804a95/9a2b3228052f4b34b3607665f7804a95.HD-720p-1.6Mbps-104727781.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 720
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/9a2b3228052f4b34b3607665f7804a95/9a2b3228052f4b34b3607665f7804a95.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 720,
+    "width": 720
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/9a2b3228052f4b34b3607665f7804a95.thumbnail.0000000000.jpg?v=1796942263"
+ },
+ {
+  "video_id": "d3d62af88b2e4a26a6cca12318c0e1ba",
+  "id": "gid://shopify/Video/47670518776044",
+  "filename": "d3d62af88b2e4a26a6cca12318c0e1ba.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/db15e2f2c925484da7519cec8a817b23.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/db15e2f2c925484da7519cec8a817b23/db15e2f2c925484da7519cec8a817b23.SD-480p-0.9Mbps-104727782.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/db15e2f2c925484da7519cec8a817b23/db15e2f2c925484da7519cec8a817b23.HD-720p-1.6Mbps-104727782.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 720
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/db15e2f2c925484da7519cec8a817b23/db15e2f2c925484da7519cec8a817b23.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 720,
+    "width": 720
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/db15e2f2c925484da7519cec8a817b23.thumbnail.0000000000.jpg?v=1796942268"
+ },
+ {
+  "video_id": "81c7c117cc4444b0955e7ca29ac2fffb",
+  "id": "gid://shopify/Video/47670518808812",
+  "filename": "81c7c117cc4444b0955e7ca29ac2fffb.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/8c1641b9a36a4f56964a0d157afc54ed.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/8c1641b9a36a4f56964a0d157afc54ed/8c1641b9a36a4f56964a0d157afc54ed.SD-480p-0.9Mbps-104727783.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/8c1641b9a36a4f56964a0d157afc54ed/8c1641b9a36a4f56964a0d157afc54ed.HD-720p-1.6Mbps-104727783.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 720
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/8c1641b9a36a4f56964a0d157afc54ed/8c1641b9a36a4f56964a0d157afc54ed.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 720,
+    "width": 720
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/8c1641b9a36a4f56964a0d157afc54ed.thumbnail.0000000000.jpg?v=1796942268"
+ },
+ {
+  "video_id": "b79a5ea737ee4784818eb950b278ba19",
+  "id": "gid://shopify/Video/47670518841580",
+  "filename": "b79a5ea737ee4784818eb950b278ba19.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/cd1a9affaebc4418bb49d2559c0e53d5.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/cd1a9affaebc4418bb49d2559c0e53d5/cd1a9affaebc4418bb49d2559c0e53d5.SD-480p-0.9Mbps-104727784.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 480
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/cd1a9affaebc4418bb49d2559c0e53d5/cd1a9affaebc4418bb49d2559c0e53d5.HD-720p-1.6Mbps-104727784.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 720
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/cd1a9affaebc4418bb49d2559c0e53d5/cd1a9affaebc4418bb49d2559c0e53d5.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 720,
+    "width": 720
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/cd1a9affaebc4418bb49d2559c0e53d5.thumbnail.0000000000.jpg?v=1796942268"
+ },
+ {
+  "video_id": "806a62abed7942d0ba98500c04f6d041",
+  "id": "gid://shopify/Video/47670518874348",
+  "filename": "806a62abed7942d0ba98500c04f6d041.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/0b87b4975bc04252a405776989b181cc.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/0b87b4975bc04252a405776989b181cc/0b87b4975bc04252a405776989b181cc.SD-480p-0.9Mbps-104727785.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 360
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/0b87b4975bc04252a405776989b181cc/0b87b4975bc04252a405776989b181cc.HD-1080p-2.5Mbps-104727785.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 810
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/0b87b4975bc04252a405776989b181cc/0b87b4975bc04252a405776989b181cc.HD-720p-1.6Mbps-104727785.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 540
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/0b87b4975bc04252a405776989b181cc/0b87b4975bc04252a405776989b181cc.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 810
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/0b87b4975bc04252a405776989b181cc.thumbnail.0000000000.jpg?v=1796942270"
+ },
+ {
+  "video_id": "64959d0f8c554c85a85be6ba7f035958",
+  "id": "gid://shopify/Video/47670518907116",
+  "filename": "64959d0f8c554c85a85be6ba7f035958.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/893711a036c44ce197c37ffdd1a76d5c.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/893711a036c44ce197c37ffdd1a76d5c/893711a036c44ce197c37ffdd1a76d5c.SD-480p-0.9Mbps-104727787.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/893711a036c44ce197c37ffdd1a76d5c/893711a036c44ce197c37ffdd1a76d5c.HD-1080p-2.5Mbps-104727787.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/893711a036c44ce197c37ffdd1a76d5c/893711a036c44ce197c37ffdd1a76d5c.HD-720p-1.6Mbps-104727787.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/893711a036c44ce197c37ffdd1a76d5c/893711a036c44ce197c37ffdd1a76d5c.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/893711a036c44ce197c37ffdd1a76d5c.thumbnail.0000000000.jpg?v=1796942288"
+ },
+ {
+  "video_id": "1f584c8a4cce41cd8da58979d7dc2944",
+  "id": "gid://shopify/Video/47670518939884",
+  "filename": "1f584c8a4cce41cd8da58979d7dc2944.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/e3815d20cd2648e9bb1409d8a02ef857.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/e3815d20cd2648e9bb1409d8a02ef857/e3815d20cd2648e9bb1409d8a02ef857.SD-480p-0.9Mbps-104727788.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/e3815d20cd2648e9bb1409d8a02ef857/e3815d20cd2648e9bb1409d8a02ef857.HD-1080p-2.5Mbps-104727788.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/e3815d20cd2648e9bb1409d8a02ef857/e3815d20cd2648e9bb1409d8a02ef857.HD-720p-1.6Mbps-104727788.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/e3815d20cd2648e9bb1409d8a02ef857/e3815d20cd2648e9bb1409d8a02ef857.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/e3815d20cd2648e9bb1409d8a02ef857.thumbnail.0000000000.jpg?v=1796942289"
+ },
+ {
+  "video_id": "950c927325c8473aa64eec63551cfef3",
+  "id": "gid://shopify/Video/47670518972652",
+  "filename": "950c927325c8473aa64eec63551cfef3.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/29a13e94c4744ac1ac536fd15fe9431b.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/29a13e94c4744ac1ac536fd15fe9431b/29a13e94c4744ac1ac536fd15fe9431b.SD-480p-0.9Mbps-104727789.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/29a13e94c4744ac1ac536fd15fe9431b/29a13e94c4744ac1ac536fd15fe9431b.HD-1080p-2.5Mbps-104727789.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/29a13e94c4744ac1ac536fd15fe9431b/29a13e94c4744ac1ac536fd15fe9431b.HD-720p-1.6Mbps-104727789.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/29a13e94c4744ac1ac536fd15fe9431b/29a13e94c4744ac1ac536fd15fe9431b.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/29a13e94c4744ac1ac536fd15fe9431b.thumbnail.0000000000.jpg?v=1796942296"
+ },
+ {
+  "video_id": "0626b473646d4b38b2de47d5f1c731c1",
+  "id": "gid://shopify/Video/47670519005420",
+  "filename": "0626b473646d4b38b2de47d5f1c731c1.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/e8686eb812e04ff7bba4b21f2b272329.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/e8686eb812e04ff7bba4b21f2b272329/e8686eb812e04ff7bba4b21f2b272329.SD-480p-0.9Mbps-104727790.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/e8686eb812e04ff7bba4b21f2b272329/e8686eb812e04ff7bba4b21f2b272329.HD-1080p-2.5Mbps-104727790.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/e8686eb812e04ff7bba4b21f2b272329/e8686eb812e04ff7bba4b21f2b272329.HD-720p-1.6Mbps-104727790.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/e8686eb812e04ff7bba4b21f2b272329/e8686eb812e04ff7bba4b21f2b272329.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/e8686eb812e04ff7bba4b21f2b272329.thumbnail.0000000000.jpg?v=1796942300"
+ },
+ {
+  "video_id": "eaf47b6aac844e42825563ffdc6d5850",
+  "id": "gid://shopify/Video/47670519038188",
+  "filename": "eaf47b6aac844e42825563ffdc6d5850.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/29e6fb760bf64e4aa73a6049cefff125.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/29e6fb760bf64e4aa73a6049cefff125/29e6fb760bf64e4aa73a6049cefff125.SD-480p-0.9Mbps-104727791.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/29e6fb760bf64e4aa73a6049cefff125/29e6fb760bf64e4aa73a6049cefff125.HD-1080p-2.5Mbps-104727791.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/29e6fb760bf64e4aa73a6049cefff125/29e6fb760bf64e4aa73a6049cefff125.HD-720p-1.6Mbps-104727791.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/29e6fb760bf64e4aa73a6049cefff125/29e6fb760bf64e4aa73a6049cefff125.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/29e6fb760bf64e4aa73a6049cefff125.thumbnail.0000000000.jpg?v=1796942271"
+ },
+ {
+  "video_id": "6be24349f61e47bbb853cc127b8dc1fc",
+  "id": "gid://shopify/Video/47670519070956",
+  "filename": "6be24349f61e47bbb853cc127b8dc1fc.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/82a470c218ce43a18ad3d4cff10d74cf.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/82a470c218ce43a18ad3d4cff10d74cf/82a470c218ce43a18ad3d4cff10d74cf.SD-480p-0.9Mbps-104727792.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/82a470c218ce43a18ad3d4cff10d74cf/82a470c218ce43a18ad3d4cff10d74cf.HD-1080p-2.5Mbps-104727792.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/82a470c218ce43a18ad3d4cff10d74cf/82a470c218ce43a18ad3d4cff10d74cf.HD-720p-1.6Mbps-104727792.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/82a470c218ce43a18ad3d4cff10d74cf/82a470c218ce43a18ad3d4cff10d74cf.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/82a470c218ce43a18ad3d4cff10d74cf.thumbnail.0000000000.jpg?v=1796942271"
+ },
+ {
+  "video_id": "aba4dee64eda46088d899ee6fb886c41",
+  "id": "gid://shopify/Video/47670519103724",
+  "filename": "aba4dee64eda46088d899ee6fb886c41.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/d47acdebc8434ca98daf8a8e3713d8cd.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/d47acdebc8434ca98daf8a8e3713d8cd/d47acdebc8434ca98daf8a8e3713d8cd.SD-480p-0.9Mbps-104727793.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 270
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/d47acdebc8434ca98daf8a8e3713d8cd/d47acdebc8434ca98daf8a8e3713d8cd.HD-1080p-2.5Mbps-104727793.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 1080,
+    "width": 606
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/d47acdebc8434ca98daf8a8e3713d8cd/d47acdebc8434ca98daf8a8e3713d8cd.HD-720p-1.6Mbps-104727793.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/d47acdebc8434ca98daf8a8e3713d8cd/d47acdebc8434ca98daf8a8e3713d8cd.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 1080,
+    "width": 606
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/d47acdebc8434ca98daf8a8e3713d8cd.thumbnail.0000000000.jpg?v=1796942271"
+ },
+ {
+  "video_id": "c294e777301e4c3791a1a56e4a6cd962",
+  "id": "gid://shopify/Video/47670519136492",
+  "filename": "c294e777301e4c3791a1a56e4a6cd962.mp4",
+  "fileStatus": "READY",
+  "original_url": "https://cdn.shopify.com/videos/c/o/v/0589d59306824eef89564bfe2ccf2467.mp4",
+  "sources": [
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/0589d59306824eef89564bfe2ccf2467/0589d59306824eef89564bfe2ccf2467.SD-480p-0.9Mbps-104727794.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 480,
+    "width": 268
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/0589d59306824eef89564bfe2ccf2467/0589d59306824eef89564bfe2ccf2467.HD-720p-1.6Mbps-104727794.mp4",
+    "format": "mp4",
+    "mimeType": "video/mp4",
+    "height": 720,
+    "width": 404
+   },
+   {
+    "url": "https://cdn.shopify.com/videos/c/vp/0589d59306824eef89564bfe2ccf2467/0589d59306824eef89564bfe2ccf2467.m3u8",
+    "format": "m3u8",
+    "mimeType": "application/x-mpegURL",
+    "height": 720,
+    "width": 404
+   }
+  ],
+  "preview_url": "https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/0589d59306824eef89564bfe2ccf2467.thumbnail.0000000000.jpg?v=1796942272"
+ }
+]
