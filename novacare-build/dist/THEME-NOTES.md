@@ -2,6 +2,20 @@
 
 Date: 11 December 2026.
 
+## Wording changes (v6, 11 December 2026)
+
+- **No origin claims:** every "German engineered" / "Engineered in Germany" / "German Technology" mention is gone from
+  pages, articles, the theme and 4 images. They now say "US-based company" / "Based in the USA".
+- **FDA:** NovaCare is described only as "FDA registered", never as approved, cleared or authorized, and nothing says
+  it is not. The blog-hero image's bare FDA logo became an "FDA Registered" text badge.
+- **No company name or EIN:** "Top C Group LLC", "NovaCare Medical LLC", the EIN and the manufacturer's company name
+  were removed (now "NovaCare"); article author is "NovaCare Team"; footer reads "© year, nova. All rights reserved."
+- **Address:** 1400 Macon Road, Perry, GA 31069 on all pages (legal pages now name Georgia law); store location set
+  to the same address.
+- **Redone images** (same file names on the Shopify CDN, compressed): Product_Hero_Image_2.jpg, HeroImage.png,
+  Fire_Guard_96c7bbc3-....jpg, 08.jpg. Copies and the script are in `novacare-build/media-fixes/2026-12-11/`.
+- **v6 theme** (id 191596036332) is uploaded and checked, waiting to be published. ZIP: `novacare-build/dist/novacare-theme.zip`.
+
 ## Live status (v5, 11 December 2026)
 
 **NovaCare v5 is the live theme on novahcare.us** (theme id 191590465772). v5 is v4 with the review photos read from
