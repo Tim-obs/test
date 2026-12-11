@@ -1,0 +1,575 @@
+{{ 'component-content-blocks.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{{ 'section-testimonials.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign ss = section.settings
+  assign card_count = section.blocks.size
+  assign per_d = ss.slides_desktop | at_least: 1
+  assign per_m = ss.slides_mobile | at_least: 1
+  assign gaps_d = per_d | minus: 1 | times: ss.gap_desktop
+  assign size_xl = 1300 | minus: gaps_d | divided_by: per_d
+  assign side_d = gaps_d | plus: 100
+  assign side_m = per_m | minus: 1 | times: ss.gap_mobile | plus: ss.peek_mobile | plus: ss.peek_mobile
+  assign img_sizes = '(min-width: 1400px) ' | append: size_xl | append: 'px, (min-width: 750px) calc((100vw - ' | append: side_d | append: 'px) / ' | append: per_d | append: '), calc((100vw - ' | append: side_m | append: 'px) / ' | append: per_m | append: ')'
+
+  case ss.card_image_ratio
+    when 'square'
+      assign img_ratio = 1
+    when 'landscape'
+      assign img_ratio = 1.5
+    else
+      assign img_ratio = 0.8
+  endcase
+
+  assign slider_class = 'nc-slider nc-slider--arrow-plain nc-slider--arrows-d-' | append: ss.arrows_desktop | append: ' nc-slider--arrows-m-' | append: ss.arrows_mobile
+  unless ss.show_dots
+    assign slider_class = slider_class | append: ' nc-slider--dots-d-off nc-slider--dots-m-off'
+  endunless
+  assign autoplay_seconds = 0
+  if ss.autoplay
+    assign autoplay_seconds = ss.autoplay_speed
+  endif
+
+  assign slider_label = ss.heading | strip_html | strip
+  if slider_label == blank
+    assign slider_label = 'sections.testimonials.label' | t
+  endif
+  assign reveal_offset = 0
+  if ss.heading != blank
+    assign reveal_offset = 1
+  endif
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nc-sec-heading: {{ ss.text_color }};
+    --nc-sec-text-body: {{ ss.text_color | color_modify: 'alpha', 0.9 }};
+    --nc-pt: {{ ss.padding_top }}px;
+    --nc-pb: {{ ss.padding_bottom }}px;
+    --nc-pt-m: {{ ss.padding_top_mobile }}px;
+    --nc-pb-m: {{ ss.padding_bottom_mobile }}px;
+    --nc-tm-card-bg: {{ ss.card_background | default: 'transparent' }};
+    --nc-tm-radius: {{ ss.card_radius }}px;
+    --nc-tm-ratio: {{ img_ratio }};
+    --nc-tm-star: {{ ss.star_color }};
+    --nc-tm-star-empty: {{ ss.star_empty_color }};
+    --nc-tm-quote-bg: {{ ss.quote_background }};
+    --nc-tm-quote-color: {{ ss.quote_color }};
+    --nc-tm-rule: {{ ss.text_color | color_modify: 'alpha', 0.06 }};
+  }
+  #shopify-section-{{ section.id }} .nc-testimonials {
+    {%- if ss.background_color != blank %}
+      background-color: {{ ss.background_color }};
+    {%- endif %}
+    color: {{ ss.text_color }};
+  }
+{%- endstyle -%}
+
+{%- capture star_svg -%}
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .6l3.06 7.79 8.35.5-6.46 5.32 2.1 8.1L12 17.8l-7.05 4.51 2.1-8.1L.59 8.89l8.35-.5z" fill="currentColor"/></svg>
+{%- endcapture -%}
+
+<div class="nc-testimonials">
+  <div class="nc-page-width nc-page-width--flush-mobile">
+    {%- if ss.heading != blank -%}
+      {%- liquid
+        assign h_style = ''
+        if ss.heading_color != blank
+          assign h_style = h_style | append: 'color: ' | append: ss.heading_color | append: '; '
+        endif
+        if ss.highlight_color != blank
+          assign h_style = h_style | append: '--nc-hl: ' | append: ss.highlight_color | append: '; '
+        endif
+        if ss.highlight_2_color != blank
+          assign h_style = h_style | append: '--nc-hl-2: ' | append: ss.highlight_2_color | append: '; '
+        endif
+        unless ss.em_italic
+          assign h_style = h_style | append: '--nc-em-style: normal;'
+        endunless
+      -%}
+      <div class="nc-testimonials__header{% if ss.reveal %} nc-reveal{% endif %}">
+        <h2 class="nc-heading nc-{{ ss.heading_size }}"{% if h_style != blank %} style="{{ h_style | strip }}"{% endif %}>{{ ss.heading }}</h2>
+      </div>
+    {%- endif -%}
+
+    {%- if card_count > 0 -%}
+      <nc-slider
+        class="{{ slider_class }}"
+        style="--nc-per-d: {{ per_d }}; --nc-per-m: {{ per_m }}; --nc-gap-d: {{ ss.gap_desktop }}px; --nc-gap-m: {{ ss.gap_mobile }}px; --nc-peek-m: {{ ss.peek_mobile }}px;"
+        data-loop="{{ ss.loop }}"
+        data-autoplay="{{ autoplay_seconds }}"
+        data-adaptive-height="{{ ss.adaptive_height_mobile }}"
+        role="region"
+        aria-roledescription="{{ 'sections.slider.carousel' | t | escape }}"
+        aria-label="{{ slider_label | escape }}"
+      >
+        <div class="nc-slider__viewport">
+          <div class="nc-slider__track">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign bs = block.settings
+                assign rating = bs.rating | default: 0
+                assign card_alt = bs.image_alt | default: bs.image.alt | default: bs.author
+                assign reveal_index = forloop.index0 | plus: reveal_offset
+              -%}
+              <div
+                class="nc-slider__slide nc-testimonial{% if ss.reveal %} nc-reveal{% endif %}"
+                role="group"
+                aria-roledescription="{{ 'sections.slider.slide' | t | escape }}"
+                aria-label="{{ 'sections.slider.slide_label' | t: index: forloop.index, count: card_count | escape }}"
+                style="--nc-reveal-index: {{ reveal_index }};"
+                {{ block.shopify_attributes }}
+              >
+                <div class="nc-testimonial__card">
+                  <div class="nc-testimonial__media">
+                    {%- if bs.image != blank -%}
+                      {%- render 'image', image: bs.image, widths: '360, 550, 720, 891, 1080', sizes: img_sizes, alt: card_alt, class: 'nc-testimonial__image' -%}
+                    {%- else -%}
+                      {{ 'lifestyle-1' | placeholder_svg_tag: 'nc-placeholder nc-testimonial__image' }}
+                    {%- endif -%}
+                  </div>
+                  <div class="nc-testimonial__info">
+                    {%- if ss.show_quote_icon -%}
+                      <span class="nc-testimonial__quote" aria-hidden="true">
+                        <svg viewBox="0 0 28 28" focusable="false"><path d="M16.3 6.5h7.2v7.6c0 4.4-2.1 7.2-6.4 8.4l-.9-2.2c2.2-.8 3.3-2.3 3.4-4.5h-3.3V6.5zm-11.8 0h7.2v7.6c0 4.4-2.1 7.2-6.4 8.4l-.9-2.2c2.2-.8 3.3-2.3 3.4-4.5H4.5V6.5z" fill="currentColor"/></svg>
+                      </span>
+                    {%- endif -%}
+                    {%- if rating > 0 -%}
+                      <div class="nc-testimonial__stars" role="img" aria-label="{{ 'sections.testimonials.rating' | t: rating: rating | escape }}">
+                        {%- for i in (1..5) -%}
+                          {%- liquid
+                            assign star_left = rating | minus: forloop.index0
+                            if star_left >= 1
+                              assign star_fill = 100
+                            elsif star_left >= 0.5
+                              assign star_fill = 50
+                            else
+                              assign star_fill = 0
+                            endif
+                          -%}
+                          <span class="nc-star">
+                            {{- star_svg -}}
+                            {%- if star_fill > 0 -%}
+                              <span class="nc-star__fill" style="width: {{ star_fill }}%;">{{ star_svg }}</span>
+                            {%- endif -%}
+                          </span>
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
+                    {%- if bs.title != blank -%}
+                      <h3 class="nc-testimonial__title">{{ bs.title | escape }}</h3>
+                    {%- endif -%}
+                    {%- if bs.text != blank -%}
+                      <div class="nc-testimonial__text nc-rte">{{ bs.text }}</div>
+                    {%- endif -%}
+                    {%- if bs.author != blank -%}
+                      <p class="nc-testimonial__author"><em><strong>{{ bs.author | escape }}</strong></em></p>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+        {%- render 'slider-controls', count: card_count -%}
+      </nc-slider>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "nc-section-testimonials",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<strong>Real Families</strong>. <strong>Real Stories.</strong> <strong>Real Result.</strong>",
+      "info": "Bold text uses the highlight colour, italic text the second highlight colour."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": "h0",
+      "options": [
+        {
+          "value": "h0",
+          "label": "Extra large"
+        },
+        {
+          "value": "h1",
+          "label": "Large"
+        },
+        {
+          "value": "h2",
+          "label": "Medium"
+        },
+        {
+          "value": "h3",
+          "label": "Small"
+        },
+        {
+          "value": "h4",
+          "label": "Extra small"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading colour",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "Highlight colour (bold text)",
+      "default": "#01396e"
+    },
+    {
+      "type": "color",
+      "id": "highlight_2_color",
+      "label": "Second highlight colour (italic text)"
+    },
+    {
+      "type": "checkbox",
+      "id": "em_italic",
+      "label": "Show italic text in italics",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Slider"
+    },
+    {
+      "type": "range",
+      "id": "slides_desktop",
+      "label": "Cards per view on desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "slides_mobile",
+      "label": "Cards per view on mobile",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "gap_desktop",
+      "label": "Space between cards on desktop",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Space between cards on mobile",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "peek_mobile",
+      "label": "Show part of the next cards on mobile",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Endless loop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate cards",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Change cards every",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "unit": "s"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show dots",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "arrows_desktop",
+      "label": "Arrows on desktop",
+      "default": "outside",
+      "options": [
+        {
+          "value": "outside",
+          "label": "Outside the cards"
+        },
+        {
+          "value": "inside",
+          "label": "On the cards"
+        },
+        {
+          "value": "none",
+          "label": "Hidden"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "arrows_mobile",
+      "label": "Arrows on mobile",
+      "default": "under",
+      "options": [
+        {
+          "value": "under",
+          "label": "Next to the dots"
+        },
+        {
+          "value": "inside",
+          "label": "On the cards"
+        },
+        {
+          "value": "none",
+          "label": "Hidden"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "adaptive_height_mobile",
+      "label": "Adapt height to the card on mobile",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Cards"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "card_image_ratio",
+      "label": "Image shape",
+      "default": "portrait",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "square",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape (3:2)"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star colour",
+      "default": "#ffcc00"
+    },
+    {
+      "type": "color",
+      "id": "star_empty_color",
+      "label": "Empty star colour",
+      "default": "#ececec"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quote_icon",
+      "label": "Show quote icon",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "quote_background",
+      "label": "Quote icon background",
+      "default": "#1f4f7a"
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote icon colour",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Colours and spacing"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#121212"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 27,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 27,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "reveal",
+      "label": "Reveal on scroll",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Photo description (alt text)"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 0,
+          "max": 5,
+          "step": 0.5,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "A story worth sharing"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Share what your customer experienced in their own words.</p>"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Customer name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

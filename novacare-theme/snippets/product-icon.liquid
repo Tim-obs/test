@@ -1,0 +1,46 @@
+{%- comment -%}
+  Small original line icons used by the main product section (tab icons, trust lines, gallery controls).
+  24 x 24 grid, stroke = currentColor, aria-hidden.
+
+  Parameters:
+  - icon {String} bag | truck | box | return | shield | info | check | star | heart | mail | gift | lock | clock |
+                  leaf | caret (10 x 6 chevron, pointing down) | play (solid triangle). Unknown/none -> nothing.
+  - size {Number} px (default 24; caret default 10)
+  - class {String} extra classes
+
+  Usage:
+  {% render 'product-icon', icon: 'truck', size: 28 %}
+  {% render 'product-icon', icon: 'caret' %}
+{%- endcomment -%}
+{%- liquid
+  assign pi_size = size | default: 24
+  assign pi_class = 'nc-icon nc-icon--' | append: icon
+  if class != blank
+    assign pi_class = pi_class | append: ' ' | append: class
+  endif
+-%}
+{%- case icon -%}
+  {%- when 'caret' -%}
+    <svg class="{{ pi_class }}" width="{{ size | default: 10 }}" height="{{ size | default: 10 | times: 0.6 }}" viewBox="0 0 10 6" fill="none" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  {%- when 'play' -%}
+    <svg class="{{ pi_class }}" width="{{ pi_size }}" height="{{ pi_size }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l11.3-7.4a1.1 1.1 0 0 0 0-1.8L8.6 3.7C7.9 3.3 7 3.8 7 4.6z" fill="currentColor"/></svg>
+  {%- when 'bag', 'truck', 'box', 'return', 'shield', 'info', 'check', 'star', 'heart', 'mail', 'gift', 'lock', 'clock', 'leaf' -%}
+    <svg class="{{ pi_class }}" width="{{ pi_size }}" height="{{ pi_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      {%- case icon -%}
+        {%- when 'bag' -%}<path d="M5.5 8.5h13l-.9 11.2a1 1 0 0 1-1 .8H7.4a1 1 0 0 1-1-.8z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/>
+        {%- when 'truck' -%}<path d="M3 6.5h10.5v9.5H3z"/><path d="M13.5 9.5h3.8l3.2 3.4V16h-7"/><circle cx="7" cy="17.2" r="1.8"/><circle cx="17" cy="17.2" r="1.8"/><path d="M1 9.5h3.5M1.8 12.5h3"/>
+        {%- when 'box' -%}<path d="M3.5 7.6 12 3.7l8.5 3.9v8.8L12 20.3l-8.5-3.9z"/><path d="M3.5 7.6 12 11.5l8.5-3.9M12 11.5v8.8M7.8 5.6l8.4 4"/>
+        {%- when 'return' -%}<path d="M8.5 5.5 4.5 9.5l4 4"/><path d="M4.5 9.5h10a5 5 0 0 1 0 10H9"/>
+        {%- when 'shield' -%}<path d="M12 3.2 5 6v5.6c0 4.2 2.9 7.6 7 8.9 4.1-1.3 7-4.7 7-8.9V6z"/><path d="m9 12 2.1 2.1 4-4.2"/>
+        {%- when 'info' -%}<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4M12 7.7v.2"/>
+        {%- when 'check' -%}<circle cx="12" cy="12" r="8.6"/><path d="m8.4 12.3 2.4 2.4 4.9-5"/>
+        {%- when 'star' -%}<path d="m12 3.8 2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/>
+        {%- when 'heart' -%}<path d="M12 19.6s-7.6-4.5-7.6-9.8A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.6 2.4c0 5.3-7.6 9.8-7.6 9.8z"/>
+        {%- when 'mail' -%}<path d="M3.5 6h17v12h-17z"/><path d="m3.8 6.6 8.2 6.3 8.2-6.3"/>
+        {%- when 'gift' -%}<path d="M4.5 11h15v9h-15zM3.5 7.5h17V11h-17zM12 7.5V20"/><path d="M12 7.5C10.8 4.6 7.5 4.4 7.5 6.2c0 1.1 1.6 1.3 4.5 1.3zm0 0c1.2-2.9 4.5-3.1 4.5-1.3 0 1.1-1.6 1.3-4.5 1.3z"/>
+        {%- when 'lock' -%}<path d="M5.5 10.5h13v10h-13z"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.3v2.4"/>
+        {%- when 'clock' -%}<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2"/>
+        {%- when 'leaf' -%}<path d="M5 19c0-8.5 5-13 14-13-.4 8.6-4.9 13-13 13"/><path d="M5 19c3-4 6-6.5 9.5-8"/>
+      {%- endcase -%}
+    </svg>
+{%- endcase -%}

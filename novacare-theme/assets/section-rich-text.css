@@ -1,0 +1,30 @@
+/* Rich text (sections/rich-text.liquid): blocks in normal flow, so vertical block margins collapse. */
+.nc-rich-text {
+  padding-top: var(--nc-pt-m, 0px);
+  padding-bottom: var(--nc-pb-m, 0px);
+}
+
+@media screen and (min-width: 750px) {
+  .nc-rich-text {
+    padding-top: var(--nc-pt, 0px);
+    padding-bottom: var(--nc-pb, 0px);
+  }
+}
+
+.nc-rich-text__blocks > .nc-cb:first-child {
+  margin-top: 0;
+}
+
+.nc-rich-text__blocks > .nc-cb:last-child {
+  margin-bottom: 0;
+}
+
+.nc-rich-text__blocks--align-m-left { text-align: left; }
+.nc-rich-text__blocks--align-m-center { text-align: center; }
+.nc-rich-text__blocks--align-m-right { text-align: right; }
+
+@media screen and (min-width: 750px) {
+  .nc-rich-text__blocks--align-left { text-align: left; }
+  .nc-rich-text__blocks--align-center { text-align: center; }
+  .nc-rich-text__blocks--align-right { text-align: right; }
+}

@@ -1,0 +1,110 @@
+/* Image with text (sections/image-with-text.liquid): media + content column, 50/50 from 750px, stacked below. */
+.nc-iwt {
+  padding-top: var(--nc-pt-m, 0px);
+  padding-bottom: var(--nc-pb-m, 0px);
+}
+
+@media screen and (min-width: 750px) {
+  .nc-iwt {
+    padding-top: var(--nc-pt, 0px);
+    padding-bottom: var(--nc-pb, 0px);
+  }
+}
+
+.nc-iwt__grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.nc-iwt__grid--media-m-bottom {
+  flex-direction: column-reverse;
+}
+
+.nc-iwt__media-col,
+.nc-iwt__content {
+  min-width: 0;
+}
+
+.nc-iwt__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--nc-iwt-ratio, 1);
+  border-radius: var(--nc-iwt-radius, 0px);
+}
+
+.nc-iwt__media--fixed {
+  aspect-ratio: auto;
+  height: var(--nc-iwt-h-m, 435px);
+}
+
+.nc-iwt__media > .nc-iwt__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Content column: a flex column, so block margins add up (they do not collapse). */
+.nc-iwt__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--nc-iwt-cpy-m, 20px) var(--nc-iwt-cpx-m, 0px);
+}
+
+.nc-iwt__content > .nc-cb {
+  max-width: 100%;
+}
+
+.nc-iwt__content > .nc-cb:first-child {
+  margin-top: 0;
+}
+
+.nc-iwt__content > .nc-cb:last-child {
+  margin-bottom: 0;
+}
+
+.nc-iwt__content--align-m-left { align-items: flex-start; text-align: left; }
+.nc-iwt__content--align-m-center { align-items: center; text-align: center; }
+.nc-iwt__content--align-m-right { align-items: flex-end; text-align: right; }
+
+@media screen and (min-width: 750px) {
+  .nc-iwt__grid,
+  .nc-iwt__grid--media-m-bottom {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .nc-iwt__grid--media-right {
+    flex-direction: row-reverse;
+  }
+
+  .nc-iwt__media-col,
+  .nc-iwt__content {
+    flex: 0 0 50%;
+    width: 50%;
+  }
+
+  .nc-iwt__media--fixed {
+    height: var(--nc-iwt-h, 695px);
+  }
+
+  .nc-iwt__content {
+    padding: var(--nc-iwt-cpt, 60px) var(--nc-iwt-cpo, 0px) var(--nc-iwt-cpb, 70px) var(--nc-iwt-cpi, 70px);
+  }
+
+  .nc-iwt__grid--media-right .nc-iwt__content {
+    padding-left: var(--nc-iwt-cpo, 0px);
+    padding-right: var(--nc-iwt-cpi, 70px);
+  }
+
+  .nc-iwt__content--valign-top { justify-content: flex-start; }
+  .nc-iwt__content--valign-middle { justify-content: center; }
+  .nc-iwt__content--valign-bottom { justify-content: flex-end; }
+
+  .nc-iwt__content--align-left { align-items: flex-start; text-align: left; }
+  .nc-iwt__content--align-center { align-items: center; text-align: center; }
+  .nc-iwt__content--align-right { align-items: flex-end; text-align: right; }
+}

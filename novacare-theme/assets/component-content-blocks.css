@@ -1,0 +1,220 @@
+/*
+  Content blocks (snippets/content-block.liquid): heading / text / button / atc_button.
+  Used by image-with-text, rich-text, image-banner (+ the section headings of image-slider, testimonials, featured-blog).
+  Section variables (set in each section's {% style %}): --nc-sec-heading (heading colour), --nc-sec-text-body (body text colour).
+*/
+.nc-cb {
+  margin-top: var(--nc-cb-mt, 0px);
+  margin-bottom: var(--nc-cb-mb, 0px);
+}
+
+/* ---------------------------------------------------------------- headings + highlight system */
+.nc-heading {
+  margin: 0;
+  color: var(--nc-sec-heading, var(--nc-color-heading));
+}
+
+.nc-heading strong,
+.nc-heading b {
+  display: inline-block;
+  font-weight: 900;
+  color: var(--nc-hl, inherit);
+}
+
+.nc-heading em,
+.nc-heading i {
+  font-style: var(--nc-em-style, italic);
+  color: var(--nc-hl-2, inherit);
+}
+
+.nc-heading.nc-heading--custom {
+  font-size: var(--nc-heading-size);
+  line-height: var(--nc-heading-lh, 1.2308);
+}
+
+/* ---------------------------------------------------------------- text block */
+.nc-cb--text {
+  font-size: var(--nc-cb-fs-m, 1.5rem);
+  line-height: 1.8;
+  color: var(--nc-cb-color, var(--nc-sec-text-body, inherit));
+}
+
+@media screen and (min-width: 750px) {
+  .nc-cb--text {
+    font-size: var(--nc-cb-fs, 1.6rem);
+  }
+}
+
+.nc-cb--font-heading {
+  font-family: var(--nc-font-heading-family);
+}
+
+.nc-cb--text strong,
+.nc-cb--text b {
+  color: var(--nc-cb-strong, inherit);
+}
+
+.nc-cb--text em,
+.nc-cb--text i {
+  color: var(--nc-cb-em, inherit);
+}
+
+/* Headings inside rich text keep their own (browser default) margins, also as first / last child, and take the
+   block colour (or the section heading colour). */
+.nc-cb--text :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--nc-cb-color, var(--nc-sec-heading, inherit));
+}
+
+.nc-cb--text :is(h1, h2, h3, h4, h5, h6) strong {
+  font-weight: 900;
+}
+
+.nc-cb--text.nc-rte > h1 { margin: 0.67em 0; }
+.nc-cb--text.nc-rte > h2 { margin: 0.83em 0; }
+.nc-cb--text.nc-rte > h3 { margin: 1em 0; }
+.nc-cb--text.nc-rte > h4 { margin: 1.33em 0; }
+.nc-cb--text.nc-rte > h5 { margin: 1.67em 0; }
+.nc-cb--text.nc-rte > h6 { margin: 2.33em 0; }
+
+.nc-cb--text h5 {
+  font-size: calc(var(--nc-heading-scale, 1.3) * 12px);
+}
+
+@media screen and (min-width: 750px) {
+  .nc-cb--text h5 {
+    font-size: var(--nc-h5-size);
+  }
+}
+
+/* ---------------------------------------------------------------- buttons */
+.nc-cb--button {
+  max-width: 100%;
+}
+
+@media screen and (max-width: 749px) {
+  .nc-cb--align-m-left { text-align: left; }
+  .nc-cb--align-m-center { text-align: center; }
+  .nc-cb--align-m-right { text-align: right; }
+}
+
+@media screen and (min-width: 750px) {
+  .nc-cb--align-left { text-align: left; }
+  .nc-cb--align-center { text-align: center; }
+  .nc-cb--align-right { text-align: right; }
+}
+
+.nc-cb__button,
+.nc-cb__atc {
+  max-width: 100%;
+}
+
+.nc-cb__form {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+}
+
+.nc-cb__form .nc-form-message {
+  margin: 0.8rem 0 0;
+  font-size: 1.4rem;
+}
+
+/* "Fill wipe" add-to-cart button: a 2px ring in the button colour + a fill that collapses to the centre on hover,
+   leaving a white button with coloured label (hover devices >= 750px; plain filled button elsewhere). */
+.nc-button.nc-cb__atc--wipe {
+  isolation: isolate;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--nc-btn-bg);
+  transition: color var(--nc-duration-default, 0.3s) ease;
+}
+
+.nc-button.nc-cb__atc--wipe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--nc-btn-bg);
+  transition: transform var(--nc-duration-default, 0.3s) ease;
+}
+
+@media screen and (min-width: 750px) and (hover: hover) {
+  .nc-button.nc-cb__atc--wipe:not([disabled]):hover,
+  .nc-button.nc-cb__atc--wipe:not([disabled]):focus-visible {
+    color: var(--nc-btn-bg);
+  }
+
+  .nc-button.nc-cb__atc--wipe:not([disabled]):hover::after,
+  .nc-button.nc-cb__atc--wipe:not([disabled]):focus-visible::after {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------------------------------------------------------------- heading effects (assets/text-effects.js) */
+.nc-text-effect {
+  display: inline;
+}
+
+/* blur_words */
+.nc-text-effect.is-armed .nc-te-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(-50px);
+  transition: opacity 0.7s ease-out, filter 0.7s ease-out, transform 0.7s ease-out;
+  transition-delay: calc(var(--nc-te-index, 0) * 0.2s);
+}
+
+.nc-text-effect.is-armed.is-active .nc-te-word {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+/* typing: the invisible sizer reserves the final size, the typed copy is laid over it */
+.nc-text-effect[data-effect='typing'].is-armed {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.nc-text-effect.is-armed .nc-te-source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nc-te-sizer {
+  visibility: hidden;
+}
+
+.nc-te-typed {
+  position: absolute;
+  inset: 0;
+}
+
+.nc-te-cursor {
+  display: inline-block;
+  animation: nc-te-blink 0.5s ease-in-out infinite;
+}
+
+.nc-text-effect.is-typing .nc-te-cursor {
+  animation: none;
+}
+
+@keyframes nc-te-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

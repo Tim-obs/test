@@ -1,6 +1,8 @@
 {%- comment -%}
   Announcement bar (native rebuild of the live Annify bar): one or more messages, each optionally limited to
-  certain page paths and visitor countries. Several visible messages rotate (assets/announcement-bar.js).
+  certain page paths and visitor countries. Several visible messages fade into each other
+  (assets/announcement-bar.js, paused on hover/focus and while off screen). Live default: one static message,
+  shown only on the device product page for US, IE, CA, NZ and AU visitors.
 {%- endcomment -%}
 {{ 'section-announcement-bar.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -71,6 +73,7 @@
       --nc-ab-bg: {{ section.settings.color_background }};
       --nc-ab-color: {{ section.settings.color_text }};
       --nc-ab-font-size: {{ section.settings.font_size_mobile }}px;
+      --nc-ab-weight: {{ section.settings.text_weight | default: 900 }};
     }
     @media screen and (min-width: 750px) {
       #shopify-section-{{ section.id }} {
@@ -103,6 +106,18 @@
     { "type": "color", "id": "color_text", "label": "Text", "default": "#FFFFFF" },
     { "type": "range", "id": "font_size", "label": "Text size (desktop)", "min": 10, "max": 30, "step": 1, "unit": "px", "default": 21 },
     { "type": "range", "id": "font_size_mobile", "label": "Text size (mobile)", "min": 10, "max": 30, "step": 1, "unit": "px", "default": 21 },
+    {
+      "type": "select",
+      "id": "text_weight",
+      "label": "Text weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra bold" },
+        { "value": "900", "label": "Black" }
+      ],
+      "default": "900"
+    },
     { "type": "range", "id": "autoplay_speed", "label": "Change message every", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5, "info": "Used when more than one message is visible." }
   ],
   "blocks": [

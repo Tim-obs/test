@@ -1,0 +1,312 @@
+{{ 'component-content-blocks.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{{ 'component-video-player.css' | asset_url | stylesheet_tag }}
+{{ 'section-image-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'video-player.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign ss = section.settings
+  assign slide_count = section.blocks.size
+  assign per_d = ss.slides_desktop | at_least: 1
+  assign per_m = ss.slides_mobile | at_least: 1
+  assign gap_d = ss.gap_desktop | default: 0
+  assign gap_m = ss.gap_mobile | default: 0
+
+  case ss.slide_ratio
+    when 'portrait'
+      assign ratio_pct = 125
+    when 'landscape'
+      assign ratio_pct = 56.25
+    when 'story'
+      assign ratio_pct = 177.62
+    when 'custom'
+      assign ratio_pct = ss.slide_ratio_custom | default: 100
+    else
+      assign ratio_pct = 100
+  endcase
+  if ratio_pct <= 0
+    assign ratio_pct = 100
+  endif
+  assign ratio = 100.0 | divided_by: ratio_pct
+
+  assign gaps_d = per_d | minus: 1 | times: gap_d
+  assign size_xl = 1300 | minus: gaps_d | divided_by: per_d
+  assign side_d = gaps_d | plus: 100
+  if ss.full_width_mobile
+    assign side_m = per_m | minus: 1 | times: gap_m
+  else
+    assign side_m = per_m | minus: 1 | times: gap_m | plus: 30
+  endif
+  assign img_sizes = '(min-width: 1400px) ' | append: size_xl | append: 'px, (min-width: 750px) calc((100vw - ' | append: side_d | append: 'px) / ' | append: per_d | append: '), calc((100vw - ' | append: side_m | append: 'px) / ' | append: per_m | append: ')'
+
+  assign slider_class = 'nc-slider nc-slider--arrow-solid'
+  if ss.show_arrows_desktop
+    assign slider_class = slider_class | append: ' nc-slider--arrows-d-inside'
+  else
+    assign slider_class = slider_class | append: ' nc-slider--arrows-d-none'
+  endif
+  if ss.show_arrows_mobile
+    assign slider_class = slider_class | append: ' nc-slider--arrows-m-inside'
+  else
+    assign slider_class = slider_class | append: ' nc-slider--arrows-m-none'
+  endif
+  unless ss.show_dots_desktop
+    assign slider_class = slider_class | append: ' nc-slider--dots-d-off'
+  endunless
+  unless ss.show_dots_mobile
+    assign slider_class = slider_class | append: ' nc-slider--dots-m-off'
+  endunless
+
+  assign autoplay_seconds = 0
+  if ss.autoplay
+    assign autoplay_seconds = ss.autoplay_speed
+  endif
+
+  assign reveal_offset = 0
+  if ss.heading != blank
+    assign reveal_offset = 1
+  endif
+
+  assign slider_label = ss.heading | strip_html | strip
+  if slider_label == blank
+    assign slider_label = 'sections.slider.label' | t
+  endif
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nc-sec-heading: {{ ss.text_color }};
+    --nc-sec-text-body: {{ ss.text_color | color_modify: 'alpha', 0.9 }};
+    --nc-pt: {{ ss.padding_top }}px;
+    --nc-pb: {{ ss.padding_bottom }}px;
+    --nc-pt-m: {{ ss.padding_top_mobile }}px;
+    --nc-pb-m: {{ ss.padding_bottom_mobile }}px;
+    --nc-islider-ratio: {{ ratio }};
+    --nc-islider-radius: {{ ss.slide_radius }}px;
+    --nc-islider-desc-bg: {{ ss.desc_background | default: 'transparent' }};
+  }
+  #shopify-section-{{ section.id }} .nc-islider {
+    {%- if ss.background_gradient != blank %}
+      background: {{ ss.background_gradient }};
+    {%- elsif ss.background_color != blank %}
+      background-color: {{ ss.background_color }};
+    {%- endif %}
+    color: {{ ss.text_color }};
+  }
+{%- endstyle -%}
+
+<div class="nc-islider{% if ss.full_width_mobile %} nc-islider--flush-mobile{% endif %}">
+  <div class="nc-page-width{% if ss.full_width_mobile %} nc-page-width--flush-mobile{% endif %}">
+    {%- if ss.heading != blank -%}
+      {%- liquid
+        assign h_style = ''
+        if ss.heading_color != blank
+          assign h_style = h_style | append: 'color: ' | append: ss.heading_color | append: '; '
+        endif
+        if ss.highlight_color != blank
+          assign h_style = h_style | append: '--nc-hl: ' | append: ss.highlight_color | append: '; '
+        endif
+        if ss.highlight_2_color != blank
+          assign h_style = h_style | append: '--nc-hl-2: ' | append: ss.highlight_2_color | append: '; '
+        endif
+        unless ss.em_italic
+          assign h_style = h_style | append: '--nc-em-style: normal;'
+        endunless
+      -%}
+      <div class="nc-islider__header nc-text-{{ ss.heading_alignment }}{% if ss.reveal %} nc-reveal{% endif %}">
+        <h2 class="nc-heading nc-{{ ss.heading_size }} nc-islider__heading"{% if h_style != blank %} style="{{ h_style | strip }}"{% endif %}>
+          {{- ss.heading -}}
+        </h2>
+      </div>
+    {%- endif -%}
+
+    {%- if slide_count > 0 -%}
+      <nc-slider
+        class="{{ slider_class }}"
+        style="--nc-per-d: {{ per_d }}; --nc-per-m: {{ per_m }}; --nc-gap-d: {{ gap_d }}px; --nc-gap-m: {{ gap_m }}px; --nc-peek-m: {{ ss.peek_mobile }}px;"
+        data-loop="{{ ss.loop }}"
+        data-autoplay="{{ autoplay_seconds }}"
+        data-adaptive-height="{{ ss.adaptive_height_mobile }}"
+        role="region"
+        aria-roledescription="{{ 'sections.slider.carousel' | t | escape }}"
+        aria-label="{{ slider_label | escape }}"
+      >
+        <div class="nc-slider__viewport">
+          <div class="nc-slider__track">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign bs = block.settings
+                assign slide_alt = bs.image_alt | default: bs.image.alt | default: bs.title
+                assign reveal_index = forloop.index0 | plus: reveal_offset
+                assign has_desc = false
+                if bs.title != blank or bs.text != blank
+                  assign has_desc = true
+                endif
+              -%}
+              <div
+                class="nc-slider__slide nc-islider__slide{% if ss.reveal %} nc-reveal{% endif %}"
+                role="group"
+                aria-roledescription="{{ 'sections.slider.slide' | t | escape }}"
+                aria-label="{{ 'sections.slider.slide_label' | t: index: forloop.index, count: slide_count | escape }}"
+                style="--nc-reveal-index: {{ reveal_index }};"
+                {{ block.shopify_attributes }}
+              >
+                <div class="nc-islider__media">
+                  {%- if bs.video_url != blank -%}
+                    {%- render 'content-video',
+                      video_url: bs.video_url,
+                      video_hls_url: bs.video_hls_url,
+                      poster: bs.video_poster,
+                      poster_width: 828,
+                      autoplay: bs.video_autoplay,
+                      loop: bs.video_loop,
+                      muted: bs.video_muted,
+                      play_button: bs.video_play_button,
+                      button_size: 50,
+                      lazy: true,
+                      label: slide_alt
+                    -%}
+                  {%- elsif bs.image != blank -%}
+                    {%- render 'image', image: bs.image, widths: '375, 550, 750, 1080', sizes: img_sizes, alt: slide_alt, class: 'nc-islider__image' -%}
+                  {%- else -%}
+                    {{ 'image' | placeholder_svg_tag: 'nc-placeholder nc-islider__placeholder' }}
+                  {%- endif -%}
+                </div>
+                {%- if has_desc -%}
+                  <div class="nc-islider__desc nc-text-{{ ss.desc_alignment }}">
+                    {%- if bs.title != blank -%}
+                      <h3 class="nc-islider__title">{{ bs.title | escape }}</h3>
+                    {%- endif -%}
+                    {%- if bs.text != blank -%}
+                      <div class="nc-islider__text nc-rte">{{ bs.text }}</div>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+                {%- if bs.link != blank -%}
+                  <a href="{{ bs.link }}" class="nc-islider__link{% if bs.video_url != blank %} nc-islider__link--below-video{% endif %}">
+                    <span class="nc-visually-hidden">{{ bs.title | default: slide_alt | escape }}</span>
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+        {%- render 'slider-controls', count: slide_count -%}
+      </nc-slider>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image slider",
+  "tag": "section",
+  "class": "nc-section-image-slider",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Bold text uses the highlight colour, italic text the second highlight colour." },
+    {
+      "type": "select", "id": "heading_size", "label": "Heading size", "default": "h3",
+      "options": [
+        { "value": "h0", "label": "Extra large" },
+        { "value": "h1", "label": "Large" },
+        { "value": "h2", "label": "Medium" },
+        { "value": "h3", "label": "Small" },
+        { "value": "h4", "label": "Extra small" }
+      ]
+    },
+    {
+      "type": "select", "id": "heading_alignment", "label": "Heading alignment", "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    { "type": "color", "id": "heading_color", "label": "Heading colour", "info": "Leave empty to use the text colour." },
+    { "type": "color", "id": "highlight_color", "label": "Highlight colour (bold text)", "default": "#1f4f7a" },
+    { "type": "color", "id": "highlight_2_color", "label": "Second highlight colour (italic text)" },
+    { "type": "checkbox", "id": "em_italic", "label": "Show italic text in italics", "default": true },
+    { "type": "header", "content": "Slider" },
+    { "type": "range", "id": "slides_desktop", "label": "Slides per view on desktop", "min": 1, "max": 6, "step": 1, "default": 3 },
+    { "type": "range", "id": "slides_mobile", "label": "Slides per view on mobile", "min": 1, "max": 3, "step": 1, "default": 1 },
+    { "type": "range", "id": "gap_desktop", "label": "Space between slides on desktop", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "gap_mobile", "label": "Space between slides on mobile", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "peek_mobile", "label": "Show part of the next slides on mobile", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 0 },
+    { "type": "checkbox", "id": "full_width_mobile", "label": "Full width on mobile", "default": true },
+    {
+      "type": "select", "id": "slide_ratio", "label": "Slide shape", "default": "square",
+      "options": [
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "landscape", "label": "Landscape (16:9)" },
+        { "value": "story", "label": "Story video (9:16)" },
+        { "value": "custom", "label": "Custom" }
+      ]
+    },
+    { "type": "number", "id": "slide_ratio_custom", "label": "Custom height (% of the width)", "default": 100 },
+    { "type": "range", "id": "slide_radius", "label": "Corner radius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 0 },
+    { "type": "checkbox", "id": "show_arrows_desktop", "label": "Show arrows on desktop", "default": true },
+    { "type": "checkbox", "id": "show_arrows_mobile", "label": "Show arrows on mobile", "default": true },
+    { "type": "checkbox", "id": "show_dots_desktop", "label": "Show dots on desktop", "default": true },
+    { "type": "checkbox", "id": "show_dots_mobile", "label": "Show dots on mobile", "default": true },
+    { "type": "checkbox", "id": "loop", "label": "Endless loop", "default": false },
+    { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate slides", "default": false },
+    { "type": "range", "id": "autoplay_speed", "label": "Change slides every", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 5 },
+    { "type": "checkbox", "id": "adaptive_height_mobile", "label": "Adapt height to the slide on mobile", "default": true },
+    { "type": "header", "content": "Slide text" },
+    { "type": "color", "id": "desc_background", "label": "Text box background", "default": "#f3f3f3" },
+    {
+      "type": "select", "id": "desc_alignment", "label": "Text alignment", "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color_background", "id": "background_gradient", "label": "Background gradient", "info": "Overrides the background colour." },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#121212" },
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 27 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 27 },
+    { "type": "checkbox", "id": "reveal", "label": "Reveal slides on scroll", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_alt", "label": "Image / video description (alt text)" },
+        { "type": "header", "content": "Video (replaces the image)" },
+        { "type": "text", "id": "video_url", "label": "Video URL (.mp4)" },
+        { "type": "text", "id": "video_hls_url", "label": "Video stream URL (.m3u8, optional)" },
+        { "type": "image_picker", "id": "video_poster", "label": "Video cover image" },
+        { "type": "checkbox", "id": "video_autoplay", "label": "Play automatically (muted)", "default": false },
+        { "type": "checkbox", "id": "video_muted", "label": "Mute sound", "default": true },
+        { "type": "checkbox", "id": "video_loop", "label": "Loop video", "default": true },
+        { "type": "checkbox", "id": "video_play_button", "label": "Show play button", "default": true },
+        { "type": "header", "content": "Text" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "url", "id": "link", "label": "Link (whole slide)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image slider",
+      "blocks": [
+        { "type": "slide", "settings": { "title": "Slide title", "text": "<p>Describe this slide in a sentence or two.</p>" } },
+        { "type": "slide", "settings": { "title": "Slide title", "text": "<p>Describe this slide in a sentence or two.</p>" } },
+        { "type": "slide", "settings": { "title": "Slide title", "text": "<p>Describe this slide in a sentence or two.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,99 @@
+{%- comment -%}
+  Video for content sections (image-with-text, image-slider): wraps the core `video` snippet in <nc-video-player>
+  (assets/video-player.js + assets/component-video-player.css; include both in the section).
+
+  Modes:
+  - autoplay: muted + loop + playsinline, starts when in view (core global.js). With `play_button`, a play circle appears
+    when the video has ended (no loop) or was paused by the visitor; a click on the video toggles play / pause.
+  - click (autoplay false): poster + centred play circle; a click anywhere on the video toggles play / pause (with sound
+    unless `muted`), the circle is hidden while playing, the video pauses when scrolled out of view or when its slide
+    becomes inactive. Without play button and controls, native controls are shown so the video stays playable.
+
+  Parameters:
+  - video_url {String} mp4 URL. Required.
+  - video_hls_url {String} optional HLS URL (offered first; browsers that cannot play it use the mp4)
+  - poster {Object} image_picker image (poster frame). Optional but recommended.
+  - poster_width {Number} poster width requested from the CDN. Default 1080.
+  - autoplay {Boolean} default false
+  - loop {Boolean} default false
+  - muted {Boolean} default false (forced on with autoplay)
+  - controls {Boolean} native controls. Default false
+  - play_button {Boolean} show the play circle. Default false
+  - button_size {Number} play circle size in px. Default 50
+  - lazy {Boolean} autoplay only: sources are loaded when the video scrolls into view. Default false
+  - label {String} aria-label describing the video
+  - width / height {Number} optional intrinsic size
+
+  Usage:
+  {% render 'content-video', video_url: url, poster: img, autoplay: true, loop: true, play_button: true, lazy: true, label: alt %}
+{%- endcomment -%}
+{%- liquid
+  assign cv_autoplay = false
+  if autoplay
+    assign cv_autoplay = true
+  endif
+  assign cv_button = false
+  if play_button
+    assign cv_button = true
+  endif
+  assign cv_controls = false
+  if controls
+    assign cv_controls = true
+  endif
+  if cv_autoplay == false and cv_button == false
+    assign cv_controls = true
+  endif
+  assign cv_muted = false
+  if muted or cv_autoplay
+    assign cv_muted = true
+  endif
+  if cv_autoplay
+    assign cv_preload = 'metadata'
+  else
+    assign cv_preload = 'none'
+  endif
+  assign cv_poster_width = poster_width | default: 1080
+  assign cv_size = button_size | default: 50
+-%}
+{%- capture cv_html -%}
+  {%- render 'video',
+    video_url: video_url,
+    video_hls_url: video_hls_url,
+    poster: poster,
+    poster_width: cv_poster_width,
+    autoplay: cv_autoplay,
+    loop: loop,
+    muted: cv_muted,
+    controls: cv_controls,
+    preload: cv_preload,
+    class: 'nc-video-player__video',
+    label: label,
+    width: width,
+    height: height
+  -%}
+{%- endcapture -%}
+{%- if cv_html != blank -%}
+  {%- liquid
+    assign cv_html = cv_html | replace_first: '<video ', '<video disablepictureinpicture '
+    if cv_autoplay and lazy
+      assign cv_html = cv_html | replace: ' src="', ' data-src="'
+    endif
+  -%}
+  <nc-video-player
+    class="nc-video-player{% if cv_autoplay %} nc-video-player--autoplay{% endif %}"
+    style="--nc-play-size: {{ cv_size }}px;"
+    data-muted="{{ cv_muted }}"
+    {%- if cv_autoplay %} data-autoplay{% endif %}
+    data-label-play="{{ 'sections.video.play' | t | escape }}"
+    data-label-pause="{{ 'sections.video.pause' | t | escape }}"
+  >
+    {{- cv_html -}}
+    {%- if cv_button -%}
+      <button type="button" class="nc-video-player__button" aria-label="{{ 'sections.video.play' | t | escape }}">
+        <span class="nc-video-player__circle">
+          <svg width="25" height="25" viewBox="0 0 25 25" aria-hidden="true" focusable="false"><path d="M8 4.6v15.8c0 .9 1 1.4 1.7.9l11.4-7.9c.6-.4.6-1.4 0-1.8L9.7 3.7C9 3.2 8 3.7 8 4.6Z" fill="currentColor"/></svg>
+        </span>
+      </button>
+    {%- endif -%}
+  </nc-video-player>
+{%- endif -%}

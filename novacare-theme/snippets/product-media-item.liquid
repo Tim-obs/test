@@ -1,0 +1,99 @@
+{%- comment -%}
+  One media item of the product gallery: a viewer slide (mode 'slide') or a thumbnail (mode 'thumb').
+  Rendered only by snippets/product-media-gallery.liquid.
+
+  Parameters:
+  - mode {String} 'slide' | 'thumb'
+  - kind {String} 'image' | 'video'
+  - image {Object} image (kind image) or poster image (kind video, optional)
+  - alt {String} accessible text (already resolved: block alt -> image alt -> displayed title)
+  - index {Number} 1-based position, count {Number} number of media
+  - section_id {String}
+  - media_id {Number} product media id (only for product media; used to jump to a variant's media)
+  - sizes {String} sizes attribute for slide images
+  - eager {Boolean} first slide: eager + fetchpriority high, no fade-in
+  - video_url, video_hls_url {String} / video {Object} (Shopify-hosted product video)
+  - autoplay, loop, muted, controls {Boolean} video flags (defaults false = live: tap to play with sound, no controls)
+{%- endcomment -%}
+{%- liquid
+  assign mi_slide_id = 'GallerySlide-' | append: section_id | append: '-' | append: index
+  assign mi_index0 = index | minus: 1
+-%}
+{%- if mode == 'thumb' -%}
+  <li class="nc-gallery__thumb-item">
+    <button
+      type="button"
+      class="nc-gallery__thumb{% if index == 1 %} is-active{% endif %}"
+      data-nc-thumb
+      data-index="{{ mi_index0 }}"
+      aria-label="{{ 'products.gallery.thumbnail_label' | t: index: index, total: count }}"
+      aria-controls="{{ mi_slide_id }}"
+      {%- if index == 1 %} aria-current="true"{% endif %}
+    >
+      {%- if image != blank -%}
+        {%- render 'image', image: image, widths: '120, 240, 360', sizes: '(min-width: 990px) 116px, 20vw', class: 'nc-gallery__thumb-img', alt: '' -%}
+      {%- else -%}
+        <span class="nc-gallery__thumb-empty"></span>
+      {%- endif -%}
+      {%- if kind == 'video' -%}
+        <span class="nc-gallery__thumb-badge">{%- render 'product-icon', icon: 'play', size: 12 -%}</span>
+      {%- endif -%}
+    </button>
+  </li>
+{%- else -%}
+  <div
+    class="nc-gallery__slide nc-gallery__slide--{{ kind }}{% if index == 1 %} is-active{% endif %}"
+    id="{{ mi_slide_id }}"
+    role="group"
+    aria-roledescription="{{ 'products.gallery.slide' | t }}"
+    aria-label="{{ 'products.gallery.slide_label' | t: index: index, total: count }}"
+    data-nc-gallery-slide
+    data-index="{{ mi_index0 }}"
+    {%- if media_id != blank %} data-media-id="{{ media_id }}"{% endif %}
+  >
+    <div class="nc-gallery__frame">
+      {%- if kind == 'video' -%}
+        {%- liquid
+          assign mi_overlay = true
+          if autoplay or controls
+            assign mi_overlay = false
+          endif
+        -%}
+        {%- render 'video',
+          video_url: video_url,
+          video_hls_url: video_hls_url,
+          video: video,
+          poster: image,
+          poster_width: 1500,
+          autoplay: autoplay,
+          loop: loop,
+          muted: muted,
+          controls: controls,
+          preload: 'metadata',
+          class: 'nc-gallery__video',
+          label: alt
+        -%}
+        {%- if mi_overlay -%}
+          <button
+            type="button"
+            class="nc-gallery__play"
+            data-nc-video-toggle
+            data-label-play="{{ 'products.gallery.play_video' | t | escape }}"
+            data-label-pause="{{ 'products.gallery.pause_video' | t | escape }}"
+            aria-label="{{ 'products.gallery.play_video' | t }}"
+          >
+            <span class="nc-gallery__play-circle">{%- render 'product-icon', icon: 'play', size: 25 -%}</span>
+          </button>
+        {%- endif -%}
+      {%- elsif image != blank -%}
+        {%- if eager -%}
+          {%- render 'image', image: image, widths: '375, 550, 750, 1100, 1500, 1946', sizes: sizes, loading: 'eager', class: 'nc-gallery__img', alt: alt -%}
+        {%- else -%}
+          {%- render 'image', image: image, widths: '375, 550, 750, 1100, 1500, 1946', sizes: sizes, class: 'nc-gallery__img nc-gallery__img--fade', alt: alt, attributes: 'data-nc-fade' -%}
+        {%- endif -%}
+      {%- else -%}
+        {{- 'product-1' | placeholder_svg_tag: 'nc-placeholder nc-gallery__placeholder' -}}
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

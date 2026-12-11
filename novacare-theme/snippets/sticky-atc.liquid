@@ -1,0 +1,72 @@
+{%- comment -%}
+  Sticky add-to-cart bar of the main product section (fixed to the bottom of the screen). It slides in once the main
+  "Add to cart" button has scrolled out above the viewport and hides again when the shopper scrolls back up to it
+  (assets/product-form.js). Its button submits the main product form (same flow as the main button, source 'sticky').
+
+  Parameters:
+  - product {Object} required
+  - variant {Object} selected variant
+  - title {String} displayed product title
+  - image {Object} image shown on desktop (first gallery media), optional
+  - form_id {String} id of the main product form
+  - section_id {String}
+  - label {String} button label
+  - show_image {Boolean} default true
+  - show_select {Boolean} show a variant dropdown (products with several variants)
+  - uppercase {Boolean}, hover {String} 'collapse' | 'theme' (same look as the main button)
+{%- endcomment -%}
+{%- liquid
+  assign sa_variant = variant | default: product.selected_or_first_available_variant
+  assign sa_label = 'products.product.add_to_cart' | t
+  if label != blank
+    assign sa_label = label
+  endif
+  assign sa_select = false
+  if show_select and product.has_only_default_variant == false
+    assign sa_select = true
+  endif
+-%}
+<div
+  class="nc-sticky-atc{% if sa_select %} nc-sticky-atc--select{% endif %}"
+  data-nc-sticky-atc
+  role="region"
+  aria-label="{{ 'products.product.sticky_label' | t: title: title }}"
+>
+  <div class="nc-sticky-atc__inner nc-page-width">
+    {%- if show_image != false and image != blank -%}
+      <div class="nc-sticky-atc__image">
+        {%- render 'image', image: image, widths: '60, 120', sizes: '52px', class: 'nc-sticky-atc__img', alt: '' -%}
+      </div>
+    {%- endif -%}
+    <div class="nc-sticky-atc__text">
+      <p class="nc-sticky-atc__title">{{ title | escape }}</p>
+      <p class="nc-sticky-atc__price" data-nc-sticky-price>{{ sa_variant.price | money }}</p>
+    </div>
+    {%- if sa_select -%}
+      <div class="nc-sticky-atc__select-wrap">
+        <label class="nc-visually-hidden" for="StickyVariant-{{ section_id }}">{{ 'products.product.variant_label' | t }}</label>
+        <select id="StickyVariant-{{ section_id }}" class="nc-select nc-sticky-atc__select" data-nc-sticky-select>
+          {%- for v in product.variants -%}
+            <option value="{{ v.id }}"{% if v.id == sa_variant.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>
+              {{- v.title | escape }}{% unless v.available %} - {{ 'products.product.sold_out' | t }}{% endunless -%}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    {%- endif -%}
+    <button
+      type="submit"
+      form="{{ form_id }}"
+      name="add"
+      class="nc-button nc-button--no-arrow nc-atc nc-atc--{{ hover | default: 'collapse' }}{% if uppercase %} nc-atc--uppercase{% endif %} nc-sticky-atc__button"
+      data-nc-sticky-button
+      data-nc-atc-button
+      {%- unless sa_variant.available %} disabled{% endunless %}
+    >
+      <span class="nc-atc__label" data-nc-atc-text>
+        {%- if sa_variant.available -%}{{ sa_label | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+      </span>
+    </button>
+  </div>
+  <p class="nc-sticky-atc__error" data-nc-form-error aria-hidden="true"></p>
+</div>

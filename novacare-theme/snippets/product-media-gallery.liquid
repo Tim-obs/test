@@ -1,0 +1,247 @@
+{%- comment -%}
+  Product media gallery of the main product section: <nc-media-gallery> (assets/media-gallery.js).
+  - Viewer: horizontal scroll-snap track, one slide visible (no zoom / lightbox, like the live store).
+  - Tablet/desktop (>= 750px): thumbnail strip with prev/next buttons (scroll 3 thumbs), active ring + aria-current.
+  - Mobile (< 750px): full-bleed slides, round prev/next arrows and dots (section settings).
+  - Video slides: poster + play button; tap plays inline with sound, tap again pauses; pauses when out of view.
+
+  Source of the media: the section's "Gallery image" / "Gallery video" blocks that apply to this product
+  (only_handles); when none applies, product.media.
+
+  Parameters:
+  - product {Object} required
+  - section {Object} required (blocks + settings: media_ratio, media_width, show_thumbnails, mobile_arrows,
+                     mobile_dots, mobile_full_bleed)
+  - title {String} displayed product title (alt text fallback)
+{%- endcomment -%}
+{%- liquid
+  assign g_sid = section.id
+  assign g_needle = ',' | append: product.handle | append: ','
+
+  assign g_block_count = 0
+  for block in section.blocks
+    if block.type == 'media_image' or block.type == 'media_video'
+      assign g_ok = true
+      if block.settings.only_handles != blank
+        assign g_list = block.settings.only_handles | remove: ' ' | prepend: ',' | append: ','
+        unless g_list contains g_needle
+          assign g_ok = false
+        endunless
+      endif
+      if g_ok
+        if block.type == 'media_image'
+          if block.settings.image != blank
+            assign g_block_count = g_block_count | plus: 1
+          endif
+        elsif block.settings.video_url != blank or block.settings.video_hls_url != blank
+          assign g_block_count = g_block_count | plus: 1
+        endif
+      endif
+    endif
+  endfor
+
+  if g_block_count > 0
+    assign g_count = g_block_count
+  else
+    assign g_count = product.media.size
+  endif
+
+  assign g_width = section.settings.media_width | default: 55 | plus: 0
+  assign g_max_px = 1300 | times: g_width | divided_by: 100
+  assign g_vw = g_width | minus: 4
+  assign g_sizes = '(min-width: 1400px) ' | append: g_max_px | append: 'px, (min-width: 990px) ' | append: g_vw | append: 'vw, (min-width: 750px) calc(100vw - 100px), 100vw'
+
+  case section.settings.media_ratio
+    when 'portrait'
+      assign g_ratio = 0.8
+    when 'landscape'
+      assign g_ratio = 1.333
+    when 'adapt'
+      assign g_ratio = 1
+      if g_block_count > 0
+        for block in section.blocks
+          if block.type == 'media_image' and block.settings.image != blank
+            assign g_ratio = block.settings.image.aspect_ratio | default: 1
+            break
+          endif
+        endfor
+      elsif product.media.size > 0
+        assign g_ratio = product.media.first.preview_image.aspect_ratio | default: 1
+      endif
+    else
+      assign g_ratio = 1
+  endcase
+
+  assign g_slides = ''
+  assign g_thumbs = ''
+  assign g_index = 0
+-%}
+{%- if g_block_count > 0 -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      unless block.type == 'media_image' or block.type == 'media_video'
+        continue
+      endunless
+      if block.settings.only_handles != blank
+        assign g_list = block.settings.only_handles | remove: ' ' | prepend: ',' | append: ','
+        unless g_list contains g_needle
+          continue
+        endunless
+      endif
+      if block.type == 'media_image'
+        if block.settings.image == blank
+          continue
+        endif
+        assign g_kind = 'image'
+        assign g_image = block.settings.image
+      else
+        if block.settings.video_url == blank and block.settings.video_hls_url == blank
+          continue
+        endif
+        assign g_kind = 'video'
+        assign g_image = block.settings.video_poster
+      endif
+      assign g_alt = block.settings.alt
+      if g_alt == blank and g_image != blank
+        assign g_alt = g_image.alt
+      endif
+      if g_alt == blank
+        assign g_alt = title
+      endif
+      assign g_index = g_index | plus: 1
+      assign g_eager = false
+      if g_index == 1
+        assign g_eager = true
+      endif
+    -%}
+    {%- capture g_item -%}
+      {%- render 'product-media-item',
+        mode: 'slide',
+        kind: g_kind,
+        image: g_image,
+        alt: g_alt,
+        index: g_index,
+        count: g_count,
+        section_id: g_sid,
+        sizes: g_sizes,
+        eager: g_eager,
+        video_url: block.settings.video_url,
+        video_hls_url: block.settings.video_hls_url,
+        autoplay: block.settings.autoplay,
+        loop: block.settings.loop,
+        muted: block.settings.muted,
+        controls: block.settings.controls
+      -%}
+    {%- endcapture -%}
+    {%- assign g_slides = g_slides | append: g_item -%}
+    {%- capture g_item -%}
+      {%- render 'product-media-item', mode: 'thumb', kind: g_kind, image: g_image, index: g_index, count: g_count, section_id: g_sid -%}
+    {%- endcapture -%}
+    {%- assign g_thumbs = g_thumbs | append: g_item -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- for media in product.media -%}
+    {%- liquid
+      assign g_video = nil
+      if media.media_type == 'video'
+        assign g_kind = 'video'
+        assign g_video = media
+      else
+        assign g_kind = 'image'
+      endif
+      assign g_image = media.preview_image
+      assign g_alt = media.alt
+      if g_alt == blank
+        assign g_alt = title
+      endif
+      assign g_index = forloop.index
+      assign g_eager = forloop.first
+    -%}
+    {%- capture g_item -%}
+      {%- render 'product-media-item',
+        mode: 'slide',
+        kind: g_kind,
+        image: g_image,
+        alt: g_alt,
+        index: g_index,
+        count: g_count,
+        section_id: g_sid,
+        sizes: g_sizes,
+        eager: g_eager,
+        media_id: media.id,
+        video: g_video
+      -%}
+    {%- endcapture -%}
+    {%- assign g_slides = g_slides | append: g_item -%}
+    {%- capture g_item -%}
+      {%- render 'product-media-item', mode: 'thumb', kind: g_kind, image: g_image, index: g_index, count: g_count, section_id: g_sid -%}
+    {%- endcapture -%}
+    {%- assign g_thumbs = g_thumbs | append: g_item -%}
+  {%- endfor -%}
+{%- endif -%}
+
+<nc-media-gallery
+  class="nc-gallery{% if section.settings.mobile_full_bleed %} nc-gallery--bleed{% endif %}{% if g_count > 1 %} nc-gallery--multi{% endif %}"
+  data-section-id="{{ g_sid }}"
+  style="--g-ratio: {{ g_ratio }};"
+>
+  <div class="nc-gallery__viewer">
+    <div
+      class="nc-gallery__track"
+      data-nc-gallery-track
+      role="region"
+      aria-label="{{ 'products.gallery.label' | t }}"
+      {%- if g_count > 1 %} tabindex="0"{% endif %}
+    >
+      {%- if g_count > 0 -%}
+        {{- g_slides -}}
+      {%- else -%}
+        <div class="nc-gallery__slide is-active" data-nc-gallery-slide data-index="0">
+          <div class="nc-gallery__frame">
+            {{- 'product-1' | placeholder_svg_tag: 'nc-placeholder nc-gallery__placeholder' -}}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if g_count > 1 -%}
+      {%- if section.settings.mobile_arrows -%}
+        <button type="button" class="nc-gallery__arrow nc-gallery__arrow--prev" data-nc-gallery-prev aria-label="{{ 'products.gallery.previous' | t }}" disabled>
+          {%- render 'icon-chevron-left', size: 18 -%}
+        </button>
+        <button type="button" class="nc-gallery__arrow nc-gallery__arrow--next" data-nc-gallery-next aria-label="{{ 'products.gallery.next' | t }}">
+          {%- render 'icon-chevron-right', size: 18 -%}
+        </button>
+      {%- endif -%}
+      {%- if section.settings.mobile_dots -%}
+        <div class="nc-gallery__dots">
+          {%- for i in (1..g_count) -%}
+            <button
+              type="button"
+              class="nc-gallery__dot{% if forloop.first %} is-active{% endif %}"
+              data-nc-dot
+              data-index="{{ forloop.index0 }}"
+              aria-label="{{ 'products.gallery.dot_label' | t: index: i }}"
+              {%- if forloop.first %} aria-current="true"{% endif %}
+            ></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  {%- if g_count > 1 and section.settings.show_thumbnails -%}
+    {%- assign g_per_view = section.settings.thumbnails_per_view | default: 5 | plus: 0 -%}
+    <div class="nc-gallery__thumbs" style="--g-thumbs: {{ g_per_view }};">
+      <button type="button" class="nc-gallery__thumbs-arrow nc-gallery__thumbs-arrow--prev" data-nc-thumbs-prev aria-label="{{ 'products.gallery.thumbs_previous' | t }}" disabled>
+        {%- render 'product-icon', icon: 'caret' -%}
+      </button>
+      <ul class="nc-gallery__thumb-list" data-nc-thumb-list role="list" aria-label="{{ 'products.gallery.thumbnails' | t }}">
+        {{- g_thumbs -}}
+      </ul>
+      <button type="button" class="nc-gallery__thumbs-arrow nc-gallery__thumbs-arrow--next" data-nc-thumbs-next aria-label="{{ 'products.gallery.thumbs_next' | t }}"{% if g_count <= g_per_view %} disabled{% endif %}>
+        {%- render 'product-icon', icon: 'caret' -%}
+      </button>
+    </div>
+  {%- endif -%}
+</nc-media-gallery>

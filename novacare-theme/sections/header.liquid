@@ -1,7 +1,11 @@
 {%- comment -%}
-  Header: wrapped inline menu (left), centered logo, search / account / cart icons (right).
-  The last menu link can be shown as a pill call-to-action ("Share your life saved story" on the live site).
-  Mobile: hamburger drawer (left), logo, search + cart. Sticky behaviour: assets/header.js.
+  Header (global, header group).
+  Desktop (>= 990px): wrapped inline menu on the left (the last link can be a pill button), centered logo,
+  search / account / cart icons on the right. Below 990px: menu drawer button, centered logo, search + cart.
+  Behaviour (assets/header.js): sticky modes, menu drawer (focus trap, Escape), search modal (focus trap, Escape).
+  Predictive search (assets/predictive-search.js) uses the Ajax API at routes.predictive_search_url + '.json'
+  when Theme settings > Search > "Enable search suggestions" is on.
+  The country selector lives in the menu drawer and is rendered only when the store sells to more than one country.
 {%- endcomment -%}
 {{ 'section-header.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'header.js' | asset_url }}" defer="defer"></script>
@@ -15,7 +19,34 @@
   assign h_logo_width_2x = settings.logo_width | times: 2
   assign h_logo_widths = settings.logo_width_mobile | append: ', ' | append: settings.logo_width | append: ', ' | append: h_logo_width_2x
   assign h_logo_sizes = '(min-width: 750px) ' | append: settings.logo_width | append: 'px, ' | append: settings.logo_width_mobile | append: 'px'
+  assign h_predictive = false
+  if section.settings.show_search and settings.predictive_search_enabled
+    assign h_predictive = true
+  endif
+  assign h_account_url = routes.account_login_url
+  if customer
+    assign h_account_url = routes.account_url
+  endif
+  assign h_show_localization = false
+  if section.settings.show_country_selector and localization.available_countries.size > 1
+    assign h_show_localization = true
+  endif
 -%}
+{%- if h_predictive -%}
+  <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+{%- capture h_icon_search -%}
+  <svg class="nc-icon nc-header__svg nc-header__svg--search" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="7.6" cy="7.6" r="6.6"/><path d="m12.5 12.5 6 6"/></svg>
+{%- endcapture -%}
+{%- capture h_icon_account -%}
+  <svg class="nc-icon nc-header__svg nc-header__svg--account" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="5.1" r="4.1"/><path d="M1.2 19.3v-.7c0-3.4 3.9-6 8.8-6s8.8 2.6 8.8 6v.7Z"/></svg>
+{%- endcapture -%}
+{%- capture h_icon_cart -%}
+  <svg class="nc-icon nc-header__svg nc-header__svg--cart" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.4 4.4h15.2l.5 16.5H2.9Z"/><ellipse cx="11" cy="5.1" rx="4.3" ry="4.6"/></svg>
+{%- endcapture -%}
+{%- capture h_icon_close -%}
+  <svg class="nc-icon nc-header__svg nc-header__svg--close" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m1.5 1.5 15 15m0-15-15 15"/></svg>
+{%- endcapture -%}
 {%- style -%}
   #shopify-section-{{ section.id }} {
     --nc-header-pt: {{ section.settings.padding_top_mobile }}px;
@@ -23,11 +54,14 @@
     --nc-header-cta-bg: {{ section.settings.cta_color }};
     --nc-header-cta-color: {{ section.settings.cta_text_color }};
     --nc-header-cta-mobile-bg: {{ section.settings.cta_color_mobile }};
+    --nc-header-cta-mobile-glow: {{ section.settings.cta_color_mobile | color_modify: 'alpha', 0.6 }};
     {%- if section.settings.sticky_header_type != 'none' %}
     position: sticky;
     top: 0;
-    z-index: 30;
+    {%- else %}
+    position: relative;
     {%- endif %}
+    z-index: 30;
   }
   @media screen and (min-width: 990px) {
     #shopify-section-{{ section.id }} {
@@ -41,32 +75,32 @@
   data-sticky="{{ section.settings.sticky_header_type }}"
 >
   <header class="nc-header nc-page-width">
-    {%- comment -%} Mobile / tablet drawer {%- endcomment -%}
+    {%- comment -%} Menu drawer (mobile and tablet) {%- endcomment -%}
     <nc-menu-drawer class="nc-header__drawer">
       <details class="nc-menu-drawer-container">
-        <summary class="nc-header__icon nc-header__icon--menu" aria-label="{{ 'header.menu.open' | t }}">
-          {%- render 'icon-menu', size: 24 -%}
+        <summary class="nc-header__icon nc-header__icon--menu" aria-label="{{ 'header.menu.open' | t }}" aria-controls="NcMenuDrawer-{{ section.id }}">
+          <svg class="nc-icon nc-header__svg nc-header__svg--menu" width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M0 1h20M0 9h20M0 17h20"/></svg>
         </summary>
-        <div class="nc-menu-drawer" id="NcMenuDrawer-{{ section.id }}" tabindex="-1" role="dialog" aria-modal="true" aria-label="{{ 'header.menu.title' | t }}">
+        <div class="nc-menu-drawer" id="NcMenuDrawer-{{ section.id }}" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="NcMenuDrawerTitle-{{ section.id }}">
           <div class="nc-menu-drawer__header">
-            <p class="nc-menu-drawer__title">{{ 'header.menu.title' | t }}</p>
+            <p class="nc-menu-drawer__title" id="NcMenuDrawerTitle-{{ section.id }}">{{ 'header.menu.title' | t }}</p>
             <button type="button" class="nc-menu-drawer__close" data-nc-drawer-close aria-label="{{ 'header.menu.close' | t }}">
-              {%- render 'icon-close', size: 16 -%}
+              {%- render 'icon-close', size: 22 -%}
             </button>
           </div>
           <nav class="nc-menu-drawer__nav" aria-label="{{ 'header.menu.label' | t }}">
             <ul class="nc-menu-drawer__list" role="list">
               {%- for link in h_menu.links -%}
                 {%- if forloop.index == h_cta_index -%}
-                  <li class="nc-menu-drawer__cta-item">
+                  <li class="nc-menu-drawer__li nc-menu-drawer__li--cta">
                     <a href="{{ link.url }}" class="nc-menu-drawer__cta"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
                   </li>
                 {%- elsif link.links != blank -%}
-                  <li>
+                  <li class="nc-menu-drawer__li">
                     <details class="nc-menu-drawer__sub">
-                      <summary class="nc-menu-drawer__item">
+                      <summary class="nc-menu-drawer__item{% if link.child_active %} is-active{% endif %}">
                         <span>{{ link.title | escape }}</span>
-                        {%- render 'icon-chevron-down', size: 14 -%}
+                        {%- render 'icon-chevron-down', size: 16 -%}
                       </summary>
                       <ul class="nc-menu-drawer__sublist" role="list">
                         {%- for child in link.links -%}
@@ -78,7 +112,7 @@
                     </details>
                   </li>
                 {%- else -%}
-                  <li>
+                  <li class="nc-menu-drawer__li">
                     <a href="{{ link.url }}" class="nc-menu-drawer__item{% if link.current %} is-active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
                   </li>
                 {%- endif -%}
@@ -87,25 +121,36 @@
           </nav>
           <div class="nc-menu-drawer__utility">
             {%- if shop.customer_accounts_enabled -%}
-              <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="nc-menu-drawer__account">
-                {%- render 'icon-account', size: 22 -%}
+              <a href="{{ h_account_url }}" class="nc-menu-drawer__account">
+                {{ h_icon_account }}
                 <span>{% if customer %}{{ 'header.account.account' | t }}{% else %}{{ 'header.account.log_in' | t }}{% endif %}</span>
               </a>
             {%- endif -%}
-            {%- if section.settings.show_country_selector and localization.available_countries.size > 1 -%}
-              {%- form 'localization', id: 'NcDrawerLocalization', class: 'nc-menu-drawer__localization' -%}
-                <label class="nc-visually-hidden" for="NcDrawerCountry-{{ section.id }}">{{ 'header.localization.country' | t }}</label>
-                <div class="nc-menu-drawer__select-wrap">
-                  <select id="NcDrawerCountry-{{ section.id }}" name="country_code" class="nc-menu-drawer__select" data-nc-autosubmit>
+            {%- if h_show_localization -%}
+              {%- form 'localization', id: 'NcDrawerLocalization', class: 'nc-localization' -%}
+                <details class="nc-localization__disclosure" data-nc-close-outside>
+                  <summary class="nc-localization__toggle" aria-label="{{ 'header.localization.country' | t }}: {{ localization.country.name | escape }} ({{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }})">
+                    {%- assign h_flag = localization.country | image_url: width: 44 -%}
+                    {%- if h_flag != blank -%}
+                      <img class="nc-localization__flag" src="{{ h_flag }}" alt="" width="22" height="22" loading="lazy">
+                    {%- endif -%}
+                    <span class="nc-localization__label">{{ localization.country.name | escape }} | {{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}</span>
+                    {%- render 'icon-chevron-down', size: 14 -%}
+                  </summary>
+                  <ul class="nc-localization__list" role="list">
                     {%- for country in localization.available_countries -%}
-                      <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>
-                        {{- country.name }} | {{ country.currency.iso_code }} {{ country.currency.symbol -}}
-                      </option>
+                      <li>
+                        <button type="submit" name="country_code" value="{{ country.iso_code }}" class="nc-localization__option"{% if country.iso_code == localization.country.iso_code %} aria-current="true"{% endif %}>
+                          {%- assign h_country_flag = country | image_url: width: 40 -%}
+                          {%- if h_country_flag != blank -%}
+                            <img class="nc-localization__flag nc-localization__flag--small" src="{{ h_country_flag }}" alt="" width="20" height="20" loading="lazy">
+                          {%- endif -%}
+                          <span>{{ country.name | escape }} <span class="nc-localization__currency">({{ country.currency.iso_code }} {{ country.currency.symbol }})</span></span>
+                        </button>
+                      </li>
                     {%- endfor -%}
-                  </select>
-                  {%- render 'icon-chevron-down', size: 14 -%}
-                </div>
-                <noscript><button type="submit" class="nc-button nc-button--small">{{ 'header.localization.update' | t }}</button></noscript>
+                  </ul>
+                </details>
               {%- endform -%}
             {%- endif -%}
           </div>
@@ -114,11 +159,11 @@
       </details>
     </nc-menu-drawer>
 
-    {%- comment -%} Desktop inline menu {%- endcomment -%}
+    {%- comment -%} Inline menu (desktop) {%- endcomment -%}
     <nav class="nc-header__nav" aria-label="{{ 'header.menu.label' | t }}">
       <ul class="nc-header__menu" role="list">
         {%- for link in h_menu.links -%}
-          <li class="nc-header__menu-li">
+          <li class="nc-header__menu-li{% if forloop.index == h_cta_index %} nc-header__menu-li--cta{% endif %}">
             {%- if forloop.index == h_cta_index -%}
               <a href="{{ link.url }}" class="nc-header__cta"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
             {%- elsif link.links != blank -%}
@@ -159,49 +204,92 @@
 
     <div class="nc-header__icons">
       {%- if section.settings.show_search -%}
-        <details class="nc-header__search" data-nc-close-outside data-nc-search-modal>
-          <summary class="nc-header__icon nc-header__icon--search" aria-label="{{ 'general.search.open' | t }}">
-            {%- render 'icon-search', size: 20 -%}
+        <details class="nc-header__search" data-nc-search-modal>
+          <summary class="nc-header__icon nc-header__icon--search" aria-label="{{ 'general.search.open' | t }}" aria-controls="NcSearchModal-{{ section.id }}">
+            {{ h_icon_search }}
           </summary>
-          <div class="nc-search-modal" role="dialog" aria-modal="true" aria-label="{{ 'general.search.title' | t }}">
+          <div class="nc-search-modal" id="NcSearchModal-{{ section.id }}" role="dialog" aria-modal="true" aria-label="{{ 'general.search.title' | t }}">
             <div class="nc-search-modal__content">
-              <form action="{{ routes.search_url }}" method="get" role="search" class="nc-search-modal__form">
-                <div class="nc-field nc-field--with-button">
-                  <input
-                    class="nc-field__input"
-                    id="NcSearchInput-{{ section.id }}"
-                    type="search"
-                    name="q"
-                    value="{{ search.terms | escape }}"
-                    placeholder="{{ 'general.search.label' | t }}"
-                    autocomplete="off"
-                    autocorrect="off"
-                    autocapitalize="off"
-                    spellcheck="false"
-                  >
-                  <label class="nc-field__label" for="NcSearchInput-{{ section.id }}">{{ 'general.search.label' | t }}</label>
-                  <input type="hidden" name="options[prefix]" value="last">
-                  <button type="submit" class="nc-field__button" aria-label="{{ 'general.search.submit' | t }}">
-                    {%- render 'icon-search', size: 18 -%}
-                  </button>
+              {%- if h_predictive -%}
+                <nc-predictive-search
+                  class="nc-search"
+                  data-limit="4"
+                  data-resources="query,product,collection,page"
+                  data-show-price="{{ settings.predictive_search_show_price }}"
+                  data-string-suggestions="{{ 'general.search.suggestions' | t | escape }}"
+                  data-string-products="{{ 'general.search.products' | t | escape }}"
+                  data-string-pages="{{ 'general.search.pages' | t | escape }}"
+                  data-string-articles="{{ 'general.search.articles' | t | escape }}"
+                  data-string-collections="{{ 'general.search.collections' | t | escape }}"
+                  data-string-search-for="{{ 'general.search.search_for' | t | escape }}"
+                  data-string-no-results="{{ 'general.search.no_results' | t | escape }}"
+                  data-string-results-one="{{ 'general.search.results_one' | t | escape }}"
+                  data-string-results-other="{{ 'general.search.results_other' | t | escape }}"
+                  data-string-regular-price="{{ 'general.price.regular_price' | t | escape }}"
+                  data-string-sale-price="{{ 'general.price.sale_price' | t | escape }}"
+                  data-string-loading="{{ 'general.accessibility.loading' | t | escape }}"
+                >
+              {%- else -%}
+                <div class="nc-search">
+              {%- endif -%}
+                <form action="{{ routes.search_url }}" method="get" role="search" class="nc-search__form">
+                  <div class="nc-search__field">
+                    <input
+                      class="nc-search__input"
+                      id="NcSearchInput-{{ section.id }}"
+                      type="search"
+                      name="q"
+                      value="{{ search.terms | escape }}"
+                      placeholder="{{ 'general.search.label' | t }}"
+                      autocomplete="off"
+                      autocorrect="off"
+                      autocapitalize="off"
+                      spellcheck="false"
+                      {%- if h_predictive %}
+                        role="combobox"
+                        aria-expanded="false"
+                        aria-controls="NcPredictiveSearch-{{ section.id }}"
+                        aria-haspopup="listbox"
+                        aria-autocomplete="list"
+                      {%- endif %}
+                    >
+                    <label class="nc-search__label" for="NcSearchInput-{{ section.id }}">{{ 'general.search.label' | t }}</label>
+                    <input type="hidden" name="options[prefix]" value="last">
+                    {%- if h_predictive -%}
+                      <button type="reset" class="nc-search__reset" aria-label="{{ 'general.search.clear' | t }}" hidden>
+                        <svg class="nc-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true" focusable="false"><circle class="nc-search__reset-ring" cx="8" cy="8" r="7.5"/><path d="m5.6 5.6 4.8 4.8m0-4.8-4.8 4.8" stroke-width="1.1"/></svg>
+                      </button>
+                    {%- endif -%}
+                    <button type="submit" class="nc-search__submit" aria-label="{{ 'general.search.submit' | t }}">
+                      {{ h_icon_search }}
+                    </button>
+                  </div>
+                  {%- if h_predictive -%}
+                    <div class="nc-search__results" id="NcPredictiveSearch-{{ section.id }}" data-nc-search-results hidden></div>
+                    <p class="nc-visually-hidden" role="status" aria-live="polite" data-nc-search-status></p>
+                  {%- endif -%}
+                </form>
+              {%- if h_predictive -%}
+                </nc-predictive-search>
+              {%- else -%}
                 </div>
-              </form>
-              <button type="button" class="nc-search-modal__close nc-icon-button" data-nc-details-close aria-label="{{ 'general.search.close' | t }}">
-                {%- render 'icon-close', size: 20 -%}
+              {%- endif -%}
+              <button type="button" class="nc-search-modal__close" data-nc-search-close aria-label="{{ 'general.search.close' | t }}">
+                {{ h_icon_close }}
               </button>
             </div>
           </div>
-          <div class="nc-overlay nc-search-modal__overlay" data-nc-details-close></div>
+          <div class="nc-overlay nc-search-modal__overlay" data-nc-search-close></div>
         </details>
       {%- endif -%}
       {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
-        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="nc-header__icon nc-header__icon--account">
-          {%- render 'icon-account', size: 22 -%}
+        <a href="{{ h_account_url }}" class="nc-header__icon nc-header__icon--account">
+          {{ h_icon_account }}
           <span class="nc-visually-hidden">{% if customer %}{{ 'header.account.account' | t }}{% else %}{{ 'header.account.log_in' | t }}{% endif %}</span>
         </a>
       {%- endif -%}
       <a href="{{ routes.cart_url }}" class="nc-header__icon nc-header__icon--cart" id="NcCartIcon" data-nc-cart-open>
-        {%- render 'icon-cart', size: 24 -%}
+        {{ h_icon_cart }}
         <span class="nc-visually-hidden">{{ 'header.cart.label' | t }}</span>
         <span class="nc-header__cart-count" data-nc-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>
           {%- if cart.item_count > 99 -%}99+{%- else -%}{{ cart.item_count }}{%- endif -%}
@@ -217,7 +305,7 @@
   "tag": "div",
   "class": "nc-header-section",
   "settings": [
-    { "type": "paragraph", "content": "Logo and logo size are set in Theme settings > Logo and favicon." },
+    { "type": "paragraph", "content": "Logo and logo size are set in Theme settings > Logo and favicon. Search suggestions are set in Theme settings > Search." },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
     { "type": "checkbox", "id": "highlight_last_item", "label": "Show the last menu item as a button", "default": true },
     { "type": "color", "id": "cta_color", "label": "Menu button background (desktop)", "default": "#1F4F7A" },
@@ -235,8 +323,14 @@
       "default": "on-scroll-up"
     },
     { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
-    { "type": "checkbox", "id": "show_account", "label": "Show account icon", "default": true },
-    { "type": "checkbox", "id": "show_country_selector", "label": "Show country selector in the mobile menu", "default": true },
+    { "type": "checkbox", "id": "show_account", "label": "Show account icon (desktop)", "default": true },
+    {
+      "type": "checkbox",
+      "id": "show_country_selector",
+      "label": "Show country/region selector in the mobile menu",
+      "info": "Only shown when the store sells to more than one country (Settings > Markets).",
+      "default": true
+    },
     { "type": "checkbox", "id": "show_border", "label": "Show bottom border", "default": true },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding_top", "label": "Top (desktop)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 20 },

@@ -1,0 +1,46 @@
+{%- comment -%}
+  One collapsible tab of the main product section (<details>, closed by default; opening/closing is animated by
+  assets/product-form.js, it works natively without JavaScript).
+
+  Body = rich text, then custom HTML (both optional); when both are blank, the content of the chosen page.
+  Icon = the uploaded icon image, else one of our own line icons (snippets/product-icon.liquid).
+
+  Parameters:
+  - block {Object} the collapsible_tab block (settings: heading, icon_image, icon, content, content_html, page, open,
+                   style 'theme' | 'custom')
+  - section_id {String}
+{%- endcomment -%}
+{%- liquid
+  assign t_body = block.settings.content | append: block.settings.content_html
+  if t_body == blank and block.settings.page != blank
+    assign t_body = block.settings.page.content
+  endif
+  assign t_style = block.settings.style | default: 'theme'
+  assign t_id = 'Tab-' | append: section_id | append: '-' | append: block.id
+-%}
+<details
+  class="nc-product__block nc-tab nc-tab--{{ t_style }} nc-product__block--{{ block.id }}"
+  id="{{ t_id }}"
+  data-nc-tab
+  {%- if block.settings.open %} open{% endif %}
+  {{ block.shopify_attributes }}
+>
+  <summary class="nc-tab__summary">
+    {%- if block.settings.icon_image != blank -%}
+      <span class="nc-tab__icon">
+        {%- render 'image', image: block.settings.icon_image, widths: '40, 80', sizes: '29px', class: 'nc-tab__icon-img', alt: '' -%}
+      </span>
+    {%- elsif block.settings.icon != blank and block.settings.icon != 'none' -%}
+      <span class="nc-tab__icon nc-tab__icon--svg">
+        {%- render 'product-icon', icon: block.settings.icon, size: 26 -%}
+      </span>
+    {%- endif -%}
+    <h2 class="nc-tab__title">{{ block.settings.heading | escape }}</h2>
+    <span class="nc-tab__caret">{%- render 'product-icon', icon: 'caret' -%}</span>
+  </summary>
+  <div class="nc-tab__body" data-nc-tab-body>
+    <div class="nc-tab__inner">
+      <div class="nc-tab__content nc-rte">{{ t_body }}</div>
+    </div>
+  </div>
+</details>

@@ -1,0 +1,23 @@
+{%- comment -%}
+  Bundle offer of the main product section - PLACEHOLDER (product agent, part 1).
+  The full offer (tier bars, gift rows, upsells, rewards, savings line; component-bundle-offer.css + bundle-offer.js)
+  replaces this file in part 2. Until then it only prints the block's heading.
+
+  Rendered by sections/main-product.liquid:
+    {% render 'bundle-offer', block: block, product: product, section: section %}
+  - block: the "bundle_offer" block (setting `heading`), product, section.
+
+  Contract with main-product:
+  - Render NOTHING when the offer does not apply to the product: main-product treats any output as "an offer is
+    shown" (then price / variant-picker blocks set to "Hide when a bundle offer is shown" are hidden, the quantity
+    selector is not rendered and the product form has no `quantity` field of its own).
+  - The product form is `#ProductForm-{{ section.id }}` (attribute data-nc-product-form). Before adding, the section
+    dispatches a cancelable `nc:product:submit` CustomEvent on the form, detail
+    { form, section_id, variant_id, quantity, source: 'main' | 'sticky', buy_now }. Call preventDefault() to handle
+    the add yourself; the section then adds nothing.
+{%- endcomment -%}
+{%- if block.settings.heading != blank -%}
+  <div class="nc-offer-placeholder">
+    <p class="nc-offer-placeholder__heading">{{ block.settings.heading | escape }}</p>
+  </div>
+{%- endif -%}

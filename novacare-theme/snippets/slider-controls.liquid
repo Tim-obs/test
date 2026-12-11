@@ -1,0 +1,34 @@
+{%- comment -%}
+  Arrows + dots for <nc-slider> transform mode (assets/slider.js, assets/component-slider.css).
+  The arrows are absolutely positioned (inside / outside placement) or sit in this row (under placement); the
+  placement and visibility come from classes on <nc-slider>. slider.js hides dots beyond the number of pages.
+
+  Parameters:
+  - count {Number} number of slides. Required.
+
+  Usage: {% render 'slider-controls', count: section.blocks.size %}
+{%- endcomment -%}
+{%- capture sc_chevron -%}
+  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M6.2 3.2 12 9l-5.8 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endcapture -%}
+<div class="nc-slider__controls">
+  <button type="button" class="nc-slider__arrow nc-slider__arrow--prev" data-nc-slider-prev aria-label="{{ 'sections.slider.previous' | t | escape }}" disabled>
+    {{- sc_chevron -}}
+  </button>
+  <div class="nc-slider__dots">
+    {%- for i in (1..count) -%}
+      <button
+        type="button"
+        class="nc-slider__dot"
+        data-nc-slider-dot="{{ forloop.index0 }}"
+        aria-label="{{ 'sections.slider.go_to' | t: number: i | escape }}"
+        {%- if forloop.first %} aria-current="true"{% endif %}
+      >
+        <span></span>
+      </button>
+    {%- endfor -%}
+  </div>
+  <button type="button" class="nc-slider__arrow nc-slider__arrow--next" data-nc-slider-next aria-label="{{ 'sections.slider.next' | t | escape }}">
+    {{- sc_chevron -}}
+  </button>
+</div>

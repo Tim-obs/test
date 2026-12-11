@@ -1,0 +1,78 @@
+{%- comment -%}
+  Variant picker of the main product section (pills or dropdowns, one group per option).
+  The selected variant is kept in sync by <nc-product-form> (assets/product-form.js): it maps the chosen option
+  values to a variant, updates the form's hidden `id`, the price, the URL (?variant=), the media and the buttons.
+  Without JavaScript a plain <select name="id"> (inside <noscript>, linked to the product form) does the job.
+  Renders nothing for products with only the default variant.
+
+  Parameters:
+  - product {Object} required
+  - variant {Object} selected variant (product.selected_or_first_available_variant)
+  - picker_type {String} 'pills' (default) | 'dropdown'
+  - form_id {String} id of the product form
+  - section_id {String}
+{%- endcomment -%}
+{%- unless product.has_only_default_variant -%}
+  {%- liquid
+    assign vp_type = picker_type | default: 'pills'
+    assign vp_variant = variant | default: product.selected_or_first_available_variant
+  -%}
+  <div class="nc-variant-picker nc-variant-picker--{{ vp_type }}" data-nc-variant-picker data-type="{{ vp_type }}">
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign vp_index = forloop.index0
+        assign vp_name = option.name | escape
+        assign vp_selected = option.selected_value
+        if vp_selected == blank
+          assign vp_selected = vp_variant.options[vp_index]
+        endif
+        assign vp_group = 'Option-' | append: section_id | append: '-' | append: forloop.index
+      -%}
+      {%- if vp_type == 'dropdown' -%}
+        <div class="nc-variant-picker__group" data-nc-option data-option-index="{{ vp_index }}">
+          <label class="nc-variant-picker__label" for="{{ vp_group }}">{{ vp_name }}</label>
+          <div class="nc-variant-picker__select-wrap">
+            <select id="{{ vp_group }}" class="nc-select nc-variant-picker__select" data-option-index="{{ vp_index }}">
+              {%- for value in option.values -%}
+                <option value="{{ value | escape }}"{% if value == vp_selected %} selected{% endif %}>{{ value | escape }}</option>
+              {%- endfor -%}
+            </select>
+          </div>
+        </div>
+      {%- else -%}
+        <fieldset class="nc-variant-picker__group nc-variant-picker__fieldset" data-nc-option data-option-index="{{ vp_index }}">
+          <legend class="nc-variant-picker__label">
+            {{ vp_name }}<span class="nc-variant-picker__current">: <span data-nc-option-value>{{ vp_selected | escape }}</span></span>
+          </legend>
+          <div class="nc-variant-picker__values">
+            {%- for value in option.values -%}
+              {%- assign vp_id = vp_group | append: '-' | append: forloop.index -%}
+              <input
+                type="radio"
+                class="nc-variant-picker__input"
+                id="{{ vp_id }}"
+                name="{{ vp_group }}"
+                value="{{ value | escape }}"
+                data-option-index="{{ vp_index }}"
+                {%- if value == vp_selected %} checked{% endif %}
+              >
+              <label class="nc-variant-picker__pill" for="{{ vp_id }}">{{ value | escape }}</label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endif -%}
+    {%- endfor -%}
+    <noscript>
+      <div class="nc-variant-picker__group">
+        <label class="nc-variant-picker__label" for="Variants-{{ section_id }}">{{ 'products.product.variant_label' | t }}</label>
+        <select id="Variants-{{ section_id }}" class="nc-select" name="id" form="{{ form_id }}">
+          {%- for v in product.variants -%}
+            <option value="{{ v.id }}"{% if v.id == vp_variant.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>
+              {{- v.title | escape }}{% unless v.available %} - {{ 'products.product.sold_out' | t }}{% endunless -%}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    </noscript>
+  </div>
+{%- endunless -%}

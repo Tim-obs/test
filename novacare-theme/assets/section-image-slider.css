@@ -1,0 +1,107 @@
+/* Image slider (sections/image-slider.liquid): optional heading + <nc-slider> of image / video slides. */
+.nc-islider {
+  padding-top: var(--nc-pt-m, 0px);
+  padding-bottom: var(--nc-pb-m, 0px);
+}
+
+@media screen and (min-width: 750px) {
+  .nc-islider {
+    padding-top: var(--nc-pt, 0px);
+    padding-bottom: var(--nc-pb, 0px);
+  }
+}
+
+.nc-islider__header {
+  margin-bottom: 20px;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-islider__header {
+    margin-bottom: 30px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .nc-islider--flush-mobile .nc-islider__header {
+    padding-left: var(--nc-page-padding, 15px);
+    padding-right: var(--nc-page-padding, 15px);
+  }
+}
+
+.nc-islider__slide {
+  overflow: hidden;
+  border-radius: var(--nc-islider-radius, 0px);
+}
+
+.nc-islider__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--nc-islider-ratio, 1);
+}
+
+.nc-islider__media > img,
+.nc-islider__media > .nc-placeholder {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nc-islider__desc {
+  padding: 10px;
+  background-color: var(--nc-islider-desc-bg, transparent);
+}
+
+.nc-islider__title {
+  margin: 1em 0;
+  font-size: var(--nc-h3-size);
+  color: var(--nc-sec-heading, inherit);
+}
+
+.nc-islider__text {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--nc-sec-text-body, inherit);
+}
+
+@media screen and (min-width: 750px) {
+  .nc-islider__text {
+    font-size: 1.6rem;
+  }
+}
+
+.nc-islider__text p {
+  margin: 0;
+}
+
+.nc-islider__link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.nc-islider__link--below-video {
+  z-index: 0;
+}
+
+/* Desktop: slides of one row share the tallest height so the text boxes line up. */
+@media screen and (min-width: 750px) {
+  .nc-islider .nc-slider__track {
+    align-items: stretch;
+  }
+
+  .nc-islider__slide {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nc-islider__media {
+    flex: 0 0 auto;
+  }
+
+  .nc-islider__desc {
+    flex: 1 1 auto;
+  }
+}

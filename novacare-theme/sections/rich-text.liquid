@@ -1,0 +1,687 @@
+{%- liquid
+  assign ss = section.settings
+  assign has_effect = false
+  for block in section.blocks
+    if block.type == 'heading' and block.settings.effect != 'none' and block.settings.effect != blank
+      assign has_effect = true
+    endif
+  endfor
+-%}
+{{ 'component-content-blocks.css' | asset_url | stylesheet_tag }}
+{{ 'section-rich-text.css' | asset_url | stylesheet_tag }}
+{%- if has_effect %}
+  <script src="{{ 'text-effects.js' | asset_url }}" defer="defer"></script>
+{%- endif %}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nc-sec-heading: {{ ss.text_color }};
+    --nc-sec-text-body: {{ ss.text_color | color_modify: 'alpha', 0.9 }};
+    --nc-pt: {{ ss.padding_top }}px;
+    --nc-pb: {{ ss.padding_bottom }}px;
+    --nc-pt-m: {{ ss.padding_top_mobile }}px;
+    --nc-pb-m: {{ ss.padding_bottom_mobile }}px;
+  }
+  #shopify-section-{{ section.id }} .nc-rich-text {
+    {%- if ss.background_color != blank %}
+      background-color: {{ ss.background_color }};
+    {%- endif %}
+    color: {{ ss.text_color }};
+  }
+{%- endstyle -%}
+
+<div class="nc-rich-text">
+  <div class="nc-page-width{% if ss.content_width == 'narrow' %} nc-page-width--narrow{% endif %}">
+    {%- if section.blocks.size > 0 -%}
+      <div class="nc-rich-text__blocks nc-rich-text__blocks--align-{{ ss.content_alignment }} nc-rich-text__blocks--align-m-{{ ss.content_alignment_mobile }}{% if ss.reveal %} nc-reveal{% endif %}">
+        {%- for block in section.blocks -%}
+          {%- render 'content-block', block: block -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Rich text",
+  "tag": "section",
+  "class": "nc-section-rich-text",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Alignment on desktop",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "content_alignment_mobile",
+      "label": "Alignment on mobile",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "Content width",
+      "default": "page",
+      "options": [
+        {
+          "value": "page",
+          "label": "Page width"
+        },
+        {
+          "value": "narrow",
+          "label": "Narrow"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Colours and spacing"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff",
+      "info": "Leave empty for a transparent background."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#121212"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 52,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 39,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "reveal",
+      "label": "Reveal on scroll",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "<strong>Your heading</strong>",
+          "info": "Bold text uses the highlight colour, italic text the second highlight colour."
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Size",
+          "default": "h1",
+          "options": [
+            {
+              "value": "h0",
+              "label": "Extra large"
+            },
+            {
+              "value": "h1",
+              "label": "Large"
+            },
+            {
+              "value": "h2",
+              "label": "Medium"
+            },
+            {
+              "value": "h3",
+              "label": "Small"
+            },
+            {
+              "value": "h4",
+              "label": "Extra small"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "custom_size",
+          "label": "Custom font size",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 0,
+          "unit": "px",
+          "info": "0 = use the size above."
+        },
+        {
+          "type": "range",
+          "id": "custom_line_height",
+          "label": "Custom line height",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "default": 123,
+          "unit": "%",
+          "info": "Used with a custom font size."
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Colour",
+          "info": "Leave empty to use the section text colour."
+        },
+        {
+          "type": "color",
+          "id": "highlight_color",
+          "label": "Highlight colour (bold text)",
+          "default": "#1f4f7a"
+        },
+        {
+          "type": "color",
+          "id": "highlight_2_color",
+          "label": "Second highlight colour (italic text)"
+        },
+        {
+          "type": "checkbox",
+          "id": "em_italic",
+          "label": "Show italic text in italics",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Animation"
+        },
+        {
+          "type": "select",
+          "id": "effect",
+          "label": "Effect",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "blur_words",
+              "label": "Words fade in one by one"
+            },
+            {
+              "value": "typing",
+              "label": "Typewriter"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "typing_speed",
+          "label": "Typing speed (time per letter)",
+          "min": 20,
+          "max": 200,
+          "step": 10,
+          "default": 50,
+          "unit": "ms"
+        },
+        {
+          "type": "checkbox",
+          "id": "typing_start_on_visible",
+          "label": "Start typing when the heading becomes visible",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "typing_loop",
+          "label": "Repeat typing",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "typing_cursor",
+          "label": "Typing cursor",
+          "default": "|"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Space above",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 15,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Space below",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 15,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Share details about your product or brand.</p>"
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "label": "Text size on desktop",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "text_size_mobile",
+          "label": "Text size on mobile",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "default": 15,
+          "unit": "px"
+        },
+        {
+          "type": "select",
+          "id": "font",
+          "label": "Font",
+          "default": "body",
+          "options": [
+            {
+              "value": "body",
+              "label": "Body"
+            },
+            {
+              "value": "heading",
+              "label": "Heading"
+            }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text colour",
+          "info": "Leave empty to use the section text colour."
+        },
+        {
+          "type": "color",
+          "id": "strong_color",
+          "label": "Bold text colour"
+        },
+        {
+          "type": "color",
+          "id": "em_color",
+          "label": "Italic text colour"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Space above",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 15,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Space below",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 15,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "default": "primary",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Filled"
+            },
+            {
+              "value": "secondary",
+              "label": "Outline"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "large_text",
+          "label": "Larger text",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "button_color",
+          "label": "Button colour",
+          "info": "Leave empty to use the theme button colour."
+        },
+        {
+          "type": "color",
+          "id": "button_text_color",
+          "label": "Button text colour"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment on desktop",
+          "default": "inherit",
+          "options": [
+            {
+              "value": "inherit",
+              "label": "Same as section"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "alignment_mobile",
+          "label": "Alignment on mobile",
+          "default": "inherit",
+          "options": [
+            {
+              "value": "inherit",
+              "label": "Same as section"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Space above",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 15,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Space below",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "atc_button",
+      "name": "Add to cart button",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "Adds the first available variant. The button is hidden while the product does not exist."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Add to cart"
+        },
+        {
+          "type": "color",
+          "id": "button_color",
+          "label": "Button colour",
+          "default": "#ef4444"
+        },
+        {
+          "type": "color",
+          "id": "button_text_color",
+          "label": "Button text colour",
+          "default": "#ffffff"
+        },
+        {
+          "type": "select",
+          "id": "hover_style",
+          "label": "Hover effect",
+          "default": "fill_wipe",
+          "options": [
+            {
+              "value": "fill_wipe",
+              "label": "Colour wipes out"
+            },
+            {
+              "value": "arrow",
+              "label": "Arrow slides in"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "large_text",
+          "label": "Larger text",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment on desktop",
+          "default": "inherit",
+          "options": [
+            {
+              "value": "inherit",
+              "label": "Same as section"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "alignment_mobile",
+          "label": "Alignment on mobile",
+          "default": "inherit",
+          "options": [
+            {
+              "value": "inherit",
+              "label": "Same as section"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Space above",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 15,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Space below",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich text",
+      "blocks": [
+        {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Talk about your brand</strong>"
+          }
+        },
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

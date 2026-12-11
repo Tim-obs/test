@@ -1,0 +1,164 @@
+{%- comment -%}
+  Content block shared by the image-with-text, rich-text and image-banner sections.
+  Block types (same setting ids in every section): heading, text, button, atc_button.
+  Styles: assets/component-content-blocks.css (include it in the section). Effects: assets/text-effects.js.
+
+  Parameters:
+  - block {Object} the block to render. Required.
+  - heading_tag {String} tag for heading blocks. Default 'h2'.
+
+  Usage:
+  {%- for block in section.blocks -%}{% render 'content-block', block: block %}{%- endfor -%}
+{%- endcomment -%}
+{%- liquid
+  assign bs = block.settings
+  assign cb_tag = heading_tag | default: 'h2'
+  assign cb_style = '--nc-cb-mt: ' | append: bs.margin_top | append: 'px; --nc-cb-mb: ' | append: bs.margin_bottom | append: 'px;'
+  assign cb_align = ''
+  if bs.alignment != blank and bs.alignment != 'inherit'
+    assign cb_align = cb_align | append: ' nc-cb--align-' | append: bs.alignment
+  endif
+  if bs.alignment_mobile != blank and bs.alignment_mobile != 'inherit'
+    assign cb_align = cb_align | append: ' nc-cb--align-m-' | append: bs.alignment_mobile
+  endif
+-%}
+{%- case block.type -%}
+  {%- when 'heading' -%}
+    {%- if bs.heading != blank -%}
+      {%- liquid
+        assign h_size = bs.heading_size | default: 'h1'
+        assign h_class = 'nc-heading nc-' | append: h_size
+        assign h_style = ''
+        if bs.heading_color != blank
+          assign h_style = h_style | append: 'color: ' | append: bs.heading_color | append: '; '
+        endif
+        if bs.highlight_color != blank
+          assign h_style = h_style | append: '--nc-hl: ' | append: bs.highlight_color | append: '; '
+        endif
+        if bs.highlight_2_color != blank
+          assign h_style = h_style | append: '--nc-hl-2: ' | append: bs.highlight_2_color | append: '; '
+        endif
+        unless bs.em_italic
+          assign h_style = h_style | append: '--nc-em-style: normal; '
+        endunless
+        if bs.custom_size > 0
+          assign h_lh = bs.custom_line_height | default: 123 | divided_by: 100.0
+          assign h_class = h_class | append: ' nc-heading--custom'
+          assign h_style = h_style | append: '--nc-heading-size: ' | append: bs.custom_size | append: 'px; --nc-heading-lh: ' | append: h_lh | append: ';'
+        endif
+      -%}
+      <div class="nc-cb nc-cb--heading" style="{{ cb_style }}" {{ block.shopify_attributes }}>
+        <{{ cb_tag }} class="{{ h_class }}"{% if h_style != blank %} style="{{ h_style | strip }}"{% endif %}>
+          {%- case bs.effect -%}
+            {%- when 'blur_words' -%}
+              <nc-text-effect class="nc-text-effect" data-effect="blur_words">{{ bs.heading }}</nc-text-effect>
+            {%- when 'typing' -%}
+              <nc-text-effect
+                class="nc-text-effect"
+                data-effect="typing"
+                data-text="{{ bs.heading | strip_html | strip | escape }}"
+                data-speed="{{ bs.typing_speed | default: 50 }}"
+                data-start="{% if bs.typing_start_on_visible %}visible{% else %}load{% endif %}"
+                data-loop="{{ bs.typing_loop }}"
+                data-cursor="{{ bs.typing_cursor | escape }}"
+              >
+                {{- bs.heading -}}
+              </nc-text-effect>
+            {%- else -%}
+              {{- bs.heading -}}
+          {%- endcase -%}
+        </{{ cb_tag }}>
+      </div>
+    {%- endif -%}
+
+  {%- when 'text' -%}
+    {%- if bs.text != blank -%}
+      {%- liquid
+        assign t_style = cb_style | append: ' --nc-cb-fs: ' | append: bs.text_size | append: 'px; --nc-cb-fs-m: ' | append: bs.text_size_mobile | append: 'px;'
+        if bs.text_color != blank
+          assign t_style = t_style | append: ' --nc-cb-color: ' | append: bs.text_color | append: ';'
+        endif
+        if bs.strong_color != blank
+          assign t_style = t_style | append: ' --nc-cb-strong: ' | append: bs.strong_color | append: ';'
+        endif
+        if bs.em_color != blank
+          assign t_style = t_style | append: ' --nc-cb-em: ' | append: bs.em_color | append: ';'
+        endif
+      -%}
+      <div class="nc-cb nc-cb--text nc-rte{% if bs.font == 'heading' %} nc-cb--font-heading{% endif %}" style="{{ t_style }}" {{ block.shopify_attributes }}>
+        {{- bs.text -}}
+      </div>
+    {%- endif -%}
+
+  {%- when 'button' -%}
+    {%- if bs.label != blank -%}
+      {%- liquid
+        assign b_class = 'nc-button nc-cb__button'
+        assign b_style = ''
+        if bs.style == 'secondary'
+          assign b_class = b_class | append: ' nc-button--secondary'
+          if bs.button_color != blank
+            assign b_style = b_style | append: '--nc-btn-color: ' | append: bs.button_color | append: '; --nc-color-button-secondary: ' | append: bs.button_color | append: ';'
+          endif
+        else
+          if bs.button_color != blank
+            assign b_style = b_style | append: '--nc-btn-bg: ' | append: bs.button_color | append: '; '
+          endif
+          if bs.button_text_color != blank
+            assign b_style = b_style | append: '--nc-btn-color: ' | append: bs.button_text_color | append: ';'
+          endif
+        endif
+        if bs.large_text
+          assign b_class = b_class | append: ' nc-button--large'
+        endif
+      -%}
+      <div class="nc-cb nc-cb--button{{ cb_align }}" style="{{ cb_style }}" {{ block.shopify_attributes }}>
+        {%- if bs.link != blank -%}
+          <a href="{{ bs.link }}" class="{{ b_class }}"{% if b_style != blank %} style="{{ b_style | strip }}"{% endif %}>{{ bs.label | escape }}</a>
+        {%- else -%}
+          <a role="link" aria-disabled="true" class="{{ b_class }}"{% if b_style != blank %} style="{{ b_style | strip }}"{% endif %}>{{ bs.label | escape }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+  {%- when 'atc_button' -%}
+    {%- assign atc_product = bs.product -%}
+    {%- if atc_product != blank and atc_product.id != blank -%}
+      {%- liquid
+        assign atc_variant = atc_product.selected_or_first_available_variant
+        assign atc_label = bs.label | default: atc_product.title
+        assign a_class = 'nc-button nc-cb__atc'
+        if bs.hover_style == 'arrow'
+          assign a_class = a_class | append: ' nc-cb__atc--arrow'
+        else
+          assign a_class = a_class | append: ' nc-button--no-arrow nc-cb__atc--wipe'
+        endif
+        if bs.large_text
+          assign a_class = a_class | append: ' nc-button--large'
+        endif
+        assign a_style = ''
+        if bs.button_color != blank
+          assign a_style = a_style | append: '--nc-btn-bg: ' | append: bs.button_color | append: '; '
+        endif
+        if bs.button_text_color != blank
+          assign a_style = a_style | append: '--nc-btn-color: ' | append: bs.button_text_color | append: ';'
+        endif
+      -%}
+      <div class="nc-cb nc-cb--button nc-cb--atc{{ cb_align }}" style="{{ cb_style }}" {{ block.shopify_attributes }}>
+        {%- form 'product', atc_product, class: 'nc-cb__form', data-nc-ajax-cart: '', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ atc_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          {%- if atc_variant.available -%}
+            <button type="submit" class="{{ a_class }}"{% if a_style != blank %} style="{{ a_style | strip }}"{% endif %}>
+              <span>{{ atc_label | escape }}</span>
+            </button>
+          {%- else -%}
+            <button type="submit" class="{{ a_class }}" aria-disabled="true" disabled{% if a_style != blank %} style="{{ a_style | strip }}"{% endif %}>
+              <span>{{ 'general.price.sold_out' | t }}</span>
+            </button>
+          {%- endif -%}
+          <p class="nc-form-message nc-form-message--error" data-nc-form-error role="alert" hidden></p>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+{%- endcase -%}

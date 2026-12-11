@@ -14,7 +14,17 @@
       "label": "Search",
       "open": "Search",
       "submit": "Search",
-      "close": "Close search"
+      "close": "Close search",
+      "clear": "Clear search term",
+      "suggestions": "Suggestions",
+      "products": "Products",
+      "pages": "Pages",
+      "articles": "Articles",
+      "collections": "Collections",
+      "search_for": "Search for “[terms]”",
+      "no_results": "No results found for “[terms]”",
+      "results_one": "1 result",
+      "results_other": "[count] results"
     },
     "price": {
       "regular_price": "Regular price",
@@ -321,5 +331,37 @@
     "shop_link": "Start shopping",
     "print": "Print gift card",
     "apple_wallet": "Add to Apple Wallet"
+  },
+  "sections": {
+    "slider": {
+      "carousel": "carousel",
+      "slide": "slide",
+      "label": "Slideshow",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "go_to": "Go to slide {{ number }}",
+      "slide_label": "{{ index }} of {{ count }}",
+      "counter_of": "of"
+    },
+    "video": {
+      "play": "Play video",
+      "pause": "Pause video"
+    },
+    "testimonials": {
+      "label": "Customer stories",
+      "rating": "Rated {{ rating }} out of 5 stars"
+    },
+    "featured_blog": {
+      "label": "Blog posts",
+      "view_all": "View all",
+      "view_all_label": "View all posts in {{ title }}",
+      "previous": "Previous post",
+      "next": "Next post",
+      "placeholder_title": "Your blog post title",
+      "placeholder_excerpt": "Publish blog posts to show them here. Choose the blog in the section settings."
+    },
+    "ticker": {
+      "label": "Highlights"
+    }
   }
 }

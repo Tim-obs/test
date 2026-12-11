@@ -1,27 +1,25 @@
 {%- comment -%}
-  Footer: accent background, centered row of blocks (image, menus, text), bottom bar with payment icons + copyright.
-  Copyright text supports [year] (current year).
+  Footer (global, footer group): accent background; a wrapping row of blocks (image, menu, text), each with its own
+  width on desktop (1/4, 1/3, 1/2, full) and mobile (half, full); a menu block without links is hidden
+  (outside the theme editor). Bottom bar: optional social icons, payment icons, copyright.
+  Copyright placeholders: [year] = current year, [shop] = store name linked to the home page.
 {%- endcomment -%}
 {{ 'section-footer.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign f_year = 'now' | date: '%Y'
-  assign f_cols = 0
-  for block in section.blocks
-    if block.type == 'link_list' and block.settings.menu.links.size == 0 and request.design_mode == false
-      continue
-    endif
-    assign f_cols = f_cols | plus: 1
-  endfor
-  assign f_cols = f_cols | at_most: 4 | at_least: 1
+  assign f_shop_name = shop.name | escape
+  assign f_shop_link = f_shop_name | link_to: routes.root_url
   assign f_has_social = false
   if settings.social_facebook_link != blank or settings.social_instagram_link != blank or settings.social_tiktok_link != blank or settings.social_youtube_link != blank or settings.social_twitter_link != blank or settings.social_pinterest_link != blank
     assign f_has_social = true
   endif
+  assign f_reveal = 0
 -%}
 {%- style -%}
   #shopify-section-{{ section.id }} {
     --nc-footer-bg: {{ section.settings.color_background }};
     --nc-footer-text: {{ section.settings.color_text }};
+    --nc-footer-text-rgb: {{ section.settings.color_text.red }}, {{ section.settings.color_text.green }}, {{ section.settings.color_text.blue }};
     --nc-footer-heading: {{ section.settings.color_heading }};
     --nc-footer-pt: {{ section.settings.padding_top | times: 0.75 | round }}px;
     --nc-footer-pb: {{ section.settings.padding_bottom | times: 0.75 | round }}px;
@@ -36,11 +34,18 @@
 <footer class="nc-footer">
   {%- if section.blocks.size > 0 -%}
     <div class="nc-footer__top nc-page-width">
-      <div class="nc-footer__blocks" style="--nc-footer-cols: {{ f_cols }};">
+      <div class="nc-footer__blocks">
         {%- for block in section.blocks -%}
+          {%- if block.type == 'link_list' and block.settings.menu.links.size == 0 and request.design_mode == false -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- assign f_reveal = f_reveal | plus: 1 -%}
+          {%- capture f_block_class -%}
+            nc-footer__block nc-footer__block--{{ block.type | replace: '_', '-' }} nc-footer__block--d{{ block.settings.width_desktop | default: '33' }} nc-footer__block--m{{ block.settings.width_mobile | default: '100' }} nc-reveal
+          {%- endcapture -%}
           {%- case block.type -%}
             {%- when 'image' -%}
-              <div class="nc-footer__block nc-footer__block--image nc-footer__block--{{ block.settings.alignment }}" {{ block.shopify_attributes }}>
+              <div class="{{ f_block_class | strip }} nc-footer__block--align-{{ block.settings.alignment }}" style="--nc-reveal-index: {{ f_reveal | minus: 1 }};" {{ block.shopify_attributes }}>
                 {%- assign f_img_w = block.settings.image_width -%}
                 {%- assign f_img_w2 = f_img_w | times: 2 -%}
                 {%- assign f_img_w3 = f_img_w | times: 3 -%}
@@ -58,14 +63,11 @@
                 </div>
               </div>
             {%- when 'link_list' -%}
-              {%- if block.settings.menu.links.size == 0 and request.design_mode == false -%}
-                {%- continue -%}
-              {%- endif -%}
-              <div class="nc-footer__block nc-footer__block--menu" {{ block.shopify_attributes }}>
+              <div class="{{ f_block_class | strip }}" style="--nc-reveal-index: {{ f_reveal | minus: 1 }};" {{ block.shopify_attributes }}>
                 {%- if block.settings.heading != blank -%}
                   <h2 class="nc-footer__heading">{{ block.settings.heading | escape }}</h2>
                 {%- endif -%}
-                {%- if block.settings.menu != blank and block.settings.menu.links.size > 0 -%}
+                {%- if block.settings.menu.links.size > 0 -%}
                   <ul class="nc-footer__menu" role="list">
                     {%- for link in block.settings.menu.links -%}
                       <li>
@@ -76,7 +78,7 @@
                 {%- endif -%}
               </div>
             {%- when 'text' -%}
-              <div class="nc-footer__block nc-footer__block--text" {{ block.shopify_attributes }}>
+              <div class="{{ f_block_class | strip }}" style="--nc-reveal-index: {{ f_reveal | minus: 1 }};" {{ block.shopify_attributes }}>
                 {%- if block.settings.heading != blank -%}
                   <h2 class="nc-footer__heading">{{ block.settings.heading | escape }}</h2>
                 {%- endif -%}
@@ -90,7 +92,7 @@
     </div>
   {%- endif -%}
 
-  <div class="nc-footer__bottom">
+  <div class="nc-footer__bottom{% if section.blocks.size == 0 %} nc-footer__bottom--flush{% endif %}">
     <div class="nc-footer__bottom-inner nc-page-width">
       {%- if section.settings.show_social and f_has_social -%}
         <ul class="nc-social nc-footer__social" role="list">
@@ -104,16 +106,18 @@
       {%- endif -%}
       {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
         <div class="nc-footer__payment">
-          <span class="nc-visually-hidden">{{ 'footer.payment' | t }}</span>
-          <ul class="nc-payment-icons" role="list">
+          <h2 class="nc-visually-hidden">{{ 'footer.payment' | t }}</h2>
+          <ul class="nc-footer__payment-list" role="list">
             {%- for type in shop.enabled_payment_types -%}
-              <li class="nc-payment-icons__item">{{ type | payment_type_svg_tag: class: 'nc-payment-icon' }}</li>
+              <li class="nc-footer__payment-item">{{ type | payment_type_svg_tag: class: 'nc-payment-icon' }}</li>
             {%- endfor -%}
           </ul>
         </div>
       {%- endif -%}
       {%- if section.settings.copyright_text != blank -%}
-        <p class="nc-footer__copyright">{{ section.settings.copyright_text | replace: '[year]', f_year | escape }}</p>
+        <p class="nc-footer__copyright">
+          {{- section.settings.copyright_text | escape | replace: '[year]', f_year | replace: '[shop]', f_shop_link -}}
+        </p>
       {%- endif -%}
     </div>
   </div>
@@ -124,14 +128,14 @@
   "name": "Footer",
   "tag": "div",
   "class": "nc-footer-section",
-  "max_blocks": 4,
+  "max_blocks": 8,
   "settings": [
     { "type": "color", "id": "color_background", "label": "Background", "default": "#1F4F7A" },
     { "type": "color", "id": "color_text", "label": "Text", "default": "#FFFFFF" },
     { "type": "color", "id": "color_heading", "label": "Headings", "default": "#FFFFFF" },
     { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
     { "type": "checkbox", "id": "show_social", "label": "Show social media icons", "default": false, "info": "Links are set in Theme settings > Social media." },
-    { "type": "text", "id": "copyright_text", "label": "Copyright text", "default": "© [year], NovaCare, Top C Group LLC® All rights reserved.", "info": "[year] is replaced with the current year." },
+    { "type": "text", "id": "copyright_text", "label": "Copyright text", "default": "© [year], [shop], All rights reserved.", "info": "[year] = current year, [shop] = store name linked to the home page." },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding_top", "label": "Top", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 32 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 20 }
@@ -142,18 +146,41 @@
       "name": "Image",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "range", "id": "image_width", "label": "Width", "min": 50, "max": 300, "step": 10, "unit": "px", "default": 100 },
+        { "type": "range", "id": "image_width", "label": "Image width", "min": 50, "max": 300, "step": 10, "unit": "px", "default": 100 },
         { "type": "range", "id": "radius", "label": "Corner radius", "min": 0, "max": 50, "step": 1, "unit": "px", "default": 12 },
         { "type": "url", "id": "link", "label": "Link" },
         {
           "type": "select",
           "id": "alignment",
-          "label": "Alignment on mobile",
+          "label": "Alignment",
           "options": [
             { "value": "left", "label": "Left" },
-            { "value": "center", "label": "Center" }
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
           ],
           "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "width_desktop",
+          "label": "Block width (desktop)",
+          "options": [
+            { "value": "25", "label": "One quarter" },
+            { "value": "33", "label": "One third" },
+            { "value": "50", "label": "Half" },
+            { "value": "100", "label": "Full width" }
+          ],
+          "default": "33"
+        },
+        {
+          "type": "select",
+          "id": "width_mobile",
+          "label": "Block width (mobile)",
+          "options": [
+            { "value": "50", "label": "Half" },
+            { "value": "100", "label": "Full width" }
+          ],
+          "default": "100"
         }
       ]
     },
@@ -162,7 +189,29 @@
       "name": "Menu",
       "settings": [
         { "type": "text", "id": "heading", "label": "Heading", "default": "Quick links" },
-        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer", "info": "The block is hidden when the menu has no links." },
+        {
+          "type": "select",
+          "id": "width_desktop",
+          "label": "Block width (desktop)",
+          "options": [
+            { "value": "25", "label": "One quarter" },
+            { "value": "33", "label": "One third" },
+            { "value": "50", "label": "Half" },
+            { "value": "100", "label": "Full width" }
+          ],
+          "default": "25"
+        },
+        {
+          "type": "select",
+          "id": "width_mobile",
+          "label": "Block width (mobile)",
+          "options": [
+            { "value": "50", "label": "Half" },
+            { "value": "100", "label": "Full width" }
+          ],
+          "default": "100"
+        }
       ]
     },
     {
@@ -170,7 +219,29 @@
       "name": "Text",
       "settings": [
         { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share contact information, store details, and brand content with your customers.</p>" }
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share contact information, store details, and brand content with your customers.</p>" },
+        {
+          "type": "select",
+          "id": "width_desktop",
+          "label": "Block width (desktop)",
+          "options": [
+            { "value": "25", "label": "One quarter" },
+            { "value": "33", "label": "One third" },
+            { "value": "50", "label": "Half" },
+            { "value": "100", "label": "Full width" }
+          ],
+          "default": "33"
+        },
+        {
+          "type": "select",
+          "id": "width_mobile",
+          "label": "Block width (mobile)",
+          "options": [
+            { "value": "50", "label": "Half" },
+            { "value": "100", "label": "Full width" }
+          ],
+          "default": "100"
+        }
       ]
     }
   ],
