@@ -1,0 +1,41 @@
+/* 404 page (sections/main-404.liquid). Spacing is the same on mobile and desktop (live: 70 / 70). */
+.nc-main-404 {
+  padding: var(--nc-404-mt, 70px) 0 var(--nc-404-mb, 70px);
+}
+
+.nc-main-404__inner {
+  text-align: center;
+}
+
+.nc-main-404__subtext {
+  margin: 0;
+  color: rgba(var(--nc-color-text-rgb), 0.9);
+  font-size: 1.5rem;
+  line-height: 2.7rem;
+  letter-spacing: 0.09rem;
+}
+
+.nc-main-404__title {
+  margin: 3rem 0 2rem;
+  font-size: var(--nc-h1-size);
+}
+
+.nc-main-404__button {
+  margin-top: 1rem;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-main-404__subtext {
+    font-size: 1.6rem;
+    line-height: 2.88rem;
+    letter-spacing: 0.096rem;
+  }
+
+  .nc-main-404__title {
+    margin: 5rem 0 3rem;
+  }
+
+  .nc-main-404__button {
+    margin-top: 2rem;
+  }
+}

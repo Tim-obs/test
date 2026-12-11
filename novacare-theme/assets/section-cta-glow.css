@@ -1,0 +1,51 @@
+/* Call-to-action glow button (sections/cta-glow.liquid). Desktop sizes come from the settings; below 750px the font
+   size and the button paddings are 90% of them (set in the section's style block). */
+.nc-glow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--nc-glow-section-pad, 20px) 0;
+  background-color: var(--nc-glow-section-bg, transparent);
+}
+
+.nc-glow__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: calc(100% - 2 * var(--nc-page-padding, 15px));
+  padding: var(--nc-glow-pad, 16px 40px);
+  border: 0;
+  border-radius: var(--nc-glow-radius, 6px);
+  background-color: var(--nc-glow-bg, #dc2626);
+  box-shadow: 0 0 var(--nc-glow-size, 20px) var(--nc-glow-shadow, #dc2626);
+  color: var(--nc-glow-color, #ffffff);
+  font-family: var(--nc-font-body-family);
+  font-size: var(--nc-glow-font, 18px);
+  font-weight: var(--nc-glow-weight, 600);
+  line-height: 1.8;
+  letter-spacing: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nc-glow__button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.nc-glow__button:focus-visible {
+  outline: 2px solid rgb(var(--nc-color-text-rgb, 18, 18, 18));
+  outline-offset: 4px;
+  box-shadow: 0 0 var(--nc-glow-size, 20px) var(--nc-glow-shadow, #dc2626);
+}
+
+@media (hover: hover) {
+  .nc-glow__button:not([aria-disabled='true']):hover {
+    background-color: var(--nc-glow-bg-hover, #b91c1c);
+    box-shadow: 0 0 var(--nc-glow-size-hover, 30px) var(--nc-glow-shadow, #dc2626);
+    color: var(--nc-glow-color, #ffffff);
+    transform: translateY(var(--nc-glow-lift, -2px));
+  }
+}

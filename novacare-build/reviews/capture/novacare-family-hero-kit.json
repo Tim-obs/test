@@ -1,0 +1,119 @@
+[
+ {
+  "id": "X3sC9zwtFx",
+  "product_handle": "novacare-family-hero-kit",
+  "product_id": "9348090757353",
+  "featured_rank": 1,
+  "featured_page": 1,
+  "rating": 5,
+  "title": null,
+  "body": "Good quality products, in my home for caregiver staff.",
+  "author": "Richard B.",
+  "author_initial": "R",
+  "date": "2026-11-30T02:13:31.000Z",
+  "date_ms": 1796004811000,
+  "date_display_card": "11/30/2026",
+  "date_display_quickview": "Nov 30, 2026",
+  "verified": true,
+  "verified_label": "verified",
+  "incentivized": false,
+  "incentive_type": null,
+  "incentive": null,
+  "origin": "shop-app",
+  "country": null,
+  "language": null,
+  "item_type": null,
+  "purchase_date": null,
+  "answers": [],
+  "reply": null,
+  "replied_at": null,
+  "highlight": null,
+  "helpful_votes": null,
+  "shop_app_badge": true,
+  "disclosures": [
+   {
+    "key": "VerifiedPurchaseDescription",
+    "text": "This review was collected from a verified customer who purchased this item."
+   }
+  ],
+  "verified_display": "shop_app_badge",
+  "is_sample": false,
+  "kind": "product",
+  "product": {
+   "id": "9348090757353",
+   "url": "http://novacareus.com/products/novacare-family-hero-kit",
+   "handle": "novacare-family-hero-kit",
+   "name": "NovaCare™ Family Hero Kit",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/03_2186d8ef-13f0-45e4-b776-47b5883991f6.png?v=1793098691",
+   "qv_path": "/p/X3sC9zwtFx",
+   "qv_exists": true
+  },
+  "media": [],
+  "has_media": false,
+  "in_ssr_feed": false,
+  "ssr_rank": null,
+  "sources": [
+   "reviews-data",
+   "quickview"
+  ]
+ },
+ {
+  "id": "TVuIrpjL_1",
+  "product_handle": "novacare-family-hero-kit",
+  "product_id": "9348090757353",
+  "featured_rank": 2,
+  "featured_page": 1,
+  "rating": 5,
+  "title": null,
+  "body": "Great products we hope never to use. This is amn excellent kit, including an anti choke tool, a fire fighting blanket and a device to protect fire in your breaker unit. All seem well built and with quality materials. The emergency kit pouch is also a nice addition.",
+  "author": "Orlando L.",
+  "author_initial": "O",
+  "date": "2026-11-25T14:09:14.000Z",
+  "date_ms": 1795615754000,
+  "date_display_card": "11/25/2026",
+  "date_display_quickview": "Nov 25, 2026",
+  "verified": true,
+  "verified_label": "verified",
+  "incentivized": false,
+  "incentive_type": null,
+  "incentive": null,
+  "origin": "shop-app",
+  "country": null,
+  "language": "en",
+  "item_type": "Default Title",
+  "purchase_date": null,
+  "answers": [],
+  "reply": null,
+  "replied_at": null,
+  "highlight": null,
+  "helpful_votes": null,
+  "shop_app_badge": true,
+  "disclosures": [
+   {
+    "key": "VerifiedPurchaseDescription",
+    "text": "This review was collected from a verified customer who purchased this item."
+   }
+  ],
+  "verified_display": "shop_app_badge",
+  "is_sample": false,
+  "kind": "product",
+  "product": {
+   "id": "9348090757353",
+   "url": "http://novacareus.com/products/novacare-family-hero-kit",
+   "handle": "novacare-family-hero-kit",
+   "name": "NovaCare™ Family Hero Kit",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/03_2186d8ef-13f0-45e4-b776-47b5883991f6.png?v=1793098691",
+   "variant": "Default Title",
+   "qv_path": "/p/TVuIrpjL_1",
+   "qv_exists": true
+  },
+  "media": [],
+  "has_media": false,
+  "in_ssr_feed": false,
+  "ssr_rank": null,
+  "sources": [
+   "reviews-data",
+   "quickview"
+  ]
+ }
+]

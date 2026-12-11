@@ -1,0 +1,362 @@
+/*
+  <nc-bundle-offer> - bundle offer of the main product section (snippets/bundle-offer.liquid). Original code, no
+  dependencies besides window.NC (assets/global.js) and <nc-product-form> (assets/product-form.js). Loaded with defer.
+
+  Markup (rendered by Liquid for the preselected tier, so the first paint is already right):
+  - tier radios .nc-bundle__input: name="quantity" + form="ProductForm-<section id>" (without JS the product form
+    posts the tier quantity), data-index (tier 1-3), data-price / data-compare / data-saved (cents), data-title;
+  - gift rows li[data-gift-variant-id][data-gift-quantity] in each .nc-bundle__bar (only when the product exists);
+  - add-on checkboxes .nc-bundle__addon-input[data-addon-variant-id];
+  - gift cards li.nc-bundle__reward[data-unlock] (+ data-gift-variant-id when a gift product exists);
+  - savings line [data-bundle-savings] with [data-bundle-savings-amount];
+  - root data: data-section-id, data-variant-id (first available variant), data-skip-cart, data-add-gifts,
+    data-error (fallback message), data-variant-ids (only with "Match tiers to variants").
+
+  Selecting a tier (radio change: click or arrow keys; click on a gift row of another tier; click on a locked card;
+  the sticky bar variant dropdown when data-variant-ids is set): toggles .is-selected, the gift links' tabindex, the
+  cards' .is-locked (.is-unlocking runs the unlock animation, not on load, none with reduced motion) and the savings
+  line, then dispatches 'nc:bundle:change' (bubbles) { section_id, total_cents, index, quantity, title,
+  compare_cents, savings_cents }: the product form shows total_cents in the sticky bar ("Selected bundle total") and in
+  the button price.
+
+  Adding (CONTRACTS section 2): cancels the 'nc:product:submit' of its section (main button, "Buy it now", sticky bar)
+  and adds with NC.cart.add:
+  - the first available variant x tier quantity, properties { _nc_bundle: tier title };
+  - with data-add-gifts="true": the tier's gift rows and the unlocked cards that have a product, properties
+    { _nc_gift: '1', _nc_bundle } (a card's product at most once per cart). If the add fails because of a gift line it
+    is retried without gifts; gift lines still charged after adding (no automatic discount yet) are removed again;
+  - checked add-ons x 1, properties { _nc_addon: '1' }.
+  Then: "Skip the cart" on, or "Buy it now" -> /checkout; else the cart drawer opens. Errors (sold out, 422...) are
+  shown by the product form under the buttons and in the sticky bar (el.showError of <nc-product-form>).
+*/
+(function () {
+  'use strict';
+
+  if (customElements.get('nc-bundle-offer')) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const UNLOCK_MS = 700;
+
+  function money(cents) {
+    if (window.NC && typeof window.NC.money === 'function') return window.NC.money(cents);
+    return '$' + (Number(cents || 0) / 100).toFixed(2);
+  }
+
+  function num(value) {
+    const n = Number(value);
+    return isFinite(n) ? n : 0;
+  }
+
+  class NcBundleOffer extends HTMLElement {
+    connectedCallback() {
+      this.sectionId = this.getAttribute('data-section-id') || '';
+      this.variantIds = (this.getAttribute('data-variant-ids') || '').split(',').filter(Boolean);
+      if (!this.onSubmit) {
+        this.onSubmit = this.handleSubmit.bind(this);
+        this.onVariantChange = this.handleVariantChange.bind(this);
+        this.onPageShow = (event) => {
+          if (event.persisted) this.restore();
+        };
+        this.addEventListener('change', this.handleChange.bind(this));
+        this.addEventListener('click', this.handleClick.bind(this));
+      }
+      document.addEventListener('nc:product:submit', this.onSubmit);
+      document.addEventListener('nc:variant:change', this.onVariantChange);
+      window.addEventListener('pageshow', this.onPageShow);
+      this.restore();
+
+      // The product form may be upgraded after this element: send it the state once it exists.
+      if (window.customElements && customElements.whenDefined) {
+        customElements.whenDefined('nc-product-form').then(() => {
+          if (this.isConnected) this.emitChange();
+        });
+      }
+    }
+
+    disconnectedCallback() {
+      document.removeEventListener('nc:product:submit', this.onSubmit);
+      document.removeEventListener('nc:variant:change', this.onVariantChange);
+      window.removeEventListener('pageshow', this.onPageShow);
+    }
+
+    get inputs() {
+      return Array.from(this.querySelectorAll('.nc-bundle__input'));
+    }
+
+    get current() {
+      return this.inputs.find((input) => input.checked) || null;
+    }
+
+    get productForm() {
+      const form = document.getElementById('ProductForm-' + this.sectionId);
+      return this.closest('nc-product-form') || (form && form.closest('nc-product-form')) || null;
+    }
+
+    /* ------------------------------------------------------------------ state */
+    // Follows the inputs (the browser restores radios and checkboxes on back / forward navigation).
+    restore() {
+      const inputs = this.inputs;
+      if (!inputs.length) return;
+      let input = this.current;
+      if (!input) {
+        const bar = this.querySelector('.nc-bundle__bar.is-selected');
+        input = (bar && bar.querySelector('.nc-bundle__input')) || inputs[0];
+      }
+      this.querySelectorAll('.nc-bundle__addon-input').forEach((box) => this.syncAddon(box));
+      this.select(input, false);
+    }
+
+    select(input, animate) {
+      if (!input) return;
+      input.checked = true;
+      const index = num(input.getAttribute('data-index'));
+
+      this.querySelectorAll('.nc-bundle__bar').forEach((bar) => {
+        const selected = bar.contains(input);
+        bar.classList.toggle('is-selected', selected);
+        bar.querySelectorAll('.nc-bundle__gift-media').forEach((link) => {
+          if (selected) link.removeAttribute('tabindex');
+          else link.setAttribute('tabindex', '-1');
+        });
+      });
+
+      this.querySelectorAll('.nc-bundle__reward').forEach((card) => {
+        const locked = index < num(card.getAttribute('data-unlock'));
+        const wasLocked = card.classList.contains('is-locked');
+        card.classList.toggle('is-locked', locked);
+        if (animate && wasLocked && !locked && !reduceMotion) {
+          card.classList.remove('is-unlocking');
+          void card.offsetWidth; // restart the animation
+          card.classList.add('is-unlocking');
+          clearTimeout(card._ncUnlockTimer);
+          card._ncUnlockTimer = setTimeout(() => card.classList.remove('is-unlocking'), UNLOCK_MS);
+        } else if (locked) {
+          card.classList.remove('is-unlocking');
+        }
+      });
+
+      const savings = this.querySelector('[data-bundle-savings]');
+      if (savings) {
+        const saved = num(input.getAttribute('data-saved'));
+        const amount = savings.querySelector('[data-bundle-savings-amount]');
+        if (amount) amount.textContent = money(saved);
+        savings.hidden = !(saved > 0);
+      }
+
+      this.showError('');
+      if (animate) this.syncVariantSelect(index);
+      this.emitChange();
+    }
+
+    emitChange() {
+      const input = this.current;
+      if (!input) return;
+      this.dispatchEvent(
+        new CustomEvent('nc:bundle:change', {
+          bubbles: true,
+          detail: {
+            section_id: this.sectionId,
+            total_cents: num(input.getAttribute('data-price')),
+            index: num(input.getAttribute('data-index')),
+            quantity: Math.max(1, parseInt(input.value, 10) || 1),
+            title: input.getAttribute('data-title') || '',
+            compare_cents: num(input.getAttribute('data-compare')),
+            savings_cents: num(input.getAttribute('data-saved'))
+          }
+        })
+      );
+    }
+
+    syncAddon(box) {
+      const row = box.closest('.nc-bundle__addon');
+      if (row) row.classList.toggle('is-checked', box.checked);
+    }
+
+    // "Match tiers to variants": show the variant of the same position in the sticky bar dropdown.
+    syncVariantSelect(index) {
+      if (!this.variantIds.length) return;
+      const id = this.variantIds[index - 1];
+      const form = this.productForm;
+      const select = form && form.querySelector('[data-nc-sticky-select]');
+      if (!id || !select || select.value === id) return;
+      if (Array.from(select.options).some((option) => option.value === id)) select.value = id;
+    }
+
+    /* ----------------------------------------------------------------- events */
+    handleChange(event) {
+      const target = event.target;
+      if (!target || !target.classList) return;
+      if (target.classList.contains('nc-bundle__input')) {
+        if (target.checked) this.select(target, true);
+      } else if (target.classList.contains('nc-bundle__addon-input')) {
+        this.syncAddon(target);
+      }
+    }
+
+    handleClick(event) {
+      const target = event.target;
+      if (!target || !target.closest) return;
+
+      // A click on a gift row of another tier selects that tier (the gift links only work in the selected tier).
+      const bar = target.closest('.nc-bundle__bar');
+      if (bar && !bar.classList.contains('is-selected') && !target.closest('.nc-bundle__head')) {
+        const input = bar.querySelector('.nc-bundle__input');
+        if (input) this.select(input, true);
+        return;
+      }
+
+      // A click on a locked gift card selects the first tier that unlocks it.
+      const card = target.closest('.nc-bundle__reward.is-locked');
+      if (card) {
+        const unlock = num(card.getAttribute('data-unlock'));
+        const input = this.inputs
+          .filter((item) => num(item.getAttribute('data-index')) >= unlock)
+          .sort((a, b) => num(a.getAttribute('data-index')) - num(b.getAttribute('data-index')))[0];
+        if (input) this.select(input, true);
+      }
+    }
+
+    // The sticky bar dropdown (or a visible picker) chose a variant: select the tier at the same position.
+    handleVariantChange(event) {
+      const detail = event.detail || {};
+      if (!this.variantIds.length || String(detail.section_id) !== this.sectionId) return;
+      if (['sticky', 'picker'].indexOf(detail.source) === -1 || !detail.variant) return;
+      const position = this.variantIds.indexOf(String(detail.variant.id)) + 1;
+      if (!position) return;
+      const input = this.inputs.find((item) => num(item.getAttribute('data-index')) === position);
+      if (input && !input.checked) this.select(input, true);
+    }
+
+    handleSubmit(event) {
+      const detail = event.detail || {};
+      if (String(detail.section_id) !== this.sectionId || !this.isConnected) return;
+      const input = this.current;
+      const NC = window.NC;
+      // Without the cart API the product form posts normally (variant + the tier radio as quantity).
+      if (!input || !NC || !NC.cart) return;
+      event.preventDefault();
+      const form = (detail.form && detail.form.closest && detail.form.closest('nc-product-form')) || this.productForm;
+      this.add(input, form, detail);
+    }
+
+    /* -------------------------------------------------------------------- add */
+    async add(input, form, detail) {
+      const NC = window.NC;
+      const title = input.getAttribute('data-title') || '';
+      const goCheckout = this.getAttribute('data-skip-cart') === 'true' || !!detail.buy_now;
+      const main = {
+        id: num(this.getAttribute('data-variant-id')),
+        quantity: Math.max(1, parseInt(input.value, 10) || 1),
+        properties: { _nc_bundle: title }
+      };
+      const addons = Array.from(this.querySelectorAll('.nc-bundle__addon-input:checked'))
+        .map((box) => ({ id: num(box.getAttribute('data-addon-variant-id')), quantity: 1, properties: { _nc_addon: '1' } }))
+        .filter((item) => item.id);
+      const options = goCheckout ? { sections: [] } : {};
+
+      let submitter = null;
+      if (form) {
+        if (detail.source === 'sticky') submitter = form.querySelector('[data-nc-sticky-button]');
+        else if (detail.buy_now) submitter = form.querySelector('[data-nc-buy-now]');
+        form.setLoading(true, submitter);
+      }
+      this.showError('');
+
+      try {
+        let gifts = this.getAttribute('data-add-gifts') === 'true' ? await this.giftItems(input, title) : [];
+        let cart;
+        try {
+          cart = await NC.cart.add([main].concat(gifts, addons), options);
+        } catch (error) {
+          if (!gifts.length) throw error;
+          console.warn('[bundle offer] Adding the gift lines failed, adding the bundle without them:', error.message);
+          gifts = [];
+          cart = await NC.cart.add([main].concat(addons), options);
+        }
+        if (gifts.length) cart = await this.removeChargedGifts(cart, options);
+
+        if (form) {
+          form.afterAdd(cart, goCheckout ? 'checkout' : 'drawer');
+        } else if (goCheckout) {
+          window.location.href = ((NC.routes && NC.routes.root) || '/') + 'checkout';
+        } else {
+          NC.cart.open();
+        }
+      } catch (error) {
+        const message = (error && error.message) || this.getAttribute('data-error') || '';
+        if (form) {
+          form.setLoading(false);
+          form.showError(message);
+        } else {
+          this.showError(message);
+        }
+      }
+    }
+
+    // Gift lines of the selected tier + unlocked cards with a product (a card's product only once per cart).
+    async giftItems(input, title) {
+      const items = [];
+      const bar = input.closest('.nc-bundle__bar');
+      if (bar) {
+        bar.querySelectorAll('[data-gift-variant-id]').forEach((row) => {
+          items.push({
+            id: num(row.getAttribute('data-gift-variant-id')),
+            quantity: Math.max(1, parseInt(row.getAttribute('data-gift-quantity'), 10) || 1),
+            properties: { _nc_gift: '1', _nc_bundle: title }
+          });
+        });
+      }
+
+      const cards = Array.from(this.querySelectorAll('.nc-bundle__reward[data-gift-variant-id]')).filter(
+        (card) => !card.classList.contains('is-locked')
+      );
+      if (cards.length) {
+        let cart = null;
+        try {
+          cart = await window.NC.cart.get();
+        } catch (error) {
+          cart = null;
+        }
+        const taken = new Set(
+          ((cart && cart.items) || [])
+            .filter((line) => line.properties && line.properties._nc_gift)
+            .map((line) => String(line.variant_id))
+        );
+        items.forEach((item) => taken.add(String(item.id)));
+        cards.forEach((card) => {
+          const id = card.getAttribute('data-gift-variant-id');
+          if (taken.has(id)) return;
+          taken.add(id);
+          items.push({ id: num(id), quantity: 1, properties: { _nc_gift: '1', _nc_bundle: title } });
+        });
+      }
+      return items.filter((item) => item.id);
+    }
+
+    // Safety net: a gift line that still costs money (its automatic discount is missing) is removed again.
+    async removeChargedGifts(cart, options) {
+      const charged = ((cart && cart.items) || []).filter(
+        (line) => line.properties && line.properties._nc_gift && num(line.final_line_price) > 0
+      );
+      if (!charged.length) return cart;
+      console.warn(
+        '[bundle offer] Removed gift lines that were still charged (create the automatic "Buy X get Y" discounts first):',
+        charged.map((line) => line.title)
+      );
+      let result = cart;
+      for (const line of charged) {
+        result = await window.NC.cart.change(line.key, 0, options);
+      }
+      return result;
+    }
+
+    showError(message) {
+      const el = this.querySelector('[data-bundle-error]');
+      if (!el) return;
+      el.textContent = message || '';
+      el.hidden = !message;
+    }
+  }
+
+  customElements.define('nc-bundle-offer', NcBundleOffer);
+})();

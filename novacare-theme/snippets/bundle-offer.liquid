@@ -1,23 +1,588 @@
 {%- comment -%}
-  Bundle offer of the main product section - PLACEHOLDER (product agent, part 1).
-  The full offer (tier bars, gift rows, upsells, rewards, savings line; component-bundle-offer.css + bundle-offer.js)
-  replaces this file in part 2. Until then it only prints the block's heading.
+  Bundle offer ("Bundle & save" tiers, gift rows, add-ons, free gift cards, savings line): the theme's own replacement
+  of the bundle app widget. Original code. Styles: component-bundle-offer.css. Behaviour: bundle-offer.js
+  (<nc-bundle-offer>).
 
-  Rendered by sections/main-product.liquid:
+  Rendered once by sections/main-product.liquid for its "bundle_offer" block:
     {% render 'bundle-offer', block: block, product: product, section: section %}
-  - block: the "bundle_offer" block (setting `heading`), product, section.
+  It renders NOTHING when the offer does not apply: the product handle is not in "Only for products", the product has
+  no available variant, or no tier is shown. main-product treats any output as "an offer is shown" (price / variant
+  picker blocks set to "Hide when a bundle offer is shown" are hidden, no quantity selector, no form quantity field:
+  the tier radios below are the form's `quantity` field through form="ProductForm-<section id>").
 
-  Contract with main-product:
-  - Render NOTHING when the offer does not apply to the product: main-product treats any output as "an offer is
-    shown" (then price / variant-picker blocks set to "Hide when a bundle offer is shown" are hidden, the quantity
-    selector is not rendered and the product form has no `quantity` field of its own).
-  - The product form is `#ProductForm-{{ section.id }}` (attribute data-nc-product-form). Before adding, the section
-    dispatches a cancelable `nc:product:submit` CustomEvent on the form, detail
-    { form, section_id, variant_id, quantity, source: 'main' | 'sticky', buy_now }. Call preventDefault() to handle
-    the add yourself; the section then adds nothing.
+  Prices, in cents, computed here (bundle-offer.js never recomputes them). V = product.first_available_variant.
+  - unit = V.price; unit_full = max(V.price, V.compare_at_price)
+  - tier price: "none" = q x unit; "percentage" = q x unit x (100 - p) / 100; "amount" = q x unit - amount;
+    "fixed" = the typed total; always kept between 0 and q x unit
+  - gift row value = gift product price x gift quantity, or the typed fallback when the product does not exist
+  - compare-at = typed override, or q x unit_full + gift values counted in the compare-at total; shown when > price
+  - saved = q x unit_full - tier price + every gift row value of the tier + values of the gift cards the tier unlocks
+    that are counted in the savings line (card value = gift product price, or the typed struck-through value)
+  The cart price itself comes from automatic discounts set up in Shopify admin: the theme never fakes cart prices.
+
+  Cart lines (bundle-offer.js, CONTRACTS section 2): V x tier quantity with properties._nc_bundle = tier title;
+  with "Add free gifts to the cart": gift rows / unlocked cards whose product exists, properties._nc_gift = "1" and
+  _nc_bundle; checked add-ons with properties._nc_addon = "1".
 {%- endcomment -%}
-{%- if block.settings.heading != blank -%}
-  <div class="nc-offer-placeholder">
-    <p class="nc-offer-placeholder__heading">{{ block.settings.heading | escape }}</p>
-  </div>
+{%- liquid
+  assign bo = block.settings
+  assign bo_show = true
+
+  if bo.only_handles != blank
+    assign bo_list = bo.only_handles | remove: ' ' | prepend: ',' | append: ','
+    assign bo_needle = ',' | append: product.handle | append: ','
+    unless bo_list contains bo_needle
+      assign bo_show = false
+    endunless
+  endif
+
+  assign bo_v = product.first_available_variant
+  if bo_v == nil or bo_v.available != true
+    assign bo_show = false
+  endif
+
+  assign bo_enabled = ''
+  assign bo_first = 0
+  for bo_n in (1..3)
+    assign bo_key = 'tier_' | append: bo_n | append: '_enable'
+    if bo[bo_key]
+      assign bo_enabled = bo_enabled | append: '[' | append: bo_n | append: ']'
+      if bo_first == 0
+        assign bo_first = bo_n
+      endif
+    endif
+  endfor
+  if bo_first == 0
+    assign bo_show = false
+  endif
+-%}
+{%- if bo_show -%}
+  {%- liquid
+    assign bo_form_id = 'ProductForm-' | append: section.id
+    assign bo_uid = 'NcBundle-' | append: section.id
+    assign bo_unit = bo_v.price
+    assign bo_unit_full = bo_v.compare_at_price | default: 0 | at_least: bo_unit
+    assign bo_missing = ''
+
+    assign bo_sel = bo.preselected_tier | plus: 0
+    assign bo_key = '[' | append: bo_sel | append: ']'
+    unless bo_enabled contains bo_key
+      assign bo_sel = bo_first
+    endunless
+    if bo.sync_variants and product.selected_variant
+      for bo_variant in product.variants
+        if bo_variant.id == product.selected_variant.id
+          assign bo_key = '[' | append: forloop.index | append: ']'
+          if bo_enabled contains bo_key
+            assign bo_sel = forloop.index
+          endif
+        endif
+      endfor
+    endif
+
+    assign bo_rw_list = ''
+    for bo_r in (1..3)
+      assign bo_k = 'reward_' | append: bo_r | append: '_'
+      assign bo_key = bo_k | append: 'title'
+      assign bo_rw_title = bo[bo_key]
+      assign bo_key = bo_k | append: 'in_savings'
+      if bo_rw_title != blank and bo[bo_key]
+        assign bo_key = bo_k | append: 'unlock'
+        assign bo_rw_unlock = bo[bo_key] | plus: 0
+        assign bo_key = bo_k | append: 'handle'
+        assign bo_rw_handle = bo[bo_key]
+        assign bo_rw_product = nil
+        if bo_rw_handle != blank
+          assign bo_rw_product = all_products[bo_rw_handle]
+        endif
+        if bo_rw_product.id != blank
+          assign bo_rw_cents = bo_rw_product.first_available_variant.price | default: bo_rw_product.price
+        else
+          assign bo_key = bo_k | append: 'value'
+          capture bo_rw_cents
+            render 'bundle-offer-cents', amount: bo[bo_key]
+          endcapture
+          assign bo_rw_cents = bo_rw_cents | strip | plus: 0
+        endif
+        assign bo_rw_list = bo_rw_list | append: bo_rw_unlock | append: ':' | append: bo_rw_cents | append: ','
+      endif
+    endfor
+    assign bo_rw_pairs = bo_rw_list | split: ','
+
+    assign bo_accent = bo.color_accent | default: '#1F4F7A'
+    assign bo_alpha = bo.border_opacity | default: 30 | divided_by: 100.0
+    assign bo_ring = bo_accent | color_modify: 'alpha', bo_alpha
+    assign bo_locked_ring = bo.color_reward_locked_border | default: bo_ring
+    assign bo_s = bo.spacing | default: 65 | divided_by: 100.0
+    assign bo_font_500 = settings.type_body_font | font_modify: 'weight', '500'
+    assign bo_regular_label = 'general.price.regular_price' | t
+    assign bo_new_tab = 'offer.opens_in_new_tab' | t
+  -%}
+  {{ 'component-bundle-offer.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'bundle-offer.js' | asset_url }}" defer="defer"></script>
+  {%- if bo_font_500 -%}
+    {%- style -%}
+      {{ bo_font_500 | font_face: font_display: 'swap' }}
+    {%- endstyle -%}
+  {%- endif -%}
+  <nc-bundle-offer
+    class="nc-bundle"
+    id="{{ bo_uid }}"
+    data-section-id="{{ section.id }}"
+    data-variant-id="{{ bo_v.id }}"
+    data-skip-cart="{{ bo.skip_cart }}"
+    data-add-gifts="{{ bo.add_gifts }}"
+    data-error="{{ 'offer.error' | t | escape }}"
+    {%- if bo.sync_variants %} data-variant-ids="{{ product.variants | map: 'id' | join: ',' }}"{% endif %}
+    style="--nc-bundle-s: {{ bo_s }}; --nc-bundle-radius: {{ bo.radius | default: 8 }}px; --nc-bundle-accent: {{ bo_accent }}; --nc-bundle-ring: {{ bo_ring }}; --nc-bundle-bar: {{ bo.color_bar | default: '#EFF3F6' }}; --nc-bundle-bar-selected: {{ bo.color_bar_selected | default: '#FFFFFF' }}; --nc-bundle-heading: {{ bo.color_heading | default: '#000000' }}; --nc-bundle-title: {{ bo.color_title | default: '#000000' }}; --nc-bundle-subtitle: {{ bo.color_subtitle | default: '#555555' }}; --nc-bundle-compare: {{ bo.color_compare | default: '#555555' }}; --nc-bundle-gift: {{ bo.color_gift | default: '#BCCAD7' }}; --nc-bundle-gift-text: {{ bo.color_gift_text | default: '#000000' }}; --nc-bundle-gift-selected: {{ bo.color_gift_selected | default: '#1F4F7A' }}; --nc-bundle-gift-selected-text: {{ bo.color_gift_selected_text | default: '#FFFFFF' }}; --nc-bundle-pill: {{ bo.color_pill | default: '#DDE5EB' }}; --nc-bundle-pill-text: {{ bo.color_pill_text | default: '#000000' }}; --nc-bundle-locked-ring: {{ bo_locked_ring }}; --nc-bundle-lock: {{ bo.color_lock | default: '#667085' }}; --nc-bundle-savings-bg: {{ bo.color_savings_bg | default: '#F5FCF7' }}; --nc-bundle-savings-border: {{ bo.color_savings_border | default: '#457757' }}; --nc-bundle-savings-text: {{ bo.color_savings_text | default: '#1B5933' }}; --nc-bundle-savings-amount: {{ bo.color_savings_amount | default: '#000000' }}; --nc-bundle-heading-size: {{ bo.heading_size | default: 13 }}px; --nc-bundle-title-size: {{ bo.title_size | default: 17 }}px; --nc-bundle-subtitle-size: {{ bo.subtitle_size | default: 13 }}px; --nc-bundle-pill-size: {{ bo.pill_size | default: 9 }}px;"
+  >
+    {%- liquid
+      assign bo_legend = bo.heading
+      if bo_legend == blank
+        assign bo_legend = 'offer.options' | t
+      endif
+    -%}
+    {%- if bo.heading != blank -%}
+      <p class="nc-bundle__heading" aria-hidden="true"><span>{{ bo.heading | escape }}</span></p>
+    {%- endif -%}
+    <fieldset class="nc-bundle__bars">
+      <legend class="nc-visually-hidden">{{ bo_legend | escape }}</legend>
+      {%- for bo_n in (1..3) -%}
+        {%- liquid
+          assign bo_k = 'tier_' | append: bo_n | append: '_'
+          assign bo_key = bo_k | append: 'enable'
+          unless bo[bo_key]
+            continue
+          endunless
+
+          assign bo_selected = false
+          if bo_n == bo_sel
+            assign bo_selected = true
+          endif
+          assign bo_key = bo_k | append: 'quantity'
+          assign bo_q = bo[bo_key] | default: 1 | at_least: 1
+          assign bo_key = bo_k | append: 'title'
+          assign bo_title = bo[bo_key]
+          if bo_title == blank
+            assign bo_title = 'offer.tier_fallback' | t: quantity: bo_q
+          endif
+          assign bo_key = bo_k | append: 'subtitle'
+          assign bo_subtitle = bo[bo_key]
+          assign bo_key = bo_k | append: 'badge'
+          assign bo_badge = bo[bo_key]
+
+          assign bo_regular = bo_unit | times: bo_q
+          assign bo_full = bo_unit_full | times: bo_q
+          assign bo_key = bo_k | append: 'price_rule'
+          assign bo_rule = bo[bo_key] | default: 'none'
+          assign bo_key = bo_k | append: 'price_value'
+          capture bo_amount
+            render 'bundle-offer-cents', amount: bo[bo_key]
+          endcapture
+          assign bo_amount = bo_amount | strip | plus: 0
+          assign bo_price = bo_regular
+          case bo_rule
+            when 'percentage'
+              assign bo_keep = 10000 | minus: bo_amount | at_least: 0
+              assign bo_price = bo_regular | times: bo_keep | divided_by: 10000.0 | round
+            when 'amount'
+              assign bo_price = bo_regular | minus: bo_amount
+            when 'fixed'
+              if bo_amount > 0
+                assign bo_price = bo_amount
+              endif
+          endcase
+          assign bo_price = bo_price | at_least: 0 | at_most: bo_regular
+
+          assign bo_gift_total = 0
+          assign bo_compare_extra = 0
+        -%}
+        {%- capture bo_gifts_html -%}
+          {%- for bo_m in (1..3) -%}
+            {%- liquid
+              assign bo_g = bo_k | append: 'gift_' | append: bo_m | append: '_'
+              assign bo_key = bo_g | append: 'label'
+              assign bo_g_label = bo[bo_key]
+              assign bo_key = bo_g | append: 'handle'
+              assign bo_g_handle = bo[bo_key]
+              assign bo_key = bo_g | append: 'quantity'
+              assign bo_g_qty = bo[bo_key] | default: 1 | at_least: 1
+              assign bo_key = bo_g | append: 'in_compare'
+              assign bo_g_in_compare = bo[bo_key]
+
+              assign bo_g_product = nil
+              if bo_g_handle != blank
+                assign bo_g_product = all_products[bo_g_handle]
+                if bo_g_product.id == blank and request.design_mode
+                  assign bo_missing = bo_missing | append: bo_g_handle | append: ', '
+                endif
+              endif
+              if bo_g_label == blank and bo_g_product.id != blank
+                assign bo_g_label = bo_g_product.title
+              endif
+              if bo_g_label == blank
+                continue
+              endif
+
+              assign bo_g_variant = nil
+              if bo_g_product.id != blank
+                assign bo_g_variant = bo_g_product.first_available_variant
+                assign bo_g_unit = bo_g_variant.price | default: bo_g_product.price
+                assign bo_g_value = bo_g_unit | times: bo_g_qty
+              else
+                assign bo_key = bo_g | append: 'fallback'
+                capture bo_g_value
+                  render 'bundle-offer-cents', amount: bo[bo_key]
+                endcapture
+                assign bo_g_value = bo_g_value | strip | plus: 0
+              endif
+              assign bo_gift_total = bo_gift_total | plus: bo_g_value
+              if bo_g_in_compare
+                assign bo_compare_extra = bo_compare_extra | plus: bo_g_value
+              endif
+            -%}
+            <li
+              class="nc-bundle__gift"
+              {%- if bo_g_variant.id != blank %} data-gift-variant-id="{{ bo_g_variant.id }}" data-gift-quantity="{{ bo_g_qty }}"{% endif %}
+            >
+              <span class="nc-bundle__gift-main">
+                {%- if bo_g_product.id != blank and bo_g_product.featured_image != blank -%}
+                  <a
+                    class="nc-bundle__gift-media"
+                    href="{{ bo_g_product.url }}"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="{{ bo_g_product.title | escape }} ({{ bo_new_tab | escape }})"
+                    {%- unless bo_selected %} tabindex="-1"{% endunless %}
+                  >
+                    {%- render 'image', image: bo_g_product.featured_image, widths: '60, 90', sizes: '30px', alt: '', class: 'nc-bundle__gift-img' -%}
+                  </a>
+                {%- endif -%}
+                <span class="nc-bundle__gift-text">{{ bo_g_label | escape }}</span>
+              </span>
+              {%- if bo_g_value > 0 -%}
+                <s class="nc-bundle__gift-value"
+                  ><span class="nc-visually-hidden">{{ bo_regular_label }} </span>{{ bo_g_value | money }}</s
+                >
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- liquid
+          assign bo_key = bo_k | append: 'compare'
+          capture bo_compare
+            render 'bundle-offer-cents', amount: bo[bo_key]
+          endcapture
+          assign bo_compare = bo_compare | strip | plus: 0
+          if bo_compare == 0
+            assign bo_compare = bo_full | plus: bo_compare_extra
+          endif
+          if bo_compare <= bo_price
+            assign bo_compare = 0
+          endif
+
+          assign bo_saved = bo_full | minus: bo_price | plus: bo_gift_total
+          for bo_pair in bo_rw_pairs
+            assign bo_pair_parts = bo_pair | split: ':'
+            assign bo_pair_unlock = bo_pair_parts[0] | plus: 0
+            if bo_pair_unlock <= bo_n
+              assign bo_saved = bo_saved | plus: bo_pair_parts[1]
+            endif
+          endfor
+          assign bo_saved = bo_saved | at_least: 0
+          if bo_selected
+            assign bo_sel_saved = bo_saved
+          endif
+
+          assign bo_input_id = bo_uid | append: '-' | append: bo_n
+          assign bo_gifts_id = bo_uid | append: '-gifts-' | append: bo_n
+        -%}
+        <div
+          class="nc-bundle__bar{% if bo_selected %} is-selected{% endif %}{% if bo_badge != blank %} nc-bundle__bar--badge{% endif %}"
+          data-index="{{ bo_n }}"
+        >
+          <input
+            class="nc-bundle__input nc-visually-hidden"
+            type="radio"
+            id="{{ bo_input_id }}"
+            name="quantity"
+            form="{{ bo_form_id }}"
+            value="{{ bo_q }}"
+            data-index="{{ bo_n }}"
+            data-price="{{ bo_price }}"
+            data-compare="{{ bo_compare }}"
+            data-saved="{{ bo_saved }}"
+            data-title="{{ bo_title | escape }}"
+            {%- if bo_gifts_html != blank %} aria-describedby="{{ bo_gifts_id }}"{% endif %}
+            {%- if bo_selected %} checked{% endif %}
+          >
+          <label class="nc-bundle__head" for="{{ bo_input_id }}">
+            <span class="nc-bundle__main">
+              <span class="nc-bundle__radio" aria-hidden="true"></span>
+              <span class="nc-bundle__content">
+                <span class="nc-bundle__text">
+                  <span class="nc-bundle__title">{{ bo_title | escape }}</span>
+                  {%- if bo_subtitle != blank -%}
+                    <span class="nc-bundle__subtitle">{{ bo_subtitle | escape }}</span>
+                  {%- endif -%}
+                </span>
+                <span class="nc-bundle__pricing">
+                  <span class="nc-bundle__price">{{ bo_price | money }}</span>
+                  {%- if bo_compare > 0 -%}
+                    <s class="nc-bundle__compare"
+                      ><span class="nc-visually-hidden">{{ bo_regular_label }} </span>{{ bo_compare | money }}</s
+                    >
+                  {%- endif -%}
+                </span>
+              </span>
+            </span>
+            {%- if bo_badge != blank -%}
+              {%- liquid
+                assign bo_key = bo_k | append: 'badge_bg'
+                assign bo_badge_bg = bo[bo_key] | default: bo_accent
+                assign bo_badge_ear = bo_badge_bg | color_mix: '#000000', 70
+                assign bo_key = bo_k | append: 'badge_text'
+                assign bo_badge_text = bo[bo_key] | default: '#FFFFFF'
+              -%}
+              <span
+                class="nc-bundle__badge"
+                style="--nc-bundle-badge-bg: {{ bo_badge_bg }}; --nc-bundle-badge-text: {{ bo_badge_text }}; --nc-bundle-badge-ear: {{ bo_badge_ear }};"
+              >
+                <span class="nc-bundle__badge-text">{{ bo_badge | escape }}</span>
+              </span>
+            {%- endif -%}
+          </label>
+          {%- if bo_gifts_html != blank -%}
+            <ul class="nc-bundle__gifts" id="{{ bo_gifts_id }}" role="list">
+              {{- bo_gifts_html -}}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </fieldset>
+
+    {%- capture bo_addons_html -%}
+      {%- for bo_a in (1..3) -%}
+        {%- liquid
+          assign bo_k = 'addon_' | append: bo_a | append: '_'
+          assign bo_key = bo_k | append: 'handle'
+          assign bo_a_handle = bo[bo_key]
+          if bo_a_handle == blank
+            continue
+          endif
+          assign bo_a_product = all_products[bo_a_handle]
+          assign bo_a_variant = bo_a_product.first_available_variant
+          if bo_a_product.id == blank or bo_a_variant == nil
+            if request.design_mode
+              assign bo_missing = bo_missing | append: bo_a_handle | append: ', '
+            endif
+            continue
+          endif
+          assign bo_key = bo_k | append: 'title'
+          assign bo_a_title = bo[bo_key] | default: bo_a_product.title
+          assign bo_key = bo_k | append: 'description'
+          assign bo_a_desc = bo[bo_key]
+          assign bo_key = bo_k | append: 'price'
+          assign bo_a_price = bo[bo_key]
+          if bo_a_price == blank
+            assign bo_a_price = bo_a_variant.price | money
+          else
+            assign bo_a_price = bo_a_price | escape
+          endif
+          assign bo_key = bo_k | append: 'image'
+          assign bo_a_image = bo[bo_key]
+          if bo_a_image == blank
+            assign bo_a_image = bo_a_variant.featured_image | default: bo_a_product.featured_image
+          endif
+          assign bo_key = bo_k | append: 'checked'
+          assign bo_a_checked = bo[bo_key]
+        -%}
+        <label class="nc-bundle__addon{% if bo_a_checked %} is-checked{% endif %}">
+          <input
+            class="nc-bundle__addon-input nc-visually-hidden"
+            type="checkbox"
+            data-addon-variant-id="{{ bo_a_variant.id }}"
+            {%- if bo_a_checked %} checked{% endif %}
+          >
+          <span class="nc-bundle__addon-main">
+            <span class="nc-bundle__checkbox" aria-hidden="true">
+              <svg class="nc-bundle__check" viewBox="0 0 14 10" width="14" height="10" focusable="false">
+                <path d="M1.5 5.2 5.1 8.5 12.5 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            {%- if bo_a_image != blank -%}
+              {%- render 'image', image: bo_a_image, widths: '100, 150', sizes: '50px', alt: '', class: 'nc-bundle__addon-img' -%}
+            {%- endif -%}
+            <span class="nc-bundle__addon-text">
+              <span class="nc-bundle__addon-title">{{ bo_a_title | escape }}</span>
+              {%- if bo_a_desc != blank -%}
+                <span class="nc-bundle__addon-subtitle">{{ bo_a_desc | escape }}</span>
+              {%- endif -%}
+            </span>
+            <span class="nc-bundle__addon-price">{{ bo_a_price }}</span>
+          </span>
+        </label>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if bo_addons_html != blank -%}
+      <div class="nc-bundle__addons" role="group" aria-label="{{ 'offer.addons' | t | escape }}">
+        {{- bo_addons_html -}}
+      </div>
+    {%- endif -%}
+
+    {%- capture bo_rewards_html -%}
+      {%- for bo_r in (1..3) -%}
+        {%- liquid
+          assign bo_k = 'reward_' | append: bo_r | append: '_'
+          assign bo_key = bo_k | append: 'title'
+          assign bo_rw_title = bo[bo_key]
+          if bo_rw_title == blank
+            continue
+          endif
+          assign bo_key = bo_k | append: 'unlock'
+          assign bo_rw_unlock = bo[bo_key] | plus: 0 | at_least: 1
+          assign bo_rw_locked = false
+          if bo_sel < bo_rw_unlock
+            assign bo_rw_locked = true
+          endif
+
+          assign bo_key = 'tier_' | append: bo_rw_unlock | append: '_quantity'
+          assign bo_rw_tier_qty = bo[bo_key] | default: bo_rw_unlock
+          assign bo_key = 'tier_' | append: bo_rw_unlock | append: '_title'
+          assign bo_rw_tier_title = bo[bo_key] | default: ''
+          assign bo_key = bo_k | append: 'locked_title'
+          assign bo_rw_locked_title = bo[bo_key] | default: bo_rw_title
+          assign bo_rw_locked_title = bo_rw_locked_title | replace: '[quantity]', bo_rw_tier_qty | replace: '[tier]', bo_rw_tier_title
+
+          assign bo_key = bo_k | append: 'handle'
+          assign bo_rw_handle = bo[bo_key]
+          assign bo_rw_product = nil
+          assign bo_rw_variant = nil
+          if bo_rw_handle != blank
+            assign bo_rw_product = all_products[bo_rw_handle]
+            if bo_rw_product.id != blank
+              assign bo_rw_variant = bo_rw_product.first_available_variant
+            elsif request.design_mode
+              assign bo_missing = bo_missing | append: bo_rw_handle | append: ', '
+            endif
+          endif
+
+          assign bo_key = bo_k | append: 'value'
+          assign bo_rw_value = bo[bo_key] | escape
+          if bo_rw_product.id != blank
+            assign bo_rw_cents = bo_rw_variant.price | default: bo_rw_product.price
+            if bo_rw_cents > 0
+              assign bo_rw_value = bo_rw_cents | money
+            endif
+          endif
+
+          assign bo_key = bo_k | append: 'image'
+          assign bo_rw_image = bo[bo_key]
+          if bo_rw_image == blank and bo_rw_product.id != blank
+            assign bo_rw_image = bo_rw_product.featured_image
+          endif
+          assign bo_key = bo_k | append: 'icon'
+          assign bo_rw_icon = bo[bo_key] | default: 'none'
+          assign bo_key = bo_k | append: 'tag'
+          assign bo_rw_tag = bo[bo_key]
+        -%}
+        <li
+          class="nc-bundle__reward{% if bo_rw_locked %} is-locked{% endif %}"
+          data-unlock="{{ bo_rw_unlock }}"
+          {%- if bo_rw_variant.id != blank %} data-gift-variant-id="{{ bo_rw_variant.id }}"{% endif %}
+        >
+          {%- if bo_rw_tag != blank or bo_rw_value != blank -%}
+            <span class="nc-bundle__reward-label">
+              {%- if bo_rw_tag != blank -%}<span>{{ bo_rw_tag | escape }}</span>{%- endif -%}
+              {%- if bo_rw_value != blank -%}
+                <s><span class="nc-visually-hidden">{{ bo_regular_label }} </span>{{ bo_rw_value }}</s>
+              {%- endif -%}
+            </span>
+          {%- endif -%}
+          <span class="nc-bundle__reward-media">
+            <span class="nc-bundle__reward-image">
+              {%- if bo_rw_image != blank -%}
+                {%- render 'image', image: bo_rw_image, widths: '120, 200, 300', sizes: '100px', alt: '', class: 'nc-bundle__reward-img' -%}
+              {%- else -%}
+                {%- case bo_rw_icon -%}
+                  {%- when 'truck' -%}
+                    <svg class="nc-bundle__reward-icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
+                      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 16h32v28H4z"/><path d="M36 24h12l10 10v10H36z"/><path d="M42 24v10h16"/>
+                        <circle cx="16" cy="46" r="5" fill="#fff"/><circle cx="48" cy="46" r="5" fill="#fff"/>
+                        <path d="M10 24h12M10 31h8"/>
+                      </g>
+                    </svg>
+                  {%- when 'gift' -%}
+                    <svg class="nc-bundle__reward-icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
+                      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 22h48v10H8zM12 32h40v24H12zM32 22v34"/>
+                        <path d="M32 22c-3-8-15-12-17-5s9 5 17 5c8 0 19 2 17-5s-14-3-17 5z"/>
+                      </g>
+                    </svg>
+                  {%- when 'shield' -%}
+                    <svg class="nc-bundle__reward-icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
+                      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M32 5 9 13v17c0 14 10 24 23 29 13-5 23-15 23-29V13z"/><path d="m21 32 8 8 15-16"/>
+                      </g>
+                    </svg>
+                {%- endcase -%}
+              {%- endif -%}
+            </span>
+            <span class="nc-bundle__reward-lock">
+              <svg viewBox="0 0 42 56" width="42" height="56" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M21 2C13 2 7 8 7 16.5V23h5.5v-6.5c0-5.4 3.5-9 8.5-9s8.5 3.6 8.5 9V23H35v-6.5C35 8 29 2 21 2Z"/>
+                <path fill="currentColor" fill-rule="evenodd" d="M8 23h26a5 5 0 0 1 5 5v21a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V28a5 5 0 0 1 5-5Zm13 10a4 4 0 0 0-2 7.46V45h4v-4.54A4 4 0 0 0 21 33Z"/>
+              </svg>
+            </span>
+          </span>
+          <span class="nc-bundle__reward-title nc-bundle__reward-title--unlocked">{{ bo_rw_title | escape }}</span>
+          <span class="nc-bundle__reward-title nc-bundle__reward-title--locked">{{ bo_rw_locked_title | escape }}</span>
+        </li>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if bo_rewards_html != blank -%}
+      <div class="nc-bundle__rewards">
+        {%- if bo.rewards_heading != blank -%}
+          <p class="nc-bundle__rewards-heading">{{ bo.rewards_heading | escape }}</p>
+        {%- endif -%}
+        <ul class="nc-bundle__rewards-grid" role="list">
+          {{- bo_rewards_html -}}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if bo.show_savings -%}
+      {%- liquid
+        assign bo_savings_text = bo.savings_text | default: "You're saving [amount] on this order"
+        assign bo_savings_parts = bo_savings_text | split: '[amount]'
+        assign bo_sel_saved = bo_sel_saved | default: 0
+      -%}
+      <p class="nc-bundle__savings" data-bundle-savings aria-live="polite"{% unless bo_sel_saved > 0 %} hidden{% endunless %}>
+        {%- case bo.savings_icon -%}
+          {%- when 'none' -%}
+          {%- when 'arrow' -%}
+            <svg class="nc-bundle__savings-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">
+              <path d="M4 12h15.5M13.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          {%- else -%}
+            <svg class="nc-bundle__savings-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">
+              <path d="M4.5 12.5 9.5 17.5 19.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        {%- endcase -%}
+        <span class="nc-bundle__savings-text">
+          {{- bo_savings_parts[0] | escape -}}
+          <span class="nc-bundle__savings-amount" data-bundle-savings-amount>{{ bo_sel_saved | money }}</span>
+          {{- bo_savings_parts[1] | escape -}}
+        </span>
+      </p>
+    {%- endif -%}
+
+    <p class="nc-bundle__error" role="alert" data-bundle-error hidden></p>
+
+    {%- if request.design_mode and bo_missing != blank -%}
+      {%- assign bo_missing = bo_missing | strip | remove_last: ',' -%}
+      <p class="nc-bundle__note">{{ 'offer.editor_missing' | t: handles: bo_missing }}</p>
+    {%- endif -%}
+  </nc-bundle-offer>
 {%- endif -%}

@@ -1,0 +1,217 @@
+{%- comment -%}
+  Storefront filtering + sorting UI for a collection or search results (Shopify filters: collection.filters / search.filters).
+  Desktop (>= 990, filter_type 'horizontal'): "Filter:" + one dropdown (<details>) per filter | "Sort by:" select | count.
+  Below 990 (or filter_type 'drawer'): "Filter and sort" opener + count; the drawer (a <details>, works without JS) holds one
+  row per filter that opens a sliding sub-panel, the sort select, "Remove all" and "Apply".
+  Every input lives in a GET form, so everything works without JS; assets/facets.js (<nc-facets>) re-renders the section
+  through the Section Rendering API instead of reloading. Styles: assets/component-facets.css.
+
+  Parameters:
+  - results {Object} collection or search object. Required.
+  - section_id {String} section.id. Required.
+  - action_url {String} form action (collection.url or routes.search_url). Required.
+  - count_text {String} "13 products" / "15 results". Required.
+  - clear_url {String} URL without any filter ("Remove all" / reset all).
+  - enable_filtering {Boolean} default true
+  - enable_sorting {Boolean} default true
+  - filter_type {String} 'horizontal' (default) | 'drawer'
+  - terms {String} search terms (search page only: adds hidden q + options[prefix] inputs)
+
+  Usage:
+  {% render 'facets', results: collection, section_id: section.id, action_url: collection.url, count_text: count_text, clear_url: clear_url %}
+{%- endcomment -%}
+{%- liquid
+  assign f_filtering = true
+  if enable_filtering == false
+    assign f_filtering = false
+  endif
+  assign f_sorting = true
+  if enable_sorting == false
+    assign f_sorting = false
+  endif
+  assign f_type = filter_type | default: 'horizontal'
+  assign f_sort_by = results.sort_by | default: results.default_sort_by
+  assign f_has_filters = false
+  if f_filtering and results.filters.size > 0
+    assign f_has_filters = true
+  endif
+  assign f_active_count = 0
+  for filter in results.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign f_active_count = f_active_count | plus: 1
+      endif
+    else
+      assign f_active_count = f_active_count | plus: filter.active_values.size
+    endif
+  endfor
+  assign f_caret = '<svg class="nc-facets__caret" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+-%}
+<div class="nc-facets nc-facets--{{ f_type }}">
+  {%- comment -%} ---------------------------------------------------------------- desktop bar {%- endcomment -%}
+  {%- if f_type == 'horizontal' -%}
+    <form class="nc-facets__bar" action="{{ action_url }}" method="get" id="NcFacetsForm-{{ section_id }}" data-nc-facets-form>
+      {%- if terms != nil -%}
+        <input type="hidden" name="q" value="{{ terms | escape }}">
+        <input type="hidden" name="options[prefix]" value="last">
+      {%- endif -%}
+      <div class="nc-facets__filters">
+        {%- if f_has_filters -%}
+          <span class="nc-facets__label">{{ 'collections.filter.label' | t }}</span>
+          {%- for filter in results.filters -%}
+            {%- assign f_index = forloop.index -%}
+            <details class="nc-facets__dropdown" id="NcFacet-{{ section_id }}-{{ f_index }}" data-nc-facet>
+              <summary class="nc-facets__summary">
+                <span>{{ filter.label | escape }}</span>
+                {%- if filter.type != 'price_range' and filter.active_values.size > 0 -%}
+                  <span class="nc-facets__summary-count">({{ filter.active_values.size }})</span>
+                {%- endif -%}
+                {{- f_caret -}}
+              </summary>
+              <div class="nc-facets__panel">
+                {%- render 'facets-filter', filter: filter, section_id: section_id, filter_index: f_index, prefix: 'd' -%}
+              </div>
+            </details>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+      {%- if f_sorting and results.sort_options.size > 0 -%}
+        <div class="nc-facets__sort">
+          <label class="nc-facets__label" for="NcSortBy-{{ section_id }}">{{ 'collections.sort.label' | t }}</label>
+          <div class="nc-facets__select">
+            <select name="sort_by" id="NcSortBy-{{ section_id }}" class="nc-facets__select-input" data-nc-facets-sort>
+              {%- for option in results.sort_options -%}
+                <option value="{{ option.value | escape }}"{% if option.value == f_sort_by %} selected="selected"{% endif %}>{{ option.name | escape }}</option>
+              {%- endfor -%}
+            </select>
+            {{- f_caret -}}
+          </div>
+        </div>
+      {%- endif -%}
+      <p class="nc-facets__count" role="status">{{ count_text }}</p>
+      <noscript><button type="submit" class="nc-button nc-button--small nc-button--no-arrow">{{ 'collections.filter.apply' | t }}</button></noscript>
+    </form>
+  {%- endif -%}
+
+  {%- comment -%} ---------------------------------------------------------------- mobile opener + drawer {%- endcomment -%}
+  {%- if f_has_filters or f_sorting -%}
+    <div class="nc-facets__mobile">
+      <details class="nc-facets-drawer" id="NcFacetsDrawer-{{ section_id }}" data-nc-facets-drawer>
+        <summary class="nc-facets__open">
+          <svg class="nc-facets__open-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 5.5h9M15.5 5.5h2M2.5 14.5h2M8.5 14.5h9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="13.5" cy="5.5" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6.5" cy="14.5" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span>
+            {%- if f_has_filters and f_sorting -%}
+              {{- 'collections.filter.filter_and_sort' | t -}}
+            {%- elsif f_has_filters -%}
+              {{- 'collections.filter.filter' | t -}}
+            {%- else -%}
+              {{- 'collections.sort.title' | t -}}
+            {%- endif -%}
+          </span>
+          {%- if f_active_count > 0 -%}<span class="nc-facets__open-count">({{ f_active_count }})</span>{%- endif -%}
+        </summary>
+        <div class="nc-facets-drawer__overlay" data-nc-facets-close></div>
+        <form class="nc-facets-drawer__panel" action="{{ action_url }}" method="get" id="NcFacetsDrawerForm-{{ section_id }}" role="dialog" aria-modal="true" aria-labelledby="NcFacetsDrawerTitle-{{ section_id }}" data-nc-facets-form data-nc-facets-drawer-form>
+          {%- if terms != nil -%}
+            <input type="hidden" name="q" value="{{ terms | escape }}">
+            <input type="hidden" name="options[prefix]" value="last">
+          {%- endif -%}
+          <div class="nc-facets-drawer__header">
+            <div>
+              <h2 class="nc-facets-drawer__title" id="NcFacetsDrawerTitle-{{ section_id }}">
+                {%- if f_has_filters and f_sorting -%}
+                  {{- 'collections.filter.filter_and_sort' | t -}}
+                {%- elsif f_has_filters -%}
+                  {{- 'collections.filter.filter' | t -}}
+                {%- else -%}
+                  {{- 'collections.sort.title' | t -}}
+                {%- endif -%}
+              </h2>
+              <p class="nc-facets-drawer__count">{{ count_text }}</p>
+            </div>
+            <button type="button" class="nc-facets-drawer__close" data-nc-facets-close aria-label="{{ 'collections.filter.close' | t | escape }}">
+              {%- render 'icon-close', size: 20 -%}
+            </button>
+          </div>
+          <div class="nc-facets-drawer__body">
+            {%- if f_has_filters -%}
+              {%- for filter in results.filters -%}
+                {%- assign f_index = forloop.index -%}
+                <details class="nc-facets-drawer__item" id="NcFacetM-{{ section_id }}-{{ f_index }}" data-nc-facet-sub>
+                  <summary class="nc-facets-drawer__row">
+                    <span>
+                      {{- filter.label | escape -}}
+                      {%- if filter.type != 'price_range' and filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif -%}
+                    </span>
+                    {%- render 'icon-chevron-right', size: 16 -%}
+                  </summary>
+                  <div class="nc-facets-drawer__sub">
+                    <button type="button" class="nc-facets-drawer__back" data-nc-facets-back>
+                      {%- render 'icon-arrow-left', size: 16 -%}
+                      <span>{{ filter.label | escape }}</span>
+                    </button>
+                    <div class="nc-facets-drawer__sub-body">
+                      {%- render 'facets-filter', filter: filter, section_id: section_id, filter_index: f_index, prefix: 'm' -%}
+                    </div>
+                  </div>
+                </details>
+              {%- endfor -%}
+            {%- endif -%}
+            {%- if f_sorting and results.sort_options.size > 0 -%}
+              <div class="nc-facets-drawer__sort">
+                <label class="nc-facets-drawer__sort-label" for="NcSortByM-{{ section_id }}">{{ 'collections.sort.label' | t }}</label>
+                <div class="nc-facets__select nc-facets__select--drawer">
+                  <select name="sort_by" id="NcSortByM-{{ section_id }}" class="nc-facets__select-input" data-nc-facets-sort>
+                    {%- for option in results.sort_options -%}
+                      <option value="{{ option.value | escape }}"{% if option.value == f_sort_by %} selected="selected"{% endif %}>{{ option.name | escape }}</option>
+                    {%- endfor -%}
+                  </select>
+                  {{- f_caret -}}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+          <div class="nc-facets-drawer__footer">
+            <a href="{{ clear_url }}" class="nc-facets-drawer__clear" data-nc-facets-link>{{ 'collections.filter.clear_all' | t }}</a>
+            <button type="submit" class="nc-button nc-button--no-arrow nc-facets-drawer__apply" data-nc-facets-apply>{{ 'collections.filter.apply' | t }}</button>
+          </div>
+        </form>
+      </details>
+      <p class="nc-facets__count nc-facets__count--mobile" role="status">{{ count_text }}</p>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ---------------------------------------------------------------- active filters {%- endcomment -%}
+  {%- if f_active_count > 0 -%}
+    <ul class="nc-facets__active" role="list" aria-label="{{ 'collections.filter.active' | t | escape }}">
+      {%- for filter in results.filters -%}
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+            {%- assign fa_min = filter.min_value.value | default: 0 -%}
+            {%- assign fa_max = filter.max_value.value | default: filter.range_max -%}
+            <li>
+              <a href="{{ filter.url_to_remove }}" class="nc-facets__pill" data-nc-facets-link>
+                <span>{{ fa_min | money }} - {{ fa_max | money }}</span>
+                {%- render 'icon-close', size: 12 -%}
+                <span class="nc-visually-hidden">{{ 'collections.filter.remove' | t }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- else -%}
+          {%- for value in filter.active_values -%}
+            <li>
+              <a href="{{ value.url_to_remove }}" class="nc-facets__pill" data-nc-facets-link>
+                <span>{{ filter.label | escape }}: {{ value.label | escape }}</span>
+                {%- render 'icon-close', size: 12 -%}
+                <span class="nc-visually-hidden">{{ 'collections.filter.remove' | t }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <li>
+        <a href="{{ clear_url }}" class="nc-facets__clear-all" data-nc-facets-link>{{ 'collections.filter.clear_all' | t }}</a>
+      </li>
+    </ul>
+  {%- endif -%}
+</div>

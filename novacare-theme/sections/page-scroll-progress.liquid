@@ -1,0 +1,108 @@
+{%- comment -%}
+  Reading progress bar (templates/article.json first section; can be added to pages and products).
+  A fixed bar at the top (or bottom) edge of the window whose fill grows with the scroll position:
+  progress = scrollY / (document height - window height). Purely visual, so it is hidden from assistive technology.
+  Live: 4px purple (#6D388B) fill with 0 3px 3px 0 corners on a transparent track, at the top edge, also on mobile.
+  The section box itself takes no space. JS: <nc-scroll-progress> in assets/scroll-progress.js.
+{%- endcomment -%}
+{{ 'section-page-scroll-progress.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'scroll-progress.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign sp_track = section.settings.track_color
+  if sp_track == blank
+    assign sp_track = 'transparent'
+  endif
+-%}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nc-progress-height: {{ section.settings.bar_height }}px;
+    --nc-progress-radius: {{ section.settings.corner_radius }}px;
+    --nc-progress-color: {{ section.settings.color }};
+    --nc-progress-track: {{ sp_track }};
+  }
+{%- endstyle -%}
+<nc-scroll-progress
+  class="nc-scroll-progress nc-scroll-progress--{{ section.settings.position }}{% unless section.settings.show_on_mobile %} nc-scroll-progress--desktop-only{% endunless %}"
+  aria-hidden="true"
+>
+  <span class="nc-scroll-progress__fill" data-nc-progress-fill></span>
+  {%- if section.settings.show_percentage -%}
+    <span class="nc-scroll-progress__label" data-nc-progress-label>0%</span>
+  {%- endif -%}
+</nc-scroll-progress>
+
+{% schema %}
+{
+  "name": "Scroll progress bar",
+  "tag": "div",
+  "class": "nc-section-scroll-progress",
+  "enabled_on": {
+    "templates": ["article", "page", "product"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "A thin bar fixed to the edge of the window that fills up as the visitor scrolls down the page."
+    },
+    {
+      "type": "range",
+      "id": "bar_height",
+      "label": "Bar height",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 3
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Bar color",
+      "default": "#6D388B"
+    },
+    {
+      "type": "color_background",
+      "id": "track_color",
+      "label": "Track color",
+      "info": "Leave empty for a transparent track."
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        { "value": "top", "label": "Top of the window" },
+        { "value": "bottom", "label": "Bottom of the window" }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "Show on mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_percentage",
+      "label": "Show percentage",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scroll progress bar"
+    }
+  ]
+}
+{% endschema %}

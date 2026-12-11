@@ -1,0 +1,309 @@
+{%- liquid
+  assign ss = section.settings
+  assign icon_size = ss.icon_scale | divided_by: 100.0
+  assign icon_gap = ss.icon_gap | divided_by: 100.0
+-%}
+{%- if section.blocks.size > 0 -%}
+  {{ 'section-horizontal-ticker.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'ticker.js' | asset_url }}" defer="defer"></script>
+
+  {%- style -%}
+    #shopify-section-{{ section.id }} {
+      --nc-pt: {{ ss.padding_top }}px;
+      --nc-pb: {{ ss.padding_bottom }}px;
+      --nc-pt-m: {{ ss.padding_top_mobile }}px;
+      --nc-pb-m: {{ ss.padding_bottom_mobile }}px;
+      --nc-ticker-gap: {{ ss.gap }}px;
+      --nc-ticker-gap-m: {{ ss.gap_mobile }}px;
+      --nc-ticker-fs: {{ ss.text_size }}px;
+      --nc-ticker-fs-m: {{ ss.text_size_mobile }}px;
+      --nc-ticker-icon: {{ icon_size }}em;
+      --nc-ticker-icon-gap: {{ icon_gap }}em;
+      {%- if ss.background_color != blank %}
+        --nc-ticker-bg: {{ ss.background_color }};
+      {%- endif %}
+      {%- if ss.text_color != blank %}
+        --nc-ticker-color: {{ ss.text_color }};
+      {%- endif %}
+    }
+  {%- endstyle -%}
+
+  <div class="nc-ticker-wrap">
+    <nc-ticker
+      class="nc-ticker"
+      data-speed="{{ ss.speed }}"
+      data-speed-mobile="{{ ss.speed_mobile }}"
+      data-direction="{{ ss.direction }}"
+      {% if ss.pause_on_hover %}
+        data-pause-on-hover
+      {% endif %}
+    >
+      <div class="nc-ticker__track">
+        <div class="nc-ticker__strip">
+          <ul class="nc-ticker__list" role="list" aria-label="{{ 'sections.ticker.label' | t | escape }}">
+            {%- for block in section.blocks -%}
+              {%- assign bs = block.settings -%}
+              {%- if bs.text == blank and bs.icon == blank -%}
+                {%- continue -%}
+              {%- endif -%}
+              <li class="nc-ticker__item{% if bs.icon != blank %} nc-ticker__item--icon{% endif %}" {{ block.shopify_attributes }}>
+                {%- if bs.link != blank -%}
+                  <a href="{{ bs.link }}" class="nc-ticker__content">
+                {%- else -%}
+                  <span class="nc-ticker__content">
+                {%- endif -%}
+                {%- if bs.icon != blank -%}
+                  <img
+                    class="nc-ticker__icon"
+                    src="{{ bs.icon | image_url: width: 80 }}"
+                    srcset="{{ bs.icon | image_url: width: 40 }} 40w, {{ bs.icon | image_url: width: 80 }} 80w, {{ bs.icon | image_url: width: 120 }} 120w"
+                    sizes="30px"
+                    width="{{ bs.icon.width | default: 80 }}"
+                    height="{{ bs.icon.height | default: 80 }}"
+                    alt="{{ bs.icon_alt | escape }}"
+                    {% if bs.icon_alt == blank %}
+                      aria-hidden="true"
+                    {% endif %}
+                    loading="lazy"
+                  >
+                {%- endif -%}
+                {%- if bs.text != blank -%}
+                  <span class="nc-ticker__text">{{ bs.text | escape }}</span>
+                {%- endif -%}
+                {%- if bs.link != blank -%}
+                  </a>
+                {%- else -%}
+                  </span>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div>
+    </nc-ticker>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Horizontal ticker",
+  "tag": "section",
+  "class": "nc-ticker-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Speed (desktop)",
+      "min": 20,
+      "max": 220,
+      "step": 2,
+      "unit": "px",
+      "default": 116,
+      "info": "Pixels per second"
+    },
+    {
+      "type": "range",
+      "id": "speed_mobile",
+      "label": "Speed (mobile)",
+      "min": 20,
+      "max": 220,
+      "step": 2,
+      "unit": "px",
+      "default": 108
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Right to left"
+        },
+        {
+          "value": "right",
+          "label": "Left to right"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Items"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between items (desktop)",
+      "info": "The next item's icon sits inside this space.",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Gap between items (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text size (desktop)",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "label": "Text size (mobile)",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "icon_scale",
+      "label": "Icon size",
+      "min": 50,
+      "max": 300,
+      "step": 5,
+      "unit": "%",
+      "default": 145,
+      "info": "Relative to the text size"
+    },
+    {
+      "type": "range",
+      "id": "icon_gap",
+      "label": "Space between icon and text",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 36,
+      "info": "Relative to the text size"
+    },
+    {
+      "type": "header",
+      "content": "Colours and spacing"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#1F4F7A"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text_with_icon",
+      "name": "Text with icon",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "90 Days Risk-Free Guarantee"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "icon_alt",
+          "label": "Icon alt text",
+          "info": "Leave blank when the icon is decorative"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Horizontal ticker",
+      "blocks": [
+        {
+          "type": "text_with_icon"
+        },
+        {
+          "type": "text_with_icon"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -104,12 +104,13 @@
         </div>
       {%- endif -%}
 
+      {%- assign blog_region_label = 'sections.featured_blog.label' | t -%}
       <nc-slider
         class="nc-blog__slider{% if ss.reveal %} nc-reveal{% endif %}"
         data-mode="scroll"
         style="--nc-reveal-index: 1;"
         role="region"
-        aria-label="{{ ss.heading | strip_html | strip | default: blog.title | default: 'sections.featured_blog.label' | escape }}"
+        aria-label="{{ ss.heading | strip_html | strip | default: blog.title | default: blog_region_label | escape }}"
       >
         <ul class="nc-slider__track nc-blog__list" role="list">
           {%- if has_posts -%}
@@ -165,6 +166,11 @@
                   {%- endif -%}
                   <div class="nc-blog-card__content">
                     <h3 class="nc-blog-card__title nc-h2">{{ 'sections.featured_blog.placeholder_title' | t }}</h3>
+                    {%- if ss.show_date -%}
+                      <p class="nc-blog-card__meta">
+                        <span class="nc-blog-card__date">{{ 'now' | date: format: 'date' }}</span>
+                      </p>
+                    {%- endif -%}
                     {%- if ss.show_excerpt -%}
                       <p class="nc-blog-card__excerpt">{{ 'sections.featured_blog.placeholder_excerpt' | t }}</p>
                     {%- endif -%}
@@ -192,8 +198,10 @@
       {%- if ss.show_view_all and has_posts -%}
         <div class="nc-blog__footer">
           <a href="{{ blog.url }}" class="nc-button">
-            {{- view_all_label | escape -}}
-            <span class="nc-visually-hidden"> - {{ blog.title | escape }}</span>
+            <span>
+              {{- view_all_label | escape -}}
+              <span class="nc-visually-hidden"> - {{ blog.title | escape }}</span>
+            </span>
           </a>
         </div>
       {%- endif -%}

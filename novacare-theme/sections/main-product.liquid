@@ -115,6 +115,15 @@
     assign mp_quantity_visible = true
   endif
 
+  assign mp_id_in_form = true
+  if mp_picker_visible
+    assign mp_id_in_form = false
+  endif
+  assign mp_qty_in_form = true
+  if mp_quantity_visible or mp_has_offer
+    assign mp_qty_in_form = false
+  endif
+
   assign mp_atc_text = 'products.product.add_to_cart' | t
   if mp_atc_label != blank
     assign mp_atc_text = mp_atc_label
@@ -159,8 +168,15 @@
     --mp-info-max: {{ section.settings.info_max_width }}px;
     --mp-sticky-top: {{ section.settings.sticky_top }}px;
     --mp-radius: {{ section.settings.media_radius }}px;
+    {%- comment -%}
+      Section colours also re-map the theme tokens inside the section, so the review badge, prices, selects and
+      the bundle offer follow them (tokens built from other tokens are re-declared too).
+    {%- endcomment -%}
     {%- if section.settings.color_background != blank %}
-    --mp-bg: {{ section.settings.color_background }};
+    {%- assign mp_b = section.settings.color_background %}
+    --mp-bg: {{ mp_b }};
+    --nc-color-background: {{ mp_b }};
+    --nc-color-background-rgb: {{ mp_b.red }}, {{ mp_b.green }}, {{ mp_b.blue }};
     {%- endif %}
     {%- if section.settings.color_text != blank %}
     {%- assign mp_c = section.settings.color_text %}
@@ -168,21 +184,32 @@
     --mp-text-rgb: {{ mp_c.red }}, {{ mp_c.green }}, {{ mp_c.blue }};
     --mp-body-text: rgba({{ mp_c.red }}, {{ mp_c.green }}, {{ mp_c.blue }}, 0.9);
     --mp-input-border: rgba({{ mp_c.red }}, {{ mp_c.green }}, {{ mp_c.blue }}, 0.55);
+    --nc-color-text: {{ mp_c }};
+    --nc-color-text-rgb: {{ mp_c.red }}, {{ mp_c.green }}, {{ mp_c.blue }};
+    --nc-color-body-text: rgba({{ mp_c.red }}, {{ mp_c.green }}, {{ mp_c.blue }}, 0.9);
+    --nc-color-text-muted: rgba({{ mp_c.red }}, {{ mp_c.green }}, {{ mp_c.blue }}, 0.7);
+    --nc-color-star-empty: rgba({{ mp_c.red }}, {{ mp_c.green }}, {{ mp_c.blue }}, 0.15);
+    --nc-input-border: rgba({{ mp_c.red }}, {{ mp_c.green }}, {{ mp_c.blue }}, 0.55);
     {%- endif %}
     {%- if section.settings.color_heading != blank %}
     --mp-heading: {{ section.settings.color_heading }};
+    --nc-color-heading: {{ section.settings.color_heading }};
     {%- endif %}
     {%- if section.settings.color_accent != blank %}
     --mp-accent: {{ section.settings.color_accent }};
+    --nc-color-price: {{ section.settings.color_accent }};
     {%- endif %}
     {%- if section.settings.color_border != blank %}
     --mp-border: {{ section.settings.color_border }};
+    --nc-color-border: {{ section.settings.color_border }};
     {%- endif %}
     {%- if section.settings.color_button != blank %}
     --mp-btn-bg: {{ section.settings.color_button }};
+    --nc-color-button: {{ section.settings.color_button }};
     {%- endif %}
     {%- if section.settings.color_button_text != blank %}
     --mp-btn-text: {{ section.settings.color_button_text }};
+    --nc-color-button-text: {{ section.settings.color_button_text }};
     {%- endif %}
   }
   {%- for block in section.blocks %}
@@ -366,45 +393,18 @@
 
             {%- when 'buy_buttons' -%}
               <div class="nc-product__block nc-product__buy" {{ block.shopify_attributes }}>
-                {%- form 'product', product, id: mp_form_id, class: 'nc-product__form', data-nc-product-form: '', novalidate: 'novalidate' -%}
-                  {%- unless mp_picker_visible -%}
-                    <input type="hidden" name="id" value="{{ mp_variant.id }}" data-nc-variant-id>
-                  {%- endunless -%}
-                  {%- unless mp_quantity_visible or mp_has_offer -%}
-                    <input type="hidden" name="quantity" value="1">
-                  {%- endunless -%}
-                  <button
-                    type="submit"
-                    name="add"
-                    class="nc-button nc-button--full nc-button--no-arrow nc-atc nc-atc--{{ mp_atc_hover }}{% if mp_atc_uppercase %} nc-atc--uppercase{% endif %}"
-                    data-nc-atc
-                    data-nc-atc-button
-                    {%- unless mp_variant.available %} disabled{% endunless %}
-                  >
-                    <span class="nc-atc__label">
-                      <span data-nc-atc-text>
-                        {%- if mp_variant.available -%}{{ mp_atc_text | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
-                      </span>
-                      {%- if mp_atc_show_price -%}
-                        <span class="nc-atc__price" data-nc-atc-price-wrap> &mdash; <span data-nc-atc-price>{{ mp_variant.price | money }}</span></span>
-                      {%- endif -%}
-                    </span>
-                  </button>
-                  {%- if block.settings.show_buy_now -%}
-                    <button
-                      type="submit"
-                      name="return_to"
-                      value="/checkout"
-                      class="nc-button nc-button--full nc-button--secondary nc-button--no-arrow nc-product__buy-now"
-                      data-nc-buy-now
-                      data-nc-atc-button
-                      {%- unless mp_variant.available %} disabled{% endunless %}
-                    >
-                      {{- 'products.product.buy_now' | t -}}
-                    </button>
-                  {%- endif -%}
-                  <p class="nc-product__error" role="alert" data-nc-form-error></p>
-                {%- endform -%}
+                {%- render 'product-buy-buttons',
+                  product: product,
+                  variant: mp_variant,
+                  form_id: mp_form_id,
+                  with_id: mp_id_in_form,
+                  with_quantity: mp_qty_in_form,
+                  label: mp_atc_text,
+                  hover: mp_atc_hover,
+                  uppercase: mp_atc_uppercase,
+                  show_price: mp_atc_show_price,
+                  show_buy_now: block.settings.show_buy_now
+                -%}
               </div>
 
             {%- when 'collapsible_tab' -%}
@@ -442,24 +442,7 @@
 
             {%- when 'trust' -%}
               {%- if mp_applies -%}
-                <ul class="nc-product__block nc-trust nc-trust--{{ block.settings.layout | default: 'list' }} nc-product__block--{{ block.id }}" role="list" {{ block.shopify_attributes }}>
-                  {%- for i in (1..4) -%}
-                    {%- liquid
-                      assign mp_key = 'text_' | append: i
-                      assign mp_trust_text = block.settings[mp_key]
-                      assign mp_key = 'icon_' | append: i
-                      assign mp_trust_icon = block.settings[mp_key]
-                    -%}
-                    {%- if mp_trust_text != blank -%}
-                      <li class="nc-trust__item">
-                        {%- if mp_trust_icon != blank and mp_trust_icon != 'none' -%}
-                          <span class="nc-trust__icon">{%- render 'product-icon', icon: mp_trust_icon, size: 22 -%}</span>
-                        {%- endif -%}
-                        <span class="nc-trust__text">{{ mp_trust_text }}</span>
-                      </li>
-                    {%- endif -%}
-                  {%- endfor -%}
-                </ul>
+                {%- render 'product-trust', block: block -%}
               {%- endif -%}
 
             {%- when 'description' -%}
@@ -481,14 +464,7 @@
         {%- endfor -%}
 
         {%- unless mp_has_buy_buttons -%}
-          {%- form 'product', product, id: mp_form_id, class: 'nc-product__form nc-product__form--fallback', data-nc-product-form: '', hidden: 'hidden' -%}
-            {%- unless mp_picker_visible -%}
-              <input type="hidden" name="id" value="{{ mp_variant.id }}" data-nc-variant-id>
-            {%- endunless -%}
-            {%- unless mp_quantity_visible or mp_has_offer -%}
-              <input type="hidden" name="quantity" value="1">
-            {%- endunless -%}
-          {%- endform -%}
+          {%- render 'product-buy-buttons', product: product, variant: mp_variant, form_id: mp_form_id, with_id: mp_id_in_form, with_quantity: mp_qty_in_form, fallback: true -%}
         {%- endunless -%}
       </div>
     </div>
@@ -690,7 +666,170 @@
       "name": "Bundle offer",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "BUNDLE & SAVE" }
+        { "type": "text", "id": "heading", "label": "Heading", "default": "BUNDLE & SAVE" },
+        { "type": "text", "id": "only_handles", "label": "Only for products (handles)", "info": "Comma-separated product handles. Blank = every product using this template." },
+        { "type": "select", "id": "preselected_tier", "label": "Tier selected on page load", "options": [{ "value": "1", "label": "Tier 1" }, { "value": "2", "label": "Tier 2" }, { "value": "3", "label": "Tier 3" }], "default": "2" },
+        { "type": "checkbox", "id": "skip_cart", "label": "Skip the cart and go to checkout", "default": true, "info": "Off: the cart drawer opens after adding." },
+        { "type": "checkbox", "id": "add_gifts", "label": "Add free gifts to the cart", "default": false, "info": "Adds the gift products of the selected tier (and of unlocked gift cards) as separate lines. Turn on only once automatic \"Buy X get Y\" discounts make them free; gift lines that are still charged are removed again." },
+        { "type": "checkbox", "id": "sync_variants", "label": "Match tiers to variants", "default": false, "info": "Tier 1 = first variant, tier 2 = second variant... Choosing a variant in the sticky bar selects the matching tier. The cart always gets the first available variant x the tier quantity." },
+        { "type": "header", "content": "Tier 1", "info": "Prices shown here come from the first available variant. The cart price comes from the automatic discounts set up in Shopify admin." },
+        { "type": "checkbox", "id": "tier_1_enable", "label": "Show this tier", "default": true },
+        { "type": "range", "id": "tier_1_quantity", "label": "Quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "tier_1_title", "label": "Title", "default": "Buy 1" },
+        { "type": "text", "id": "tier_1_subtitle", "label": "Subtitle", "default": "Every Home Needs One" },
+        { "type": "text", "id": "tier_1_badge", "label": "Badge" },
+        { "type": "color", "id": "tier_1_badge_bg", "label": "Badge background", "default": "#1F4F7A" },
+        { "type": "color", "id": "tier_1_badge_text", "label": "Badge text", "default": "#FFFFFF" },
+        { "type": "select", "id": "tier_1_price_rule", "label": "Price", "options": [{ "value": "none", "label": "Regular price x quantity" }, { "value": "percentage", "label": "Percentage off" }, { "value": "amount", "label": "Amount off the tier total" }, { "value": "fixed", "label": "Fixed tier total" }], "default": "none" },
+        { "type": "text", "id": "tier_1_price_value", "label": "Discount or total", "info": "Percentage (e.g. 10) or an amount in the store currency (e.g. 59.98). Never above the regular total." },
+        { "type": "text", "id": "tier_1_compare", "label": "Compare-at total", "info": "Optional, e.g. 159.98. Blank = (compare-at or regular price) x quantity + gifts counted in the compare-at total." },
+        { "type": "text", "id": "tier_1_gift_1_label", "label": "Gift 1 text", "info": "E.g. + FREE 2 NovaCare Pouch" },
+        { "type": "text", "id": "tier_1_gift_1_handle", "label": "Gift 1 product handle", "info": "Shows the product image and price. Without a product the text and the value below are shown." },
+        { "type": "range", "id": "tier_1_gift_1_quantity", "label": "Gift 1 quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "tier_1_gift_1_fallback", "label": "Gift 1 value without a product", "info": "Struck-through value for the whole row, e.g. 19.98." },
+        { "type": "checkbox", "id": "tier_1_gift_1_in_compare", "label": "Count gift 1 in the compare-at total", "default": false },
+        { "type": "text", "id": "tier_1_gift_2_label", "label": "Gift 2 text" },
+        { "type": "text", "id": "tier_1_gift_2_handle", "label": "Gift 2 product handle" },
+        { "type": "range", "id": "tier_1_gift_2_quantity", "label": "Gift 2 quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "tier_1_gift_2_fallback", "label": "Gift 2 value without a product" },
+        { "type": "checkbox", "id": "tier_1_gift_2_in_compare", "label": "Count gift 2 in the compare-at total", "default": false },
+        { "type": "text", "id": "tier_1_gift_3_label", "label": "Gift 3 text" },
+        { "type": "text", "id": "tier_1_gift_3_handle", "label": "Gift 3 product handle" },
+        { "type": "range", "id": "tier_1_gift_3_quantity", "label": "Gift 3 quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "tier_1_gift_3_fallback", "label": "Gift 3 value without a product" },
+        { "type": "checkbox", "id": "tier_1_gift_3_in_compare", "label": "Count gift 3 in the compare-at total", "default": false },
+        { "type": "header", "content": "Tier 2" },
+        { "type": "checkbox", "id": "tier_2_enable", "label": "Show this tier", "default": true },
+        { "type": "range", "id": "tier_2_quantity", "label": "Quantity", "min": 1, "max": 10, "step": 1, "default": 2 },
+        { "type": "text", "id": "tier_2_title", "label": "Title", "default": "Buy 2" },
+        { "type": "text", "id": "tier_2_subtitle", "label": "Subtitle", "default": "Kitchen + Living Room" },
+        { "type": "text", "id": "tier_2_badge", "label": "Badge", "default": "Most Popular" },
+        { "type": "color", "id": "tier_2_badge_bg", "label": "Badge background", "default": "#1F4F7A" },
+        { "type": "color", "id": "tier_2_badge_text", "label": "Badge text", "default": "#FFFFFF" },
+        { "type": "select", "id": "tier_2_price_rule", "label": "Price", "options": [{ "value": "none", "label": "Regular price x quantity" }, { "value": "percentage", "label": "Percentage off" }, { "value": "amount", "label": "Amount off the tier total" }, { "value": "fixed", "label": "Fixed tier total" }], "default": "none" },
+        { "type": "text", "id": "tier_2_price_value", "label": "Discount or total", "info": "Percentage (e.g. 10) or an amount in the store currency (e.g. 59.98). Never above the regular total." },
+        { "type": "text", "id": "tier_2_compare", "label": "Compare-at total", "info": "Optional, e.g. 159.98. Blank = (compare-at or regular price) x quantity + gifts counted in the compare-at total." },
+        { "type": "text", "id": "tier_2_gift_1_label", "label": "Gift 1 text", "info": "E.g. + FREE 2 NovaCare Pouch" },
+        { "type": "text", "id": "tier_2_gift_1_handle", "label": "Gift 1 product handle", "info": "Shows the product image and price. Without a product the text and the value below are shown." },
+        { "type": "range", "id": "tier_2_gift_1_quantity", "label": "Gift 1 quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "tier_2_gift_1_fallback", "label": "Gift 1 value without a product", "info": "Struck-through value for the whole row, e.g. 19.98." },
+        { "type": "checkbox", "id": "tier_2_gift_1_in_compare", "label": "Count gift 1 in the compare-at total", "default": false },
+        { "type": "text", "id": "tier_2_gift_2_label", "label": "Gift 2 text" },
+        { "type": "text", "id": "tier_2_gift_2_handle", "label": "Gift 2 product handle" },
+        { "type": "range", "id": "tier_2_gift_2_quantity", "label": "Gift 2 quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "tier_2_gift_2_fallback", "label": "Gift 2 value without a product" },
+        { "type": "checkbox", "id": "tier_2_gift_2_in_compare", "label": "Count gift 2 in the compare-at total", "default": false },
+        { "type": "text", "id": "tier_2_gift_3_label", "label": "Gift 3 text" },
+        { "type": "text", "id": "tier_2_gift_3_handle", "label": "Gift 3 product handle" },
+        { "type": "range", "id": "tier_2_gift_3_quantity", "label": "Gift 3 quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "tier_2_gift_3_fallback", "label": "Gift 3 value without a product" },
+        { "type": "checkbox", "id": "tier_2_gift_3_in_compare", "label": "Count gift 3 in the compare-at total", "default": false },
+        { "type": "header", "content": "Tier 3" },
+        { "type": "checkbox", "id": "tier_3_enable", "label": "Show this tier", "default": true },
+        { "type": "range", "id": "tier_3_quantity", "label": "Quantity", "min": 1, "max": 10, "step": 1, "default": 4 },
+        { "type": "text", "id": "tier_3_title", "label": "Title", "default": "Buy 4" },
+        { "type": "text", "id": "tier_3_subtitle", "label": "Subtitle", "default": "Full Home Protection" },
+        { "type": "text", "id": "tier_3_badge", "label": "Badge", "default": "Best Value" },
+        { "type": "color", "id": "tier_3_badge_bg", "label": "Badge background", "default": "#1F4F7A" },
+        { "type": "color", "id": "tier_3_badge_text", "label": "Badge text", "default": "#FFFFFF" },
+        { "type": "select", "id": "tier_3_price_rule", "label": "Price", "options": [{ "value": "none", "label": "Regular price x quantity" }, { "value": "percentage", "label": "Percentage off" }, { "value": "amount", "label": "Amount off the tier total" }, { "value": "fixed", "label": "Fixed tier total" }], "default": "none" },
+        { "type": "text", "id": "tier_3_price_value", "label": "Discount or total", "info": "Percentage (e.g. 10) or an amount in the store currency (e.g. 59.98). Never above the regular total." },
+        { "type": "text", "id": "tier_3_compare", "label": "Compare-at total", "info": "Optional, e.g. 159.98. Blank = (compare-at or regular price) x quantity + gifts counted in the compare-at total." },
+        { "type": "text", "id": "tier_3_gift_1_label", "label": "Gift 1 text", "info": "E.g. + FREE 2 NovaCare Pouch" },
+        { "type": "text", "id": "tier_3_gift_1_handle", "label": "Gift 1 product handle", "info": "Shows the product image and price. Without a product the text and the value below are shown." },
+        { "type": "range", "id": "tier_3_gift_1_quantity", "label": "Gift 1 quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "tier_3_gift_1_fallback", "label": "Gift 1 value without a product", "info": "Struck-through value for the whole row, e.g. 19.98." },
+        { "type": "checkbox", "id": "tier_3_gift_1_in_compare", "label": "Count gift 1 in the compare-at total", "default": false },
+        { "type": "text", "id": "tier_3_gift_2_label", "label": "Gift 2 text" },
+        { "type": "text", "id": "tier_3_gift_2_handle", "label": "Gift 2 product handle" },
+        { "type": "range", "id": "tier_3_gift_2_quantity", "label": "Gift 2 quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "tier_3_gift_2_fallback", "label": "Gift 2 value without a product" },
+        { "type": "checkbox", "id": "tier_3_gift_2_in_compare", "label": "Count gift 2 in the compare-at total", "default": false },
+        { "type": "text", "id": "tier_3_gift_3_label", "label": "Gift 3 text" },
+        { "type": "text", "id": "tier_3_gift_3_handle", "label": "Gift 3 product handle" },
+        { "type": "range", "id": "tier_3_gift_3_quantity", "label": "Gift 3 quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "tier_3_gift_3_fallback", "label": "Gift 3 value without a product" },
+        { "type": "checkbox", "id": "tier_3_gift_3_in_compare", "label": "Count gift 3 in the compare-at total", "default": false },
+        { "type": "header", "content": "Add-ons", "info": "Checkbox rows added to the cart with the bundle. A row is hidden when its product does not exist or is sold out." },
+        { "type": "text", "id": "addon_1_handle", "label": "Add-on 1 product handle" },
+        { "type": "text", "id": "addon_1_title", "label": "Add-on 1 title", "info": "Blank = product title." },
+        { "type": "text", "id": "addon_1_description", "label": "Add-on 1 description" },
+        { "type": "text", "id": "addon_1_price", "label": "Add-on 1 price text", "info": "Blank = product price." },
+        { "type": "image_picker", "id": "addon_1_image", "label": "Add-on 1 image", "info": "Blank = product image." },
+        { "type": "checkbox", "id": "addon_1_checked", "label": "Add-on 1 checked on page load", "default": false },
+        { "type": "text", "id": "addon_2_handle", "label": "Add-on 2 product handle" },
+        { "type": "text", "id": "addon_2_title", "label": "Add-on 2 title" },
+        { "type": "text", "id": "addon_2_description", "label": "Add-on 2 description" },
+        { "type": "text", "id": "addon_2_price", "label": "Add-on 2 price text" },
+        { "type": "image_picker", "id": "addon_2_image", "label": "Add-on 2 image" },
+        { "type": "checkbox", "id": "addon_2_checked", "label": "Add-on 2 checked on page load", "default": false },
+        { "type": "text", "id": "addon_3_handle", "label": "Add-on 3 product handle" },
+        { "type": "text", "id": "addon_3_title", "label": "Add-on 3 title" },
+        { "type": "text", "id": "addon_3_description", "label": "Add-on 3 description" },
+        { "type": "text", "id": "addon_3_price", "label": "Add-on 3 price text" },
+        { "type": "image_picker", "id": "addon_3_image", "label": "Add-on 3 image" },
+        { "type": "checkbox", "id": "addon_3_checked", "label": "Add-on 3 checked on page load", "default": false },
+        { "type": "header", "content": "Free gift cards", "info": "Cards unlocked by the selected tier. A card without a title is hidden." },
+        { "type": "text", "id": "rewards_heading", "label": "Heading", "default": "🎁 Unlock Your FREE Gifts" },
+        { "type": "text", "id": "reward_1_title", "label": "Card 1 title", "default": "Lifetime Warranty" },
+        { "type": "text", "id": "reward_1_locked_title", "label": "Card 1 title while locked", "default": "Locked", "info": "[quantity] = quantity of the tier that unlocks the card." },
+        { "type": "image_picker", "id": "reward_1_image", "label": "Card 1 image" },
+        { "type": "select", "id": "reward_1_icon", "label": "Card 1 icon without image", "options": [{ "value": "none", "label": "None" }, { "value": "shield", "label": "Shield" }, { "value": "truck", "label": "Truck" }, { "value": "gift", "label": "Gift" }], "default": "shield" },
+        { "type": "text", "id": "reward_1_tag", "label": "Card 1 tag", "default": "FREE" },
+        { "type": "text", "id": "reward_1_value", "label": "Card 1 struck-through value", "default": "$49.99", "info": "Shown as typed, e.g. $3.99. Replaced by the gift product price when the product exists." },
+        { "type": "select", "id": "reward_1_unlock", "label": "Card 1 unlocked from", "options": [{ "value": "1", "label": "Tier 1" }, { "value": "2", "label": "Tier 2" }, { "value": "3", "label": "Tier 3" }], "default": "1" },
+        { "type": "text", "id": "reward_1_handle", "label": "Card 1 gift product handle", "info": "Optional. Added to the cart as a free gift when \"Add free gifts to the cart\" is on." },
+        { "type": "checkbox", "id": "reward_1_in_savings", "label": "Count card 1 in the savings line", "default": true },
+        { "type": "text", "id": "reward_2_title", "label": "Card 2 title", "default": "Free shipping" },
+        { "type": "text", "id": "reward_2_locked_title", "label": "Card 2 title while locked", "default": "Buy [quantity] to unlock" },
+        { "type": "image_picker", "id": "reward_2_image", "label": "Card 2 image" },
+        { "type": "select", "id": "reward_2_icon", "label": "Card 2 icon without image", "options": [{ "value": "none", "label": "None" }, { "value": "shield", "label": "Shield" }, { "value": "truck", "label": "Truck" }, { "value": "gift", "label": "Gift" }], "default": "truck" },
+        { "type": "text", "id": "reward_2_tag", "label": "Card 2 tag", "default": "FREE" },
+        { "type": "text", "id": "reward_2_value", "label": "Card 2 struck-through value", "default": "$3.99" },
+        { "type": "select", "id": "reward_2_unlock", "label": "Card 2 unlocked from", "options": [{ "value": "1", "label": "Tier 1" }, { "value": "2", "label": "Tier 2" }, { "value": "3", "label": "Tier 3" }], "default": "2" },
+        { "type": "text", "id": "reward_2_handle", "label": "Card 2 gift product handle" },
+        { "type": "checkbox", "id": "reward_2_in_savings", "label": "Count card 2 in the savings line", "default": false },
+        { "type": "text", "id": "reward_3_title", "label": "Card 3 title", "default": "Surprise Gift for Your Loved One" },
+        { "type": "text", "id": "reward_3_locked_title", "label": "Card 3 title while locked", "default": "Buy [quantity] to unlock" },
+        { "type": "image_picker", "id": "reward_3_image", "label": "Card 3 image" },
+        { "type": "select", "id": "reward_3_icon", "label": "Card 3 icon without image", "options": [{ "value": "none", "label": "None" }, { "value": "shield", "label": "Shield" }, { "value": "truck", "label": "Truck" }, { "value": "gift", "label": "Gift" }], "default": "gift" },
+        { "type": "text", "id": "reward_3_tag", "label": "Card 3 tag", "default": "FREE" },
+        { "type": "text", "id": "reward_3_value", "label": "Card 3 struck-through value" },
+        { "type": "select", "id": "reward_3_unlock", "label": "Card 3 unlocked from", "options": [{ "value": "1", "label": "Tier 1" }, { "value": "2", "label": "Tier 2" }, { "value": "3", "label": "Tier 3" }], "default": "3" },
+        { "type": "text", "id": "reward_3_handle", "label": "Card 3 gift product handle" },
+        { "type": "checkbox", "id": "reward_3_in_savings", "label": "Count card 3 in the savings line", "default": false },
+        { "type": "header", "content": "Savings line" },
+        { "type": "checkbox", "id": "show_savings", "label": "Show savings line", "default": true },
+        { "type": "text", "id": "savings_text", "label": "Text", "default": "You're saving [amount] on this order", "info": "[amount] = regular total - tier price + gift values + unlocked gift cards counted in the savings line." },
+        { "type": "select", "id": "savings_icon", "label": "Icon", "options": [{ "value": "check", "label": "Check mark" }, { "value": "arrow", "label": "Arrow" }, { "value": "none", "label": "None" }], "default": "check" },
+        { "type": "header", "content": "Colors" },
+        { "type": "color", "id": "color_accent", "label": "Accent (selected border, radio, unlocked cards)", "default": "#1F4F7A" },
+        { "type": "color", "id": "color_bar", "label": "Tier background", "default": "#EFF3F6" },
+        { "type": "color", "id": "color_bar_selected", "label": "Selected tier background", "default": "#FFFFFF" },
+        { "type": "color", "id": "color_heading", "label": "Headings", "default": "#000000" },
+        { "type": "color", "id": "color_title", "label": "Titles and prices", "default": "#000000" },
+        { "type": "color", "id": "color_subtitle", "label": "Subtitles", "default": "#555555" },
+        { "type": "color", "id": "color_compare", "label": "Compare-at price", "default": "#555555" },
+        { "type": "color", "id": "color_gift", "label": "Gift rows", "default": "#BCCAD7" },
+        { "type": "color", "id": "color_gift_text", "label": "Gift row text", "default": "#000000" },
+        { "type": "color", "id": "color_gift_selected", "label": "Gift rows of the selected tier", "default": "#1F4F7A" },
+        { "type": "color", "id": "color_gift_selected_text", "label": "Gift row text of the selected tier", "default": "#FFFFFF" },
+        { "type": "color", "id": "color_pill", "label": "Gift card tag", "default": "#DDE5EB" },
+        { "type": "color", "id": "color_pill_text", "label": "Gift card tag text", "default": "#000000" },
+        { "type": "color", "id": "color_reward_locked_border", "label": "Locked card border", "info": "Blank = accent with the border opacity below." },
+        { "type": "color", "id": "color_lock", "label": "Lock icon", "default": "#667085" },
+        { "type": "color", "id": "color_savings_bg", "label": "Savings line background", "default": "#F5FCF7" },
+        { "type": "color", "id": "color_savings_border", "label": "Savings line border", "default": "#457757" },
+        { "type": "color", "id": "color_savings_text", "label": "Savings line text", "default": "#1B5933" },
+        { "type": "color", "id": "color_savings_amount", "label": "Savings amount", "default": "#000000" },
+        { "type": "range", "id": "border_opacity", "label": "Unselected border opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 30 },
+        { "type": "header", "content": "Sizes" },
+        { "type": "range", "id": "heading_size", "label": "Heading size", "min": 10, "max": 24, "step": 1, "unit": "px", "default": 13 },
+        { "type": "range", "id": "title_size", "label": "Title and price size", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 17 },
+        { "type": "range", "id": "subtitle_size", "label": "Subtitle size", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 13 },
+        { "type": "range", "id": "pill_size", "label": "Gift card tag size", "min": 8, "max": 16, "step": 1, "unit": "px", "default": 9 },
+        { "type": "range", "id": "spacing", "label": "Spacing", "min": 50, "max": 150, "step": 5, "unit": "%", "default": 65 },
+        { "type": "range", "id": "radius", "label": "Corner radius", "min": 0, "max": 20, "step": 1, "unit": "px", "default": 8 }
       ]
     },
     {

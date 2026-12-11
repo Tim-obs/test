@@ -65,12 +65,13 @@
   justify-content: center;
   align-items: flex-start;
   height: 29px;
-  padding: 10px 10px 0;
+  padding: 11px 10px 0;
 }
 
 @media screen and (min-width: 750px) {
   .nc-slider__dots {
     height: 34px;
+    padding-top: 16px;
   }
 }
 
@@ -161,8 +162,9 @@
   height: 18px;
 }
 
+/* mirrored (not rotated): the chevron sits 1px below centre like live, on both arrows */
 .nc-slider__arrow--prev svg {
-  transform: rotate(180deg);
+  transform: scaleX(-1);
 }
 
 .nc-slider--arrow-solid .nc-slider__arrow {

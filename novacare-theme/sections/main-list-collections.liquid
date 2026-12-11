@@ -1,9 +1,14 @@
 {%- comment -%}
-  All collections page (templates/list-collections.json).
+  All collections page (/collections, templates/list-collections.json).
+  Centred h1 + one card per collection: white card (radius 12 / 6, soft shadow), square image, centred bold title with
+  an arrow. Cards keep their column width and the row is centred, so a store with a single collection shows one
+  column-wide card (live stretched it to the full page width). The automatic "all" collection is never listed.
 {%- endcomment -%}
-{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-list-collections.css' | asset_url | stylesheet_tag }}
 {%- liquid
   case section.settings.sort
+    when 'alphabetical', 'alphabetical_reversed'
+      assign lc_collections = collections | sort_natural: 'title'
     when 'products_high', 'products_low'
       assign lc_collections = collections | sort: 'all_products_count'
     when 'date', 'date_reversed'
@@ -11,63 +16,131 @@
     else
       assign lc_collections = collections
   endcase
-  if section.settings.sort == 'products_high' or section.settings.sort == 'date_reversed'
+  if section.settings.sort == 'alphabetical_reversed' or section.settings.sort == 'products_high' or section.settings.sort == 'date_reversed'
     assign lc_collections = lc_collections | reverse
   endif
+
+  assign lc_hidden = section.settings.hide_collections | default: '' | remove: ' ' | split: ','
+  assign lc_cols = section.settings.columns_desktop | default: 3
+  assign lc_cols_m = section.settings.columns_mobile | default: '2' | plus: 0
+  assign lc_gaps = lc_cols | minus: 1 | times: 40
+  assign lc_slot = 1300 | minus: lc_gaps | divided_by: lc_cols
+  assign lc_gaps_m = lc_cols_m | minus: 1 | times: 15 | plus: 30
+  assign lc_sizes = '(min-width: 1400px) ' | append: lc_slot | append: 'px, (min-width: 750px) calc((100vw - ' | append: lc_gaps | append: 'px - 100px) / ' | append: lc_cols | append: '), calc((100vw - ' | append: lc_gaps_m | append: 'px) / ' | append: lc_cols_m | append: ')'
+  assign lc_count = 0
 -%}
 {%- style -%}
-  #shopify-section-{{ section.id }} .nc-list-collections {
+  #shopify-section-{{ section.id }} {
     --nc-section-pt: {{ section.settings.padding_top }}px;
     --nc-section-pb: {{ section.settings.padding_bottom }}px;
   }
 {%- endstyle -%}
-<div class="nc-list-collections nc-section nc-page-width">
-  {%- if section.settings.title != blank -%}
-    <h1 class="nc-collection-banner__title nc-h1">{{ section.settings.title | escape }}</h1>
-  {%- endif -%}
-  <ul class="nc-grid nc-grid--{{ section.settings.columns_desktop }} nc-grid--mobile-{{ section.settings.columns_mobile }} nc-list-unstyled" role="list">
-    {%- for collection in lc_collections -%}
-      {%- assign lc_image = collection.featured_image | default: collection.products.first.featured_media.preview_image -%}
-      <li>
-        <a href="{{ collection.url }}" class="nc-collection-card">
-          <div class="nc-collection-card__media nc-media nc-media--square">
-            {%- if lc_image != blank -%}
-              {%- render 'image', image: lc_image, widths: '275, 400, 550, 750', sizes: '(min-width: 990px) 33vw, 50vw', class: 'nc-collection-card__image', alt: collection.title -%}
-            {%- else -%}
-              {{ 'collection-1' | placeholder_svg_tag: 'nc-placeholder' }}
-            {%- endif -%}
+<div class="nc-list-collections nc-section">
+  <div class="nc-page-width">
+    {%- if section.settings.title != blank -%}
+      <h1 class="nc-list-collections__title">{{ section.settings.title | escape }}</h1>
+    {%- endif -%}
+    <ul
+      class="nc-list-collections__list"
+      role="list"
+      style="--nc-lc-cols: {{ lc_cols }}; --nc-lc-cols-mobile: {{ lc_cols_m }};"
+    >
+      {%- for collection in lc_collections -%}
+        {%- if collection.handle == 'all' or lc_hidden contains collection.handle -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- liquid
+          assign lc_count = lc_count | plus: 1
+          assign lc_image = collection.featured_image
+          assign lc_loading = 'lazy'
+          if lc_count <= lc_cols
+            assign lc_loading = 'eager'
+          endif
+          assign lc_ratio_style = ''
+          if section.settings.image_ratio == 'adapt' and lc_image and lc_image.aspect_ratio > 0
+            assign lc_ratio_style = '--nc-ratio: ' | append: lc_image.aspect_ratio | append: ';'
+          endif
+        -%}
+        <li class="nc-list-collections__item">
+          <div class="nc-collection-card">
+            <div class="nc-collection-card__media nc-collection-card__media--{{ section.settings.image_ratio }}"{% if lc_ratio_style != '' %} style="{{ lc_ratio_style }}"{% endif %}>
+              {%- if lc_image -%}
+                {%- render 'image',
+                  image: lc_image,
+                  widths: '180, 360, 450, 600, 820',
+                  sizes: lc_sizes,
+                  loading: lc_loading,
+                  class: 'nc-collection-card__img',
+                  alt: ''
+                -%}
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag: 'nc-collection-card__placeholder' }}
+              {%- endif -%}
+            </div>
+            <div class="nc-collection-card__content">
+              <h2 class="nc-collection-card__title">
+                <a href="{{ collection.url }}" class="nc-collection-card__link">
+                  {{- collection.title | escape -}}
+                  <svg class="nc-collection-card__arrow" width="20" height="14" viewBox="0 0 14 10" fill="none" aria-hidden="true" focusable="false"><path d="M.75 5h12M8.75 1l4 4-4 4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </h2>
+            </div>
           </div>
-          <h2 class="nc-collection-card__title nc-h4">
-            {{- collection.title | escape }}
-            {%- render 'icon-arrow-right', size: 16 -%}
-          </h2>
-        </a>
-      </li>
-    {%- endfor -%}
-  </ul>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if lc_count == 0 and request.design_mode -%}
+      <p class="nc-list-collections__empty">{{ 'collections.list.empty' | t }}</p>
+    {%- endif -%}
+  </div>
 </div>
 
 {% schema %}
 {
   "name": "Collections list page",
   "tag": "section",
-  "class": "nc-list-collections-section",
+  "class": "nc-section-list-collections",
   "settings": [
-    { "type": "text", "id": "title", "label": "Heading", "default": "Collections" },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Collections"
+    },
     {
       "type": "select",
       "id": "sort",
       "label": "Sort collections by",
       "options": [
         { "value": "alphabetical", "label": "Alphabetically, A-Z" },
-        { "value": "products_high", "label": "Product count, high to low" },
-        { "value": "products_low", "label": "Product count, low to high" },
+        { "value": "alphabetical_reversed", "label": "Alphabetically, Z-A" },
         { "value": "date", "label": "Date, old to new" },
-        { "value": "date_reversed", "label": "Date, new to old" }
+        { "value": "date_reversed", "label": "Date, new to old" },
+        { "value": "products_high", "label": "Product count, high to low" },
+        { "value": "products_low", "label": "Product count, low to high" }
       ],
       "default": "alphabetical"
     },
-    { "type": "range", "id": "columns_desktop", "label": "Columns on desktop", "min": 1, "max": 5, "step": 1, "default": 3 },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "adapt", "label": "Adapt to image" },
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
     {
       "type": "select",
       "id": "columns_mobile",
@@ -78,8 +151,37 @@
       ],
       "default": "2"
     },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 }
+    {
+      "type": "text",
+      "id": "hide_collections",
+      "label": "Collections to hide",
+      "info": "Collection handles separated by commas, for example: frontpage, sale",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    }
   ]
 }
 {% endschema %}

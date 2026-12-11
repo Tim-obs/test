@@ -1,19 +1,38 @@
 {
   "sections": {
+    "page_scroll_progress": {
+      "type": "page-scroll-progress",
+      "settings": {
+        "bar_height": 4,
+        "corner_radius": 3,
+        "color": "#6d388b",
+        "track_color": "",
+        "position": "top",
+        "show_on_mobile": true,
+        "show_percentage": false
+      }
+    },
     "main": {
       "type": "main-article",
       "settings": {
         "show_image": true,
+        "image_container": "page_width",
+        "show_header_band": true,
+        "header_color_scheme": "#1F4F7A",
+        "header_text_color": "#FFFFFF",
+        "show_excerpt": true,
         "show_date": true,
         "show_author": false,
         "show_tags": false,
+        "show_share": true,
         "narrow": false,
         "padding_top": 0,
-        "padding_bottom": 52
+        "padding_bottom": 0
       }
     }
   },
   "order": [
+    "page_scroll_progress",
     "main"
   ]
 }

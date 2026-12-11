@@ -151,7 +151,12 @@
     "discounts": "Discounts",
     "subtotal": "Subtotal",
     "taxes_note": "Taxes and shipping calculated at checkout",
-    "checkout": "Check out"
+    "checkout": "Check out",
+    "headings": {
+      "product": "Product",
+      "quantity": "Quantity",
+      "total": "Total"
+    }
   },
   "collections": {
     "label": "Collection: ",
@@ -167,11 +172,28 @@
       "reset": "Reset",
       "apply": "Apply",
       "remove": "Remove filter",
-      "clear_all": "Remove all"
+      "clear_all": "Remove all",
+      "filter_and_sort": "Filter and sort",
+      "filter": "Filter",
+      "close": "Close",
+      "active": "Active filters",
+      "selected": "{{ count }} selected",
+      "empty_html": "Use fewer filters or <a href=\"{{ link }}\">remove all</a>"
     },
     "sort": {
       "label": "Sort by:",
-      "apply": "Sort"
+      "apply": "Sort",
+      "title": "Sort"
+    },
+    "slider": {
+      "previous": "Previous products",
+      "next": "Next products"
+    },
+    "featured": {
+      "empty": "Products from this collection appear here once it has products."
+    },
+    "list": {
+      "empty": "Your collections appear here once you create them."
     }
   },
   "search": {
@@ -180,7 +202,16 @@
       "one": "{{ count }} result for \"{{ terms }}\"",
       "other": "{{ count }} results for \"{{ terms }}\""
     },
-    "no_results": "No results found for \"{{ terms }}\". Check the spelling or use a different word or phrase."
+    "no_results": "No results found for \"{{ terms }}\". Check the spelling or use a different word or phrase.",
+    "title_empty": "Search",
+    "result_count": {
+      "one": "{{ count }} result",
+      "other": "{{ count }} results"
+    },
+    "badge": {
+      "article": "Blog",
+      "page": "Page"
+    }
   },
   "blogs": {
     "all": "All",
@@ -202,11 +233,18 @@
         "one": "{{ count }} comment",
         "other": "{{ count }} comments"
       }
+    },
+    "article": {
+      "share": "Share",
+      "link": "Link",
+      "copy_link": "Copy link",
+      "link_copied": "Link copied to clipboard",
+      "tags": "Tags"
     }
   },
   "newsletter": {
     "label": "Email",
-    "button": "Subscribe",
+    "button": "Sign up",
     "success": "Thanks for subscribing"
   },
   "templates": {
@@ -239,7 +277,20 @@
     "email": "Email used for the order",
     "send_request": "Send me my tracking details",
     "request_success": "Thanks! We received your request and will email your tracking details shortly.",
-    "account_html": "Have an account? <a href=\"{{ link }}\">Log in</a> to see all your orders."
+    "account_html": "Have an account? <a href=\"{{ link }}\">Log in</a> to see all your orders.",
+    "tabs_label": "Ways to track your order",
+    "tracking_help": "Enter the tracking number from your shipping email. Tracking opens on {{ site }} in a new tab; this page does not show tracking data itself.",
+    "opened": "{{ site }} opened in a new tab.",
+    "open_again": "Open it again",
+    "order_help": "No tracking number yet? Send us your order number and the email you used at checkout. Our team replies by email with the latest shipping status, usually within 24 hours.",
+    "request_subject": "Order tracking request",
+    "request_body": "Tracking request sent from the order tracking page.",
+    "errors": {
+      "order_required": "{{ label }} is required.",
+      "email_required": "{{ label }} is required.",
+      "email_invalid": "Enter a valid email address, for example name@example.com.",
+      "tracking_required": "{{ label }} is required."
+    }
   },
   "customer": {
     "account": {
@@ -367,7 +418,8 @@
       "next": "Next slide",
       "go_to": "Go to slide {{ number }}",
       "slide_label": "{{ index }} of {{ count }}",
-      "counter_of": "of"
+      "counter_of": "of",
+      "slide_link": "Open slide {{ number }}"
     },
     "video": {
       "play": "Play video",
@@ -383,11 +435,101 @@
       "view_all_label": "View all posts in {{ title }}",
       "previous": "Previous post",
       "next": "Next post",
-      "placeholder_title": "Your blog post title",
+      "placeholder_title": "Your article's title",
       "placeholder_excerpt": "Publish blog posts to show them here. Choose the blog in the section settings."
     },
     "ticker": {
       "label": "Highlights"
     }
+  },
+  "reviews": {
+    "badge": {
+      "count_one": "{{ count }} Review",
+      "count_other": "{{ count }} Reviews"
+    },
+    "section": {
+      "label": "Customer reviews",
+      "summary": "{{ rating }} out of 5 stars, based on {{ count }} reviews.",
+      "breakdown": "Rating breakdown",
+      "row_label_one": "1 star: {{ count }} reviews",
+      "row_label_other": "{{ stars }} stars: {{ count }} reviews",
+      "filtered": "Showing reviews with {{ stars }} stars. Select the row again to show all reviews.",
+      "filter_cleared": "Showing all reviews.",
+      "sorted": "Reviews sorted by {{ sort }}.",
+      "loaded": "{{ count }} more reviews shown.",
+      "write": "Write a review",
+      "sort_label": "Sort reviews",
+      "sort_title": "Sort by",
+      "sort_featured": "Featured",
+      "sort_newest": "Newest",
+      "sort_highest": "Highest Ratings",
+      "sort_lowest": "Lowest Ratings",
+      "show_more": "Show more reviews",
+      "loading": "Loading reviews",
+      "error": "Reviews could not be loaded. Please try again.",
+      "empty": "No reviews yet",
+      "be_first": "Be the first to write a review",
+      "verified": "Verified",
+      "item_type": "Item type",
+      "replied": "{{ store }} replied",
+      "read_more": "Read more",
+      "read_less": "Show less",
+      "open_review": "Open the review by {{ author }}",
+      "open_photo": "Open photo {{ index }} of {{ total }} from the review by {{ author }}",
+      "open_video": "Play the video from the review by {{ author }}",
+      "more_media": "{{ count }} more",
+      "editor_note": "Select a product in the section settings to show its reviews."
+    },
+    "quickview": {
+      "label": "Review by {{ author }}",
+      "close": "Close",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "counter": "{{ index }} / {{ total }}",
+      "thumb": "Show photo {{ index }} of {{ total }}",
+      "play": "Play video",
+      "video_label": "Customer video",
+      "about": "About this review",
+      "learn_more": "Learn more",
+      "back": "Back to the review",
+      "policy_title": "How we verify and process reviews",
+      "policy_text": "We collect, verify and publish our customer reviews ourselves.\n\nAfter an order is delivered, we send a review request to the customer who placed it. Reviews submitted through these requests are marked as \"Verified\" and show the note \"This review was collected from a verified customer who purchased this item.\"\n\nReviews written directly on our website by a visitor are not marked as verified and show the note \"This review was written by a site visitor.\"\n\nSome reviews were imported from an earlier source and show the note \"This review was imported from an external source.\" We may mark a review as verified after checking, by reasonable and proportionate means, that the customer bought or used the product. Those reviews show the note \"This review was marked as verified by the store owner.\"\n\nCustomers rate products from 1 to 5 stars. The average score is a simple mathematical average, rounded to a half or full star. It includes reviews from customers who received a discount on a future purchase for adding a photo or video to their review, whatever their rating or tone.",
+      "unavailable": "This review isn't available anymore."
+    },
+    "disclosures": {
+      "verified_purchase": "This review was collected from a verified customer who purchased this item.",
+      "verified_by_store": "This review was marked as verified by the store owner.",
+      "imported": "This review was imported from an external source.",
+      "on_site": "This review was written by a site visitor.",
+      "edited": "This review was edited by the reviewer on {{ date }}.",
+      "edit_reason": "Reason for editing - {{ reason }}"
+    },
+    "form": {
+      "heading": "Your honest rating helps the next family decide before they ever need it.",
+      "rating_legend": "Your rating",
+      "rating_low": "Maybe not.",
+      "rating_high": "Absolutely !",
+      "star_one": "1 star",
+      "star_other": "{{ count }} stars",
+      "name": "Your name",
+      "email": "Your email",
+      "body": "Your review",
+      "body_placeholder": "Tell other families what you think",
+      "submit": "Submit review",
+      "sending": "Sending...",
+      "success": "Thank you! We received your review and will publish it after a quick check.",
+      "error": "Your review could not be sent. Please check the fields and try again.",
+      "close": "Close",
+      "product_field": "Product",
+      "rating_field": "Rating"
+    }
+  },
+  "offer": {
+    "options": "Bundle options",
+    "addons": "Add to your order",
+    "opens_in_new_tab": "Opens in a new tab",
+    "tier_fallback": "Buy {{ quantity }}",
+    "error": "We couldn't add this bundle to your cart. Please try again.",
+    "editor_missing": "Theme editor only - these product handles were not found or are sold out, so their rows show without product data or are hidden: {{ handles }}"
   }
 }

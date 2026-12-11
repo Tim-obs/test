@@ -1,0 +1,269 @@
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{{ 'section-featured-collection.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.slider_mobile -%}
+  <script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- liquid
+  assign fc_collection = section.settings.collection
+  if fc_collection == blank
+    assign fc_collection = collections.all
+  endif
+  assign fc_limit = section.settings.products_to_show | default: 4
+  assign fc_count = 0
+  for product in fc_collection.products limit: fc_limit
+    assign fc_count = fc_count | plus: 1
+  endfor
+  assign fc_heading_tag = 'h2'
+  assign fc_per_mobile = section.settings.slides_mobile | default: '2' | plus: 0
+  assign fc_view_all_url = fc_collection.url | default: routes.all_products_collection_url
+  assign fc_sizes = '(min-width: 1400px) 265px, (min-width: 990px) calc((100vw - 100px - ' | append: section.settings.columns_desktop | append: ' * 40px) / ' | append: section.settings.columns_desktop | append: '), (min-width: 750px) calc((100vw - 130px) / 3), calc((100vw - 45px) / ' | append: fc_per_mobile | append: ')'
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nc-section-pt: {{ section.settings.padding_top }}px;
+    --nc-section-pb: {{ section.settings.padding_bottom }}px;
+    {%- if section.settings.background_color != blank and section.settings.background_color != 'rgba(0,0,0,0)' %}
+    background-color: {{ section.settings.background_color }};
+    {%- endif %}
+  }
+{%- endstyle -%}
+
+{%- if fc_count > 0 or request.design_mode -%}
+  <div
+    class="nc-featured-collection nc-featured-collection--{{ section.settings.heading_alignment }}{% if section.settings.slider_mobile %} nc-featured-collection--slider{% endif %}"
+    style="--nc-fc-cols: {{ section.settings.columns_desktop }}; --nc-fc-per-m: {{ fc_per_mobile }};"
+  >
+    {%- if section.settings.heading != blank -%}
+      <div class="nc-page-width nc-featured-collection__header">
+        <{{ fc_heading_tag }} class="nc-featured-collection__heading nc-featured-collection__heading--{{ section.settings.heading_size }} nc-reveal">
+          {{- section.settings.heading -}}
+        </{{ fc_heading_tag }}>
+      </div>
+    {%- endif -%}
+
+    {%- if fc_count > 0 -%}
+      {%- if section.settings.slider_mobile -%}
+        <nc-slider class="nc-featured-collection__slider" data-mode="scroll">
+          <ul class="nc-featured-collection__list nc-slider__track" role="list" aria-label="{{ section.settings.heading | strip_html | escape }}">
+            {%- for product in fc_collection.products limit: fc_limit -%}
+              <li class="nc-featured-collection__item">
+                {%- render 'product-card',
+                  product: product,
+                  image_ratio: section.settings.image_ratio,
+                  show_rating: section.settings.show_rating,
+                  show_quick_add: section.settings.show_quick_add,
+                  show_secondary_image: section.settings.show_secondary_image,
+                  sizes: fc_sizes,
+                  reveal_index: forloop.index
+                -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if fc_count > 1 -%}
+            <div class="nc-featured-collection__controls">
+              <button type="button" class="nc-slider__arrow nc-slider__arrow--prev nc-featured-collection__arrow" data-nc-slider-prev aria-label="{{ 'collections.slider.previous' | t | escape }}" disabled>
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M6.2 3.2 12 9l-5.8 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="nc-slider__arrow nc-slider__arrow--next nc-featured-collection__arrow" data-nc-slider-next aria-label="{{ 'collections.slider.next' | t | escape }}">
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M6.2 3.2 12 9l-5.8 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          {%- endif -%}
+        </nc-slider>
+      {%- else -%}
+        <ul class="nc-featured-collection__list nc-featured-collection__list--grid" role="list" aria-label="{{ section.settings.heading | strip_html | escape }}">
+          {%- for product in fc_collection.products limit: fc_limit -%}
+            <li class="nc-featured-collection__item">
+              {%- render 'product-card',
+                product: product,
+                image_ratio: section.settings.image_ratio,
+                show_rating: section.settings.show_rating,
+                show_quick_add: section.settings.show_quick_add,
+                show_secondary_image: section.settings.show_secondary_image,
+                sizes: fc_sizes,
+                reveal_index: forloop.index
+              -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- else -%}
+      <p class="nc-page-width nc-featured-collection__empty">{{ 'collections.featured.empty' | t }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.show_view_all and fc_count > 0 and section.settings.view_all_label != blank -%}
+      <div class="nc-featured-collection__view-all nc-reveal" style="--nc-reveal-index: {{ fc_count | plus: 1 }};">
+        <a href="{{ fc_view_all_url }}" class="nc-button">{{ section.settings.view_all_label | escape }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "tag": "section",
+  "class": "nc-section nc-section-featured-collection",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured collection"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": "h2",
+      "options": [
+        { "value": "h1", "label": "Large" },
+        { "value": "h2", "label": "Medium" },
+        { "value": "h3", "label": "Small" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ]
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Leave empty to show the products of the automatic \"All products\" collection (/collections/all)."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Maximum products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Mobile and tablet"
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_mobile",
+      "label": "Show as a swipeable slider below 990px",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "slides_mobile",
+      "label": "Products per row on mobile",
+      "default": "2",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "View all button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show \"View all\" button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "Button label",
+      "default": "View all"
+    },
+    {
+      "type": "header",
+      "content": "Product card"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "default": "square",
+      "options": [
+        { "value": "adapt", "label": "Adapt to image" },
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "label": "Show second image on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show product rating",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show add to cart button",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colours and spacing"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 100,
+      "info": "Mobile uses 75% of this value."
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}

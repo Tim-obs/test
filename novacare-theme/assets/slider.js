@@ -274,7 +274,8 @@
       viewport.addEventListener('pointerdown', (event) => {
         if (event.pointerType === 'mouse' && event.button !== 0) return;
         if (!this.looping && this.maxIndex === 0) return;
-        if (event.target.closest('button, input, select, textarea, video[controls]')) return;
+        // the click-to-play overlay of a video slide covers the whole slide: swiping must still work from it
+        if (event.target.closest('button:not(.nc-video-player__button), input, select, textarea, video[controls]')) return;
         this.drag = { x: event.clientX, y: event.clientY, time: performance.now(), id: event.pointerId, active: false };
       });
       viewport.addEventListener('pointermove', (event) => {

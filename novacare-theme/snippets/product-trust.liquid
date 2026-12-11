@@ -1,0 +1,25 @@
+{%- comment -%}
+  "Trust lines" block of the main product section: up to 4 lines (icon + short text), as a list or as boxes in a row.
+  Colours come from the block settings through the section's {% style %} (--mp-trust-icon / -text / -border).
+
+  Parameters:
+  - block {Object} the trust block (settings: layout, icon_1..4, text_1..4)
+{%- endcomment -%}
+<ul class="nc-product__block nc-trust nc-trust--{{ block.settings.layout | default: 'list' }} nc-product__block--{{ block.id }}" role="list" {{ block.shopify_attributes }}>
+  {%- for i in (1..4) -%}
+    {%- liquid
+      assign tr_key = 'text_' | append: i
+      assign tr_text = block.settings[tr_key]
+      assign tr_key = 'icon_' | append: i
+      assign tr_icon = block.settings[tr_key]
+    -%}
+    {%- if tr_text != blank -%}
+      <li class="nc-trust__item">
+        {%- if tr_icon != blank and tr_icon != 'none' -%}
+          <span class="nc-trust__icon">{%- render 'product-icon', icon: tr_icon, size: 22 -%}</span>
+        {%- endif -%}
+        <span class="nc-trust__text">{{ tr_text }}</span>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

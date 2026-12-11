@@ -20,9 +20,20 @@
         assign custom_pct = 100
       endif
       assign ratio = 100.0 | divided_by: custom_pct
-    when 'large'
+    when 'small', 'medium', 'large'
       assign ratio = 1
       assign fixed_height = true
+      case ss.media_ratio
+        when 'small'
+          assign fixed_h = 314
+          assign fixed_h_m = 194
+        when 'medium'
+          assign fixed_h = 460
+          assign fixed_h_m = 296
+        else
+          assign fixed_h = 695
+          assign fixed_h_m = 435
+      endcase
     else
       if is_video and ss.video_poster != blank
         assign ratio = ss.video_poster.aspect_ratio
@@ -58,8 +69,10 @@
     --nc-pb-m: {{ ss.padding_bottom_mobile }}px;
     --nc-iwt-ratio: {{ ratio }};
     --nc-iwt-radius: {{ ss.media_radius }}px;
-    --nc-iwt-h: {{ ss.media_height_desktop }}px;
-    --nc-iwt-h-m: {{ ss.media_height_mobile }}px;
+    {%- if fixed_height %}
+      --nc-iwt-h: {{ fixed_h }}px;
+      --nc-iwt-h-m: {{ fixed_h_m }}px;
+    {%- endif %}
     --nc-iwt-cpt: {{ ss.content_padding_top }}px;
     --nc-iwt-cpb: {{ ss.content_padding_bottom }}px;
     --nc-iwt-cpi: {{ ss.content_padding_inner }}px;
@@ -247,39 +260,29 @@
         },
         {
           "value": "custom",
-          "label": "Custom"
+          "label": "Custom ratio"
+        },
+        {
+          "value": "small",
+          "label": "Small (fixed height)"
+        },
+        {
+          "value": "medium",
+          "label": "Medium (fixed height)"
         },
         {
           "value": "large",
-          "label": "Fixed height"
+          "label": "Large (fixed height)"
         }
-      ]
+      ],
+      "info": "Fixed heights: small 314 px, medium 460 px, large 695 px on desktop (194 / 296 / 435 px on mobile). The media is cropped to fill."
     },
     {
       "type": "number",
       "id": "media_ratio_custom",
       "label": "Custom height (% of the width)",
-      "default": 100
-    },
-    {
-      "type": "range",
-      "id": "media_height_desktop",
-      "label": "Fixed height on desktop",
-      "min": 300,
-      "max": 800,
-      "step": 5,
-      "default": 695,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "media_height_mobile",
-      "label": "Fixed height on mobile",
-      "min": 200,
-      "max": 700,
-      "step": 5,
-      "default": 435,
-      "unit": "px"
+      "default": 100,
+      "info": "Used with \"Custom ratio\", e.g. 177.62 for a 9:16 video."
     },
     {
       "type": "range",

@@ -21,7 +21,7 @@
 -%}
 {%- case icon -%}
   {%- when 'caret' -%}
-    <svg class="{{ pi_class }}" width="{{ size | default: 10 }}" height="{{ size | default: 10 | times: 0.6 }}" viewBox="0 0 10 6" fill="none" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="{{ pi_class }}" width="{{ size | default: 10 }}" height="{{ size | default: 10 | times: 0.6 }}" viewBox="0 0 10 6" fill="none" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>
   {%- when 'play' -%}
     <svg class="{{ pi_class }}" width="{{ pi_size }}" height="{{ pi_size }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l11.3-7.4a1.1 1.1 0 0 0 0-1.8L8.6 3.7C7.9 3.3 7 3.8 7 4.6z" fill="currentColor"/></svg>
   {%- when 'bag', 'truck', 'box', 'return', 'shield', 'info', 'check', 'star', 'heart', 'mail', 'gift', 'lock', 'clock', 'leaf' -%}

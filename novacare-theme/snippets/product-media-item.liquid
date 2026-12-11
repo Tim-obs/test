@@ -14,6 +14,8 @@
   - eager {Boolean} first slide: eager + fetchpriority high, no fade-in
   - video_url, video_hls_url {String} / video {Object} (Shopify-hosted product video)
   - autoplay, loop, muted, controls {Boolean} video flags (defaults false = live: tap to play with sound, no controls)
+  - block_attributes {String} the media block's shopify_attributes (slides from "Gallery image / video" blocks), so the
+                     theme editor can select the block; assets/media-gallery.js then shows that slide.
 {%- endcomment -%}
 {%- liquid
   assign mi_slide_id = 'GallerySlide-' | append: section_id | append: '-' | append: index
@@ -50,6 +52,7 @@
     data-nc-gallery-slide
     data-index="{{ mi_index0 }}"
     {%- if media_id != blank %} data-media-id="{{ media_id }}"{% endif %}
+    {%- if block_attributes != blank %} {{ block_attributes }}{% endif %}
   >
     <div class="nc-gallery__frame">
       {%- if kind == 'video' -%}

@@ -118,6 +118,11 @@
   transform: scale(1.07);
 }
 
+/* Hamburger: three 2px lines, 20px wide, 8px apart; 1px above the box centre (live) */
+.nc-header__svg--menu {
+  margin-bottom: 0.2rem;
+}
+
 .nc-header__svg--cart {
   width: 2.16rem;
   height: 2.16rem;
@@ -544,7 +549,7 @@
     display: grid;
     grid-template-columns: 26.4rem minmax(0, 1fr);
     grid-template-rows: auto auto auto 1fr;
-    padding-bottom: 1.6rem;
+    padding-bottom: 1rem;
   }
 
   .nc-search__groups--single {
@@ -601,18 +606,26 @@
   list-style: none;
 }
 
+/* Options use the heading type (live: 15.6px mobile / 16.9px desktop, heading line height and letter spacing). */
 .nc-search__option {
   display: flex;
   align-items: flex-start;
   gap: 2rem;
   padding: 1rem 2rem;
   color: var(--nc-color-text);
-  font-size: 1.6rem;
-  font-weight: var(--nc-font-body-weight-bold);
-  line-height: 1.3;
-  letter-spacing: 0.096rem;
+  font-family: var(--nc-font-heading-family);
+  font-size: 1.56rem;
+  font-weight: var(--nc-font-heading-weight);
+  line-height: var(--nc-heading-line-height);
+  letter-spacing: var(--nc-heading-letter-spacing);
   text-decoration: none;
   word-break: break-word;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-search__option {
+    font-size: 1.69rem;
+  }
 }
 
 .nc-search__option:hover .nc-search__title,
@@ -628,10 +641,11 @@
   background-color: rgba(var(--nc-color-text-rgb), 0.04);
 }
 
+/* The typed part of a suggestion keeps the weight and is a shade lighter (as live). */
 .nc-search__query mark {
   background: none;
-  color: inherit;
-  font-weight: var(--nc-font-body-weight);
+  color: rgba(var(--nc-color-text-rgb), 0.9);
+  font-weight: inherit;
 }
 
 .nc-search__media {
@@ -652,7 +666,7 @@
 .nc-search__text {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
   min-width: 0;
 }
 
@@ -692,15 +706,15 @@
   justify-content: space-between;
   gap: 1rem;
   width: 100%;
-  padding: 1rem 2rem;
+  padding: 1rem 2.4rem 1rem 2rem;
   border: 0;
   background: none;
   color: var(--nc-color-accent);
   font-family: var(--nc-font-body-family);
   font-size: 1.4rem;
   font-weight: var(--nc-font-body-weight-bold);
-  line-height: 1.5;
-  letter-spacing: 0.1rem;
+  line-height: 1.43;
+  letter-spacing: var(--nc-heading-letter-spacing);
   text-align: left;
   cursor: pointer;
   word-break: break-word;
@@ -940,6 +954,7 @@
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1.333rem;
   line-height: 1.6;
+  letter-spacing: normal;
   cursor: pointer;
   list-style: none;
 }
@@ -1017,6 +1032,14 @@
 .nc-localization__currency {
   color: var(--nc-color-text-muted);
   font-weight: var(--nc-font-body-weight);
+}
+
+/* Lists of closed disclosures (desktop dropdowns, drawer sub-menus, country list) take no layout box, so focus
+   traps that look for visible focusable elements skip their links (Shift+Tab wraps correctly in the drawer). */
+.nc-header__dropdown:not([open]) > .nc-header__submenu,
+.nc-menu-drawer__sub:not([open]) > .nc-menu-drawer__sublist,
+.nc-localization__disclosure:not([open]) > .nc-localization__list {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

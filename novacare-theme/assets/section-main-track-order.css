@@ -1,0 +1,176 @@
+/* Order tracking page (sections/main-track-order.liquid + assets/track-order.js).
+   Layout per the live app config: left-aligned title (h1 scale), tabs "Order Number" / "Tracking Number" with an accent
+   bar under the active tab, a 560px form column, global inputs and buttons. */
+nc-track-order {
+  display: block;
+}
+
+.nc-track-order__inner {
+  max-width: 120rem;
+  margin: 0 auto;
+}
+
+.nc-track-order__title {
+  margin: 0 0 2.4rem;
+  font-size: var(--nc-h1-size);
+}
+
+.nc-track-order__text {
+  max-width: 72rem;
+  margin: -0.8rem 0 2.4rem;
+}
+
+.nc-track-order__panel {
+  max-width: 56rem;
+}
+
+.nc-track-order__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid rgba(var(--nc-color-text-rgb), 0.08);
+}
+
+.nc-track-order__tab {
+  margin: 0 0 -1px;
+  padding: 1.2rem 0.5rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: rgba(var(--nc-color-text-rgb), 0.6);
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: var(--nc-font-body-weight-bold);
+  line-height: 2.2rem;
+  letter-spacing: 0.04rem;
+  cursor: pointer;
+  transition: color var(--nc-duration-short) ease, border-color var(--nc-duration-short) ease;
+}
+
+.nc-track-order__tab:hover {
+  color: var(--nc-color-text);
+}
+
+.nc-track-order__tab[aria-selected='true'] {
+  border-bottom-color: var(--nc-color-accent);
+  color: var(--nc-color-text);
+}
+
+.nc-track-order__tab:focus-visible {
+  outline: 2px solid rgba(var(--nc-color-text-rgb), 0.5);
+  outline-offset: -2px;
+}
+
+.nc-track-order__pane {
+  padding-top: 2.4rem;
+}
+
+.nc-track-order__pane + .nc-track-order__pane {
+  margin-top: 1.6rem;
+}
+
+.nc-track-order__panel--tabs .nc-track-order__pane + .nc-track-order__pane {
+  margin-top: 0;
+}
+
+.nc-track-order__pane:focus {
+  outline: none;
+}
+
+.nc-track-order__pane-title {
+  margin: 0 0 1rem;
+  font-size: var(--nc-h4-size);
+}
+
+.nc-track-order__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.nc-track-order__help {
+  margin: 0;
+  color: rgba(var(--nc-color-text-rgb), 0.75);
+  font-size: 1.4rem;
+  line-height: 1.6;
+}
+
+.nc-track-order__error {
+  margin: -0.8rem 0 0;
+  color: var(--nc-color-error);
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.nc-track-order__button {
+  width: 100%;
+}
+
+.nc-track-order__success {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 1.2rem 1.4rem;
+  border-left: 3px solid var(--nc-track-progress, #27ae60);
+  border-radius: 0.6rem;
+  background-color: var(--nc-track-progress-bg, rgba(39, 174, 96, 0.08));
+  color: var(--nc-color-text);
+  font-size: 1.4rem;
+  line-height: 1.6;
+}
+
+.nc-track-order__success .nc-icon {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--nc-track-progress, #27ae60);
+}
+
+.nc-track-order__success:focus {
+  outline: none;
+}
+
+.nc-track-order__opened {
+  margin: 0;
+  color: rgba(var(--nc-color-text-rgb), 0.85);
+  font-size: 1.4rem;
+  line-height: 1.6;
+}
+
+.nc-track-order__opened a,
+.nc-track-order__account a {
+  color: rgba(var(--nc-color-accent-rgb), 0.85);
+  text-underline-offset: 0.3rem;
+}
+
+.nc-track-order__note {
+  max-width: 56rem;
+  margin-top: 3rem;
+  color: rgba(var(--nc-color-text-rgb), 0.75);
+  font-size: 1.4rem;
+  line-height: 1.6;
+}
+
+.nc-track-order__account {
+  max-width: 56rem;
+  margin: 1.6rem 0 0;
+  color: rgba(var(--nc-color-text-rgb), 0.75);
+  font-size: 1.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-track-order__tabs {
+    display: flex;
+    gap: 3.2rem;
+  }
+
+  .nc-track-order__tab {
+    padding: 1.2rem 0;
+    font-size: 1.6rem;
+  }
+
+  .nc-track-order__button {
+    align-self: flex-start;
+    width: auto;
+    min-width: 20rem;
+  }
+}

@@ -28,6 +28,18 @@
       ['play', 'playing', 'pause', 'ended'].forEach((name) => this.video.addEventListener(name, update));
       this.update();
 
+      if (this.autoplay) {
+        // core global.js calls video.play() whenever an autoplay video scrolls back into view: keep a video that
+        // ended (no loop) on its last frame, and keep a video the visitor paused paused. Clicks use the native play.
+        const nativePlay = HTMLMediaElement.prototype.play;
+        const video = this.video;
+        this.nativePlay = () => nativePlay.call(video);
+        video.play = () => {
+          if (this.userPaused || (video.ended && !video.loop)) return Promise.resolve();
+          return this.nativePlay();
+        };
+      }
+
       if (!this.autoplay && 'IntersectionObserver' in window) {
         this.observer = new IntersectionObserver(
           (entries) => {
@@ -59,13 +71,14 @@
       this.loadSources();
       this.userPaused = false;
       this.video.muted = this.autoplay || this.getAttribute('data-muted') === 'true';
-      const promise = this.video.play();
+      const promise = this.nativePlay ? this.nativePlay() : this.video.play();
       if (promise && promise.catch) {
-        promise.catch(() => {
+        promise.catch((error) => {
           // Autoplay policies can refuse sound: retry muted so the click still does something visible.
-          if (!this.video.muted) {
+          // (An AbortError only means the visitor paused before the video started: leave it paused.)
+          if (error && error.name === 'NotAllowedError' && !this.video.muted && !this.userPaused) {
             this.video.muted = true;
-            const retry = this.video.play();
+            const retry = this.nativePlay ? this.nativePlay() : this.video.play();
             if (retry && retry.catch) retry.catch(() => {});
           }
         });

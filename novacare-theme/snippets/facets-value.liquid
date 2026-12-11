@@ -1,0 +1,24 @@
+{%- comment -%}
+  One checkbox of a list / boolean storefront filter (snippets/facets-filter.liquid).
+  Parameters: value {Object} filter value (param_name, value, label, count, active). id {String} base id. index {Number}.
+{%- endcomment -%}
+{%- assign fv_id = id | append: '-' | append: index -%}
+{%- assign fv_disabled = false -%}
+{%- if value.count == 0 and value.active == false -%}
+  {%- assign fv_disabled = true -%}
+{%- endif -%}
+<label class="nc-facets__check{% if fv_disabled %} nc-facets__check--disabled{% endif %}" for="{{ fv_id }}">
+  <input
+    type="checkbox"
+    class="nc-facets__checkbox"
+    id="{{ fv_id }}"
+    name="{{ value.param_name }}"
+    value="{{ value.value | escape }}"
+    {%- if value.active %} checked{% endif -%}
+    {%- if fv_disabled %} disabled{% endif %}
+  >
+  <span class="nc-facets__check-box" aria-hidden="true">
+    <svg width="12" height="10" viewBox="0 0 12 10" focusable="false"><path d="M1 5.2 4.3 8.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </span>
+  <span class="nc-facets__check-label">{{ value.label | escape }} ({{ value.count }})</span>
+</label>

@@ -1,0 +1,67 @@
+/* Pagination look measured on the live blog / collection pages: 44 x 44 items, 10px apart, plain numbers, the current page
+   underlined, caret arrows. Modifier for snippets/pagination.liquid: {% render 'pagination', paginate: paginate, class: 'nc-pagination--underline' %} */
+.nc-pagination--underline .nc-pagination__list {
+  gap: 1rem;
+}
+
+.nc-pagination--underline .nc-pagination__item {
+  min-width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--nc-color-text);
+  font-size: 1.4rem;
+  font-weight: var(--nc-font-body-weight);
+  letter-spacing: 0.1rem;
+}
+
+.nc-pagination--underline a.nc-pagination__item:hover {
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3rem;
+}
+
+/* Current page: body-size number with a short 20px bar under it (live: 16px number, bar 10px below the baseline). */
+.nc-pagination--underline .nc-pagination__item--current {
+  position: relative;
+  background: none;
+  color: var(--nc-color-text);
+  font-size: 1.5rem;
+  font-weight: var(--nc-font-body-weight);
+  line-height: 2.7rem;
+  letter-spacing: 0.09rem;
+}
+
+.nc-pagination--underline .nc-pagination__item--current::after {
+  content: '';
+  position: absolute;
+  bottom: 0.6rem;
+  left: 50%;
+  width: 2rem;
+  height: 1px;
+  background-color: currentColor;
+  transform: translateX(-50%);
+}
+
+@media screen and (min-width: 750px) {
+  .nc-pagination--underline .nc-pagination__item--current {
+    font-size: 1.6rem;
+    line-height: 2.88rem;
+    letter-spacing: 0.096rem;
+  }
+}
+
+.nc-pagination--underline .nc-pagination__item--arrow .nc-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.nc-pagination--underline a.nc-pagination__item--arrow:hover {
+  text-decoration: none;
+}
+
+.nc-pagination--underline a.nc-pagination__item--arrow:hover .nc-icon {
+  transform: scale(1.07);
+}

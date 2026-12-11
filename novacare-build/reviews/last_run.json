@@ -1,0 +1,198 @@
+{
+ "generated_at": "2026-12-11 02:43 UTC",
+ "source": "/home/user/test/novacare-build/reviews/capture",
+ "media_map": null,
+ "nova_files": false,
+ "media_urls_rewritten": 0,
+ "products": [
+  {
+   "handle": "novacare-one-button-anti-choking-device",
+   "aliases": [
+    "novacare-anti-choking-device"
+   ],
+   "key": "novacare-one-button-anti-choking-device",
+   "live_count": 885,
+   "live_avg": 4.7,
+   "collected": 885,
+   "count_used": 885,
+   "avg_used": 4.7,
+   "chunks": 3,
+   "bytes": [
+    25701,
+    123166,
+    89012
+   ]
+  },
+  {
+   "handle": "adult-mask-child-mask",
+   "aliases": [],
+   "key": "adult-mask-child-mask",
+   "live_count": 159,
+   "live_avg": 4.7,
+   "collected": 159,
+   "count_used": 159,
+   "avg_used": 4.7,
+   "chunks": 2,
+   "bytes": [
+    15717,
+    18757
+   ]
+  },
+  {
+   "handle": "universal-guide-tube",
+   "aliases": [],
+   "key": "universal-guide-tube",
+   "live_count": 118,
+   "live_avg": 4.5,
+   "collected": 118,
+   "count_used": 118,
+   "avg_used": 4.5,
+   "chunks": 2,
+   "bytes": [
+    10272,
+    16319
+   ]
+  },
+  {
+   "handle": "free-2-years-warranty",
+   "aliases": [],
+   "key": "free-2-years-warranty",
+   "live_count": 108,
+   "live_avg": 4.7,
+   "collected": 108,
+   "count_used": 108,
+   "avg_used": 4.7,
+   "chunks": 2,
+   "bytes": [
+    14986,
+    13060
+   ]
+  },
+  {
+   "handle": "novacare-fire-guard",
+   "aliases": [],
+   "key": "novacare-fire-guard",
+   "live_count": 109,
+   "live_avg": 4.8,
+   "collected": 109,
+   "count_used": 109,
+   "avg_used": 4.8,
+   "chunks": 2,
+   "bytes": [
+    28114,
+    10179
+   ]
+  },
+  {
+   "handle": "novacare-emergency-access-pouch",
+   "aliases": [],
+   "key": "novacare-emergency-access-pouch",
+   "live_count": 91,
+   "live_avg": 4.7,
+   "collected": 91,
+   "count_used": 91,
+   "avg_used": 4.7,
+   "chunks": 2,
+   "bytes": [
+    13400,
+    7803
+   ]
+  },
+  {
+   "handle": "novacare-2-in-1-day-night-anti-glare-visor",
+   "aliases": [],
+   "key": "novacare-2-in-1-day-night-anti-glare-visor",
+   "live_count": 28,
+   "live_avg": 4.8,
+   "collected": 28,
+   "count_used": 28,
+   "avg_used": 4.8,
+   "chunks": 1,
+   "bytes": [
+    7397
+   ]
+  },
+  {
+   "handle": "express-shipping-protection",
+   "aliases": [],
+   "key": "express-shipping-protection",
+   "live_count": 15,
+   "live_avg": 4.2,
+   "collected": 15,
+   "count_used": 15,
+   "avg_used": 4.2,
+   "chunks": 1,
+   "bytes": [
+    3635
+   ]
+  },
+  {
+   "handle": "novacare-family-hero-kit",
+   "aliases": [],
+   "key": "novacare-family-hero-kit",
+   "live_count": 2,
+   "live_avg": 5.0,
+   "collected": 2,
+   "count_used": 2,
+   "avg_used": 5.0,
+   "chunks": 1,
+   "bytes": [
+    820
+   ]
+  },
+  {
+   "handle": "novacare-emergency-fire-blanket",
+   "aliases": [],
+   "key": "novacare-emergency-fire-blanket",
+   "live_count": 1,
+   "live_avg": 5.0,
+   "collected": 1,
+   "count_used": 1,
+   "avg_used": 5.0,
+   "chunks": 1,
+   "bytes": [
+    479
+   ]
+  },
+  {
+   "handle": "christmas-gift-service-🎁",
+   "aliases": [
+    "christmas-gift-service"
+   ],
+   "key": "christmas-gift-service",
+   "live_count": 1,
+   "live_avg": 5.0,
+   "collected": 1,
+   "count_used": 1,
+   "avg_used": 5.0,
+   "chunks": 1,
+   "bytes": [
+    406
+   ]
+  },
+  {
+   "handle": "novacare-first-aid-kit",
+   "aliases": [],
+   "key": "novacare-first-aid-kit",
+   "live_count": 0,
+   "live_avg": 0,
+   "collected": 0,
+   "count_used": 0,
+   "avg_used": 0.0,
+   "chunks": 0,
+   "bytes": []
+  },
+  {
+   "handle": "xl-mask-extended-coverage",
+   "aliases": [],
+   "key": "xl-mask-extended-coverage",
+   "live_count": 0,
+   "live_avg": 0,
+   "collected": 0,
+   "count_used": 0,
+   "avg_used": 0.0,
+   "chunks": 0,
+   "bytes": []
+  }
+ ]
+}

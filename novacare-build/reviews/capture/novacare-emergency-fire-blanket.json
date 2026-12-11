@@ -1,0 +1,61 @@
+[
+ {
+  "id": "cBQRfp5Qw",
+  "product_handle": "novacare-emergency-fire-blanket",
+  "product_id": "9348087251177",
+  "featured_rank": 1,
+  "featured_page": 1,
+  "rating": 5,
+  "title": null,
+  "body": "We brought for our van always a smart thing to have in your van,car,home",
+  "author": "Ray S.",
+  "author_initial": "R",
+  "date": "2026-09-26T07:12:00.246Z",
+  "date_ms": 1790406720246,
+  "date_display_card": "9/26/2026",
+  "date_display_quickview": "Sep 26, 2026",
+  "verified": true,
+  "verified_label": "verified",
+  "incentivized": false,
+  "incentive_type": null,
+  "incentive": null,
+  "origin": "loox",
+  "country": "Australia",
+  "language": null,
+  "item_type": null,
+  "purchase_date": null,
+  "answers": [],
+  "reply": null,
+  "replied_at": null,
+  "highlight": null,
+  "helpful_votes": null,
+  "shop_app_badge": false,
+  "disclosures": [
+   {
+    "key": "VerifiedPurchaseDescription",
+    "text": "This review was collected from a verified customer who purchased this item."
+   }
+  ],
+  "verified_display": "verified",
+  "is_sample": false,
+  "kind": "product",
+  "product": {
+   "id": "9348087251177",
+   "url": "http://novacareus.com/products/novacare-emergency-fire-blanket",
+   "handle": "novacare-emergency-fire-blanket",
+   "name": "NovaCare™ Emergency Fire Blanket",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/78fd9c0b-43e5-4cd7-bb4c-8a4c4ea7e85a.png?v=1784378231",
+   "qv_path": "/p/cBQRfp5Qw",
+   "qv_exists": true
+  },
+  "media": [],
+  "has_media": false,
+  "in_ssr_feed": true,
+  "ssr_rank": 1,
+  "sources": [
+   "reviews-data",
+   "quickview",
+   "ssr-json"
+  ]
+ }
+]

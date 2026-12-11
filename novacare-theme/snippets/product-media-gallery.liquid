@@ -130,7 +130,8 @@
         autoplay: block.settings.autoplay,
         loop: block.settings.loop,
         muted: block.settings.muted,
-        controls: block.settings.controls
+        controls: block.settings.controls,
+        block_attributes: block.shopify_attributes
       -%}
     {%- endcapture -%}
     {%- assign g_slides = g_slides | append: g_item -%}
@@ -232,7 +233,7 @@
 
   {%- if g_count > 1 and section.settings.show_thumbnails -%}
     {%- assign g_per_view = section.settings.thumbnails_per_view | default: 5 | plus: 0 -%}
-    <div class="nc-gallery__thumbs" style="--g-thumbs: {{ g_per_view }};">
+    <div class="nc-gallery__thumbs{% if g_count <= g_per_view %} nc-gallery__thumbs--fit{% endif %}" style="--g-thumbs: {{ g_per_view }};">
       <button type="button" class="nc-gallery__thumbs-arrow nc-gallery__thumbs-arrow--prev" data-nc-thumbs-prev aria-label="{{ 'products.gallery.thumbs_previous' | t }}" disabled>
         {%- render 'product-icon', icon: 'caret' -%}
       </button>

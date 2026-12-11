@@ -20,9 +20,11 @@
   price blocks, the sticky price, the buttons (Sold out / Unavailable), the URL (?variant=, replaceState) and dispatch
   'nc:variant:change' { section_id, variant, source } on document (the gallery shows the variant's media).
 
-  Bundle offer: 'nc:bundle:change' { section_id, total_cents } (on an element of the section or on document) or
-  el.setTotal(cents) sets the selection total, shown by the sticky bar when the section setting "Price in the bar" is
-  "Selected bundle total", and by the button price ("Show price in the button").
+  Bundle offer: 'nc:bundle:change' { section_id, total_cents, price_cents?, compare_at_cents? } (on an element of the
+  section or on document). total_cents (or el.setTotal(cents)) is the selection total, shown by the sticky bar when the
+  section setting "Price in the bar" is "Selected bundle total", and by the button price ("Show price in the button").
+  price_cents / compare_at_cents (or el.setDisplayPrice(cents, compareCents)) replace the price shown by visible price
+  blocks; an event without price_cents goes back to the variant price.
 
   Sticky bar [data-nc-sticky-atc]: shown while the main Add to cart button is above the viewport; toggles
   html.nc-sticky-atc-visible and sets --nc-sticky-atc-height on <html> (the back-to-top button moves above the bar).
@@ -81,6 +83,7 @@
       this.variants = Array.isArray(this.config.variants) ? this.config.variants : [];
       this.variant = this.findVariant(this.config.variantId);
       this.total = null;
+      this.displayPrice = null;
       this.busy = false;
       this.form = document.getElementById(this.config.formId || this.getAttribute('data-form-id'));
       this.picker = this.querySelector('[data-nc-variant-picker]');
@@ -386,8 +389,9 @@
       const el = wrap.querySelector('.nc-price');
       if (!el) return;
       const strings = this.strings;
-      const price = Number(variant.price) || 0;
-      const compare = wrap.getAttribute('data-show-compare') === 'false' ? 0 : Number(variant.compare_at_price) || 0;
+      const shown = this.displayPrice || variant;
+      const price = Number(shown.price) || 0;
+      const compare = wrap.getAttribute('data-show-compare') === 'false' ? 0 : Number(shown.compare_at_price) || 0;
       const onSale = compare > price;
       let html = '';
       if (onSale) {
@@ -447,6 +451,16 @@
       this.updateAtcPrice();
     }
 
+    // Price shown by the price blocks (cents, e.g. the selected bundle's price, as live); null goes back to the
+    // variant price. compareCents is optional (struck-through price).
+    setDisplayPrice(cents, compareCents) {
+      const value = cents === null || cents === undefined || cents === '' ? NaN : Number(cents);
+      this.displayPrice = isFinite(value)
+        ? { price: Math.max(0, Math.round(value)), compare_at_price: Math.max(0, Math.round(Number(compareCents) || 0)) }
+        : null;
+      if (this.variant) this.querySelectorAll('[data-nc-price]').forEach((wrap) => this.renderPrice(wrap, this.variant));
+    }
+
     handleBundleChange(event) {
       if (this.lastBundleEvent === event) return;
       this.lastBundleEvent = event;
@@ -459,6 +473,7 @@
         }
       }
       this.setTotal(detail.total_cents);
+      this.setDisplayPrice(detail.price_cents, detail.compare_at_cents);
     }
 
     /* --------------------------------------------------------------- quantity */
@@ -540,11 +555,16 @@
       if (!this.sticky) return;
       const target = this.querySelector('[data-nc-atc]') || this.form;
       if (!target || !('IntersectionObserver' in window)) return;
-      this.stickyObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          this.setStickyVisible(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
-        });
-      });
+      // The observed area reaches far below the viewport, so a jump (anchor link, End key) from "below" to "above"
+      // the button still changes the intersection state: not intersecting = scrolled past the button.
+      this.stickyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            this.setStickyVisible(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+          });
+        },
+        { rootMargin: '0px 0px 20000px 0px' }
+      );
       this.stickyObserver.observe(target);
       if ('ResizeObserver' in window) {
         this.stickyResize = new ResizeObserver(() => {

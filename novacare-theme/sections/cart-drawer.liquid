@@ -3,6 +3,9 @@
   Content inside [data-nc-refresh-section] is re-rendered by global.js after every cart change (Section Rendering API).
   Open: document.dispatchEvent(new CustomEvent('nc:cart:open')) or any [data-nc-cart-open] link. JS: assets/cart-drawer.js.
   Not rendered on the cart page (the page itself is the cart there).
+  Layout (live store): header "Cart • N items" + square close button; scrolling body with the recent-orders badge
+  (overlapping customer photos + pill) and the lines (snippets/cart-line-item.liquid, FREE GIFT tags per CONTRACTS 2);
+  pinned footer with savings, subtotal, checkout button and payment icons. Empty cart: centred message, button and login hint.
 {%- endcomment -%}
 {%- unless template.name == 'cart' -%}
   {{ 'component-cart-item.css' | asset_url | stylesheet_tag }}
@@ -18,28 +21,35 @@
         assign cd_avatar_count = cd_avatar_count | plus: 1
       endif
     endfor
+    assign cd_is_empty = false
+    if cart.item_count == 0
+      assign cd_is_empty = true
+    endif
   -%}
+  {%- capture cd_icon_close -%}
+    <svg class="nc-icon nc-cart-drawer__close-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m1 1 10 10M11 1 1 11"/></svg>
+  {%- endcapture -%}
   <nc-cart-drawer class="nc-cart-drawer" id="NcCartDrawer">
     <div class="nc-overlay nc-cart-drawer__overlay" data-nc-cart-close></div>
     <div class="nc-cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="NcCartDrawerTitle" tabindex="-1">
-      <div class="nc-cart-drawer__inner" data-nc-refresh-section="{{ section.id }}">
+      <div class="nc-cart-drawer__inner{% if cd_is_empty %} nc-cart-drawer__inner--empty{% endif %}{% unless section.settings.show_variant_options %} nc-cart-drawer__inner--no-options{% endunless %}" data-nc-refresh-section="{{ section.id }}">
         <div class="nc-cart-drawer__header">
-          <h2 class="nc-cart-drawer__title" id="NcCartDrawerTitle">
+          <h2 class="nc-cart-drawer__title{% if cd_is_empty %} nc-visually-hidden{% endif %}" id="NcCartDrawerTitle">
             {{- 'cart_drawer.title' | t -}}
-            {%- if cart.item_count > 0 %} <span class="nc-cart-drawer__count">&bull; {{ 'cart_drawer.item_count' | t: count: cart.item_count }}</span>{%- endif -%}
+            {%- unless cd_is_empty %} <span class="nc-cart-drawer__count">&bull; {{ 'cart_drawer.item_count' | t: count: cart.item_count }}</span>{%- endunless -%}
           </h2>
           <button type="button" class="nc-cart-drawer__close" data-nc-cart-close aria-label="{{ 'cart_drawer.close' | t }}">
-            {%- render 'icon-close', size: 16 -%}
+            {{- cd_icon_close -}}
           </button>
         </div>
 
-        {%- if cart.item_count == 0 -%}
+        {%- if cd_is_empty -%}
           <div class="nc-cart-drawer__empty">
             <p class="nc-cart-drawer__empty-title">{{ 'cart_drawer.empty' | t }}</p>
-            <a href="{{ cd_empty_url }}" class="nc-button">{{ cd_empty_label | escape }}</a>
+            <a href="{{ cd_empty_url }}" class="nc-button nc-cart-drawer__empty-button">{{ cd_empty_label | escape }}</a>
             {%- if shop.customer_accounts_enabled and customer == nil -%}
+              <p class="nc-cart-drawer__login-title">{{ 'cart_drawer.login_title' | t }}</p>
               <p class="nc-cart-drawer__login">
-                {{ 'cart_drawer.login_title' | t }}
                 <a href="{{ routes.account_login_url }}">{{ 'cart_drawer.login_link' | t }}</a>
                 {{ 'cart_drawer.login_text' | t }}
               </p>
@@ -49,7 +59,7 @@
           <form action="{{ routes.cart_url }}" method="post" id="NcCartDrawerForm" class="nc-cart-drawer__form" novalidate>
             <div class="nc-cart-drawer__body">
               {%- if section.settings.show_social_proof -%}
-                <div class="nc-cart-drawer__proof">
+                <div class="nc-cart-drawer__proof{% if cd_avatar_count == 0 %} nc-cart-drawer__proof--no-avatars{% endif %}">
                   {%- if cd_avatar_count > 0 -%}
                     <div class="nc-cart-drawer__avatars" aria-hidden="true">
                       {%- for i in (1..5) -%}
@@ -70,22 +80,24 @@
               {%- render 'cart-free-shipping' -%}
               <ul class="nc-cart-drawer__items" role="list">
                 {%- for item in cart.items -%}
-                  {%- render 'cart-line-item', item: item, index: forloop.index, context: 'drawer' -%}
+                  {%- render 'cart-line-item', item: item, index: forloop.index, context: 'drawer', image_width: 74 -%}
                 {%- endfor -%}
               </ul>
             </div>
 
             <div class="nc-cart-drawer__footer">
               <p class="nc-form-message nc-form-message--error" data-nc-cart-error role="alert" hidden></p>
-              {%- if cart.total_discount > 0 -%}
-                <div class="nc-cart-drawer__row nc-cart-drawer__row--savings">
-                  <span>{{ 'cart_drawer.savings' | t }}</span>
-                  <span>-{{ cart.total_discount | money }}</span>
-                </div>
-              {%- endif -%}
-              <div class="nc-cart-drawer__row nc-cart-drawer__row--subtotal">
-                <span>{{ 'cart_drawer.subtotal' | t }}</span>
-                <span>{% if settings.currency_code_enabled %}{{ cart.total_price | money_with_currency }}{% else %}{{ cart.total_price | money }}{% endif %}</span>
+              <div class="nc-cart-drawer__totals" role="status">
+                {%- if cart.total_discount > 0 -%}
+                  <p class="nc-cart-drawer__row nc-cart-drawer__row--savings">
+                    <span>{{ 'cart_drawer.savings' | t }}</span>
+                    <span>-{{ cart.total_discount | money }}</span>
+                  </p>
+                {%- endif -%}
+                <p class="nc-cart-drawer__row nc-cart-drawer__row--subtotal">
+                  <span>{{ 'cart_drawer.subtotal' | t }}</span>
+                  <span>{% if settings.currency_code_enabled %}{{ cart.total_price | money_with_currency }}{% else %}{{ cart.total_price | money }}{% endif %}</span>
+                </p>
               </div>
               {%- if cart.cart_level_discount_applications.size > 0 -%}
                 <ul class="nc-cart-drawer__discounts" role="list" aria-label="{{ 'cart_drawer.discounts' | t }}">
@@ -96,14 +108,16 @@
                   {%- endfor -%}
                 </ul>
               {%- endif -%}
-              <p class="nc-cart-drawer__note">{{ 'cart_drawer.taxes_note' | t }}</p>
+              {%- if section.settings.show_taxes_note -%}
+                <p class="nc-cart-drawer__note">{{ 'cart_drawer.taxes_note' | t }}</p>
+              {%- endif -%}
               <button type="submit" name="checkout" class="nc-button nc-button--full nc-cart-drawer__checkout" form="NcCartDrawerForm">
                 {{- 'cart_drawer.checkout' | t -}}
               </button>
               {%- if settings.cart_show_payment_icons and shop.enabled_payment_types.size > 0 -%}
-                <ul class="nc-payment-icons nc-cart-drawer__payment" role="list" aria-label="{{ 'footer.payment' | t }}">
+                <ul class="nc-cart-drawer__payment" role="list" aria-label="{{ 'footer.payment' | t }}">
                   {%- for type in shop.enabled_payment_types -%}
-                    <li>{{ type | payment_type_svg_tag: class: 'nc-payment-icon' }}</li>
+                    <li class="nc-cart-drawer__payment-item">{{ type | payment_type_svg_tag: class: 'nc-payment-icon' }}</li>
                   {%- endfor -%}
                 </ul>
               {%- endif -%}
@@ -121,7 +135,10 @@
   "tag": "div",
   "class": "nc-cart-drawer-section",
   "settings": [
-    { "type": "paragraph", "content": "Cart type, empty-cart button and free-shipping goal are set in Theme settings > Cart." },
+    { "type": "paragraph", "content": "Cart type, empty-cart button, payment icons and free-shipping goal are set in Theme settings > Cart." },
+    { "type": "checkbox", "id": "show_variant_options", "label": "Show variant options on lines", "default": false, "info": "Line-item properties (engraving, uploads...) are always shown; properties starting with _ never are." },
+    { "type": "checkbox", "id": "show_taxes_note", "label": "Show taxes and shipping note", "default": false },
+    { "type": "header", "content": "Recent orders badge" },
     { "type": "checkbox", "id": "show_social_proof", "label": "Show recent orders badge", "default": true },
     { "type": "text", "id": "social_proof_title", "label": "Badge title", "default": "65+ orders" },
     { "type": "text", "id": "social_proof_text", "label": "Badge text", "default": "in the last 24h" },

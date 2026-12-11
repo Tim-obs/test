@@ -1,18 +1,28 @@
 {
   "sections": {
     "main": {
-      "type": "main-contact",
+      "type": "main-page",
       "settings": {
         "show_title": true,
-        "show_content": true,
-        "show_form": true,
-        "form_heading": "Send us a message",
+        "narrow": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "form": {
+      "type": "main-contact",
+      "settings": {
+        "heading": "Send us a message",
+        "text": "",
+        "show_phone": false,
+        "button_label": "Send",
         "padding_top": 0,
         "padding_bottom": 52
       }
     }
   },
   "order": [
-    "main"
+    "main",
+    "form"
   ]
 }

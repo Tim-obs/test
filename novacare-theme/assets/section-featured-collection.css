@@ -1,0 +1,135 @@
+/* Featured collection (sections/featured-collection.liquid) - e.g. cart "You may also like".
+   Desktop (>= 990): static grid, 4 x 295 with 40px gaps inside the page width; every item has 9/15/21/15 padding around
+   the card (room for its shadow). Below 990: <nc-slider data-mode="scroll"> - native scroll-snap row, 2 cards per view
+   on mobile (15px gap, 15px side padding), 3 on tablet, arrows centred under the row. */
+.nc-featured-collection__header {
+  text-align: center;
+}
+
+.nc-featured-collection--left .nc-featured-collection__header {
+  text-align: left;
+}
+
+.nc-featured-collection__heading {
+  margin: 0 0 2.5rem;
+}
+
+.nc-featured-collection__heading--h1 { font-size: var(--nc-h1-size); }
+.nc-featured-collection__heading--h2 { font-size: var(--nc-h2-size); }
+.nc-featured-collection__heading--h3 { font-size: var(--nc-h3-size); }
+
+.nc-featured-collection__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-featured-collection__item {
+  min-width: 0;
+  padding: 0.9rem 0 2.1rem;
+}
+
+.nc-featured-collection__empty {
+  margin: 0;
+  text-align: center;
+}
+
+.nc-featured-collection__view-all {
+  margin-top: 2rem;
+  padding: 0 var(--nc-page-padding);
+  text-align: center;
+}
+
+.nc-featured-collection__controls {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ below 990: slider / mobile grid */
+@media screen and (max-width: 989px) {
+  .nc-featured-collection {
+    --nc-fc-per: var(--nc-fc-per-m, 2);
+    --nc-fc-gap: 15px;
+  }
+
+  .nc-featured-collection__list--grid {
+    display: grid;
+    grid-template-columns: repeat(var(--nc-fc-per), minmax(0, 1fr));
+    gap: 0 var(--nc-fc-gap);
+    padding: 0 var(--nc-page-padding);
+  }
+
+  .nc-featured-collection__slider .nc-slider__track {
+    display: flex;
+    gap: var(--nc-fc-gap);
+    padding: 0 var(--nc-page-padding);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    will-change: auto;
+    scroll-padding: 0 var(--nc-page-padding);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nc-featured-collection__slider .nc-slider__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nc-featured-collection__slider .nc-featured-collection__item {
+    flex: 0 0 calc((100% - (var(--nc-fc-per) - 1) * var(--nc-fc-gap)) / var(--nc-fc-per));
+    scroll-snap-align: start;
+  }
+
+  .nc-featured-collection__controls {
+    display: flex;
+    justify-content: center;
+    margin: -0.15rem 0 -0.1rem;
+  }
+
+  .nc-featured-collection .nc-featured-collection__arrow {
+    position: static;
+    margin: 0;
+    color: #121212;
+  }
+
+  .nc-featured-collection--slider .nc-featured-collection__view-all {
+    margin-top: 0;
+  }
+
+  /* Cards outside the visible row are revealed when they scroll in: no long stagger there. */
+  .js .nc-reveal-on .nc-featured-collection__slider .nc-card.nc-reveal {
+    transition-delay: 0.3s;
+  }
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .nc-featured-collection {
+    --nc-fc-per: 3;
+  }
+}
+
+/* ------------------------------------------------------------------ desktop grid */
+@media screen and (min-width: 990px) {
+  .nc-featured-collection__heading {
+    margin-bottom: 3rem;
+  }
+
+  .nc-featured-collection__list,
+  .nc-featured-collection__slider .nc-slider__track {
+    display: grid;
+    grid-template-columns: repeat(var(--nc-fc-cols, 4), minmax(0, 1fr));
+    align-items: start;
+    gap: 0 4rem;
+    max-width: var(--nc-page-width);
+    margin: 0 auto;
+    padding: 0 var(--nc-page-padding);
+  }
+
+  .nc-featured-collection--left .nc-featured-collection__list {
+    justify-content: start;
+  }
+
+  .nc-featured-collection__item {
+    padding: 0.9rem 1.5rem 2.1rem;
+  }
+}

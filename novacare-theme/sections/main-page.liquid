@@ -1,33 +1,72 @@
 {%- comment -%}
-  Default page (templates/page.json): centered title + page content in a narrow (726px) column.
-  Measured live: title 55.25px / 42.25px mobile, 700, centered, 40px (30px mobile) below.
+  Default page (templates/page.json and the first section of page.contact / other page templates): centred title + the
+  page content (merchant HTML, rendered as-is) in a narrow 726px column.
+  Live: title 55.25/68 (42.25/52 mobile), 40px (30px) below it, no padding above, the footer divider follows directly.
+  The title keeps the classes "main-page-title page-title": merchant content hides it with those (register-warranty).
+  The content wrapper uses .nc-prose (assets/component-prose.css), not the shared .nc-rte class: .nc-rte rules (one class +
+  one element) would beat the merchant's own one-class rules (.nc-eyebrow, .nc-hours, .nc-tip li ...).
 {%- endcomment -%}
+{{ 'component-prose.css' | asset_url | stylesheet_tag }}
 {{ 'section-main-page.css' | asset_url | stylesheet_tag }}
 {%- style -%}
-  #shopify-section-{{ section.id }} .nc-main-page {
+  #shopify-section-{{ section.id }} {
     --nc-section-pt: {{ section.settings.padding_top }}px;
     --nc-section-pb: {{ section.settings.padding_bottom }}px;
   }
 {%- endstyle -%}
-<div class="nc-main-page nc-section nc-page-width{% if section.settings.narrow %} nc-page-width--narrow{% endif %}">
-  {%- if section.settings.show_title -%}
-    <h1 class="nc-main-page__title nc-h0">{{ page.title | escape }}</h1>
-  {%- endif -%}
-  {%- if page.content != blank -%}
-    <div class="nc-main-page__content nc-rte">{{ page.content }}</div>
-  {%- endif -%}
+<div class="nc-main-page nc-section">
+  <div class="nc-page-width{% if section.settings.narrow %} nc-page-width--narrow{% endif %}">
+    {%- if section.settings.show_title -%}
+      <h1 class="nc-main-page__title nc-h0 main-page-title page-title">{{ page.title | escape }}</h1>
+    {%- endif -%}
+    {%- if page.content != blank -%}
+      <div class="nc-main-page__content nc-prose">{{ page.content }}</div>
+    {%- endif -%}
+  </div>
 </div>
 
 {% schema %}
 {
   "name": "Page",
   "tag": "section",
-  "class": "nc-main-page-section",
+  "class": "nc-section-main-page",
   "settings": [
-    { "type": "checkbox", "id": "show_title", "label": "Show page title", "default": true },
-    { "type": "checkbox", "id": "narrow", "label": "Narrow content width", "default": true },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 }
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show page title",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "narrow",
+      "label": "Narrow content width",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
   ]
 }
 {% endschema %}

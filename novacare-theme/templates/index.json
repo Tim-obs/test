@@ -1,40 +1,523 @@
 {
   "sections": {
-    "newsletter": {
-      "type": "newsletter",
+    "image_with_text_JGrtJc": {
+      "type": "image-with-text",
       "blocks": {
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Subscribe to our emails"
+            "heading": "<strong>The World's First One-Button Anti-Choking Device</strong>",
+            "heading_size": "h1",
+            "heading_color": "",
+            "highlight_color": "#1f4f7a",
+            "highlight_2_color": "",
+            "em_italic": false,
+            "effect": "none"
           }
         },
         "text": {
-          "type": "paragraph",
+          "type": "text",
           "settings": {
-            "text": "<p>Join our email list for exclusive offers and the latest news.</p>"
+            "text": "<p>Press once. Clear the airway. Save a life — even when you're alone.</p>",
+            "text_size": 14,
+            "text_size_mobile": 14,
+            "font": "body",
+            "text_color": "",
+            "strong_color": "",
+            "em_color": ""
           }
         },
-        "form": {
-          "type": "email_form",
+        "button": {
+          "type": "button",
           "settings": {
-            "button_label": "Sign up"
+            "label": "Protect My Family Now",
+            "link": "/products/novacare-anti-choking-device",
+            "style": "primary",
+            "large_text": false
           }
         }
       },
       "block_order": [
         "heading",
         "text",
-        "form"
+        "button"
       ],
       "settings": {
-        "background": "bg-2",
-        "padding_top": 68,
-        "padding_bottom": 52
+        "media_type": "image",
+        "image": "shopify://shop_images/Product_Hero_Image_2.jpg",
+        "image_alt": "NovaCare anti-choking device with a clear face mask attached, shown on a white background with promotional text reading 'World's First One Button Anti-Choking Device' and 'Engineered in Germany'.",
+        "media_ratio": "adapt",
+        "media_radius": 12,
+        "media_position": "left",
+        "mobile_media_position": "top",
+        "content_vertical_alignment": "middle",
+        "content_alignment": "left",
+        "content_alignment_mobile": "center",
+        "content_padding_top": 60,
+        "content_padding_bottom": 70,
+        "content_padding_inner": 70,
+        "content_padding_outer": 0,
+        "content_padding_mobile_y": 20,
+        "content_padding_mobile_x": 0,
+        "content_background": "",
+        "background_color": "#ffffff",
+        "text_color": "#121212",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 16,
+        "image_loading": "eager",
+        "reveal": true
+      }
+    },
+    "image_with_text_a8Jjpe": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Old methods require two hands. NovaCare only needs one button.</strong>",
+            "heading_size": "h1",
+            "heading_color": "",
+            "highlight_color": "#1f4f7a",
+            "highlight_2_color": "",
+            "em_italic": false,
+            "effect": "blur_words"
+          }
+        }
+      },
+      "block_order": [
+        "heading"
+      ],
+      "settings": {
+        "media_type": "video",
+        "video_url": "https://cdn.shopify.com/videos/c/vp/41baf49eb9a24b0ba122519d58d99d2e/41baf49eb9a24b0ba122519d58d99d2e.HD-1080p-2.5Mbps-104727760.mp4",
+        "video_hls_url": "https://cdn.shopify.com/videos/c/vp/41baf49eb9a24b0ba122519d58d99d2e/41baf49eb9a24b0ba122519d58d99d2e.m3u8",
+        "video_poster": "shopify://shop_images/1d56bd1f97954cc69f19f3baee391931.thumbnail.0000000000.jpg",
+        "video_autoplay": false,
+        "video_loop": true,
+        "video_muted": false,
+        "video_controls": false,
+        "video_play_button": true,
+        "play_button_size": 50,
+        "media_ratio": "custom",
+        "media_ratio_custom": 177.62,
+        "media_radius": 12,
+        "media_position": "left",
+        "mobile_media_position": "top",
+        "content_vertical_alignment": "middle",
+        "content_alignment": "center",
+        "content_alignment_mobile": "left",
+        "content_padding_top": 60,
+        "content_padding_bottom": 70,
+        "content_padding_inner": 70,
+        "content_padding_outer": 70,
+        "content_padding_mobile_y": 20,
+        "content_padding_mobile_x": 0,
+        "content_background": "",
+        "background_color": "#ffffff",
+        "text_color": "#121212",
+        "padding_top": 36,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "image_loading": "lazy",
+        "reveal": true
+      }
+    },
+    "image_slider_TfmUaa": {
+      "type": "image-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/1_a2c2251f-9283-4a58-897c-bbb05b5943f5.png",
+            "image_alt": "NovaCare one-button anti-choking device",
+            "title": "One Button",
+            "text": "<p>Press once — NovaCare does the rest. No training, no strength needed.</p>",
+            "link": ""
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/3_c7ae0598-ca6b-4fd6-8dd0-4b8ed7204e14.png",
+            "image_alt": "Mother using NovaCare on her baby",
+            "title": "No Help Needed",
+            "text": "<p>Traditional methods need two people. NovaCare only needs one.</p>",
+            "link": ""
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/2_bf43168d-98a7-4153-97fe-138aa99120f3.png",
+            "image_alt": "Toddler next to a NovaCare device",
+            "title": "For All Ages",
+            "text": "<p>Safe for children, adults, and seniors. One reliable, easy-to-use device for the whole family</p>",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_size": "h3",
+        "heading_alignment": "center",
+        "highlight_color": "#1f4f7a",
+        "highlight_2_color": "",
+        "em_italic": true,
+        "slides_desktop": 3,
+        "slides_mobile": 1,
+        "gap_desktop": 28,
+        "gap_mobile": 12,
+        "peek_mobile": 0,
+        "full_width_mobile": true,
+        "slide_ratio": "square",
+        "slide_ratio_custom": 100,
+        "slide_radius": 0,
+        "show_arrows_desktop": true,
+        "show_arrows_mobile": true,
+        "show_dots_desktop": true,
+        "show_dots_mobile": true,
+        "autoplay": false,
+        "autoplay_speed": 5,
+        "loop": false,
+        "adaptive_height_mobile": true,
+        "desc_background": "#f3f3f3",
+        "desc_alignment": "center",
+        "background_color": "#ffffff",
+        "background_gradient": "",
+        "text_color": "#121212",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_top_mobile": 27,
+        "padding_bottom_mobile": 27,
+        "reveal": true
+      }
+    },
+    "rich_text_HaXctD": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Trusted By Everyday Heroes</strong>",
+            "heading_size": "h0",
+            "heading_color": "#1f4f7a",
+            "highlight_color": "#1f4f7a",
+            "highlight_2_color": "",
+            "em_italic": true,
+            "effect": "typing",
+            "typing_speed": 50,
+            "typing_start_on_visible": true,
+            "typing_loop": false,
+            "typing_cursor": "|",
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "heading"
+      ],
+      "settings": {
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "content_width": "page",
+        "background_color": "#ffffff",
+        "text_color": "#121212",
+        "padding_top": 40,
+        "padding_bottom": 52,
+        "padding_top_mobile": 30,
+        "padding_bottom_mobile": 39,
+        "reveal": true
+      }
+    },
+    "image_with_text_EHkkFL": {
+      "type": "image-with-text",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>When every second counts,<br>they don't guess. They act.<br>That's why they carry NovaCare.</strong></p>",
+            "text_size": 18,
+            "text_size_mobile": 18,
+            "font": "body",
+            "text_color": "",
+            "strong_color": "",
+            "em_color": "",
+            "margin_top": 15,
+            "margin_bottom": 15
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "See How It Works →",
+            "link": "/products/novacare-anti-choking-device",
+            "style": "primary",
+            "large_text": true,
+            "margin_top": 20,
+            "margin_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "text",
+        "button"
+      ],
+      "settings": {
+        "media_type": "image",
+        "image": "shopify://shop_images/5_6be72436-6e2c-4bd1-95a6-2fed6adc557b.jpg",
+        "image_alt": "Collage of a firefighter, police officers, a paramedic, teachers and a parent, each holding a NovaCare device",
+        "media_ratio": "adapt",
+        "media_radius": 12,
+        "media_position": "left",
+        "mobile_media_position": "top",
+        "content_vertical_alignment": "top",
+        "content_alignment": "left",
+        "content_alignment_mobile": "center",
+        "content_padding_top": 60,
+        "content_padding_bottom": 70,
+        "content_padding_inner": 70,
+        "content_padding_outer": 0,
+        "content_padding_mobile_y": 20,
+        "content_padding_mobile_x": 0,
+        "content_background": "",
+        "background_color": "#ffffff",
+        "text_color": "#121212",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 16,
+        "image_loading": "lazy",
+        "reveal": true
+      }
+    },
+    "testimonials_rt4QDq": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/photo_2026-02-07_14-25-09.jpg",
+            "image_alt": "Linda & Paul W. with their NovaCare device",
+            "rating": 5,
+            "title": "A Dinner We’ll Never Forget",
+            "text": "<p>Dinner was almost finished when my husband started choking. I grabbed our <strong>NovaCare</strong> from the kitchen drawer — one press, and he could breathe again. The paramedics said we handled it perfectly. I don't want to think about what would've happened without it.<br><br></p>",
+            "author": "Linda & Paul W."
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/photo_3_2026-02-07_14-16-08.jpg",
+            "image_alt": "Robert K. with his family and their NovaCare device",
+            "rating": 5,
+            "title": "When Training Isn't Enough",
+            "text": "<p>I'm a former EMT. When my 6-year-old choked on candy, my wife had the <strong>NovaCare</strong> in her hand before I could even process what was happening. Cleared in seconds. With all my training, I still say every home needs one of these.<br><br></p>",
+            "author": "Robert K."
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/photo_1_2026-02-07_14-16-08.jpg",
+            "image_alt": "Jessica M. with her three kids and their NovaCare device",
+            "rating": 5,
+            "title": "A Mother's Worst Nightmare",
+            "text": "<p>I have three kids and choking was always my biggest fear. It happened twice — once with my toddler, once with my 8-year-old. Both times <strong>NovaCare</strong> worked immediately. We now keep one upstairs, downstairs, and in the kitchen. Peace of mind is worth it.<br><br></p>",
+            "author": "Jessica M."
+          }
+        },
+        "testimonial_4": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/photo_2_2026-02-07_14-16-08.jpg",
+            "image_alt": "Amanda T. with her family and their NovaCare device",
+            "rating": 5,
+            "title": "Pizza Night Gone Wrong",
+            "text": "<p>My 14-year-old started choking on pizza. I grabbed the<strong> NovaCare</strong> from our kitchen drawer — one press and the food came right up. The whole thing was over in seconds. Now all my kids know exactly where it is and how to use it.<br></p>",
+            "author": "Amanda T."
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3",
+        "testimonial_4"
+      ],
+      "settings": {
+        "heading": "<strong>Real Families</strong>. <strong>Real Stories.</strong> <strong>Real Result.</strong>",
+        "heading_size": "h0",
+        "heading_color": "#121212",
+        "highlight_color": "#01396e",
+        "highlight_2_color": "",
+        "em_italic": true,
+        "slides_desktop": 3,
+        "slides_mobile": 1,
+        "gap_desktop": 40,
+        "gap_mobile": 15,
+        "peek_mobile": 24,
+        "loop": true,
+        "autoplay": false,
+        "autoplay_speed": 5,
+        "show_dots": true,
+        "arrows_desktop": "outside",
+        "arrows_mobile": "under",
+        "adaptive_height_mobile": true,
+        "card_background": "#f5f5f5",
+        "card_radius": 24,
+        "card_image_ratio": "portrait",
+        "star_color": "#ffcc00",
+        "star_empty_color": "#ececec",
+        "show_quote_icon": true,
+        "quote_background": "#1f4f7a",
+        "quote_color": "#ffffff",
+        "background_color": "#ffffff",
+        "text_color": "#121212",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_top_mobile": 27,
+        "padding_bottom_mobile": 27,
+        "reveal": true
+      }
+    },
+    "image_banner_iLGH9A": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>One Button. One Second. One Life.</strong>",
+            "heading_size": "h0",
+            "heading_color": "",
+            "highlight_color": "#01396e",
+            "highlight_2_color": "",
+            "em_italic": true,
+            "effect": "none",
+            "margin_top": 15,
+            "margin_bottom": 15
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Because when choking happens, you won't have time to figure anything out</strong></p>",
+            "text_size": 15,
+            "text_size_mobile": 15,
+            "font": "body",
+            "text_color": "",
+            "strong_color": "",
+            "em_color": "",
+            "margin_top": 15,
+            "margin_bottom": 15
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Protect My Family Now",
+            "link": "/products/novacare-anti-choking-device",
+            "style": "primary",
+            "large_text": false,
+            "margin_top": 15,
+            "margin_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/medium-shot-happy-family-indoors_23-2148880377.jpg",
+        "image_alt": "Three generations of a family laughing together on a sofa",
+        "image_height": "adapt",
+        "overlay_opacity": 0,
+        "desktop_content_position": "bottom-right",
+        "content_padding": 50,
+        "box_max_width": 900,
+        "box_background": "#ffffff",
+        "box_radius": 24,
+        "box_padding_y": 40,
+        "box_padding_x": 35,
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "mobile_layout": "stack",
+        "box_radius_mobile": 0,
+        "text_color": "#121212",
+        "image_loading": "lazy"
+      }
+    },
+    "featured_blog_QCJL3g": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "<strong>Real Saves by NovaCare</strong>",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "heading_color": "",
+        "highlight_color": "#1f4f7a",
+        "blog": "saved-lives",
+        "post_limit": 4,
+        "columns_desktop": 4,
+        "show_image": true,
+        "image_ratio": "1.66",
+        "show_date": true,
+        "show_author": false,
+        "show_excerpt": true,
+        "excerpt_words": 30,
+        "show_view_all": false,
+        "view_all_label": "View all",
+        "mobile_slider": true,
+        "card_radius": 12,
+        "background_color": "#ffffff",
+        "text_color": "#121212",
+        "padding_top": 50,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "reveal": true
+      }
+    },
+    "177608837499b3c7e4": {
+      "type": "cta-glow",
+      "settings": {
+        "label": "Report A Life Saved",
+        "link": "/pages/share-your-life-saved-story",
+        "button_color": "#dc2626",
+        "button_hover_color": "#b91c1c",
+        "text_color": "#ffffff",
+        "glow_color": "#dc2626",
+        "glow_size": 20,
+        "glow_size_hover": 30,
+        "hover_lift": 2,
+        "radius": 6,
+        "font_size": 18,
+        "font_weight": "600",
+        "padding_y": 16,
+        "padding_x": 40,
+        "section_padding": 20,
+        "background_color": ""
       }
     }
   },
   "order": [
-    "newsletter"
+    "image_with_text_JGrtJc",
+    "image_with_text_a8Jjpe",
+    "image_slider_TfmUaa",
+    "rich_text_HaXctD",
+    "image_with_text_EHkkFL",
+    "testimonials_rt4QDq",
+    "image_banner_iLGH9A",
+    "featured_blog_QCJL3g",
+    "177608837499b3c7e4"
   ]
 }

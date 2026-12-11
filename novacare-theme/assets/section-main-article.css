@@ -1,0 +1,311 @@
+/* Blog post (sections/main-article.liquid). Body defaults: assets/component-prose.css. Share: assets/share.js.
+   Live: image 1300 wide inside the page width (full-bleed below 750px) at the image's own ratio on a 10% placeholder;
+   band #1F4F7A, padding 20/30 (16/24), with a white 39/48 (29.25/36) title, a 16/22.4 (15/21) excerpt and a 10px
+   uppercase date at 90% white; body margins stay inside the body box; share row padded 10 (8); 18/32.4 accent "Back to
+   blog" link 20px below the share row and 32px above the footer. */
+
+/* Featured image */
+.nc-main-article__media {
+  position: relative;
+  aspect-ratio: var(--nc-ratio, 16 / 9);
+  overflow: hidden;
+  background-color: rgba(var(--nc-color-text-rgb), 0.1);
+}
+
+.nc-main-article__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  vertical-align: bottom;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-main-article__hero--page-width {
+    max-width: var(--nc-page-width);
+    margin: 0 auto;
+    padding: 0 var(--nc-page-padding);
+  }
+}
+
+/* Title area */
+.nc-main-article__header {
+  padding: 1.6rem 0 2.4rem;
+}
+
+.nc-main-article__header--band {
+  --nc-color-heading: var(--nc-article-band-text);
+  background-color: var(--nc-article-band-bg);
+  color: rgba(var(--nc-article-band-text-rgb), 0.9);
+}
+
+.nc-main-article__title {
+  margin: 0 0 1rem;
+  font-size: var(--nc-h1-size);
+  text-align: left;
+}
+
+.nc-main-article__excerpt {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.nc-main-article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 0.8rem;
+  text-transform: uppercase;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-main-article__header {
+    padding: 2rem 0 3rem;
+  }
+
+  .nc-main-article__excerpt {
+    font-size: 1.6rem;
+  }
+}
+
+/* Body: a block formatting context keeps the first and last children's margins inside the body, as on live. */
+.nc-main-article__body {
+  display: flow-root;
+}
+
+/* Live post bodies hang the list markers in the 20px indent (page bodies keep them inside, see component-prose.css).
+   Zero specificity, so the merchant's own list styles still win. */
+:where(.nc-main-article__body) :where(ul, ol) {
+  list-style-position: outside;
+}
+
+.nc-main-article__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 2rem 0 0;
+}
+
+.nc-main-article__tag {
+  display: inline-block;
+  padding: 0.4rem 1.4rem;
+  border-radius: 2rem;
+  box-shadow: inset 0 0 0 1px rgba(var(--nc-color-text-rgb), 0.2);
+  color: var(--nc-color-text);
+  font-size: 1.3rem;
+  line-height: 2.2rem;
+  text-decoration: none;
+  transition: box-shadow var(--nc-duration-short) ease;
+}
+
+.nc-main-article__tag:hover {
+  box-shadow: inset 0 0 0 1px var(--nc-color-text);
+}
+
+/* Share */
+.nc-main-article__share {
+  padding: 0.8rem 0;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-main-article__share {
+    padding: 1rem 0;
+  }
+}
+
+/* Flex, so the summary's 25.2px box is the row height (no taller line box around it). */
+.nc-share {
+  position: relative;
+  display: flex;
+}
+
+.nc-share__summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.5rem;
+  color: var(--nc-color-link);
+  font-size: 1.4rem;
+  line-height: 1.8;
+  list-style: none;
+  cursor: pointer;
+}
+
+.nc-share__summary::-webkit-details-marker {
+  display: none;
+}
+
+.nc-share__summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.nc-share__icon {
+  flex-shrink: 0;
+  width: 1.3rem;
+  height: 1.2rem;
+}
+
+.nc-share__panel {
+  position: absolute;
+  top: calc(100% + 3rem);
+  left: 0.1rem;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 28.8rem;
+  max-width: calc(100vw - 2 * var(--nc-page-padding));
+  border-radius: var(--nc-radius-input);
+  background-color: var(--nc-color-background);
+}
+
+.nc-share__field {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.1rem;
+}
+
+.nc-share__input {
+  padding-right: 1.5rem;
+  padding-left: 2rem;
+  text-overflow: ellipsis;
+}
+
+.nc-share__field .nc-field__label {
+  left: 2.1rem;
+}
+
+.nc-share__copy {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nc-radius-input);
+  background: none;
+  color: var(--nc-color-text);
+}
+
+.nc-share__copy svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.nc-share__copy:hover {
+  color: var(--nc-color-link);
+}
+
+.nc-share__status {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0.6rem 0.2rem 0;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.nc-share__status:empty {
+  display: none;
+}
+
+/* Without JavaScript the copy button cannot work: the field stays, ready to be selected. */
+nc-share:not(:defined) .nc-share__copy {
+  display: none;
+}
+
+/* Back to blog */
+.nc-main-article__back {
+  margin: 2rem 0 3.2rem;
+  text-align: center;
+}
+
+.nc-main-article__back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--nc-color-link);
+  font-size: 1.8rem;
+  line-height: 1.8;
+  text-decoration: none;
+  text-underline-offset: 0.3rem;
+}
+
+.nc-main-article__back-link:hover {
+  text-decoration: underline;
+}
+
+.nc-main-article__back-icon {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.07rem;
+  transition: transform var(--nc-duration-short) ease;
+}
+
+.nc-main-article__back-link:hover .nc-main-article__back-icon {
+  transform: translateX(-0.4rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-main-article__back-icon {
+    transition: none;
+  }
+}
+
+/* Comments (only when the blog accepts them) */
+.nc-main-article__comments {
+  padding-bottom: 4rem;
+}
+
+.nc-main-article__comments-title {
+  margin: 0 0 2rem;
+  font-size: var(--nc-h3-size);
+}
+
+.nc-main-article__comment-list {
+  margin: 0 0 4rem;
+}
+
+.nc-main-article__comment {
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(var(--nc-color-text-rgb), 0.12);
+}
+
+.nc-main-article__comment-meta {
+  margin: 1rem 0 0;
+  color: var(--nc-color-text-muted);
+  font-size: 1.3rem;
+}
+
+.nc-main-article__comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.nc-main-article__comment-form .nc-button {
+  align-self: flex-start;
+}
+
+.nc-main-article__comment-row {
+  display: grid;
+  gap: 1.6rem;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-main-article__comment-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.nc-main-article__comment-note {
+  margin: 0;
+  color: var(--nc-color-text-muted);
+  font-size: 1.3rem;
+}

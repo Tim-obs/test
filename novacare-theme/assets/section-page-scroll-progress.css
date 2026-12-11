@@ -1,0 +1,66 @@
+/* Reading progress bar (sections/page-scroll-progress.liquid, JS: assets/scroll-progress.js).
+   Live: fixed at the top edge, 4px, #6D388B fill with 0 3px 3px 0 corners, transparent track, width = scroll progress,
+   fill transition width 0.1s linear. It sits above the sticky header (z-index 30) and below drawers and overlays (90+). */
+.nc-section-scroll-progress {
+  height: 0;
+}
+
+.nc-scroll-progress {
+  position: fixed;
+  left: 0;
+  z-index: 40;
+  display: block;
+  width: 100%;
+  height: var(--nc-progress-height, 4px);
+  background: var(--nc-progress-track, transparent);
+  pointer-events: none;
+}
+
+.nc-scroll-progress--top {
+  top: 0;
+}
+
+.nc-scroll-progress--bottom {
+  bottom: 0;
+}
+
+.nc-scroll-progress__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 0 var(--nc-progress-radius, 3px) var(--nc-progress-radius, 3px) 0;
+  background-color: var(--nc-progress-color, #6d388b);
+  transition: width 0.1s linear;
+}
+
+.nc-scroll-progress__label {
+  position: absolute;
+  right: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
+  background-color: var(--nc-progress-color, #6d388b);
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.nc-scroll-progress--top .nc-scroll-progress__label {
+  top: calc(100% + 0.4rem);
+}
+
+.nc-scroll-progress--bottom .nc-scroll-progress__label {
+  bottom: calc(100% + 0.4rem);
+}
+
+@media screen and (max-width: 749px) {
+  .nc-scroll-progress--desktop-only {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-scroll-progress__fill {
+    transition: none;
+  }
+}

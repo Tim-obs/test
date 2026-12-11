@@ -1,83 +1,344 @@
 {%- comment -%}
-  Native order-tracking page (templates/page.track-order.json, page handle track-order). Replaces the live tracking app:
-  1. tracking number -> opens the carrier-independent tracking site set in the section (default 17TRACK);
-  2. order number + email -> sends a tracking request to the store through the Shopify contact form;
-  3. signed-up customers can see their orders in their account.
+  Native order-tracking page (templates/page.track-order.json, page handle track-order). Replaces the live tracking app
+  (Track123 "Synctrack"), honestly: this page never shows tracking data itself.
+  - "Tracking Number" tab: opens the carrier-independent tracking site from the setting (default 17TRACK) in a new tab.
+  - "Order Number" tab: sends a tracking request to the store with the Shopify contact form (tag order-tracking);
+    the team replies by email.
+  Tabs, validation and the new-tab hand-off: <nc-track-order> in assets/track-order.js. Without JavaScript both forms
+  are shown one below the other and still work (the tracking form opens the site in a new tab).
 {%- endcomment -%}
-{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-track-order.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'track-order.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign to_tracking_url = section.settings.tracking_url | strip
+  assign to_has_tracking = false
+  if to_tracking_url contains '[number]'
+    assign to_has_tracking = true
+  endif
+  assign to_site = section.settings.tracking_site_name | default: '17TRACK'
+  assign to_order_id = 'NcTrackRequest-' | append: section.id
+  assign to_tabs = false
+  if section.settings.show_order_tab and to_has_tracking
+    assign to_tabs = true
+  endif
+  assign to_action = to_tracking_url | split: '#' | first | split: '?' | first
+  assign to_order_label = section.settings.order_tab_label | default: 'Order Number'
+  assign to_tracking_label = section.settings.tracking_tab_label | default: 'Tracking Number'
+  assign to_contact_label = section.settings.contact_label | default: 'Email'
+  assign to_success = section.settings.success_text
+  if to_success == blank
+    assign to_success = 'track_order.request_success' | t
+  endif
+  assign to_order_button = section.settings.order_button_label
+  if to_order_button == blank
+    assign to_order_button = 'track_order.send_request' | t
+  endif
+  assign to_track_button = section.settings.button_label
+  if to_track_button == blank
+    assign to_track_button = 'track_order.track' | t
+  endif
+  assign to_tracking_help = 'track_order.tracking_help' | t: site: to_site
+  assign to_opened = 'track_order.opened' | t: site: to_site
+-%}
 {%- style -%}
-  #shopify-section-{{ section.id }} .nc-track-order {
+  #shopify-section-{{ section.id }} {
     --nc-section-pt: {{ section.settings.padding_top }}px;
     --nc-section-pb: {{ section.settings.padding_bottom }}px;
+    --nc-track-progress: {{ section.settings.progress_color }};
+    --nc-track-progress-bg: {{ section.settings.progress_color | color_modify: 'alpha', 0.08 }};
   }
 {%- endstyle -%}
-<div class="nc-track-order nc-section nc-page-width nc-page-width--narrow">
-  <h1 class="nc-main-page__title nc-h0">{{ page.title | default: section.settings.heading | escape }}</h1>
-  {%- if page.content != blank -%}
-    <div class="nc-track-order__intro nc-rte">{{ page.content }}</div>
-  {%- elsif section.settings.text != blank -%}
-    <div class="nc-track-order__intro nc-rte">{{ section.settings.text }}</div>
-  {%- endif -%}
+{%- if to_tabs -%}
+  <noscript>
+    <style>
+      #shopify-section-{{ section.id }} .nc-track-order__tabs { display: none; }
+      #shopify-section-{{ section.id }} .nc-track-order__pane[hidden] { display: block; }
+      #shopify-section-{{ section.id }} .nc-track-order__pane-title { position: static; width: auto; height: auto; margin: 0 0 1rem; overflow: visible; clip: auto; white-space: normal; }
+    </style>
+  </noscript>
+{%- endif -%}
+<nc-track-order class="nc-track-order nc-section" data-tracking-url="{{ to_tracking_url | escape }}">
+  <div class="nc-page-width">
+    <div class="nc-track-order__inner">
+      <h1 class="nc-track-order__title">{{ section.settings.heading | default: page.title | escape }}</h1>
+      {%- if section.settings.text != blank -%}
+        <div class="nc-track-order__text nc-rte">{{ section.settings.text }}</div>
+      {%- endif -%}
 
-  {%- if section.settings.tracking_url != blank -%}
-    <form class="nc-track-order__form" action="{{ section.settings.tracking_url | split: '#' | first | split: '?' | first }}" method="get" target="_blank" data-nc-track-form data-url="{{ section.settings.tracking_url | escape }}">
-      <h2 class="nc-h3">{{ 'track_order.by_number_title' | t }}</h2>
-      <div class="nc-field">
-        <input class="nc-field__input" type="text" id="NcTrackingNumber-{{ section.id }}" name="nums" autocomplete="off" required placeholder="{{ 'track_order.tracking_number' | t }}">
-        <label class="nc-field__label" for="NcTrackingNumber-{{ section.id }}">{{ 'track_order.tracking_number' | t }}</label>
+      <div class="nc-track-order__panel{% if to_tabs %} nc-track-order__panel--tabs{% endif %}">
+        {%- if to_tabs -%}
+          <div class="nc-track-order__tabs" role="tablist" aria-label="{{ 'track_order.tabs_label' | t | escape }}">
+            <button
+              type="button"
+              class="nc-track-order__tab"
+              role="tab"
+              id="NcTrackTab-order-{{ section.id }}"
+              aria-controls="NcTrackPanel-order-{{ section.id }}"
+              aria-selected="true"
+              data-nc-track-tab
+            >
+              {{- to_order_label | escape -}}
+            </button>
+            <button
+              type="button"
+              class="nc-track-order__tab"
+              role="tab"
+              id="NcTrackTab-tracking-{{ section.id }}"
+              aria-controls="NcTrackPanel-tracking-{{ section.id }}"
+              aria-selected="false"
+              tabindex="-1"
+              data-nc-track-tab
+            >
+              {{- to_tracking_label | escape -}}
+            </button>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_order_tab or to_has_tracking == false -%}
+          <div
+            class="nc-track-order__pane"
+            id="NcTrackPanel-order-{{ section.id }}"
+            {% if to_tabs %}role="tabpanel" aria-labelledby="NcTrackTab-order-{{ section.id }}" tabindex="-1"{% endif %}
+            data-nc-track-pane
+          >
+            <h2 class="nc-track-order__pane-title{% if to_tabs %} nc-visually-hidden{% endif %}">{{ 'track_order.by_order_title' | t }}</h2>
+            {%- form 'contact', id: to_order_id, class: 'nc-track-order__form', novalidate: 'novalidate', data-nc-track-request: '' -%}
+              {%- if form.posted_successfully? -%}
+                <p class="nc-track-order__success" role="status" tabindex="-1" autofocus>
+                  {%- render 'icon-check', size: 16 -%}
+                  <span>{{ to_success | escape }}</span>
+                </p>
+              {%- endif -%}
+              {%- assign to_errors_id = 'NcTrackRequestErrors-' | append: section.id -%}
+              {%- render 'form-errors', form: form, id: to_errors_id -%}
+              <input type="hidden" name="contact[tags]" value="order-tracking">
+              <input type="hidden" name="contact[subject]" value="{{ 'track_order.request_subject' | t | escape }}">
+              <p class="nc-track-order__help">{{ 'track_order.order_help' | t }}</p>
+              <div class="nc-field">
+                <input
+                  class="nc-field__input"
+                  type="text"
+                  id="NcTrackOrderNumber-{{ section.id }}"
+                  name="contact[order_number]"
+                  autocomplete="off"
+                  required
+                  aria-required="true"
+                  aria-describedby="NcTrackOrderNumberError-{{ section.id }}"
+                  placeholder="{{ to_order_label | escape }}"
+                  data-nc-track-required="{{ 'track_order.errors.order_required' | t: label: to_order_label | escape }}"
+                >
+                <label class="nc-field__label" for="NcTrackOrderNumber-{{ section.id }}">{{ to_order_label | escape }}</label>
+              </div>
+              <p class="nc-track-order__error" id="NcTrackOrderNumberError-{{ section.id }}" hidden></p>
+              <div class="nc-field">
+                <input
+                  class="nc-field__input"
+                  type="email"
+                  id="NcTrackEmail-{{ section.id }}"
+                  name="contact[email]"
+                  autocomplete="email"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  required
+                  aria-required="true"
+                  aria-describedby="NcTrackEmailError-{{ section.id }}"
+                  value="{% if customer %}{{ customer.email }}{% endif %}"
+                  placeholder="{{ to_contact_label | escape }}"
+                  data-nc-track-required="{{ 'track_order.errors.email_required' | t: label: to_contact_label | escape }}"
+                  data-nc-track-invalid="{{ 'track_order.errors.email_invalid' | t | escape }}"
+                >
+                <label class="nc-field__label" for="NcTrackEmail-{{ section.id }}">{{ to_contact_label | escape }}</label>
+              </div>
+              <p class="nc-track-order__error" id="NcTrackEmailError-{{ section.id }}" hidden></p>
+              <input type="hidden" name="contact[body]" value="{{ 'track_order.request_body' | t | escape }}">
+              <button type="submit" class="nc-button nc-track-order__button">{{ to_order_button | escape }}</button>
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+
+        {%- if to_has_tracking -%}
+          <div
+            class="nc-track-order__pane"
+            id="NcTrackPanel-tracking-{{ section.id }}"
+            {% if to_tabs %}role="tabpanel" aria-labelledby="NcTrackTab-tracking-{{ section.id }}" tabindex="-1" hidden{% endif %}
+            data-nc-track-pane
+          >
+            <h2 class="nc-track-order__pane-title{% if to_tabs %} nc-visually-hidden{% endif %}">{{ 'track_order.by_number_title' | t }}</h2>
+            <form
+              class="nc-track-order__form"
+              action="{{ to_action | escape }}"
+              method="get"
+              target="_blank"
+              rel="noopener"
+              novalidate
+              data-nc-track-number
+            >
+              <p class="nc-track-order__help">{{ to_tracking_help | escape }}</p>
+              <div class="nc-field">
+                <input
+                  class="nc-field__input"
+                  type="text"
+                  id="NcTrackingNumber-{{ section.id }}"
+                  name="nums"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  required
+                  aria-required="true"
+                  aria-describedby="NcTrackingNumberError-{{ section.id }}"
+                  placeholder="{{ to_tracking_label | escape }}"
+                  data-nc-track-required="{{ 'track_order.errors.tracking_required' | t: label: to_tracking_label | escape }}"
+                >
+                <label class="nc-field__label" for="NcTrackingNumber-{{ section.id }}">{{ to_tracking_label | escape }}</label>
+              </div>
+              <p class="nc-track-order__error" id="NcTrackingNumberError-{{ section.id }}" hidden></p>
+              <button type="submit" class="nc-button nc-track-order__button">
+                {{- to_track_button | escape -}}
+                <span class="nc-visually-hidden"> {{ 'general.accessibility.new_window' | t }}</span>
+              </button>
+              <p class="nc-track-order__opened" role="status" data-nc-track-opened data-text="{{ to_opened | escape }}" hidden>
+                <span data-nc-track-opened-text></span>
+                <a href="#" target="_blank" rel="noopener" data-nc-track-opened-link>{{ 'track_order.open_again' | t }}</a>
+              </p>
+            </form>
+          </div>
+        {%- endif -%}
       </div>
-      <button type="submit" class="nc-button nc-button--full">{{ 'track_order.track' | t }}</button>
-    </form>
-  {%- endif -%}
 
-  {%- assign to_form_id = 'NcTrackRequest-' | append: section.id -%}
-  {%- form 'contact', id: to_form_id, class: 'nc-track-order__form nc-mt-section' -%}
-    <h2 class="nc-h3">{{ 'track_order.by_order_title' | t }}</h2>
-    {%- if form.posted_successfully? -%}
-      <p class="nc-form-message nc-form-message--success" role="status" tabindex="-1" autofocus>{%- render 'icon-check', size: 14 -%}{{ 'track_order.request_success' | t }}</p>
-    {%- endif -%}
-    {%- render 'form-errors', form: form -%}
-    <input type="hidden" name="contact[subject]" value="Order tracking request">
-    <div class="nc-field">
-      <input class="nc-field__input" type="text" id="NcTrackOrderNumber-{{ section.id }}" name="contact[order_number]" required placeholder="{{ 'track_order.order_number' | t }}">
-      <label class="nc-field__label" for="NcTrackOrderNumber-{{ section.id }}">{{ 'track_order.order_number' | t }}</label>
-    </div>
-    <div class="nc-field">
-      <input class="nc-field__input" type="email" id="NcTrackEmail-{{ section.id }}" name="contact[email]" autocomplete="email" required placeholder="{{ 'track_order.email' | t }}">
-      <label class="nc-field__label" for="NcTrackEmail-{{ section.id }}">{{ 'track_order.email' | t }}</label>
-    </div>
-    <button type="submit" class="nc-button nc-button--secondary nc-button--full">{{ 'track_order.send_request' | t }}</button>
-  {%- endform -%}
+      {%- if section.settings.note != blank -%}
+        <div class="nc-track-order__note nc-rte">{{ section.settings.note }}</div>
+      {%- endif -%}
 
-  {%- if shop.customer_accounts_enabled -%}
-    <p class="nc-track-order__help">
-      {{ 'track_order.account_html' | t: link: routes.account_url }}
-    </p>
-  {%- endif -%}
-</div>
-<script>
-  document.addEventListener('submit', function (event) {
-    var form = event.target.closest && event.target.closest('form[data-nc-track-form]');
-    if (!form) return;
-    var input = form.querySelector('input[name="nums"]');
-    var template = form.getAttribute('data-url') || '';
-    if (!input || template.indexOf('[number]') === -1) return;
-    event.preventDefault();
-    window.open(template.replace('[number]', encodeURIComponent(input.value.trim())), '_blank', 'noopener');
-  });
-</script>
+      {%- if shop.customer_accounts_enabled -%}
+        <p class="nc-track-order__account">
+          {{ 'track_order.account_html' | t: link: routes.account_url }}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</nc-track-order>
 
 {% schema %}
 {
   "name": "Order tracking",
   "tag": "section",
-  "class": "nc-track-order-section",
+  "class": "nc-section-track-order",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading (when the page has no title)", "default": "Track Your Order" },
-    { "type": "richtext", "id": "text", "label": "Text (when the page has no content)", "default": "<p>Enter your tracking number to see where your parcel is, or send us your order number and we will email you the latest status.</p>" },
-    { "type": "text", "id": "tracking_url", "label": "Tracking website", "default": "https://t.17track.net/en#nums=[number]", "info": "[number] is replaced with the tracking number. Leave empty to hide the tracking-number form." },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 52 }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Track Your Order"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Tracking number"
+    },
+    {
+      "type": "text",
+      "id": "tracking_tab_label",
+      "label": "Tab label",
+      "default": "Tracking Number"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Track"
+    },
+    {
+      "type": "text",
+      "id": "tracking_url",
+      "label": "Tracking website",
+      "info": "[number] is replaced with the tracking number; the page opens in a new tab. Leave empty to hide this form.",
+      "default": "https://t.17track.net/en#nums=[number]"
+    },
+    {
+      "type": "text",
+      "id": "tracking_site_name",
+      "label": "Tracking website name",
+      "info": "Named in the explanation under the field.",
+      "default": "17TRACK"
+    },
+    {
+      "type": "header",
+      "content": "Order number"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_order_tab",
+      "label": "Show order number request",
+      "info": "Sends the order number and email to your store email (contact form, tag order-tracking). You reply with the status.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "order_tab_label",
+      "label": "Tab label",
+      "default": "Order Number"
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "Email field label",
+      "default": "Email used for the order"
+    },
+    {
+      "type": "text",
+      "id": "order_button_label",
+      "label": "Button label",
+      "default": "Send me my tracking details"
+    },
+    {
+      "type": "text",
+      "id": "success_text",
+      "label": "Message after sending",
+      "default": "Thanks! We will email you the latest status of your order within 24 hours."
+    },
+    {
+      "type": "header",
+      "content": "More"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "Note below the forms"
+    },
+    {
+      "type": "color",
+      "id": "progress_color",
+      "label": "Success color",
+      "default": "#27AE60"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    }
   ]
 }
 {% endschema %}

@@ -1,0 +1,21 @@
+{%- comment -%}
+  Bundle offer helper: prints an amount typed in a text setting as integer cents, or 0 when it is not a number.
+  "59.98" -> 5998, "$ 3.99" -> 399, "1,299" -> 129900, "10" -> 1000 (also used for percentages: 10 % -> 1000).
+  The currency symbols $ € £, thousands commas and spaces are ignored. Used by snippets/bundle-offer.liquid:
+    {%- capture cents -%}{%- render 'bundle-offer-cents', amount: block.settings.tier_2_price_value -%}{%- endcapture -%}
+    {%- assign cents = cents | strip | plus: 0 -%}
+{%- endcomment -%}
+{%- liquid
+  assign boc_text = amount | append: '' | remove: '$' | remove: '€' | remove: '£' | remove: ',' | remove: ' ' | strip
+  assign boc_probe = boc_text | remove: '.'
+  for boc_digit in (0..9)
+    assign boc_char = boc_digit | append: ''
+    assign boc_probe = boc_probe | remove: boc_char
+  endfor
+  assign boc_parts = boc_text | split: '.'
+  if boc_text != blank and boc_probe == blank and boc_parts.size <= 2 and boc_text != '.'
+    echo boc_text | times: 100 | round
+  else
+    echo 0
+  endif
+-%}

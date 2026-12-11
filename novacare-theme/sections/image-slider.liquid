@@ -1,9 +1,22 @@
+{%- liquid
+  assign has_video = false
+  for block in section.blocks
+    if block.settings.video_url != blank
+      assign has_video = true
+      break
+    endif
+  endfor
+-%}
 {{ 'component-content-blocks.css' | asset_url | stylesheet_tag }}
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
-{{ 'component-video-player.css' | asset_url | stylesheet_tag }}
+{%- if has_video %}
+  {{ 'component-video-player.css' | asset_url | stylesheet_tag }}
+{%- endif %}
 {{ 'section-image-slider.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>
-<script src="{{ 'video-player.js' | asset_url }}" defer="defer"></script>
+{%- if has_video %}
+  <script src="{{ 'video-player.js' | asset_url }}" defer="defer"></script>
+{%- endif %}
 
 {%- liquid
   assign ss = section.settings
@@ -185,7 +198,8 @@
                 {%- endif -%}
                 {%- if bs.link != blank -%}
                   <a href="{{ bs.link }}" class="nc-islider__link{% if bs.video_url != blank %} nc-islider__link--below-video{% endif %}">
-                    <span class="nc-visually-hidden">{{ bs.title | default: slide_alt | escape }}</span>
+                    {%- assign slide_link_label = 'sections.slider.slide_link' | t: number: forloop.index -%}
+                    <span class="nc-visually-hidden">{{ bs.title | default: slide_alt | default: slide_link_label | escape }}</span>
                   </a>
                 {%- endif -%}
               </div>

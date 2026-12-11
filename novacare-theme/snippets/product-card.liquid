@@ -1,8 +1,8 @@
 {%- comment -%}
-  Product card (collection grid, featured collections, search results, recommendations).
-  Matches the live collection card: white card with soft shadow, square image, centered bold title, review badge,
-  accent price (+ struck compare-at price), "SAVE x%" tag badge on the image, full-width add-to-cart button.
-  Styles: assets/component-product-card.css (include it in every section that renders cards):
+  Product card (collection grid, featured collection, search results, cart "You may also like").
+  White card with a soft shadow, square image (second image fades in on hover), centred bold title, review badge,
+  accent price (+ struck compare-at price), "SAVE x%" tag badge on the image and an add-to-cart button with a
+  fill-wipe hover. Styles: assets/component-product-card.css (load it in every section that renders cards):
     {{ 'component-product-card.css' | asset_url | stylesheet_tag }}
 
   Parameters:
@@ -11,15 +11,16 @@
   - show_rating {Boolean} default: theme setting card_show_rating (renders snippets/review-badge, style 'card')
   - show_quick_add {Boolean} default: theme setting card_show_quick_add
   - show_badge {Boolean} sale badge, default: theme setting card_show_sale_badge
-  - show_secondary_image {Boolean} default: theme setting card_show_secondary_image
+  - show_secondary_image {Boolean} second media on hover, default: theme setting card_show_secondary_image
   - sizes {String} image sizes attribute. Default fits the 4-column (desktop) / 2-column (mobile) grid.
   - loading {String} 'lazy' (default) | 'eager'
+  - fetchpriority {String} 'high' | 'auto' (optional; eager images default to 'high')
   - heading_tag {String} 'h2' | 'h3' (default) | 'h4' | 'p'
-  - reveal_index {Number} when given, the card gets the nc-reveal scroll animation with this stagger index
+  - reveal_index {Number} when given, the card gets the nc-reveal scroll animation, delay 0.15s * (index + 1)
   - class {String} extra classes on the card
 
   Usage:
-  {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw', reveal_index: forloop.index0 %}
+  {% render 'product-card', product: product, reveal_index: forloop.index0 %}
 {%- endcomment -%}
 {%- if product != blank -%}
   {%- liquid
@@ -44,10 +45,17 @@
     else
       assign c_show_second = show_secondary_image
     endif
-    assign c_sizes = sizes | default: '(min-width: 1440px) 295px, (min-width: 990px) calc((100vw - 220px) / 4), (min-width: 750px) calc((100vw - 140px) / 3), calc((100vw - 50px) / 2)'
+    assign c_sizes = sizes | default: '(min-width: 1400px) 317px, (min-width: 990px) calc((100vw - 130px) / 4), calc((100vw - 35px) / 2)'
     assign c_heading = heading_tag | default: 'h3'
     assign c_variant = product.selected_or_first_available_variant
     assign c_image = product.featured_media.preview_image | default: product.featured_image
+    assign c_has_second = false
+    if c_show_second and product.media.size > 1
+      assign c_second = product.media[1].preview_image
+      if c_second
+        assign c_has_second = true
+      endif
+    endif
 
     assign c_compare = product.compare_at_price | default: 0 | plus: 0
     assign c_price = product.price | default: 0 | plus: 0
@@ -59,28 +67,29 @@
     assign c_badge_text = settings.card_sale_badge_text | default: 'SAVE [percent]%' | replace: '[percent]', c_percent_str | replace: '[amount]', ''
 
     assign c_ratio_style = ''
-    if c_ratio == 'adapt' and c_image != blank and c_image.aspect_ratio > 0
+    if c_ratio == 'adapt' and c_image and c_image.aspect_ratio > 0
       assign c_ratio_style = '--nc-ratio: ' | append: c_image.aspect_ratio | append: ';'
     endif
+    assign c_alt = c_image.alt | default: product.title
   -%}
   <div
-    class="nc-card{% if c_show_second and product.media[1] != blank %} nc-card--has-second{% endif %}{% if reveal_index != nil %} nc-reveal{% endif %}{% if class %} {{ class }}{% endif %}"
-    {%- if reveal_index != nil %} style="--nc-reveal-index: {{ reveal_index | modulo: 4 }};"{% endif %}
+    class="nc-card{% if c_has_second %} nc-card--has-second{% endif %}{% if reveal_index != nil %} nc-reveal{% endif %}{% if class %} {{ class }}{% endif %}"
+    {%- if reveal_index != nil %} style="--nc-reveal-index: {{ reveal_index }};"{% endif %}
     data-product-id="{{ product.id }}"
   >
     <div class="nc-card__media nc-card__media--{{ c_ratio }}"{% if c_ratio_style != '' %} style="{{ c_ratio_style }}"{% endif %}>
-      {%- if c_image != blank -%}
-        {%- render 'image', image: c_image, widths: '165, 250, 330, 450, 600, 750, 900', sizes: c_sizes, loading: loading, class: 'nc-card__img', alt: product.title -%}
-        {%- if c_show_second and product.media[1] != blank -%}
-          {%- render 'image', image: product.media[1].preview_image, widths: '165, 250, 330, 450, 600, 750, 900', sizes: c_sizes, loading: 'lazy', class: 'nc-card__img nc-card__img--second', alt: '' -%}
+      {%- if c_image -%}
+        {%- render 'image', image: c_image, widths: '165, 300, 450, 600, 750', sizes: c_sizes, loading: loading, fetchpriority: fetchpriority, class: 'nc-card__img nc-card__img--primary', alt: c_alt -%}
+        {%- if c_has_second -%}
+          {%- render 'image', image: c_second, widths: '165, 300, 450, 600, 750', sizes: c_sizes, loading: 'lazy', class: 'nc-card__img nc-card__img--second', alt: '' -%}
         {%- endif -%}
       {%- else -%}
-        {{ 'product-1' | placeholder_svg_tag: 'nc-placeholder nc-card__img' }}
+        {{ 'product-1' | placeholder_svg_tag: 'nc-placeholder nc-card__img nc-card__img--primary' }}
       {%- endif -%}
-      {%- if c_show_badge and c_percent > 0 -%}
-        <span class="nc-card__badge">{%- render 'icon-tag', size: 14 -%}<span>{{ c_badge_text | escape }}</span></span>
-      {%- elsif product.available == false -%}
+      {%- if product.available == false -%}
         <span class="nc-card__badge nc-card__badge--sold-out">{{ 'general.price.sold_out' | t }}</span>
+      {%- elsif c_show_badge and c_percent > 0 -%}
+        <span class="nc-card__badge">{%- render 'icon-tag', size: 12 -%}<span>{{ c_badge_text | escape }}</span></span>
       {%- endif -%}
     </div>
     <div class="nc-card__content">
@@ -99,17 +108,19 @@
             {%- form 'product', product, class: 'nc-card__form', data-nc-ajax-cart: '', novalidate: 'novalidate' -%}
               <input type="hidden" name="id" value="{{ c_variant.id }}">
               <input type="hidden" name="quantity" value="1">
-              <button type="submit" class="nc-button nc-button--full nc-card__button" aria-label="{{ 'products.card.add_to_cart_label' | t: title: product.title | escape }}">
+              <button type="submit" class="nc-button nc-button--full nc-button--no-arrow nc-button--wipe nc-card__button" aria-label="{{ 'products.card.add_to_cart_label' | t: title: product.title | escape }}">
                 <span>{{ 'products.card.add_to_cart' | t }}</span>
               </button>
-              <p class="nc-form-message nc-form-message--error" data-nc-form-error hidden></p>
+              <p class="nc-form-message nc-form-message--error nc-card__error" data-nc-form-error role="alert" hidden></p>
             {%- endform -%}
           {%- elsif product.available -%}
-            <a href="{{ product.url }}" class="nc-button nc-button--full nc-card__button" aria-label="{{ 'products.card.choose_options_label' | t: title: product.title | escape }}">
-              {{- 'products.card.choose_options' | t -}}
+            <a href="{{ product.url }}" class="nc-button nc-button--full nc-button--no-arrow nc-button--wipe nc-card__button" aria-label="{{ 'products.card.choose_options_label' | t: title: product.title | escape }}">
+              <span>{{ 'products.card.choose_options' | t }}</span>
             </a>
           {%- else -%}
-            <button type="button" class="nc-button nc-button--full nc-card__button" disabled>{{ 'general.price.sold_out' | t }}</button>
+            <button type="button" class="nc-button nc-button--full nc-button--no-arrow nc-button--wipe nc-card__button" disabled>
+              <span>{{ 'general.price.sold_out' | t }}</span>
+            </button>
           {%- endif -%}
         </div>
       {%- endif -%}

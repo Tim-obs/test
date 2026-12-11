@@ -1,0 +1,60 @@
+[
+ {
+  "id": "Lgakxa_irb",
+  "product_handle": "christmas-gift-service-🎁",
+  "product_id": "15466462806249",
+  "featured_rank": 1,
+  "featured_page": 1,
+  "rating": 5,
+  "title": null,
+  "body": "very nice",
+  "author": "Rose P.",
+  "author_initial": "R",
+  "date": "2026-12-01T20:43:18.000Z",
+  "date_ms": 1796157798000,
+  "date_display_card": "12/1/2026",
+  "date_display_quickview": "Dec 1, 2026",
+  "verified": true,
+  "verified_label": "verified",
+  "incentivized": false,
+  "incentive_type": null,
+  "incentive": null,
+  "origin": "shop-app",
+  "country": null,
+  "language": null,
+  "item_type": null,
+  "purchase_date": null,
+  "answers": [],
+  "reply": null,
+  "replied_at": null,
+  "highlight": null,
+  "helpful_votes": null,
+  "shop_app_badge": true,
+  "disclosures": [
+   {
+    "key": "VerifiedPurchaseDescription",
+    "text": "This review was collected from a verified customer who purchased this item."
+   }
+  ],
+  "verified_display": "shop_app_badge",
+  "is_sample": false,
+  "kind": "product",
+  "product": {
+   "id": "15466462806249",
+   "url": "http://novacareus.com/products/christmas-gift-service-🎁",
+   "handle": "christmas-gift-service-🎁",
+   "name": "Christmas Gift Service 🎁",
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0791/6873/3417/files/NovaCare_Festive_Product_Collection.png?v=1794480581",
+   "qv_path": "/p/Lgakxa_irb",
+   "qv_exists": true
+  },
+  "media": [],
+  "has_media": false,
+  "in_ssr_feed": false,
+  "ssr_rank": null,
+  "sources": [
+   "reviews-data",
+   "quickview"
+  ]
+ }
+]

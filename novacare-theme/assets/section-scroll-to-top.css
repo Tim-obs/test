@@ -22,6 +22,14 @@
   transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
 }
 
+/* Live chevron: 20x11px ink, about 2.7px stroke, white at 90 %, 1.5px above the centre */
+.nc-scroll-top .nc-icon {
+  flex: none;
+  margin-top: -0.3rem;
+  stroke-width: 1.9;
+  opacity: 0.9;
+}
+
 .nc-scroll-top.is-visible {
   opacity: 1;
   visibility: visible;
@@ -52,5 +60,14 @@
 @media screen and (max-width: 749px) {
   .nc-scroll-top--desktop-only {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-scroll-top,
+  .nc-scroll-top.is-visible,
+  .nc-scroll-top:hover {
+    transform: none;
+    transition: opacity 0.01s, visibility 0.01s;
   }
 }

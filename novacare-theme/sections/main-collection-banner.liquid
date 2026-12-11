@@ -1,24 +1,84 @@
 {%- comment -%}
-  Collection title (+ optional description). Measured live: 39px 700 centered, 25px margins.
+  Collection title (+ optional description / image). Live /collections/all: "Products" 39/48 (29.25/36 mobile), centred,
+  25px above and below, no description, no image.
 {%- endcomment -%}
 {{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
-<div class="nc-collection-banner nc-page-width">
-  <h1 class="nc-collection-banner__title nc-h1">
-    <span class="nc-visually-hidden">{{ 'collections.label' | t }}</span>
-    {{- collection.title | escape -}}
-  </h1>
-  {%- if section.settings.show_description and collection.description != blank -%}
-    <div class="nc-collection-banner__description nc-rte">{{ collection.description }}</div>
-  {%- endif -%}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nc-section-pt: {{ section.settings.padding_top }}px;
+    --nc-section-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+<div class="nc-collection-banner nc-section">
+  <div class="nc-page-width nc-collection-banner__inner{% if section.settings.show_image and collection.image != blank %} nc-collection-banner__inner--image{% endif %}">
+    <div class="nc-collection-banner__text">
+      <h1 class="nc-collection-banner__title nc-collection-banner__title--{{ section.settings.heading_size }}">
+        <span class="nc-visually-hidden">{{ 'collections.label' | t }}</span>
+        {{- collection.title | escape -}}
+      </h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="nc-collection-banner__description nc-rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.show_image and collection.image != blank -%}
+      <div class="nc-collection-banner__media">
+        {%- render 'image', image: collection.image, widths: '375, 550, 750, 1100, 1500', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', class: 'nc-collection-banner__img' -%}
+      </div>
+    {%- endif -%}
+  </div>
 </div>
 
 {% schema %}
 {
   "name": "Collection banner",
   "tag": "section",
-  "class": "nc-collection-banner-section",
+  "class": "nc-section-collection-banner",
   "settings": [
-    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true }
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show collection image",
+      "default": false,
+      "info": "Uses the image set on the collection in the admin."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": "h1",
+      "options": [
+        { "value": "h0", "label": "Extra large" },
+        { "value": "h1", "label": "Large" },
+        { "value": "h2", "label": "Medium" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "info": "The title already has 25px above and below it."
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
   ]
 }
 {% endschema %}

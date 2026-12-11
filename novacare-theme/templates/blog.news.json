@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "articles_per_page": 6,
+        "columns_desktop": 2,
+        "image_height": "medium",
+        "show_date": true,
+        "show_excerpt": true,
+        "show_tags": false,
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Subscribe to our emails",
+        "heading_size": "h1",
+        "text": "<p>Join our email list for exclusive offers and the latest news.</p>",
+        "email_label": "Email",
+        "button_label": "Sign up",
+        "button_style": "solid_dark",
+        "background_color": "#f3f3f3",
+        "text_color": "#121212",
+        "button_bg": "#121212",
+        "button_text": "#f3f3f3",
+        "form_width": 360,
+        "full_width": true,
+        "padding_top": 68,
+        "padding_bottom": 52,
+        "padding_x": 90
+      }
+    }
+  },
+  "order": [
+    "main",
+    "newsletter"
+  ]
+}

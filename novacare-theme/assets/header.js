@@ -236,6 +236,15 @@
     });
   }
 
+  /* Desktop dropdowns: close when keyboard focus moves on past them (an open panel would cover the next items).
+     Outside clicks and Escape are handled by global.js (data-nc-close-outside). */
+  document.addEventListener('focusout', function (event) {
+    const dropdown = event.target.closest && event.target.closest('details.nc-header__dropdown[open]');
+    const next = event.relatedTarget;
+    if (!dropdown || !next || dropdown.contains(next)) return;
+    dropdown.removeAttribute('open');
+  });
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => initSearchToggles(document));
   } else {

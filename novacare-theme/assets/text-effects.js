@@ -1,7 +1,7 @@
 /*
   <nc-text-effect data-effect="blur_words|typing"> - heading text effects (snippets/content-block.liquid). Original code.
   - blur_words: every word starts transparent, blurred and 50px higher, then settles (0.7s, +0.2s per word) once the
-    heading is at least 10% visible.
+    heading is at least 10% visible and 100px inside the viewport.
   - typing: types the plain heading text (data-text) one character every data-speed ms with a blinking cursor
     (data-cursor); data-start="visible" waits until the heading is visible; data-loop="true" deletes and retypes.
     The final size is reserved by an invisible copy (no layout shift); the original markup stays in the DOM, visually

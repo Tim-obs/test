@@ -1,0 +1,225 @@
+{%- liquid
+  assign ss = section.settings
+  assign pad_y_m = ss.padding_y | times: 0.9
+  assign pad_x_m = ss.padding_x | times: 0.9
+  assign font_m = ss.font_size | times: 0.9
+-%}
+{{ 'section-cta-glow.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nc-glow-bg: {{ ss.button_color | default: '#dc2626' }};
+    --nc-glow-bg-hover: {{ ss.button_hover_color | default: ss.button_color | default: '#b91c1c' }};
+    --nc-glow-color: {{ ss.text_color | default: '#ffffff' }};
+    --nc-glow-shadow: {{ ss.glow_color | default: 'transparent' }};
+    --nc-glow-size: {{ ss.glow_size }}px;
+    --nc-glow-size-hover: {{ ss.glow_size_hover }}px;
+    --nc-glow-lift: {{ ss.hover_lift | times: -1 }}px;
+    --nc-glow-radius: {{ ss.radius }}px;
+    --nc-glow-weight: {{ ss.font_weight | default: '600' }};
+    --nc-glow-font: {{ font_m }}px;
+    --nc-glow-pad: {{ pad_y_m }}px {{ pad_x_m }}px;
+    --nc-glow-section-pad: {{ ss.section_padding }}px;
+    {%- if ss.background_color != blank %}
+      --nc-glow-section-bg: {{ ss.background_color }};
+    {%- endif %}
+  }
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} {
+      --nc-glow-font: {{ ss.font_size }}px;
+      --nc-glow-pad: {{ ss.padding_y }}px {{ ss.padding_x }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="nc-glow">
+  {%- if ss.label != blank -%}
+    <a
+      class="nc-glow__button"
+      {% if ss.link != blank %}
+        href="{{ ss.link }}"
+      {% else %}
+        role="link" aria-disabled="true"
+      {% endif %}
+    >
+      {{- ss.label | escape -}}
+    </a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Glowing button",
+  "tag": "section",
+  "class": "nc-section-cta-glow",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Button label",
+      "default": "Report A Life Saved"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button",
+      "default": "#dc2626"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Button on hover",
+      "default": "#b91c1c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Label",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "glow_color",
+      "label": "Glow",
+      "default": "#dc2626"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "info": "Leave empty for no background."
+    },
+    {
+      "type": "header",
+      "content": "Glow and hover"
+    },
+    {
+      "type": "range",
+      "id": "glow_size",
+      "label": "Glow size",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glow_size_hover",
+      "label": "Glow size on hover",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "hover_lift",
+      "label": "Lift on hover",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 2,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Size",
+      "info": "Text size and button padding are reduced to 90% on mobile."
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Text size",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Text weight",
+      "default": "600",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "900",
+          "label": "Black"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_y",
+      "label": "Button top and bottom padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_x",
+      "label": "Button side padding",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 6,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Space above and below",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Glowing button"
+    }
+  ]
+}
+{% endschema %}

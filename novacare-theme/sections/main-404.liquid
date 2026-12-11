@@ -1,32 +1,86 @@
 {%- comment -%}
-  404 page: small "404", "Page not found" heading, continue-shopping button (measured live: heading 39px, 50px above /
-  30px below, button 20px below).
+  404 page: small "404" line, "Page not found" heading and a continue-shopping button, centred.
+  Live: 70px above and below (desktop and mobile), heading 39/48 (29.25/36) with 50 / 30 (30 / 20) margins,
+  button 20 (10) below.
 {%- endcomment -%}
-{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-404.css' | asset_url | stylesheet_tag }}
 {%- liquid
-  assign nf_url = section.settings.button_link | default: settings.cart_empty_link | default: routes.all_products_collection_url
+  assign nf_url = section.settings.button_link | default: routes.all_products_collection_url
+  assign nf_subtext = section.settings.subtext | default: ''
+  assign nf_heading = section.settings.heading
+  if nf_heading == blank
+    assign nf_heading = 'templates.404.title' | t
+  endif
+  assign nf_label = section.settings.button_label
+  if nf_label == blank
+    assign nf_label = 'templates.404.continue_shopping' | t
+  endif
 -%}
-{%- style -%}
-  #shopify-section-{{ section.id }} .nc-main-404 {
-    --nc-section-pt: {{ section.settings.padding_top }}px;
-    --nc-section-pb: {{ section.settings.padding_bottom }}px;
-  }
-{%- endstyle -%}
-<div class="nc-main-404 nc-section nc-page-width">
-  <p class="nc-main-404__code">{{ 'templates.404.code' | t }}</p>
-  <h1 class="nc-main-404__title nc-h1">{{ 'templates.404.title' | t }}</h1>
-  <a href="{{ nf_url }}" class="nc-button nc-button--no-arrow">{{ 'templates.404.continue_shopping' | t }}</a>
+<div class="nc-main-404" style="--nc-404-mt: {{ section.settings.margin_top }}px; --nc-404-mb: {{ section.settings.margin_bottom }}px;">
+  <div class="nc-page-width nc-main-404__inner">
+    {%- if nf_subtext != blank -%}
+      <p class="nc-main-404__subtext">{{ nf_subtext | escape }}</p>
+    {%- endif -%}
+    <h1 class="nc-main-404__title">{{ nf_heading | escape }}</h1>
+    <a href="{{ nf_url }}" class="nc-button nc-main-404__button">{{ nf_label | escape }}</a>
+  </div>
 </div>
 
 {% schema %}
 {
   "name": "404 page",
   "tag": "section",
-  "class": "nc-main-404-section",
+  "class": "nc-section-404",
   "settings": [
-    { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to Theme settings > Cart > Empty cart button link." },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 56 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 68 }
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Small text above the heading",
+      "default": "404"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Page not found"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Continue shopping"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Leave empty to link to all products.",
+      "default": "/collections/all"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 70
+    }
   ]
 }
 {% endschema %}

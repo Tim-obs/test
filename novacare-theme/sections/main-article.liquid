@@ -1,61 +1,165 @@
 {%- comment -%}
-  Blog post (templates/article.json). Measured live: 39px title, 10px uppercase date, full page-width content,
-  18px accent "Back to blog" link centered.
+  Blog post (templates/article.json): featured image, coloured header band (title, excerpt, date), the post body
+  (merchant HTML, defaults in assets/component-prose.css), share button, "Back to blog" link, comments when the blog
+  allows them.
+  Live (/blogs/*/<post>): image 1300 wide in the page width (full-bleed on mobile) keeping its own ratio, band #1F4F7A with
+  padding 20/30 (16/24), white 39/48 (29.25/36) title, 16/22.4 excerpt, 10px uppercase date; body margins kept inside the
+  body box; share row padded 10 (8); 18px accent back link 20px above and 32px below.
+  Share: <nc-share> in assets/share.js (system share sheet when the browser has one, otherwise a panel with the link and a
+  copy button).
 {%- endcomment -%}
-{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+{{ 'component-prose.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-article.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.show_share -%}
+  <script src="{{ 'share.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+{%- comment -%}
+  Some post bodies already carry their own Article JSON-LD (pasted by the merchant); the theme prints its own only when
+  the body has none, so search engines do not get two Article entities for one page.
+{%- endcomment -%}
+{%- liquid
+  assign ma_narrow = ''
+  if section.settings.narrow
+    assign ma_narrow = ' nc-page-width--narrow'
+  endif
+  assign ma_image = article.image
+  assign ma_alt = ma_image.alt | default: article.title
+  assign ma_excerpt = article.excerpt | strip_html | strip
+  assign ma_share_url = request.origin | append: article.url
+  assign ma_sizes = '100vw'
+  if section.settings.image_container == 'page_width'
+    assign ma_sizes = '(min-width: 1400px) 1300px, (min-width: 750px) calc(100vw - 100px), 100vw'
+  endif
+  assign ma_ratio = '16 / 9'
+  if ma_image.width and ma_image.height
+    assign ma_ratio = ma_image.width | append: ' / ' | append: ma_image.height
+  endif
+  assign ma_body_has_ld = false
+  if article.content contains 'Article"' or article.content contains 'BlogPosting"'
+    assign ma_body_has_ld = true
+  endif
+-%}
 {%- style -%}
-  #shopify-section-{{ section.id }} .nc-article {
+  #shopify-section-{{ section.id }} {
     --nc-section-pt: {{ section.settings.padding_top }}px;
     --nc-section-pb: {{ section.settings.padding_bottom }}px;
+    --nc-article-band-bg: {{ section.settings.header_color_scheme }};
+    --nc-article-band-text: {{ section.settings.header_text_color }};
+    --nc-article-band-text-rgb: {{ section.settings.header_text_color.red }}, {{ section.settings.header_text_color.green }}, {{ section.settings.header_text_color.blue }};
   }
 {%- endstyle -%}
-<article class="nc-article nc-section" itemscope itemtype="http://schema.org/BlogPosting">
-  {%- if section.settings.show_image and article.image != blank -%}
-    <div class="nc-article__hero nc-page-width">
-      {%- render 'image', image: article.image, widths: '375, 550, 750, 1100, 1500, 2000', sizes: '(min-width: 1400px) 1300px, calc(100vw - 30px)', loading: 'eager', class: 'nc-article__image', alt: article.title -%}
+<article class="nc-main-article nc-section">
+  {%- if section.settings.show_image and ma_image -%}
+    <div class="nc-main-article__hero{% if section.settings.image_container == 'page_width' %} nc-main-article__hero--page-width{% endif %}">
+      <div class="nc-main-article__media" style="--nc-ratio: {{ ma_ratio }};">
+        {%- render 'image',
+          image: ma_image,
+          widths: '375, 550, 750, 1100, 1300, 1600, 1920, 2600',
+          sizes: ma_sizes,
+          loading: 'eager',
+          class: 'nc-main-article__img',
+          alt: ma_alt
+        -%}
+      </div>
     </div>
   {%- endif -%}
-  <header class="nc-article__header nc-page-width nc-page-width--narrow">
-    {%- if section.settings.show_date -%}
-      <p class="nc-article__date nc-caption-upper">{{ article.published_at | time_tag: format: 'date' }}</p>
-    {%- endif -%}
-    <h1 class="nc-article__title nc-h1" itemprop="headline">{{ article.title | escape }}</h1>
-    {%- if section.settings.show_author and article.author != blank -%}
-      <p class="nc-article__author nc-caption" itemprop="author">{{ 'blogs.by_author' | t: author: article.author }}</p>
-    {%- endif -%}
+
+  <header class="nc-main-article__header{% if section.settings.show_header_band %} nc-main-article__header--band{% endif %}">
+    <div class="nc-page-width{{ ma_narrow }}">
+      <h1 class="nc-main-article__title">{{ article.title | escape }}</h1>
+      {%- if section.settings.show_excerpt and ma_excerpt != blank -%}
+        <p class="nc-main-article__excerpt">{{ ma_excerpt }}</p>
+      {%- endif -%}
+      {%- if section.settings.show_date or section.settings.show_author and article.author != blank -%}
+        <p class="nc-main-article__meta">
+          {%- if section.settings.show_date -%}
+            <span class="nc-main-article__date">{{ article.published_at | time_tag: format: 'date' }}</span>
+          {%- endif -%}
+          {%- if section.settings.show_author and article.author != blank -%}
+            <span class="nc-main-article__author">{{ 'blogs.by_author' | t: author: article.author }}</span>
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
   </header>
-  <div class="nc-article__content nc-rte nc-page-width{% if section.settings.narrow %} nc-page-width--narrow{% endif %}" itemprop="articleBody">
-    {{ article.content }}
+
+  <div class="nc-page-width{{ ma_narrow }}">
+    <div class="nc-main-article__body nc-prose">{{ article.content }}</div>
+
+    {%- if section.settings.show_tags and article.tags.size > 0 -%}
+      <ul class="nc-main-article__tags nc-list-unstyled" role="list" aria-label="{{ 'blogs.article.tags' | t }}">
+        {%- for tag in article.tags -%}
+          <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="nc-main-article__tag">{{ tag | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
   </div>
-  {%- if article.tags.size > 0 and section.settings.show_tags -%}
-    <ul class="nc-article__tags nc-blog__tags nc-page-width" role="list">
-      {%- for tag in article.tags -%}
-        <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="nc-blog__tag">{{ tag | escape }}</a></li>
-      {%- endfor -%}
-    </ul>
+
+  {%- if section.settings.show_share -%}
+    <div class="nc-main-article__share">
+      <div class="nc-page-width{{ ma_narrow }}">
+        <nc-share class="nc-share" data-url="{{ ma_share_url | escape }}" data-title="{{ article.title | escape }}">
+          <details class="nc-share__details">
+            <summary class="nc-share__summary">
+              <svg class="nc-share__icon" width="13" height="12" viewBox="0 0 13 12" fill="none" aria-hidden="true" focusable="false">
+                <path d="M6.5 8V1.2M3.6 4 6.5 1.1 9.4 4M1 7.6v3.4h11V7.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              {{- 'blogs.article.share' | t -}}
+            </summary>
+            <div class="nc-share__panel" id="NcShare-{{ section.id }}">
+              <div class="nc-field nc-share__field">
+                <input
+                  class="nc-field__input nc-share__input"
+                  type="text"
+                  id="NcShareUrl-{{ section.id }}"
+                  value="{{ ma_share_url | escape }}"
+                  placeholder="{{ 'blogs.article.link' | t }}"
+                  readonly
+                >
+                <label class="nc-field__label" for="NcShareUrl-{{ section.id }}">{{ 'blogs.article.link' | t }}</label>
+              </div>
+              <button type="button" class="nc-share__copy" data-nc-share-copy>
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true" focusable="false">
+                  <rect x="4.6" y="4.6" width="9.4" height="9.4" rx="1.4" stroke="currentColor" stroke-width="1.1"/>
+                  <path d="M10.4 2.4v-.2A1.2 1.2 0 0 0 9.2 1H2.2A1.2 1.2 0 0 0 1 2.2v7a1.2 1.2 0 0 0 1.2 1.2h.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                </svg>
+                <span class="nc-visually-hidden">{{ 'blogs.article.copy_link' | t }}</span>
+              </button>
+              <p class="nc-share__status" role="status" data-nc-share-status data-message="{{ 'blogs.article.link_copied' | t | escape }}"></p>
+            </div>
+          </details>
+        </nc-share>
+      </div>
+    </div>
   {%- endif -%}
-  <div class="nc-article__back nc-page-width">
-    <a href="{{ blog.url }}" class="nc-article__back-link">{%- render 'icon-arrow-left', size: 16 -%}{{ 'blogs.back_to_blog' | t }}</a>
+
+  <div class="nc-main-article__back">
+    <a href="{{ blog.url }}" class="nc-main-article__back-link">
+      <svg class="nc-main-article__back-icon" width="15" height="11" viewBox="0 0 15 11" fill="none" aria-hidden="true" focusable="false">
+        <path d="M14 5.5H1.5M5.5 1 1 5.5 5.5 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      {{- 'blogs.back_to_blog' | t -}}
+    </a>
   </div>
 
   {%- if blog.comments_enabled? -%}
-    <div class="nc-article__comments nc-page-width nc-page-width--narrow">
+    <div class="nc-main-article__comments nc-page-width nc-page-width--narrow" id="comments">
       {%- if article.comments_count > 0 -%}
-        <h2 class="nc-h3">{{ 'blogs.comments.count' | t: count: article.comments_count }}</h2>
+        <h2 class="nc-main-article__comments-title">{{ 'blogs.comments.count' | t: count: article.comments_count }}</h2>
         {%- paginate article.comments by 10 -%}
-          <ul class="nc-list-unstyled nc-article__comment-list" role="list">
+          <ul class="nc-main-article__comment-list nc-list-unstyled" role="list">
             {%- for comment in article.comments -%}
-              <li class="nc-article__comment">
-                <div class="nc-rte">{{ comment.content }}</div>
-                <p class="nc-caption">{{ comment.author | escape }} &middot; {{ comment.created_at | time_tag: format: 'date' }}</p>
+              <li class="nc-main-article__comment">
+                <div class="nc-prose">{{ comment.content }}</div>
+                <p class="nc-main-article__comment-meta">{{ comment.author | escape }} &middot; {{ comment.created_at | time_tag: format: 'date' }}</p>
               </li>
             {%- endfor -%}
           </ul>
-          {%- if paginate.pages > 1 -%}{%- render 'pagination', paginate: paginate, anchor: '#comments' -%}{%- endif -%}
+          {%- render 'pagination', paginate: paginate, anchor: '#comments', class: 'nc-pagination--underline' -%}
         {%- endpaginate -%}
       {%- endif -%}
-      {%- form 'new_comment', article, class: 'nc-article__comment-form' -%}
-        <h2 class="nc-h3" id="comments">{{ 'blogs.comments.title' | t }}</h2>
+      {%- form 'new_comment', article, class: 'nc-main-article__comment-form' -%}
+        <h2 class="nc-main-article__comments-title">{{ 'blogs.comments.title' | t }}</h2>
         {%- if form.posted_successfully? -%}
           <p class="nc-form-message nc-form-message--success" role="status">
             {%- if blog.moderated? -%}{{ 'blogs.comments.success_moderated' | t }}{%- else -%}{{ 'blogs.comments.success' | t }}{%- endif -%}
@@ -63,40 +167,144 @@
         {%- elsif form.errors -%}
           <p class="nc-form-message nc-form-message--error" role="alert">{{ 'blogs.comments.error' | t }}</p>
         {%- endif -%}
-        <div class="nc-form-row nc-form-row--split">
+        <div class="nc-main-article__comment-row">
           <div class="nc-field">
-            <input class="nc-field__input" type="text" name="comment[author]" id="NcCommentAuthor" autocomplete="name" value="{{ form.author }}" placeholder="{{ 'blogs.comments.name' | t }}" required>
-            <label class="nc-field__label" for="NcCommentAuthor">{{ 'blogs.comments.name' | t }}</label>
+            <input class="nc-field__input" type="text" name="comment[author]" id="NcCommentAuthor-{{ section.id }}" autocomplete="name" value="{{ form.author }}" placeholder="{{ 'blogs.comments.name' | t }}" required aria-required="true">
+            <label class="nc-field__label" for="NcCommentAuthor-{{ section.id }}">{{ 'blogs.comments.name' | t }}</label>
           </div>
           <div class="nc-field">
-            <input class="nc-field__input" type="email" name="comment[email]" id="NcCommentEmail" autocomplete="email" value="{{ form.email }}" placeholder="{{ 'blogs.comments.email' | t }}" required>
-            <label class="nc-field__label" for="NcCommentEmail">{{ 'blogs.comments.email' | t }}</label>
+            <input class="nc-field__input" type="email" name="comment[email]" id="NcCommentEmail-{{ section.id }}" autocomplete="email" spellcheck="false" autocapitalize="off" value="{{ form.email }}" placeholder="{{ 'blogs.comments.email' | t }}" required aria-required="true">
+            <label class="nc-field__label" for="NcCommentEmail-{{ section.id }}">{{ 'blogs.comments.email' | t }}</label>
           </div>
         </div>
         <div class="nc-field">
-          <textarea class="nc-field__input" rows="5" name="comment[body]" id="NcCommentBody" placeholder="{{ 'blogs.comments.message' | t }}" required>{{ form.body }}</textarea>
-          <label class="nc-field__label" for="NcCommentBody">{{ 'blogs.comments.message' | t }}</label>
+          <textarea class="nc-field__input" rows="5" name="comment[body]" id="NcCommentBody-{{ section.id }}" placeholder="{{ 'blogs.comments.message' | t }}" required aria-required="true">{{ form.body }}</textarea>
+          <label class="nc-field__label" for="NcCommentBody-{{ section.id }}">{{ 'blogs.comments.message' | t }}</label>
         </div>
-        {%- if blog.moderated? -%}<p class="nc-caption">{{ 'blogs.comments.moderated' | t }}</p>{%- endif -%}
+        {%- if blog.moderated? -%}
+          <p class="nc-main-article__comment-note">{{ 'blogs.comments.moderated' | t }}</p>
+        {%- endif -%}
         <button type="submit" class="nc-button">{{ 'blogs.comments.post' | t }}</button>
       {%- endform -%}
     </div>
   {%- endif -%}
 </article>
 
+{%- unless ma_body_has_ld -%}
+  <script type="application/ld+json">
+    {{ article | structured_data }}
+  </script>
+{%- endunless -%}
+
 {% schema %}
 {
   "name": "Blog post",
   "tag": "section",
-  "class": "nc-article-section",
+  "class": "nc-section-main-article",
   "settings": [
-    { "type": "checkbox", "id": "show_image", "label": "Show featured image", "default": true },
-    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": true },
-    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": false },
-    { "type": "checkbox", "id": "show_tags", "label": "Show tags", "default": false },
-    { "type": "checkbox", "id": "narrow", "label": "Narrow content width", "default": false },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 52 }
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show featured image",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "image_container",
+      "label": "Image width",
+      "info": "On mobile the image always fills the screen width.",
+      "options": [
+        { "value": "page_width", "label": "Page width" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "page_width"
+    },
+    {
+      "type": "header",
+      "content": "Title area"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_header_band",
+      "label": "Show coloured band behind the title",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "header_color_scheme",
+      "label": "Band color",
+      "default": "#1F4F7A"
+    },
+    {
+      "type": "color",
+      "id": "header_text_color",
+      "label": "Band text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "checkbox",
+      "id": "narrow",
+      "label": "Narrow content width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show tags",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share",
+      "label": "Show share button",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
   ]
 }
 {% endschema %}

@@ -36,13 +36,13 @@
   <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 {%- capture h_icon_search -%}
-  <svg class="nc-icon nc-header__svg nc-header__svg--search" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="7.6" cy="7.6" r="6.6"/><path d="m12.5 12.5 6 6"/></svg>
+  <svg class="nc-icon nc-header__svg nc-header__svg--search" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="7.3" cy="7.3" r="6.3"/><path d="m11.8 11.8 5.4 5.4"/></svg>
 {%- endcapture -%}
 {%- capture h_icon_account -%}
   <svg class="nc-icon nc-header__svg nc-header__svg--account" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="5.1" r="4.1"/><path d="M1.2 19.3v-.7c0-3.4 3.9-6 8.8-6s8.8 2.6 8.8 6v.7Z"/></svg>
 {%- endcapture -%}
 {%- capture h_icon_cart -%}
-  <svg class="nc-icon nc-header__svg nc-header__svg--cart" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.4 4.4h15.2l.5 16.5H2.9Z"/><ellipse cx="11" cy="5.1" rx="4.3" ry="4.6"/></svg>
+  <svg class="nc-icon nc-header__svg nc-header__svg--cart" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.18 5.57h14.49l.68 15.78H3.33Z"/><path d="M7.58 5.57V3.19a3.85 2.4 0 0 1 7.7 0v2.38M7.61 7.04a3.57 3.65 0 0 0 7.14 0"/></svg>
 {%- endcapture -%}
 {%- capture h_icon_close -%}
   <svg class="nc-icon nc-header__svg nc-header__svg--close" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m1.5 1.5 15 15m0-15-15 15"/></svg>
@@ -288,7 +288,7 @@
           <span class="nc-visually-hidden">{% if customer %}{{ 'header.account.account' | t }}{% else %}{{ 'header.account.log_in' | t }}{% endif %}</span>
         </a>
       {%- endif -%}
-      <a href="{{ routes.cart_url }}" class="nc-header__icon nc-header__icon--cart" id="NcCartIcon" data-nc-cart-open>
+      <a href="{{ routes.cart_url }}" class="nc-header__icon nc-header__icon--cart" id="NcCartIcon" data-nc-cart-open{% if settings.cart_type == 'drawer' and template.name != 'cart' %} aria-haspopup="dialog" aria-controls="NcCartDrawer"{% endif %}>
         {{ h_icon_cart }}
         <span class="nc-visually-hidden">{{ 'header.cart.label' | t }}</span>
         <span class="nc-header__cart-count" data-nc-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>

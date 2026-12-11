@@ -1,76 +1,177 @@
 {%- comment -%}
-  Contact page (templates/page.contact.json): page title + page content + optional contact form.
+  Contact form (templates/page.contact.json, below the page content; can be added to any page template).
+  Native Shopify contact form: messages arrive in the store's sender email. Classes use the nc-contact-form prefix:
+  the merchant's contact page content styles .nc-contact itself (docs/MERCHANT_CLASSES.md).
 {%- endcomment -%}
-{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-contact.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign cf_id = 'NcContactForm-' | append: section.id
+  assign cf_label = section.settings.button_label
+  if cf_label == blank
+    assign cf_label = 'templates.contact.send' | t
+  endif
+-%}
 {%- style -%}
-  #shopify-section-{{ section.id }} .nc-main-page {
+  #shopify-section-{{ section.id }} {
     --nc-section-pt: {{ section.settings.padding_top }}px;
     --nc-section-pb: {{ section.settings.padding_bottom }}px;
   }
 {%- endstyle -%}
-<div class="nc-main-page nc-section nc-page-width nc-page-width--narrow">
-  {%- if section.settings.show_title -%}
-    <h1 class="nc-main-page__title nc-h0">{{ page.title | escape }}</h1>
-  {%- endif -%}
-  {%- if section.settings.show_content and page.content != blank -%}
-    <div class="nc-main-page__content nc-rte">{{ page.content }}</div>
-  {%- endif -%}
-  {%- if section.settings.show_form -%}
-    <div class="nc-contact">
-      {%- if section.settings.form_heading != blank -%}
-        <h2 class="nc-contact__heading nc-h2">{{ section.settings.form_heading | escape }}</h2>
+<div class="nc-contact-form nc-section">
+  <div class="nc-page-width nc-page-width--narrow">
+    <div class="nc-contact-form__inner">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="nc-contact-form__heading">{{ section.settings.heading | escape }}</h2>
       {%- endif -%}
-      {%- form 'contact', id: 'NcContactForm', class: 'nc-contact__form' -%}
+      {%- if section.settings.text != blank -%}
+        <div class="nc-contact-form__text nc-rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- form 'contact', id: cf_id, class: 'nc-contact-form__form' -%}
         {%- if form.posted_successfully? -%}
-          <p class="nc-form-message nc-form-message--success" role="status" tabindex="-1" autofocus>
-            {%- render 'icon-check', size: 16 -%}{{ 'templates.contact.success' | t }}
+          <p class="nc-form-message nc-form-message--success nc-contact-form__message" role="status" tabindex="-1" autofocus>
+            {%- render 'icon-check', size: 16 -%}
+            <span>{{ 'templates.contact.success' | t }}</span>
           </p>
         {%- elsif form.errors -%}
-          <div class="nc-form-message nc-form-message--error" role="alert" tabindex="-1" autofocus>
+          <div class="nc-form-message nc-form-message--error nc-contact-form__message" role="alert" tabindex="-1" autofocus>
             {%- render 'icon-error', size: 16 -%}
-            <ul class="nc-list-unstyled">
+            <ul class="nc-contact-form__errors">
               {%- for field in form.errors -%}
-                <li>{% if field != 'form' %}{{ form.errors.translated_fields[field] | capitalize }} {% endif %}{{ form.errors.messages[field] }}</li>
+                <li>
+                  {%- if field == 'form' -%}
+                    {{ form.errors.messages[field] }}
+                  {%- else -%}
+                    {{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}
+                  {%- endif -%}
+                </li>
               {%- endfor -%}
             </ul>
           </div>
         {%- endif -%}
-        <div class="nc-form-row nc-form-row--split">
+        <div class="nc-contact-form__row">
           <div class="nc-field">
-            <input class="nc-field__input" type="text" id="NcContactName" name="contact[name]" autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" placeholder="{{ 'templates.contact.name' | t }}">
-            <label class="nc-field__label" for="NcContactName">{{ 'templates.contact.name' | t }}</label>
+            <input
+              class="nc-field__input"
+              type="text"
+              id="NcContactName-{{ section.id }}"
+              name="contact[name]"
+              autocomplete="name"
+              value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+              placeholder="{{ 'templates.contact.name' | t }}"
+            >
+            <label class="nc-field__label" for="NcContactName-{{ section.id }}">{{ 'templates.contact.name' | t }}</label>
           </div>
           <div class="nc-field">
-            <input class="nc-field__input" type="email" id="NcContactEmail" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" required aria-required="true" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" placeholder="{{ 'templates.contact.email' | t }}"{% if form.errors contains 'email' %} aria-invalid="true"{% endif %}>
-            <label class="nc-field__label" for="NcContactEmail">{{ 'templates.contact.email' | t }} <span aria-hidden="true">*</span></label>
+            <input
+              class="nc-field__input"
+              type="email"
+              id="NcContactEmail-{{ section.id }}"
+              name="contact[email]"
+              autocomplete="email"
+              spellcheck="false"
+              autocapitalize="off"
+              required
+              aria-required="true"
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+              placeholder="{{ 'templates.contact.email' | t }}"
+              {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}
+            >
+            <label class="nc-field__label" for="NcContactEmail-{{ section.id }}">
+              {{- 'templates.contact.email' | t }} <span aria-hidden="true">*</span>
+            </label>
           </div>
         </div>
+        {%- if section.settings.show_phone -%}
+          <div class="nc-field">
+            <input
+              class="nc-field__input"
+              type="tel"
+              id="NcContactPhone-{{ section.id }}"
+              name="contact[phone]"
+              autocomplete="tel"
+              pattern="[0-9\-\+\s\(\)]*"
+              value="{{ form.phone }}"
+              placeholder="{{ 'templates.contact.phone' | t }}"
+            >
+            <label class="nc-field__label" for="NcContactPhone-{{ section.id }}">{{ 'templates.contact.phone' | t }}</label>
+          </div>
+        {%- endif -%}
         <div class="nc-field">
-          <input class="nc-field__input" type="tel" id="NcContactPhone" name="contact[phone]" autocomplete="tel" pattern="[0-9\-\+\s\(\)]*" value="{{ form.phone }}" placeholder="{{ 'templates.contact.phone' | t }}">
-          <label class="nc-field__label" for="NcContactPhone">{{ 'templates.contact.phone' | t }}</label>
+          <textarea
+            class="nc-field__input"
+            rows="8"
+            id="NcContactBody-{{ section.id }}"
+            name="contact[body]"
+            placeholder="{{ 'templates.contact.message' | t }}"
+          >{{ form.body }}</textarea>
+          <label class="nc-field__label" for="NcContactBody-{{ section.id }}">{{ 'templates.contact.message' | t }}</label>
         </div>
-        <div class="nc-field">
-          <textarea class="nc-field__input" rows="8" id="NcContactBody" name="contact[body]" placeholder="{{ 'templates.contact.message' | t }}">{{ form.body }}</textarea>
-          <label class="nc-field__label" for="NcContactBody">{{ 'templates.contact.message' | t }}</label>
+        <div class="nc-contact-form__actions">
+          <button type="submit" class="nc-button nc-contact-form__submit">{{ cf_label | escape }}</button>
         </div>
-        <button type="submit" class="nc-button nc-contact__submit">{{ 'templates.contact.send' | t }}</button>
       {%- endform -%}
     </div>
-  {%- endif -%}
+  </div>
 </div>
 
 {% schema %}
 {
-  "name": "Contact page",
+  "name": "Contact form",
   "tag": "section",
-  "class": "nc-main-contact-section",
+  "class": "nc-section-contact-form",
   "settings": [
-    { "type": "checkbox", "id": "show_title", "label": "Show page title", "default": true },
-    { "type": "checkbox", "id": "show_content", "label": "Show page content", "default": true },
-    { "type": "checkbox", "id": "show_form", "label": "Show contact form", "default": true },
-    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Send us a message" },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 52 }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Send us a message"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "Show phone number field",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Send"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 52
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
   ]
 }
 {% endschema %}

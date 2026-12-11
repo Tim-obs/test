@@ -41,7 +41,7 @@
     }
 
     next() {
-      if (this.paused || !this.visible || document.hidden) return;
+      if (this.paused || this.editorHold || !this.visible || document.hidden) return;
       this.show((this.index + 1) % this.slides.length);
     }
   }
@@ -53,11 +53,11 @@
     const bar = slide && slide.closest('nc-announcement');
     if (bar && bar.slides) {
       bar.show(bar.slides.indexOf(slide));
-      bar.paused = true;
+      bar.editorHold = true; // stays on the selected message until deselected (hover/focus changes do not resume)
     }
   });
   document.addEventListener('shopify:block:deselect', function (event) {
     const bar = event.target.closest && event.target.closest('nc-announcement');
-    if (bar) bar.paused = false;
+    if (bar) bar.editorHold = false;
   });
 })();

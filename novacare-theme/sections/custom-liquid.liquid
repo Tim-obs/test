@@ -1,0 +1,97 @@
+{%- comment -%}
+  Custom Liquid: outputs the merchant's Liquid / HTML / CSS as is (no page-width container; the pasted code sizes itself).
+  Background colour and paddings sit on the section wrapper.
+{%- endcomment -%}
+{%- assign ss = section.settings -%}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    {%- if ss.background_color != blank %}
+      background-color: {{ ss.background_color }};
+    {%- endif %}
+    padding-top: {{ ss.padding_top_mobile }}px;
+    padding-bottom: {{ ss.padding_bottom_mobile }}px;
+  }
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ ss.padding_top }}px;
+      padding-bottom: {{ ss.padding_bottom }}px;
+    }
+  }
+  #shopify-section-{{ section.id }} .nc-custom-liquid :is(div, a, article, dl):empty {
+    display: none;
+  }
+{%- endstyle -%}
+<div class="nc-custom-liquid">
+  {{- ss.custom_liquid -}}
+</div>
+
+{% schema %}
+{
+  "name": "Custom Liquid",
+  "tag": "div",
+  "class": "nc-custom-liquid-section",
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "custom_liquid",
+      "label": "Liquid / HTML / CSS",
+      "info": "Output as is. Max 50 KB."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Liquid"
+    }
+  ]
+}
+{% endschema %}

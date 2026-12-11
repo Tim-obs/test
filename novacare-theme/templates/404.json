@@ -3,41 +3,32 @@
     "main": {
       "type": "main-404",
       "settings": {
-        "padding_top": 56,
-        "padding_bottom": 68
+        "subtext": "404",
+        "heading": "Page not found",
+        "button_label": "Continue shopping",
+        "button_link": "shopify://collections/all",
+        "margin_top": 70,
+        "margin_bottom": 70
       }
     },
     "newsletter": {
       "type": "newsletter",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Subscribe to our emails"
-          }
-        },
-        "text": {
-          "type": "paragraph",
-          "settings": {
-            "text": "<p>Join our email list for exclusive offers and the latest news.</p>"
-          }
-        },
-        "form": {
-          "type": "email_form",
-          "settings": {
-            "button_label": "Sign up"
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "text",
-        "form"
-      ],
       "settings": {
-        "background": "bg-2",
+        "heading": "Subscribe to our emails",
+        "heading_size": "h1",
+        "text": "<p>Join our email list for exclusive offers and the latest news.</p>",
+        "email_label": "Email",
+        "button_label": "Sign up",
+        "button_style": "solid_dark",
+        "background_color": "#f3f3f3",
+        "text_color": "#121212",
+        "button_bg": "#121212",
+        "button_text": "#f3f3f3",
+        "form_width": 360,
+        "full_width": true,
         "padding_top": 68,
-        "padding_bottom": 52
+        "padding_bottom": 52,
+        "padding_x": 90
       }
     }
   },

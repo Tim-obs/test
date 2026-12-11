@@ -1,0 +1,71 @@
+{%- comment -%}
+  Product form of the main product section: <form id="{{ form_id }}" data-nc-product-form> with the Add to cart button
+  (2px ring + fill that shrinks to an outline on hover), the optional "Buy it now" button and the error line.
+  assets/product-form.js (<nc-product-form>) handles the submit: cancelable 'nc:product:submit' event, then AJAX add.
+  Without JavaScript the form posts to /cart/add ("Buy it now" adds return_to=/checkout).
+
+  Parameters:
+  - product {Object} required
+  - variant {Object} selected variant
+  - form_id {String} required, 'ProductForm-<section id>'
+  - with_id {Boolean} render the hidden variant id (false while a visible variant picker provides it)
+  - with_quantity {Boolean} render a hidden quantity of 1 (false when the quantity block or the bundle offer sets it)
+  - label {String} button label (already translated)
+  - hover {String} 'collapse' (default) | 'theme'
+  - uppercase {Boolean}, show_price {Boolean} ("Add to cart — $59.99"), show_buy_now {Boolean}
+  - fallback {Boolean} hidden form without buttons (section without a buy buttons block; the bundle offer and the
+                       quantity input still need a form to link to)
+{%- endcomment -%}
+{%- liquid
+  assign bb_variant = variant | default: product.selected_or_first_available_variant
+  assign bb_label = label
+  if bb_label == blank
+    assign bb_label = 'products.product.add_to_cart' | t
+  endif
+  assign bb_class = 'nc-product__form'
+  if fallback
+    assign bb_class = 'nc-product__form nc-product__form--fallback'
+  endif
+-%}
+{%- if fallback -%}
+  {%- form 'product', product, id: form_id, class: bb_class, data-nc-product-form: '', hidden: 'hidden' -%}
+    {%- if with_id -%}<input type="hidden" name="id" value="{{ bb_variant.id }}" data-nc-variant-id>{%- endif -%}
+    {%- if with_quantity -%}<input type="hidden" name="quantity" value="1">{%- endif -%}
+  {%- endform -%}
+{%- else -%}
+  {%- form 'product', product, id: form_id, class: bb_class, data-nc-product-form: '', novalidate: 'novalidate' -%}
+    {%- if with_id -%}<input type="hidden" name="id" value="{{ bb_variant.id }}" data-nc-variant-id>{%- endif -%}
+    {%- if with_quantity -%}<input type="hidden" name="quantity" value="1">{%- endif -%}
+    <button
+      type="submit"
+      name="add"
+      class="nc-button nc-button--full nc-button--no-arrow nc-atc nc-atc--{{ hover | default: 'collapse' }}{% if uppercase %} nc-atc--uppercase{% endif %}"
+      data-nc-atc
+      data-nc-atc-button
+      {%- unless bb_variant.available %} disabled{% endunless %}
+    >
+      <span class="nc-atc__label">
+        <span data-nc-atc-text>
+          {%- if bb_variant.available -%}{{ bb_label | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+        </span>
+        {%- if show_price -%}
+          <span class="nc-atc__price"> &mdash; <span data-nc-atc-price>{{ bb_variant.price | money }}</span></span>
+        {%- endif -%}
+      </span>
+    </button>
+    {%- if show_buy_now -%}
+      <button
+        type="submit"
+        name="return_to"
+        value="/checkout"
+        class="nc-button nc-button--full nc-button--secondary nc-button--no-arrow nc-product__buy-now"
+        data-nc-buy-now
+        data-nc-atc-button
+        {%- unless bb_variant.available %} disabled{% endunless %}
+      >
+        {{- 'products.product.buy_now' | t -}}
+      </button>
+    {%- endif -%}
+    <p class="nc-product__error" role="alert" data-nc-form-error></p>
+  {%- endform -%}
+{%- endif -%}

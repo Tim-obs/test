@@ -14,6 +14,7 @@
     or scrolled out of view.
   - Listens for 'nc:variant:change' (detail { section_id, variant }) on document: shows the slide whose
     data-media-id is the variant's featured_media_id.
+  - Theme editor: selecting a "Gallery image / video" block ('shopify:block:select' on its slide) shows that slide.
   - Public: goTo(index[, { behavior }]) and the current `index`.
 */
 (function () {
@@ -35,11 +36,22 @@
         this.setup();
       }
       if (!this.onVariantChange) this.onVariantChange = this.handleVariantChange.bind(this);
+      if (!this.onBlockSelect) this.onBlockSelect = this.handleBlockSelect.bind(this);
       document.addEventListener('nc:variant:change', this.onVariantChange);
+      document.addEventListener('shopify:block:select', this.onBlockSelect);
     }
 
     disconnectedCallback() {
       if (this.onVariantChange) document.removeEventListener('nc:variant:change', this.onVariantChange);
+      if (this.onBlockSelect) document.removeEventListener('shopify:block:select', this.onBlockSelect);
+    }
+
+    handleBlockSelect(event) {
+      const target = event.target;
+      if (!this.slides || !target || !target.closest || !this.contains(target)) return;
+      const slide = target.closest('[data-nc-gallery-slide]');
+      const index = slide ? this.slides.indexOf(slide) : -1;
+      if (index >= 0) this.goTo(index, { behavior: 'auto' });
     }
 
     setup() {

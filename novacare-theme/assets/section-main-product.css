@@ -375,6 +375,11 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
     cursor: not-allowed;
   }
 
+  /* Every thumbnail fits: no arrows (the strip keeps its place) */
+  .nc-gallery__thumbs--fit .nc-gallery__thumbs-arrow {
+    visibility: hidden;
+  }
+
   .nc-gallery__thumb-list {
     flex: 1 1 auto;
     display: flex;
@@ -515,9 +520,18 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
   color: var(--mp-body-text);
 }
 
+/* On sale: the price steps down to 80% (25 -> 20px, compare-at 16px), like live */
+.nc-product__price .nc-price--on-sale {
+  font-size: calc(var(--mp-price-size-mobile, 25px) * 0.8);
+}
+
 @media screen and (min-width: 750px) {
   .nc-product__price .nc-price {
     font-size: var(--mp-price-size, 25px);
+  }
+
+  .nc-product__price .nc-price--on-sale {
+    font-size: calc(var(--mp-price-size, 25px) * 0.8);
   }
 }
 
@@ -917,6 +931,7 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
 }
 
 .nc-tab--custom .nc-tab__summary {
+  min-height: 52.6px;
   padding: 12px 10px;
 }
 

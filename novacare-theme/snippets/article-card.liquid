@@ -1,0 +1,87 @@
+{%- comment -%}
+  Article card (blog grid, search results; pages in search results use it too).
+  Styles: assets/component-article-card.css (load it in every section that renders this card).
+
+  Parameters:
+  - article {Object} article (or page, for search results). Required.
+  - layout {String} 'blog' (default: big centred title, date, excerpt, fixed image height) |
+                    'grid' (search results: same frame and type scale as the product card, square image)
+  - image_ratio {String} 'square' | 'adapt' (used when image_height is blank). Default: 'square'
+  - image_height {String} '' | 'small' (220) | 'medium' (307 on desktop, 220 below 750) | 'large' (400). Overrides image_ratio.
+  - show_date {Boolean} default true (only for articles)
+  - show_excerpt {Boolean} default false
+  - badge {String} small label on the image, e.g. "Blog" / "Page" (optional)
+  - title_truncate {Number} characters, default 50
+  - heading_tag {String} 'h2' (default) | 'h3'
+  - sizes {String} image sizes attribute (optional)
+  - loading {String} 'lazy' (default) | 'eager'
+  - reveal_index {Number} adds the scroll reveal animation with this index (optional)
+
+  Usage:
+  {% render 'article-card', article: article, image_height: 'medium', show_excerpt: true, reveal_index: forloop.index0 %}
+  {% render 'article-card', article: item, layout: 'grid', badge: 'Blog', heading_tag: 'h3' %}
+{%- endcomment -%}
+{%- if article != blank -%}
+  {%- liquid
+    assign ac_layout = layout | default: 'blog'
+    assign ac_ratio = image_ratio | default: 'square'
+    assign ac_height = image_height | default: ''
+    assign ac_tag = heading_tag | default: 'h2'
+    assign ac_truncate = title_truncate | default: 50
+    assign ac_loading = loading | default: 'lazy'
+    if show_date == nil
+      assign ac_show_date = true
+    else
+      assign ac_show_date = show_date
+    endif
+    assign ac_image = article.image
+    if ac_height != ''
+      assign ac_media_class = 'nc-article-card__media--' | append: ac_height
+    else
+      assign ac_media_class = 'nc-article-card__media--' | append: ac_ratio
+    endif
+    assign ac_ratio_style = ''
+    if ac_height == '' and ac_ratio == 'adapt' and ac_image and ac_image.aspect_ratio > 0
+      assign ac_ratio_style = '--nc-ratio: ' | append: ac_image.aspect_ratio | append: ';'
+    endif
+    if ac_layout == 'blog'
+      assign ac_sizes = sizes | default: '(min-width: 1400px) 630px, (min-width: 750px) calc((100vw - 140px) / 2), calc(100vw - 30px)'
+    else
+      assign ac_sizes = sizes | default: '(min-width: 1400px) 295px, (min-width: 990px) calc((100vw - 220px) / 4), calc((100vw - 50px) / 2)'
+    endif
+  -%}
+  <article
+    class="nc-article-card nc-article-card--{{ ac_layout }}{% if reveal_index != nil %} nc-reveal{% endif %}"
+    {%- if reveal_index != nil %} style="--nc-reveal-index: {{ reveal_index }};"{% endif %}
+  >
+    <div class="nc-article-card__media {{ ac_media_class }}"{% if ac_ratio_style != '' %} style="{{ ac_ratio_style }}"{% endif %}>
+      {%- if ac_image -%}
+        {%- render 'image',
+          image: ac_image,
+          widths: '180, 360, 540, 720, 900, 1260',
+          sizes: ac_sizes,
+          loading: ac_loading,
+          class: 'nc-article-card__img',
+          alt: ''
+        -%}
+      {%- endif -%}
+      {%- if badge != blank -%}
+        <span class="nc-article-card__badge">{{ badge | escape }}</span>
+      {%- endif -%}
+    </div>
+    <div class="nc-article-card__content">
+      <{{ ac_tag }} class="nc-article-card__title">
+        <a href="{{ article.url }}" class="nc-article-card__link">{{ article.title | truncate: ac_truncate | escape }}</a>
+      </{{ ac_tag }}>
+      {%- if ac_show_date and article.published_at -%}
+        <p class="nc-article-card__date">{{ article.published_at | time_tag: format: 'date' }}</p>
+      {%- endif -%}
+      {%- if show_excerpt -%}
+        {%- assign ac_excerpt = article.excerpt_or_content | strip_html | strip | truncatewords: 30 -%}
+        {%- if ac_excerpt != blank -%}
+          <p class="nc-article-card__excerpt">{{ ac_excerpt }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </article>
+{%- endif -%}

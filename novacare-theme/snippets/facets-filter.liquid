@@ -1,0 +1,90 @@
+{%- comment -%}
+  Body of one storefront filter (used twice by snippets/facets.liquid: desktop dropdown and mobile drawer).
+  - list / boolean filters: "<n> selected" + Reset, then one checkbox per value ("In stock (13)"); values with 0 results
+    are disabled unless active.
+  - price_range: "$0.00 - $89.99" + Reset, "$0" / "$89.99" labels and a dual-handle range slider (two range inputs named
+    with the filter's param names; assets/facets.js keeps them ordered and drops a value that equals the range end).
+
+  Parameters:
+  - filter {Object} a storefront filter. Required.
+  - section_id {String} Required.
+  - filter_index {Number} Required (unique ids).
+  - prefix {String} 'd' (desktop) | 'm' (drawer) - unique ids.
+{%- endcomment -%}
+{%- liquid
+  assign ff_id = 'NcFilter-' | append: prefix | append: '-' | append: section_id | append: '-' | append: filter_index
+-%}
+{%- case filter.type -%}
+  {%- when 'price_range' -%}
+    {%- liquid
+      assign ff_range_max = filter.range_max | default: 0
+      assign ff_min_cents = filter.min_value.value | default: 0
+      assign ff_max_cents = filter.max_value.value | default: ff_range_max
+      if ff_max_cents > ff_range_max
+        assign ff_max_cents = ff_range_max
+      endif
+      assign ff_max_major = ff_range_max | divided_by: 100.0
+      assign ff_from = ff_min_cents | divided_by: 100.0
+      assign ff_to = ff_max_cents | divided_by: 100.0
+      assign ff_from_pct = 0
+      assign ff_to_pct = 100
+      if ff_range_max > 0
+        assign ff_from_pct = ff_min_cents | times: 100.0 | divided_by: ff_range_max
+        assign ff_to_pct = ff_max_cents | times: 100.0 | divided_by: ff_range_max
+      endif
+    -%}
+    <div class="nc-facets__panel-head">
+      <span class="nc-facets__panel-status" data-nc-price-status>{{ ff_min_cents | money }} - {{ ff_max_cents | money }}</span>
+      <a href="{{ filter.url_to_remove }}" class="nc-facets__reset" data-nc-facets-link>{{ 'collections.filter.reset' | t }}</a>
+    </div>
+    <div class="nc-facets__panel-body">
+      <fieldset class="nc-price-range" data-nc-price-range data-max="{{ ff_max_major }}">
+        <legend class="nc-visually-hidden">{{ filter.label | escape }}</legend>
+        <div class="nc-price-range__labels">
+          <span data-nc-price-label="min">{{ ff_min_cents | money_without_trailing_zeros }}</span>
+          <span data-nc-price-label="max">{{ ff_max_cents | money_without_trailing_zeros }}</span>
+        </div>
+        <div class="nc-price-range__slider" style="--nc-pr-from: {{ ff_from_pct }}; --nc-pr-to: {{ ff_to_pct }};">
+          <input
+            type="range"
+            class="nc-price-range__input nc-price-range__input--min"
+            id="{{ ff_id }}-gte"
+            name="{{ filter.min_value.param_name }}"
+            min="0"
+            max="{{ ff_max_major }}"
+            step="0.01"
+            value="{{ ff_from }}"
+            aria-label="{{ 'collections.filter.from' | t | escape }}"
+            data-nc-price-input="min"
+          >
+          <input
+            type="range"
+            class="nc-price-range__input nc-price-range__input--max"
+            id="{{ ff_id }}-lte"
+            name="{{ filter.max_value.param_name }}"
+            min="0"
+            max="{{ ff_max_major }}"
+            step="0.01"
+            value="{{ ff_to }}"
+            aria-label="{{ 'collections.filter.to' | t | escape }}"
+            data-nc-price-input="max"
+          >
+        </div>
+      </fieldset>
+    </div>
+  {%- else -%}
+    <div class="nc-facets__panel-head">
+      <span class="nc-facets__panel-status">{{ 'collections.filter.selected' | t: count: filter.active_values.size }}</span>
+      <a href="{{ filter.url_to_remove }}" class="nc-facets__reset" data-nc-facets-link>{{ 'collections.filter.reset' | t }}</a>
+    </div>
+    <div class="nc-facets__panel-body">
+      <fieldset class="nc-facets__values">
+        <legend class="nc-visually-hidden">{{ filter.label | escape }}</legend>
+        <ul class="nc-facets__list" role="list">
+          {%- for value in filter.values -%}
+            <li>{%- render 'facets-value', value: value, id: ff_id, index: forloop.index -%}</li>
+          {%- endfor -%}
+        </ul>
+      </fieldset>
+    </div>
+{%- endcase -%}

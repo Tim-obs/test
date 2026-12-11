@@ -17,12 +17,11 @@
     });
   }
 
-  /* Shopify returns prices as decimal strings ("59.99"); the offline harness returns integer cents. */
+  /* Shopify returns prices as decimal amount strings ("59.99", or "1000" in zero-decimal currencies); the offline
+     harness returns integer cents (numbers). */
   function toCents(value) {
     if (value === null || value === undefined || value === '') return null;
-    var text = String(value);
-    if (text.indexOf('.') > -1) return Math.round(parseFloat(text) * 100);
-    var n = parseInt(text, 10);
+    var n = typeof value === 'number' ? value : Math.round(parseFloat(value) * 100);
     return isNaN(n) ? null : n;
   }
 

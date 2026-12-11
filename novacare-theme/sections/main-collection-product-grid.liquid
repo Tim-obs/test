@@ -1,167 +1,223 @@
 {%- comment -%}
-  Collection product grid: filters (Shopify storefront filters), sort, product count, cards, pagination.
-  Measured live: 4 columns x 295px + 40px gap (desktop), 2 columns + 20px gap (mobile); "13 products" count right.
+  Collection product grid with Shopify storefront filtering (collection.filters), sorting, count and pagination.
+  Filters/sort UI: snippets/facets.liquid (+ assets/facets.js <nc-facets>: AJAX re-render through the Section Rendering
+  API, URL kept in sync; plain GET forms without JS). Cards: snippets/product-card.liquid.
+  Live /collections/all: 4 x 295 cards, 40px gaps, rows top aligned; 2 x 170 on mobile with 20px gaps.
 {%- endcomment -%}
 {{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+{{ 'component-pagination.css' | asset_url | stylesheet_tag }}
 {{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
-{%- liquid
-  assign pg_per_page = section.settings.products_per_page
-  assign pg_sort_by = collection.sort_by | default: collection.default_sort_by
--%}
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
 {%- style -%}
-  #shopify-section-{{ section.id }} .nc-collection {
+  #shopify-section-{{ section.id }} {
     --nc-section-pt: {{ section.settings.padding_top }}px;
     --nc-section-pb: {{ section.settings.padding_bottom }}px;
   }
 {%- endstyle -%}
-<div class="nc-collection nc-section nc-page-width" id="NcProductGrid-{{ section.id }}">
-  {%- paginate collection.products by pg_per_page -%}
-    <div class="nc-collection-toolbar">
-      {%- if section.settings.enable_filtering and collection.filters != empty -%}
-        <form class="nc-facets" id="NcFacets-{{ section.id }}" method="get" action="{{ collection.url }}">
-          <span class="nc-facets__label">{{ 'collections.filter.label' | t }}</span>
-          {%- for filter in collection.filters -%}
-            <details class="nc-facets__filter" data-nc-close-outside>
-              <summary class="nc-facets__summary">
-                <span>{{ filter.label | escape }}{% if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %}</span>
-                {%- render 'icon-chevron-down', size: 12 -%}
-              </summary>
-              <div class="nc-facets__panel">
-                {%- case filter.type -%}
-                  {%- when 'price_range' -%}
-                    {%- liquid
-                      assign pr_min = filter.min_value.value | divided_by: 100.0
-                      assign pr_max = filter.max_value.value | divided_by: 100.0
-                      assign pr_range_max = filter.range_max | divided_by: 100.0
-                    -%}
-                    <div class="nc-facets__price">
-                      <div class="nc-field">
-                        <input class="nc-field__input" type="number" min="0" step="0.01" id="NcFilterMin-{{ section.id }}" name="{{ filter.min_value.param_name }}" {% if filter.min_value.value %}value="{{ pr_min }}"{% endif %} placeholder="0" data-nc-autosubmit>
-                        <label class="nc-field__label" for="NcFilterMin-{{ section.id }}">{{ 'collections.filter.from' | t }}</label>
-                      </div>
-                      <div class="nc-field">
-                        <input class="nc-field__input" type="number" min="0" step="0.01" id="NcFilterMax-{{ section.id }}" name="{{ filter.max_value.param_name }}" {% if filter.max_value.value %}value="{{ pr_max }}"{% endif %} placeholder="{{ pr_range_max }}" data-nc-autosubmit>
-                        <label class="nc-field__label" for="NcFilterMax-{{ section.id }}">{{ 'collections.filter.to' | t }}</label>
-                      </div>
-                    </div>
-                  {%- else -%}
-                    <ul class="nc-facets__list" role="list">
-                      {%- for value in filter.values -%}
-                        <li>
-                          <label class="nc-checkbox{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
-                            <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %} data-nc-autosubmit>
-                            <span>{{ value.label | escape }} ({{ value.count }})</span>
-                          </label>
-                        </li>
-                      {%- endfor -%}
-                    </ul>
-                {%- endcase -%}
-                {%- if filter.active_values.size > 0 or filter.min_value.value or filter.max_value.value -%}
-                  <a href="{{ filter.url_to_remove }}" class="nc-facets__reset">{{ 'collections.filter.reset' | t }}</a>
-                {%- endif -%}
-              </div>
-            </details>
-          {%- endfor -%}
-          {%- if collection.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
-          <noscript><button type="submit" class="nc-button nc-button--small">{{ 'collections.filter.apply' | t }}</button></noscript>
-        </form>
+{%- liquid
+  assign pg_cols = section.settings.columns_desktop | default: 4
+  assign pg_cols_m = section.settings.columns_mobile | default: '2' | plus: 0
+  assign pg_gaps = pg_cols | minus: 1 | times: 40
+  assign pg_slot = 1300 | minus: pg_gaps | divided_by: pg_cols
+  assign pg_gaps_m = pg_cols_m | minus: 1 | times: 20 | plus: 30
+  assign pg_sizes = '(min-width: 1400px) ' | append: pg_slot | append: 'px, (min-width: 990px) calc((100vw - ' | append: pg_gaps | append: 'px - 100px) / ' | append: pg_cols | append: '), (min-width: 750px) calc((100vw - 140px) / 2), calc((100vw - ' | append: pg_gaps_m | append: 'px) / ' | append: pg_cols_m | append: ')'
+-%}
+{%- paginate collection.products by section.settings.products_per_page -%}
+  {%- liquid
+    assign pg_count = collection.products_count | default: 0
+    assign pg_count_text = 'collections.product_count' | t: count: pg_count
+    assign pg_clear_url = collection.url
+    if collection.sort_by != blank
+      assign pg_clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by
+    endif
+    assign pg_active = false
+    for filter in collection.filters
+      if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil
+        assign pg_active = true
+      endif
+    endfor
+  -%}
+  <nc-facets class="nc-main-collection nc-section" id="NcFacets-{{ section.id }}" data-section-id="{{ section.id }}">
+    <div class="nc-page-width">
+      {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+        {%- render 'facets',
+          results: collection,
+          section_id: section.id,
+          action_url: collection.url,
+          count_text: pg_count_text,
+          clear_url: pg_clear_url,
+          enable_filtering: section.settings.enable_filtering,
+          enable_sorting: section.settings.enable_sorting,
+          filter_type: section.settings.filter_type
+        -%}
+      {%- else -%}
+        <p class="nc-main-collection__count" role="status">{{ pg_count_text }}</p>
       {%- endif -%}
 
-      <div class="nc-collection-toolbar__right">
-        {%- if section.settings.enable_sorting -%}
-          <form class="nc-sort" method="get" action="{{ collection.url }}">
-            {%- for filter in collection.filters -%}
-              {%- for value in filter.active_values -%}
-                <input type="hidden" name="{{ value.param_name }}" value="{{ value.value }}">
-              {%- endfor -%}
-              {%- if filter.type == 'price_range' -%}
-                {%- if filter.min_value.value -%}<input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | divided_by: 100.0 }}">{%- endif -%}
-                {%- if filter.max_value.value -%}<input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | divided_by: 100.0 }}">{%- endif -%}
-              {%- endif -%}
+      <div class="nc-main-collection__results" id="NcProductGrid-{{ section.id }}" data-nc-facets-results>
+        {%- if collection.products.size == 0 -%}
+          <div class="nc-main-collection__empty">
+            <h2 class="nc-main-collection__empty-title">{{ 'collections.empty' | t }}</h2>
+            {%- if pg_active -%}
+              <p class="nc-main-collection__empty-text">{{ 'collections.filter.empty_html' | t: link: pg_clear_url }}</p>
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <ul class="nc-product-grid nc-main-collection__grid" role="list" style="--nc-cols: {{ pg_cols }}; --nc-cols-mobile: {{ pg_cols_m }};">
+            {%- for product in collection.products -%}
+              {%- liquid
+                assign pg_loading = 'lazy'
+                assign pg_priority = 'auto'
+                if forloop.index <= pg_cols and paginate.current_page == 1
+                  assign pg_loading = 'eager'
+                  if forloop.first
+                    assign pg_priority = 'high'
+                  endif
+                endif
+              -%}
+              <li class="nc-product-grid__item">
+                {%- render 'product-card',
+                  product: product,
+                  image_ratio: section.settings.image_ratio,
+                  show_rating: section.settings.show_rating,
+                  show_quick_add: section.settings.show_quick_add,
+                  show_secondary_image: section.settings.show_secondary_image,
+                  sizes: pg_sizes,
+                  loading: pg_loading,
+                  fetchpriority: pg_priority,
+                  reveal_index: forloop.index0
+                -%}
+              </li>
             {%- endfor -%}
-            <label class="nc-sort__label" for="NcSortBy-{{ section.id }}">{{ 'collections.sort.label' | t }}</label>
-            <div class="nc-sort__select-wrap">
-              <select class="nc-sort__select" id="NcSortBy-{{ section.id }}" name="sort_by" data-nc-autosubmit>
-                {%- for option in collection.sort_options -%}
-                  <option value="{{ option.value | escape }}"{% if option.value == pg_sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
-                {%- endfor -%}
-              </select>
-              {%- render 'icon-chevron-down', size: 12 -%}
-            </div>
-            <noscript><button type="submit" class="nc-button nc-button--small">{{ 'collections.sort.apply' | t }}</button></noscript>
-          </form>
+          </ul>
+          {%- render 'pagination', paginate: paginate, class: 'nc-pagination--underline' -%}
         {%- endif -%}
-        <p class="nc-collection-toolbar__count" role="status">{{ 'collections.product_count' | t: count: collection.products_count }}</p>
       </div>
     </div>
-
-    {%- assign pg_active = 0 -%}
-    {%- for filter in collection.filters -%}
-      {%- assign pg_active = pg_active | plus: filter.active_values.size -%}
-    {%- endfor -%}
-    {%- if pg_active > 0 -%}
-      <ul class="nc-facets__active" role="list">
-        {%- for filter in collection.filters -%}
-          {%- for value in filter.active_values -%}
-            <li><a href="{{ value.url_to_remove }}" class="nc-facets__chip">{{ filter.label | escape }}: {{ value.label | escape }} {% render 'icon-close', size: 12 %}<span class="nc-visually-hidden">{{ 'collections.filter.remove' | t }}</span></a></li>
-          {%- endfor -%}
-        {%- endfor -%}
-        <li><a href="{{ collection.url }}{% if collection.sort_by != blank %}?sort_by={{ collection.sort_by }}{% endif %}" class="nc-facets__clear">{{ 'collections.filter.clear_all' | t }}</a></li>
-      </ul>
-    {%- endif -%}
-
-    {%- if collection.products.size == 0 -%}
-      <div class="nc-empty-state">
-        <p class="nc-h3">{{ 'collections.empty' | t }}</p>
-        {%- if pg_active > 0 -%}<a href="{{ collection.url }}" class="nc-button">{{ 'collections.filter.clear_all' | t }}</a>{%- endif -%}
-      </div>
-    {%- else -%}
-      <ul class="nc-product-grid" role="list" style="--nc-cols: {{ section.settings.columns_desktop }}; --nc-cols-tablet: {{ section.settings.columns_desktop | at_most: 3 }}; --nc-cols-mobile: {{ section.settings.columns_mobile }};">
-        {%- for product in collection.products -%}
-          {%- liquid
-            assign pg_loading = 'lazy'
-            if forloop.index <= section.settings.columns_desktop
-              assign pg_loading = 'eager'
-            endif
-            assign pg_reveal = nil
-            if settings.animations_reveal_on_scroll
-              assign pg_reveal = forloop.index0
-            endif
-          -%}
-          <li class="nc-product-grid__item">
-            {%- render 'product-card', product: product, loading: pg_loading, heading_tag: 'h2', reveal_index: pg_reveal -%}
-          </li>
-        {%- endfor -%}
-      </ul>
-      {%- if paginate.pages > 1 -%}
-        {%- render 'pagination', paginate: paginate -%}
-      {%- endif -%}
-    {%- endif -%}
-  {%- endpaginate -%}
-</div>
+  </nc-facets>
+{%- endpaginate -%}
 
 {% schema %}
 {
   "name": "Product grid",
   "tag": "section",
-  "class": "nc-collection-grid-section",
+  "class": "nc-section-collection-product-grid",
   "settings": [
-    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 4, "max": 48, "step": 4, "default": 24 },
-    { "type": "range", "id": "columns_desktop", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 36,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
     {
       "type": "select",
       "id": "columns_mobile",
       "label": "Columns on mobile",
+      "default": "2",
       "options": [
         { "value": "1", "label": "1" },
         { "value": "2", "label": "2" }
-      ],
-      "default": "2"
+      ]
     },
-    { "type": "checkbox", "id": "enable_filtering", "label": "Enable filtering", "default": true, "info": "Filters are set up in the Search & Discovery app." },
-    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 }
+    {
+      "type": "header",
+      "content": "Filtering and sorting"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering",
+      "default": true,
+      "info": "Choose the filters in the Search & Discovery app (default: Availability and Price)."
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "label": "Desktop filter layout",
+      "default": "horizontal",
+      "options": [
+        { "value": "horizontal", "label": "Horizontal dropdowns" },
+        { "value": "drawer", "label": "Drawer" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Product card"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "default": "square",
+      "options": [
+        { "value": "adapt", "label": "Adapt to image" },
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "label": "Show second image on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show product rating",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show add to cart button",
+      "default": true,
+      "info": "Products with several variants show \"Choose options\" (link to the product page)."
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "info": "Mobile uses 75% of the top and bottom padding."
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    }
   ]
 }
 {% endschema %}

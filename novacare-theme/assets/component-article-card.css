@@ -1,0 +1,199 @@
+/* Article card (snippets/article-card.liquid): blog grid ('blog' layout) and search results ('grid' layout).
+   Blog (live /blogs/news): white card, radius 12, shadow 10px 10px 35px rgba(18,18,18,.05), image 307 high (220 mobile),
+   title 31.2/38.4 (26/32) centred, date 10/12 bold uppercase, excerpt 16/28.8 (15/27) rgba(18,18,18,.9).
+   Grid (live /search): product-card frame, square image, "Blog" badge on the image, title 23.4/28.8 (17/20.9). */
+.nc-article-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 1.2rem;
+  background-color: var(--nc-color-background);
+  color: var(--nc-color-text);
+  box-shadow: 10px 10px 35px rgba(var(--nc-color-text-rgb), 0.05);
+}
+
+.nc-article-card--grid {
+  height: auto;
+  border-radius: var(--nc-radius-card);
+  box-shadow: 2px 6px 15px rgba(var(--nc-color-text-rgb), 0.1);
+}
+
+.nc-article-card__media {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background-color: rgba(var(--nc-color-text-rgb), 0.1);
+}
+
+.nc-article-card--grid .nc-article-card__media {
+  border-radius: var(--nc-radius-card);
+}
+
+.nc-article-card__media--square {
+  aspect-ratio: 1 / 1;
+}
+
+.nc-article-card__media--adapt {
+  aspect-ratio: var(--nc-ratio, 1.5);
+}
+
+.nc-article-card__media--small,
+.nc-article-card__media--medium {
+  height: 22rem;
+}
+
+.nc-article-card__media--large {
+  height: 30rem;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-article-card__media--medium {
+    height: 30.7rem;
+  }
+
+  .nc-article-card__media--large {
+    height: 40rem;
+  }
+}
+
+.nc-article-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.nc-article-card__badge {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  padding: 0 0.5rem;
+  border: 1px solid rgba(var(--nc-color-text-rgb), 0.1);
+  border-radius: 0.6rem;
+  background-color: var(--nc-color-background);
+  color: rgba(var(--nc-color-text-rgb), 0.9);
+  font-size: 1rem;
+  font-weight: var(--nc-font-body-weight-bold);
+  line-height: 1.75rem;
+  letter-spacing: 0.1rem;
+}
+
+.nc-article-card__content {
+  flex: 1 1 auto;
+  padding: 2rem 3rem;
+  text-align: center;
+}
+
+.nc-article-card--grid .nc-article-card__content {
+  padding: 1.5rem 1rem 2rem;
+}
+
+.nc-article-card__title {
+  margin: 0 0 0.6rem;
+  font-size: var(--nc-h2-size);
+  line-height: var(--nc-heading-line-height);
+  letter-spacing: 0.078rem;
+  overflow-wrap: anywhere;
+}
+
+.nc-article-card--grid .nc-article-card__title {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 2.09rem;
+}
+
+.nc-article-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Whole card clickable */
+.nc-article-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.nc-article-card__link:focus-visible {
+  outline: none;
+}
+
+.nc-article-card__link:focus-visible::after {
+  outline: 2px solid rgba(var(--nc-color-text-rgb), 0.5);
+  outline-offset: 3px;
+  border-radius: 1.2rem;
+}
+
+.nc-article-card__date {
+  margin: 0;
+  padding-top: 0.4rem;
+  color: var(--nc-color-text);
+  font-size: 1rem;
+  font-weight: var(--nc-font-body-weight-bold);
+  line-height: 1.2rem;
+  letter-spacing: 0.13rem;
+  text-transform: uppercase;
+}
+
+.nc-article-card--grid .nc-article-card__date {
+  margin-top: -0.2rem;
+  padding-top: 0;
+}
+
+.nc-article-card__excerpt {
+  max-width: 82rem;
+  margin: 1.2rem auto 2rem;
+  color: rgba(var(--nc-color-text-rgb), 0.9);
+  font-size: 1.5rem;
+  line-height: 2.7rem;
+  letter-spacing: 0.09rem;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-article-card--grid .nc-article-card__content {
+    padding: 2rem 1rem;
+  }
+
+  .nc-article-card--grid .nc-article-card__title {
+    font-size: 2.34rem;
+    line-height: 2.88rem;
+  }
+
+  .nc-article-card__badge {
+    padding: 0 0.6rem;
+    font-size: 1.2rem;
+    line-height: 2.1rem;
+  }
+
+  .nc-article-card__excerpt {
+    font-size: 1.6rem;
+    line-height: 2.88rem;
+    letter-spacing: 0.096rem;
+  }
+}
+
+@media screen and (min-width: 750px) and (hover: hover) {
+  .nc-hover-on .nc-article-card:hover .nc-article-card__img {
+    transform: scale(1.03);
+  }
+
+  .nc-article-card:hover .nc-article-card__link {
+    text-decoration: underline;
+    text-decoration-thickness: 0.1rem;
+    text-underline-offset: 0.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-article-card__img {
+    transition: none;
+  }
+}
