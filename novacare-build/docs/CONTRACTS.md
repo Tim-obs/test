@@ -22,15 +22,45 @@ pages → `cart.*`, `collections.*`, `search.*`, `blogs.*`, `customer.*`, `templ
 
 ## 2. Bundle offer → cart (product, global and pages agents)
 - The offer adds the main product's FIRST available variant × tier quantity with line-item properties
-  `_nc_bundle` = tier title (e.g. "Buy 2"). Free gifts (only when the block setting "add gifts to cart" is on and the
-  gift product exists on the store) are added as separate lines with properties `_nc_gift` = "1" and
-  `_nc_bundle` = tier title. Properties starting with `_` are hidden by Shopify at checkout; the cart drawer and the cart
-  page must not print them either, but must show a small "FREE GIFT" tag on lines with `_nc_gift` (and print a line's
-  price as "FREE" when its final line price is 0).
+  `_nc_bundle` = tier title (e.g. "Buy 2"). The visor tiers add "1 Visor" × tier quantity the same way.
+- Free gifts are added only when the block setting "Add free gifts to the cart" is on (OFF in every shipped
+  template) and the gift product exists on the store. Then the main line also gets `_nc_bundle_id` (a short id per
+  bundle; a second add of the same tier reuses the id of that tier's line already in the cart, so the lines merge),
+  and each gift is a separate line with `_nc_gift` = "1", `_nc_bundle` = tier title and the same `_nc_bundle_id`.
+  Gifts from the unlocked reward cards (e.g. the warranty) also get `_nc_reward` = "1" and are added at most once per
+  cart. Add-ons are lines with `_nc_addon` = "1" (never touched by the gift rules).
+- Properties starting with `_` are hidden by Shopify at checkout; the cart drawer and the cart page never print them.
+- Gift lines in the cart (drawer and cart page, snippets/cart-line-item.liquid):
+  - final line price 0 → small "FREE GIFT" tag (the discount title is not repeated) and the price prints "FREE";
+  - final line price > 0 (no discount, or only some units free) → a neutral "Gift" label, the line's discount
+    titles if any, and the real price; never the word "free" for money that is charged;
+  - no quantity stepper: the quantity is plain text (plus a hidden `updates[]` input so the no-JS cart form keeps
+    its line order); the remove button stays.
+- Removing a bundle line (remove button, "−" at 1, or typing 0) also removes, in the same /cart/update.js request,
+  the gift lines with the same `_nc_bundle_id` (lines without an id: same `_nc_bundle` and no id). Reward gifts are
+  removed with it only when no other bundle line stays in the cart.
+- Changing a bundle line's quantity never adds gifts. The safety net (`NC.cart.trimGifts`, run after every cart
+  change/update and after the offer's add) removes the gift units that are no longer free: per variant it counts
+  the free units on ALL lines of that variant (free units of a line = line discount ÷ unit price, rounded down; a
+  $0 variant counts as free) and, when the gift units of that variant exceed them, lowers the gift lines (gifts of
+  a bundle that is gone first, then the most charged lines). So an add-on line that took the native discount's free
+  unit does not cost the customer a gift. The offer logs `[bundle offer] Removed gift lines that were still charged
+  (create the automatic "Buy X get Y" discounts first):` with the titles; the cart shows a polite notice
+  (`general.cart.gifts_removed`).
 - After adding: if the block's "skip cart" setting is on → `window.location = routes.root_url + 'checkout'`;
   otherwise dispatch `nc:cart:updated` (detail = cart JSON from /cart.js) and `nc:cart:open`.
 - The gifts become free through native automatic Buy X Get Y discounts created in the admin tomorrow; the theme
-  never fakes prices in the cart.
+  never fakes prices in the cart. Native discounts cannot read line properties: a free unit can land on an add-on
+  line of the same product, which is why the safety net counts per variant over all lines.
+- Cart line controls (drawer and cart page): "−", the quantity box, "+" and remove carry
+  `data-nc-focus-id` = `<line key>-dec|-qty|-inc|-remove`. After every re-render global.js puts focus back on the
+  element with the same `data-nc-focus-id` (else the same id). Enter in a quantity box (`[data-nc-qty-input]`)
+  updates that line (one global keydown handler) and never submits the cart form, whose default button is
+  "Check out". Errors go to `[data-nc-cart-error]` (role="alert"), the gift safety-net message to
+  `[data-nc-cart-notice]` (role="status"). In the theme editor the drawer opens on section select / re-render
+  without taking focus.
+- Harness: `serve.js`/`render.js --discounts props|none|bxgy|bxgy-reverse` simulates the discounts
+  (harness/lib/cart.js); carts `giftCharged` (a charged gift line) and `pouchMix` (an add-on pouch and gift pouches).
 
 ## 3. Reviews (reviews, product, pages, content agents)
 - `{% render 'review-badge', product: product, style: 'card' %}` (collection/product cards) and

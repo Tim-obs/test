@@ -11,12 +11,12 @@
 {%- endstyle -%}
 <nc-customer class="nc-customer nc-section nc-page-width">
   <div class="nc-customer__head">
-    <h1 class="nc-customer__title nc-h1">{{ 'customer.account.title' | t }}</h1>
+    <h1 class="nc-customer__title nc-heading-h1">{{ 'customer.account.title' | t }}</h1>
     <a href="{{ routes.account_logout_url }}" class="nc-customer__link">{%- render 'icon-account', size: 18 -%}{{ 'customer.account.log_out' | t }}</a>
   </div>
   <div class="nc-customer__columns">
     <div class="nc-customer__orders">
-      <h2 class="nc-h3">{{ 'customer.orders.title' | t }}</h2>
+      <h2 class="nc-heading-h3">{{ 'customer.orders.title' | t }}</h2>
       {%- paginate customer.orders by 20 -%}
         {%- if customer.orders.size > 0 -%}
           <div class="nc-table-scroll">
@@ -50,7 +50,7 @@
       {%- endpaginate -%}
     </div>
     <div class="nc-customer__details">
-      <h2 class="nc-h3">{{ 'customer.account.details' | t }}</h2>
+      <h2 class="nc-heading-h3">{{ 'customer.account.details' | t }}</h2>
       {%- if customer.default_address != blank -%}
         {%- render 'customer-address', address: customer.default_address -%}
       {%- endif -%}

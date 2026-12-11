@@ -1,7 +1,9 @@
 {%- comment -%}
   Header (global, header group).
-  Desktop (>= 990px): wrapped inline menu on the left (the last link can be a pill button), centered logo,
-  search / account / cart icons on the right. Below 990px: menu drawer button, centered logo, search + cart.
+  Desktop (>= "Show the full menu from screen width", default 1280px): wrapped inline menu on the left (the last link
+  can be a pill button), centered logo, search / account / cart icons on the right. Narrower screens: menu drawer
+  button, centered logo, search (+ account from 750px) + cart. 1280px is measured: the live 8-item menu keeps its
+  3-row layout (header 161px) down to 1264px and grows to 4 rows (167px, 203px below 1180px) under it.
   Behaviour (assets/header.js): sticky modes, menu drawer (focus trap, Escape), search modal (focus trap, Escape).
   Predictive search (assets/predictive-search.js) uses the Ajax API at routes.predictive_search_url + '.json'
   when Theme settings > Search > "Enable search suggestions" is on.
@@ -11,6 +13,10 @@
 <script src="{{ 'header.js' | asset_url }}" defer="defer"></script>
 {%- liquid
   assign h_menu = section.settings.menu
+  assign h_desktop_from = section.settings.desktop_menu_from | default: 990
+  if h_desktop_from < 990
+    assign h_desktop_from = 990
+  endif
   assign h_cta_index = 0
   if section.settings.highlight_last_item and h_menu.links.size > 1
     assign h_cta_index = h_menu.links.size
@@ -69,6 +75,27 @@
       --nc-header-pb: {{ section.settings.padding_bottom }}px;
     }
   }
+  {%- if h_desktop_from > 990 %}
+  @media screen and (min-width: 990px) and (max-width: {{ h_desktop_from | minus: 0.02 }}px) {
+    #shopify-section-{{ section.id }} {
+      --nc-header-pt: {{ section.settings.padding_top_mobile }}px;
+      --nc-header-pb: {{ section.settings.padding_bottom_mobile }}px;
+    }
+    #shopify-section-{{ section.id }} .nc-header {
+      grid-template-areas: 'drawer logo icons';
+      column-gap: normal;
+    }
+    #shopify-section-{{ section.id }} .nc-header__drawer {
+      display: block;
+    }
+    #shopify-section-{{ section.id }} .nc-header__nav {
+      display: none;
+    }
+    #shopify-section-{{ section.id }} .nc-header__logo-wrap {
+      margin-left: 0;
+    }
+  }
+  {%- endif %}
 {%- endstyle -%}
 <nc-sticky-header
   class="nc-header-wrapper{% if section.settings.show_border %} nc-header-wrapper--border{% endif %}"
@@ -76,7 +103,7 @@
 >
   <header class="nc-header nc-page-width">
     {%- comment -%} Menu drawer (mobile and tablet) {%- endcomment -%}
-    <nc-menu-drawer class="nc-header__drawer">
+    <nc-menu-drawer class="nc-header__drawer" data-desktop-from="{{ h_desktop_from }}">
       <details class="nc-menu-drawer-container">
         <summary class="nc-header__icon nc-header__icon--menu" aria-label="{{ 'header.menu.open' | t }}" aria-controls="NcMenuDrawer-{{ section.id }}">
           <svg class="nc-icon nc-header__svg nc-header__svg--menu" width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M0 1h20M0 9h20M0 17h20"/></svg>
@@ -129,12 +156,12 @@
             {%- if h_show_localization -%}
               {%- form 'localization', id: 'NcDrawerLocalization', class: 'nc-localization' -%}
                 <details class="nc-localization__disclosure" data-nc-close-outside>
-                  <summary class="nc-localization__toggle" aria-label="{{ 'header.localization.country' | t }}: {{ localization.country.name | escape }} ({{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }})">
+                  <summary class="nc-localization__toggle">
                     {%- assign h_flag = localization.country | image_url: width: 44 -%}
                     {%- if h_flag != blank -%}
                       <img class="nc-localization__flag" src="{{ h_flag }}" alt="" width="22" height="22" loading="lazy">
                     {%- endif -%}
-                    <span class="nc-localization__label">{{ localization.country.name | escape }} | {{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}</span>
+                    <span class="nc-localization__label"><span class="nc-visually-hidden">{{ 'header.localization.country' | t }}: </span>{{ localization.country.name | escape }} | {{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}</span>
                     {%- render 'icon-chevron-down', size: 14 -%}
                   </summary>
                   <ul class="nc-localization__list" role="list">
@@ -194,7 +221,7 @@
       {%- if request.page_type == 'index' -%}<h1 class="nc-header__heading">{%- else -%}<div class="nc-header__heading">{%- endif -%}
         <a href="{{ routes.root_url }}" class="nc-header__logo-link">
           {%- if settings.logo != blank -%}
-            {%- render 'image', image: settings.logo, widths: h_logo_widths, sizes: h_logo_sizes, loading: 'eager', class: 'nc-header__logo', alt: h_logo_alt -%}
+            {%- render 'image', image: settings.logo, widths: h_logo_widths, sizes: h_logo_sizes, loading: 'eager', fetchpriority: 'auto', class: 'nc-header__logo', alt: h_logo_alt -%}
           {%- else -%}
             <span class="nc-header__logo-text">{{ shop.name | escape }}</span>
           {%- endif -%}
@@ -308,6 +335,17 @@
     { "type": "paragraph", "content": "Logo and logo size are set in Theme settings > Logo and favicon. Search suggestions are set in Theme settings > Search." },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
     { "type": "checkbox", "id": "highlight_last_item", "label": "Show the last menu item as a button", "default": true },
+    {
+      "type": "range",
+      "id": "desktop_menu_from",
+      "label": "Show the full menu from screen width",
+      "min": 990,
+      "max": 1600,
+      "step": 10,
+      "unit": "px",
+      "default": 1280,
+      "info": "Narrower screens use the menu button. 1280 px keeps the current 8-item menu in 3 rows; raise it if you add menu items and the header gets taller."
+    },
     { "type": "color", "id": "cta_color", "label": "Menu button background (desktop)", "default": "#1F4F7A" },
     { "type": "color", "id": "cta_text_color", "label": "Menu button text", "default": "#FFFFFF" },
     { "type": "color", "id": "cta_color_mobile", "label": "Menu button background (mobile menu)", "default": "#DC3545" },

@@ -12,7 +12,10 @@ expanded: `shots/states/custom_liquid_iW3AAJ_open_desktop.png` / `_mobile.png`.
 - Card: h3 "Vivian Borovickic", 5 green star tiles + "Unprompted review", excerpt quote with green highlight
   ("it dislodged it enough for him to breathe"), `<details>` "Read the full review" / "Show less" with the full 2-paragraph review,
   footer link "Read more reviews →" (new tab) + "★ 4.6 on Trustpilot".
-- Link: live `https://www.trustpilot.com/review/novacareus.com` -> content file uses `https://www.trustpilot.com/review/novahcare.us`
+- Link: live `https://www.trustpilot.com/review/novacareus.com`. R6b fix P1: a novahcare.us profile does not exist, so
+  "Read more reviews →" now jumps to the page's own reviews section (`#reviews`, same tab) and "★ 4.6 on Trustpilot" is
+  plain text. Merchant question MQ1 decides whether the live profile URL comes back (lint allowlist for exactly that URL).
+  Earlier note:
   (CONVENTIONS: no old domain in links) - **merchant must confirm** (INDEX blocked/unclear).
 
 ## 2. Layout
@@ -46,7 +49,7 @@ expanded: `shots/states/custom_liquid_iW3AAJ_open_desktop.png` / `_mobile.png`.
 ## 4. Behaviour
 - `<details>` toggle: opening hides the excerpt (CSS `:has()`), shows the full review and swaps "Read the full review" -> "Show less";
   card height 273 -> 536 desktop (310.6 -> 722.3 mobile). Native disclosure triangle kept.
-- Trustpilot link: underline, removed on hover; opens in a new tab (`rel="noopener"`).
+- "Read more reviews" link: underline, removed on hover; live opens Trustpilot in a new tab, ours jumps to `#reviews` (P1).
 - No reveal animation.
 
 ## 5. Implementation (`custom-liquid`)
@@ -69,5 +72,5 @@ expanded: `shots/states/custom_liquid_iW3AAJ_open_desktop.png` / `_mobile.png`.
 
 ## 6. Notes / fixes
 - Product condition uses the Nova handle `novacare-anti-choking-device` (plus the live handle, harmless).
-- Trustpilot URL/rating: see INDEX blocked/unclear (profile for the new domain unknown).
+- Trustpilot URL/rating: see INDEX blocked/unclear (profile for the new domain unknown). R6b P1: link -> `#reviews` until MQ1.
 - "Those words will stay with me forever..I truly believe" (double dot) is the customer's text - kept verbatim.

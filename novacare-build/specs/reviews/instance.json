@@ -10,6 +10,7 @@
     "show_item_type": true,
     "show_replies": true,
     "truncate_lines": 0,
+    "truncate_chars": 500,
     "write_review_mode": "form",
     "write_review_heading": "Your honest rating helps the next family decide before they ever need it.",
     "write_review_new_tab": false,

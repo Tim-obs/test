@@ -56,7 +56,9 @@ function mapHandle(h) {
   return h === LIVE_MAIN_HANDLE ? MAIN_HANDLE : h;
 }
 
-// Rewrites merchant HTML: live-domain links -> relative, live CDN images -> Nova CDN (when mapped).
+// Rewrites merchant HTML: live-domain links -> relative, live CDN images -> Nova CDN (when mapped). Links that point at
+// https://www.claudeusercontent.com/<store path> (a wrong host pasted on live, 17 links in 6 News posts) become relative
+// too, as tomorrow's article payloads do after the R6b fix P2 (specs/r6/fix_tomorrow_payloads.py).
 function rewriteContent(html) {
   return String(html || '')
     .replace(/(?:https?:)?\/\/(?:novacareus\.com\/cdn\/shop\/(?:files|articles|products)|cdn\.shopify\.com\/s\/files\/1\/0791\/6873\/3417\/(?:files|articles|products))\/([^"'\s)?]+)(\?[^"'\s)]*)?/g, (m, name) => {
@@ -64,6 +66,7 @@ function rewriteContent(html) {
       return n ? `https://cdn.shopify.com/s/files/1/0868/9988/4268/files/${n}` : m;
     })
     .replace(/https?:\/\/(?:www\.)?novacareus\.com(?=\/|["'])/g, '')
+    .replace(/https?:\/\/(?:www\.)?claudeusercontent\.com(?=\/)/g, '')
     .replace(new RegExp(`/products/${LIVE_MAIN_HANDLE}`, 'g'), `/products/${MAIN_HANDLE}`);
 }
 
@@ -372,6 +375,13 @@ function buildCarts(products) {
       return { variant_id: p.variants[0].id, quantity: g.qty, properties: { _nc_gift: '1', _nc_bundle: 'Buy 2' }, note: `${p.handle} (${g.text || 'gift'})` };
     })
     .filter(Boolean);
+  // Gift-line test carts (docs/CONTRACTS.md section 2; tomorrow/VERIFY T1/T2). Variant ids by handle.
+  const vid = (h) => {
+    const p = products.find((x) => x.handle === h);
+    return p ? p.variants[0].id : null;
+  };
+  const gift = (h, qty, title, id, extra = {}) => ({ variant_id: vid(h), quantity: qty, properties: { _nc_gift: '1', _nc_bundle: title, _nc_bundle_id: id, ...extra } });
+  const withIds = (lines) => lines.filter((l) => l.variant_id != null);
   return {
     empty: { description: 'Empty cart', lines: [] },
     device1: { description: '1 x device (1PCS variant)', lines: [{ variant_id: mainV1, quantity: 1 }] },
@@ -379,6 +389,30 @@ function buildCarts(products) {
       description: '2 x device (1PCS, _nc_bundle "Buy 2") + free gift lines (_nc_gift "1") at $0 through a simulated automatic discount; gifts drop out with --missing-gifts',
       lines: [{ variant_id: mainV1, quantity: 2, properties: { _nc_bundle: 'Buy 2' } }, ...giftLines.map(({ note, ...l }) => l)],
       gift_notes: giftLines.map((l) => l.note),
+    },
+    giftCharged: {
+      description: 'Buy 1 device (bundle id b1) + its mask, tube and warranty gifts, plus 2 pouch gift units left from a removed "Buy 2" (bundle id b2). Default discounts "bxgy" (native D1-D4): the pouch gift line is charged.',
+      discounts: 'bxgy',
+      lines: withIds([
+        { variant_id: mainV1, quantity: 1, properties: { _nc_bundle: 'Buy 1', _nc_bundle_id: 'b1' } },
+        gift('adult-mask-child-mask', 1, 'Buy 1', 'b1'),
+        gift('universal-guide-tube', 1, 'Buy 1', 'b1'),
+        gift('free-2-years-warranty', 1, 'Buy 1', 'b1', { _nc_reward: '1' }),
+        gift('novacare-emergency-access-pouch', 2, 'Buy 2', 'b2'),
+      ]),
+    },
+    pouchMix: {
+      description: 'Buy 2 devices (bundle id b3) + gifts, plus 1 pouch and 1 Express Shipping Protection bought as add-ons (_nc_addon). Default discounts "bxgy-reverse": the add-on pouch takes a free unit first, so 1 gift pouch unit is charged.',
+      discounts: 'bxgy-reverse',
+      lines: withIds([
+        { variant_id: mainV1, quantity: 2, properties: { _nc_bundle: 'Buy 2', _nc_bundle_id: 'b3' } },
+        gift('novacare-emergency-access-pouch', 2, 'Buy 2', 'b3'),
+        gift('adult-mask-child-mask', 2, 'Buy 2', 'b3'),
+        gift('universal-guide-tube', 2, 'Buy 2', 'b3'),
+        gift('free-2-years-warranty', 1, 'Buy 2', 'b3', { _nc_reward: '1' }),
+        { variant_id: vid('novacare-emergency-access-pouch'), quantity: 1, properties: { _nc_addon: '1' } },
+        { variant_id: vid('express-shipping-protection'), quantity: 1, properties: { _nc_addon: '1' } },
+      ]),
     },
   };
 }

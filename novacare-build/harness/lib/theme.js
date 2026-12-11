@@ -15,6 +15,61 @@ const { HARNESS_DIR, DEFAULT_THEME_DIR, HarnessError, readJsonFile, parseJsonLoo
 const SHOP_HOST = 'novahcare.us';
 const GROUP_NUMBERS = { 'header-group': 1, 'footer-group': 2, 'overlay-group': 3, 'aside-group': 4 };
 
+// Storefront filtering / sorting of a collection like Shopify does server-side (?filter.v.availability=1,
+// ?filter.p.product_type=..., ?sort_by=...). Two list filters (Availability, Product type) so the facets UI can be
+// exercised; the original collection object is not changed.
+function queryCollection(col, query) {
+  if (!col) return col;
+  const listOf = (v) => (Array.isArray(v) ? v : v == null || v === '' ? [] : [v]).map(String);
+  const avail = listOf(query['filter.v.availability']);
+  const types = listOf(query['filter.p.product_type']);
+  const base = col.url;
+  const qs = (extra) => {
+    const parts = [];
+    const add = (k, vals) => vals.forEach((v) => parts.push(`${encodeURIComponent(k)}=${encodeURIComponent(v)}`));
+    add('filter.v.availability', extra.avail);
+    add('filter.p.product_type', extra.types);
+    if (query.sort_by) parts.push(`sort_by=${encodeURIComponent(query.sort_by)}`);
+    return parts.length ? `${base}?${parts.join('&')}` : base;
+  };
+  const without = (list, v) => list.filter((x) => x !== v);
+  let items = col.products.slice();
+  if (avail.length) items = items.filter((p) => avail.includes(p.available ? '1' : '0'));
+  if (types.length) items = items.filter((p) => types.includes(String(p.type || '')));
+  const sorters = {
+    'price-ascending': (a, b) => a.price - b.price, 'price-descending': (a, b) => b.price - a.price,
+    'title-ascending': (a, b) => String(a.title).localeCompare(String(b.title)), 'title-descending': (a, b) => String(b.title).localeCompare(String(a.title)),
+  };
+  if (sorters[query.sort_by]) items.sort(sorters[query.sort_by]);
+  const value = (paramName, v, label, count, active, list, key) => ({
+    label, value: v, count, active, param_name: paramName,
+    url_to_add: qs({ avail, types, [key]: [...list, v] }), url_to_remove: qs({ avail, types, [key]: without(list, v) }),
+  });
+  const typeValues = [...new Set(col.products.map((p) => String(p.type || '')).filter(Boolean))];
+  const filters = [
+    {
+      label: 'Availability', param_name: 'filter.v.availability', type: 'list', presentation: 'text',
+      values: [
+        value('filter.v.availability', '1', 'In stock', col.products.filter((p) => p.available).length, avail.includes('1'), avail, 'avail'),
+        value('filter.v.availability', '0', 'Out of stock', col.products.filter((p) => !p.available).length, avail.includes('0'), avail, 'avail'),
+      ],
+      url_to_remove: qs({ avail: [], types }),
+    },
+    {
+      label: 'Product type', param_name: 'filter.p.product_type', type: 'list', presentation: 'text',
+      values: typeValues.map((t) => value('filter.p.product_type', t, t, col.products.filter((p) => String(p.type) === t).length, types.includes(t), types, 'types')),
+      url_to_remove: qs({ avail, types: [] }),
+    },
+  ];
+  for (const f of filters) f.active_values = f.values.filter((v) => v.active);
+  const copy = Object.assign(Object.create(Object.getPrototypeOf(col)), col);
+  copy.products = items;
+  copy.products_count = items.length;
+  copy.filters = filters;
+  copy.sort_by = query.sort_by ? String(query.sort_by) : '';
+  return copy;
+}
+
 class TemplateDrop extends Drop {
   constructor({ name, suffix, directory }) {
     super();
@@ -448,7 +503,7 @@ class Harness {
       }
       case 'collection': {
         const h = opts.handle || 'all';
-        g.collection = pick(st.collections, h, 'Collection');
+        g.collection = queryCollection(pick(st.collections, h, 'Collection'), opts.query || {});
         p = g.collection.url;
         pageTitle = g.collection.title;
         pageDescription = textDesc(g.collection.description) || pageDescription;
@@ -525,7 +580,7 @@ class Harness {
     }
     if (opts.path) p = opts.path;
 
-    const state = { path: p, page: Number(opts.page) || 1, template: t, suppressGroups: !!opts.noGroups, sectionsRendered: [] };
+    const state = { path: p, page: Number(opts.page) || 1, template: t, suppressGroups: !!opts.noGroups, sectionsRendered: [], query: opts.query || {} };
     const linklists = this.buildLinklists(p);
     const env = { store: st, registry: this.registry, linklists, colorSchemes: null };
     state.env = env;
@@ -538,12 +593,12 @@ class Harness {
     }
 
     let cart;
-    if (opts.cartLines) cart = buildCart(opts.cartLines, st, opts.cartMeta || {});
+    if (opts.cartLines) cart = buildCart(opts.cartLines, st, { discounts: opts.discounts, ...(opts.cartMeta || {}) });
     else {
       const name = opts.cart || 'empty';
       const def = st.carts[name];
       if (!def) throw new HarnessError(`Unknown cart state "${name}". Available: ${Object.keys(st.carts).join(', ')}`);
-      cart = buildCart(def.lines, st);
+      cart = buildCart(def.lines, st, { discounts: opts.discounts || def.discounts || 'props' });
     }
 
     const locale = { iso_code: 'en', name: 'English', endonym_name: 'English', primary: true, root_url: '/' };

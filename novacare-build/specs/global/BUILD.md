@@ -43,6 +43,10 @@ specs/global (the live site was not loaded). Temp work: /tmp/claude-0/s/02538963
 - Filled as live: logo 33 %, Customer Care 25 %, Terms 33 % (50 % on mobile), copyright
   "(c) [year], [shop], Top C Group LLC(R) All rights reserved.".
 - Divider shapes: wave (3 layers, fitted to the measured live outline), curve, slant; flip; height desktop/mobile.
+- R6b (qa-visual): new shape "Waves (animated)" (`waves_animated`), used by the footer group. The live footer divider
+  is `waves-animated-1` on all 104 captured pages, and its phase differs between captures. Four layers of one
+  periodic wave drift sideways (CSS, 10-22 s per period). Offsets and opacities are fitted to 13 live footers. With
+  reduced motion the layers rest at live's phases. See specs/r6/qa-visual.md, fix 9.
 - Check: desktop diff 1.29 % against desktop_footer.png; every text row matches live to the pixel. Mobile matches
   within a 1px crop offset. Divider layer edges are within about 0.3px of live.
 

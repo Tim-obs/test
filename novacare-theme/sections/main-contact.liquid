@@ -1,7 +1,7 @@
 {%- comment -%}
   Contact form (templates/page.contact.json, below the page content; can be added to any page template).
   Native Shopify contact form: messages arrive in the store's sender email. Classes use the nc-contact-form prefix:
-  the merchant's contact page content styles .nc-contact itself (docs/MERCHANT_CLASSES.md).
+  the merchant's contact page content styles its own wrapper class (docs/MERCHANT_CLASSES.md section 1).
 {%- endcomment -%}
 {{ 'section-main-contact.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -166,11 +166,6 @@
       "step": 2,
       "unit": "px",
       "default": 52
-    }
-  ],
-  "presets": [
-    {
-      "name": "Contact form"
     }
   ]
 }

@@ -16,7 +16,9 @@ const USAGE = `Usage: node harness/render.js --template <name> [options]
                        (or the page whose template_suffix matches), news)
   --article <b/h>      article as <blog handle>/<article handle> (default: newest news article)
   --variant <id>       selected variant for product templates (like ?variant=<id>)
-  --cart <state>       empty | device1 | device2gifts            (default: empty)
+  --cart <state>       empty | device1 | device2gifts | giftCharged | pouchMix   (default: empty)
+  --discounts <mode>   props | none | bxgy | bxgy-reverse: automatic-discount simulation (lib/cart.js; default: the
+                       cart state's own "discounts", else props)
   --cart-json <file>   cart lines [{ "variant_id": ..., "quantity": ..., "properties": {...} }] instead of --cart
   --missing-gifts      simulate Nova today: only the main product exists (all_products['x'] -> nil)
   --q <terms>          search terms for --template search (default: "novacare"; "" = no search performed)
@@ -44,6 +46,7 @@ function defaultOut(opts) {
   if (opts.handle) name += `--${slug(opts.handle)}`;
   if (opts.article) name += `--${slug(opts.article.replace(/\//g, '__'))}`;
   if (opts.cart && opts.cart !== 'empty') name += `--cart-${slug(opts.cart)}`;
+  if (opts.discounts) name += `--discounts-${slug(opts.discounts)}`;
   if (opts.missingGifts) name += '--missing-gifts';
   return path.join(HARNESS_DIR, 'out', `${name}.html`);
 }
@@ -86,6 +89,7 @@ async function main() {
     variant: args.variant != null && args.variant !== true ? String(args.variant) : undefined,
     cart: typeof args.cart === 'string' ? args.cart : 'empty',
     cartLines: args['cart-json'] ? readJsonFile(path.resolve(args['cart-json'])) : undefined,
+    discounts: typeof args.discounts === 'string' ? args.discounts : undefined,
     q: args.q === true ? '' : args.q,
     page: args.page,
     path: typeof args.path === 'string' ? args.path : undefined,

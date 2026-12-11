@@ -6,10 +6,13 @@
   - var(--font-heading-family, ...) -> var(--nc-font-heading-family, Poppins, sans-serif);
   - VIDEO FIX: live plays the original upload (HEVC/H.265, 540x960) which Chrome/Firefox/Edge cannot decode -> an empty
     150px box. Here: Nova H.264 renditions (720p 404x720, fallback 480p) + Nova poster (540x960) + width/height (9:16),
-    preload metadata, aria-label. With a playing video the card is 270px taller than in the live Chrome screenshot
+    aria-label; lazy like the theme videos (qa-platform): data-nc-autoplay + data-src sources + preload none, core
+    global.js loads and plays it in view (never by itself under prefers-reduced-motion: native controls then). With a playing video the card is 270px taller than in the live Chrome screenshot
     (video box = card width x max 420px, object-fit contain), exactly like live in Safari.
   - CTA keeps the merchant behaviour (smooth scroll to the top of the page, where the product form is).
-  Date-sensitive copy: "Order by December 12" - merchant to update/remove after the shipping cut-off.
+  Date-sensitive copy (R6b fix P7, MQ3): "Order by December 12" shows until the end of Dec 12, 2026, US Eastern, and
+    is removed after it (Liquid at render time + an inline script for cached pages). The rest of the Christmas card
+    stays until the merchant updates or removes the section.
   Fonts: system stack (-apple-system / Segoe UI / Arial) + Poppins 800 for the label.
   Section settings: custom-liquid, background #ffffff, padding_top 40, padding_bottom 52, padding_top_mobile 30, padding_bottom_mobile 39.
 {%- endcomment -%}
@@ -102,11 +105,11 @@
       <h2 id="xmas-story-title" class="xmas-story-title">Some Gifts Last a Season. This One Could Save a Life.</h2>
 
       <article class="xmas-card" aria-labelledby="xmas-kit-name">
-        <video class="xmas-photo" autoplay muted loop playsinline preload="metadata" width="404" height="720"
+        <video class="xmas-photo" data-nc-autoplay muted loop playsinline preload="none" width="404" height="720"
           poster="https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/3aee97deace645ec9f26043863f08856.thumbnail.0000000000.jpg"
           aria-label="NovaCare Christmas gift set: festive pouch, canvas tote and keepsake keychain">
-          <source src="https://cdn.shopify.com/videos/c/vp/3aee97deace645ec9f26043863f08856/3aee97deace645ec9f26043863f08856.HD-720p-1.6Mbps-104727777.mp4" type="video/mp4">
-          <source src="https://cdn.shopify.com/videos/c/vp/3aee97deace645ec9f26043863f08856/3aee97deace645ec9f26043863f08856.SD-480p-0.9Mbps-104727777.mp4" type="video/mp4">
+          <source data-src="https://cdn.shopify.com/videos/c/vp/3aee97deace645ec9f26043863f08856/3aee97deace645ec9f26043863f08856.HD-720p-1.6Mbps-104727777.mp4" type="video/mp4">
+          <source data-src="https://cdn.shopify.com/videos/c/vp/3aee97deace645ec9f26043863f08856/3aee97deace645ec9f26043863f08856.SD-480p-0.9Mbps-104727777.mp4" type="video/mp4">
         </video>
 
         <h3 id="xmas-kit-name" class="xmas-kit-name">The NovaCare Christmas Gift Set</h3>
@@ -116,8 +119,17 @@
           <li><span class="xmas-ck" aria-hidden="true">✓</span><span>Unwraps beautifully — festive pouch, canvas tote &amp; keepsake keychain. No wrapping needed.</span></li>
           <li><span class="xmas-ck" aria-hidden="true">✓</span><span><mark class="xmas-highlight">Limited Christmas Edition — only 2,000 gift sets.</mark> Once they're gone, they're gone.</span></li>
           <li><span class="xmas-ck" aria-hidden="true">✓</span><span>The Family 4-Pack includes a <strong>FREE gift set with every device — a total of $27.96, free.</strong> Mom's kitchen. Grandma's house. Yours.</span></li>
-          <li><span class="xmas-ck" aria-hidden="true">✓</span><span><strong>Order by December 12</strong> — it's under the tree before Christmas Eve.</span></li>
+          {%- comment -%} Shipping cut-off (R6b fix P7, MQ3): this promise shows until the end of December 12, 2026, US Eastern (2026-12-13 05:00 UTC), then it is removed: here at render time, and by the script below when a page cached before the cut-off is served. {%- endcomment -%}
+          {%- assign ncm_xmas_now = 'now' | date: '%s' | plus: 0 %}
+          {%- if ncm_xmas_now < 1797138000 %}
+          <li data-ncm-until="2026-12-13T05:00:00Z"><span class="xmas-ck" aria-hidden="true">✓</span><span><strong>Order by December 12</strong> — it's under the tree before Christmas Eve.</span></li>
+          {%- endif %}
         </ul>
+        <script>
+          document.querySelectorAll('#ncm-xmas-gift [data-ncm-until]').forEach(function (el) {
+            if (Date.now() >= Date.parse(el.getAttribute('data-ncm-until'))) el.remove();
+          });
+        </script>
 
         <p class="xmas-foot">
           <a class="xmas-cta" href="#ProductInfo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">GIVE PROTECTION THIS CHRISTMAS &rarr;</a>

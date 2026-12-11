@@ -41,6 +41,17 @@
   if article.content contains 'Article"' or article.content contains 'BlogPosting"'
     assign ma_body_has_ld = true
   endif
+
+  # Link guard for the merchant's pasted post HTML: links copied from an AI preview point at
+  # https://www.claudeusercontent.com/<store path>, which is not the store; they become relative store links. Links to the
+  # live store's device handle go straight to the Nova handle (the old handle only works through a 301 redirect).
+  assign ma_body = article.content
+  if ma_body contains 'claudeusercontent.com/'
+    assign ma_body = ma_body | replace: 'https://www.claudeusercontent.com/', '/' | replace: 'https://claudeusercontent.com/', '/'
+  endif
+  if ma_body contains '/products/novacare-one-button-anti-choking-device'
+    assign ma_body = ma_body | replace: '/products/novacare-one-button-anti-choking-device', '/products/novacare-anti-choking-device'
+  endif
 -%}
 {%- style -%}
   #shopify-section-{{ section.id }} {
@@ -87,7 +98,7 @@
   </header>
 
   <div class="nc-page-width{{ ma_narrow }}">
-    <div class="nc-main-article__body nc-prose">{{ article.content }}</div>
+    <div class="nc-main-article__body nc-prose">{{ ma_body }}</div>
 
     {%- if section.settings.show_tags and article.tags.size > 0 -%}
       <ul class="nc-main-article__tags nc-list-unstyled" role="list" aria-label="{{ 'blogs.article.tags' | t }}">

@@ -18,3 +18,44 @@
 .nc-divider--flip .nc-divider__svg {
   transform: scaleX(-1);
 }
+
+/* Waves (animated): four copies of one periodic wave (period 352 units) drift sideways at different speeds, one period
+   per loop, so the loop has no seam (live footer: the waves move). Start phases (and the still frame with reduced
+   motion, when base.css stops animations) match the live screenshots: solid layer lowest at about 45 % of the width,
+   the 40 % layer cresting at about 55 %. */
+.nc-divider__layer {
+  animation: nc-divider-drift 14s linear infinite;
+}
+
+.nc-divider__layer--1 {
+  transform: translateX(343px);
+  animation-duration: 13s;
+  animation-delay: -12.7s;
+}
+
+.nc-divider__layer--2 {
+  transform: translateX(28px);
+  animation-duration: 10s;
+  animation-delay: -0.8s;
+}
+
+.nc-divider__layer--3 {
+  transform: translateX(233px);
+  animation-duration: 17s;
+  animation-delay: -11.3s;
+}
+
+.nc-divider__layer--4 {
+  transform: translateX(135px);
+  animation-duration: 22s;
+  animation-delay: -8.4s;
+}
+
+@keyframes nc-divider-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(352px);
+  }
+}

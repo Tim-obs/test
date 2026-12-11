@@ -345,12 +345,28 @@
                     data-show-compare="{{ block.settings.show_compare }}"
                     role="status"
                   >
-                    {%- if block.settings.show_compare -%}
-                      {%- render 'price', product: product, use_variant: true, size: 'large', show_badge: block.settings.show_sale_badge, class: 'nc-product__price-inner' -%}
-                    {%- else -%}
-                      {%- render 'price', product: product, use_variant: true, size: 'large', compare_at_price: 0, class: 'nc-product__price-inner' -%}
-                    {%- endif -%}
+                    {%- render 'price',
+                      product: product,
+                      use_variant: true,
+                      size: 'large',
+                      show_compare: block.settings.show_compare,
+                      show_badge: block.settings.show_sale_badge,
+                      class: 'nc-product__price-inner'
+                    -%}
                   </div>
+                  {%- if block.settings.show_installments -%}
+                    {%- comment -%}
+                      Shop Pay Installments line: its own small product form (payment_terms needs one); product-form.js
+                      keeps its hidden id on the selected variant. Shopify fills <shopify-payment-terms> in the browser.
+                    {%- endcomment -%}
+                    {%- assign mp_installment_form_id = 'product-form-installment-' | append: section.id -%}
+                    <div class="nc-product__installments" data-nc-installments="{{ section.id }}">
+                      {%- form 'product', product, id: mp_installment_form_id, class: 'nc-product__installments-form' -%}
+                        <input type="hidden" name="id" value="{{ mp_variant.id }}">
+                        {{ form | payment_terms }}
+                      {%- endform -%}
+                    </div>
+                  {%- endif -%}
                   {%- if block.settings.note != blank -%}
                     <div class="nc-product__price-note nc-rte">{{ block.settings.note }}</div>
                   {%- endif -%}
@@ -583,8 +599,10 @@
         { "value": "square", "label": "Square" },
         { "value": "portrait", "label": "Portrait (4:5)" },
         { "value": "landscape", "label": "Landscape (4:3)" },
-        { "value": "adapt", "label": "Same as first image" }
+        { "value": "adapt", "label": "Same as first image" },
+        { "value": "natural", "label": "Each media's own shape" }
       ],
+      "info": "Each media's own shape: nothing is cropped and the gallery is as tall as the tallest media (live store).",
       "default": "square"
     },
     { "type": "range", "id": "media_radius", "label": "Corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 12 },
@@ -670,6 +688,7 @@
         { "type": "range", "id": "size_mobile", "label": "Size (mobile)", "min": 14, "max": 36, "step": 1, "unit": "px", "default": 25 },
         { "type": "checkbox", "id": "show_compare", "label": "Show compare-at price", "default": true },
         { "type": "checkbox", "id": "show_sale_badge", "label": "Show sale badge", "default": true },
+        { "type": "checkbox", "id": "show_installments", "label": "Show Shop Pay installments", "default": false, "info": "The \"Pay in 4 interest-free installments\" line under the price. It shows only when Shop Pay Installments is on (Settings > Payments)." },
         { "type": "richtext", "id": "note", "label": "Text under the price", "info": "Optional, e.g. a pay-later or tax note." },
         { "type": "text", "id": "only_handles", "label": "Only for products (handles)", "info": "Comma-separated product handles. Blank = every product using this template." }
       ]

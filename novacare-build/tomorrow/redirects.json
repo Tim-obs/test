@@ -8,19 +8,7 @@
       "Tomorrow export ALL urlRedirects of the SOURCE store (PLAN step S2) and recreate each one whose target exists on Nova (map targets through the same path rewrites: /products/novacare-one-button-anti-choking-device -> /products/novacare-anti-choking-device, /apps/track-my-order -> /pages/track-order). Skip duplicates of the paths below.",
       "christmas-gift-service-🎁: if Nova stores the product handle differently (emoji dropped or percent-encoded differently), add a redirect from /products/christmas-gift-service-%F0%9F%8E%81 to the handle Nova returns.",
       "All other live URLs (pages, blogs, articles, policies, other products, /collections/all, /collections/frontpage) keep the same path on Nova -> no redirect needed.",
-      "Dead links on live (404 there too, linked from article bodies): /blogs/news/anti-choking-device-buyers-guide, /blogs/news/anti-choking-device-faq, /blogs/news/best-anti-choking-device-families, /blogs/news/gagging-vs-choking-babies-toddlers-tell-difference, /blogs/news/how-to-choose-anti-choking-device, /blogs/news/how-to-save-a-choking-baby, /blogs/news/how-to-save-choking-baby, /blogs/saved-lives/life-saved-160. They are kept in the article bodies as on live; no redirect target exists except the optional one below."
-    ],
-    "optional": [
-      {
-        "mutation": "urlRedirectCreate",
-        "variables": {
-          "urlRedirect": {
-            "path": "/blogs/saved-lives/life-saved-160",
-            "target": "/blogs/saved-lives/story-160"
-          }
-        },
-        "why": "OPTIONAL fix (404 on live too): the article \"LIFE SAVED #160\" lives at story-160; the News article lives-saved-2026-report links to life-saved-160."
-      }
+      "Dead links in article bodies (8 are 404 on live too, 1 was hidden behind a wrong host): R6b fix P4 redirects each to the closest existing article (items below, after the main ones). Run them after N8 (articles), because a redirect needs its target."
     ]
   },
   "items": [
@@ -73,6 +61,96 @@
         }
       },
       "why": "INFERRED: product descriptions (fire blanket, first aid kit, family hero kit) link to /products/novacare-family-safety-kit, an older handle of the Family Hero Kit; Shopify most likely keeps an automatic redirect for it on the source store - confirm in the source urlRedirects export."
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/blogs/news/anti-choking-device-buyers-guide",
+          "target": "/blogs/news/anti-choking-device"
+        }
+      },
+      "why": "R6b fix P4: dead on live too; \"Anti-Choking Device Buyer's Guide\" -> the buyer's guide article."
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/blogs/news/anti-choking-device-faq",
+          "target": "/blogs/news/parent-choking-faq"
+        }
+      },
+      "why": "R6b fix P4: dead on live too; \"Anti-Choking Device FAQ\" -> the FAQ article."
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/blogs/news/are-anti-choking-devices-worth-it",
+          "target": "/blogs/news/do-anti-choking-devices-work"
+        }
+      },
+      "why": "R6b fix P4: linked through the wrong host on live; \"Are Anti-Choking Devices Worth It\" -> \"Do Anti-Choking Devices Work\"."
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/blogs/news/best-anti-choking-device-families",
+          "target": "/blogs/news/best-anti-choking-device-toddlers"
+        }
+      },
+      "why": "R6b fix P4: dead on live too; \"Best Anti-Choking Device for Families\" -> the best-device article."
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/blogs/news/gagging-vs-choking-babies-toddlers-tell-difference",
+          "target": "/blogs/news/baby-gag-reflex-explained-why-babies-gag"
+        }
+      },
+      "why": "R6b fix P4: dead on live too; \"Gagging vs. Choking\" -> the gag reflex article."
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/blogs/news/how-to-choose-anti-choking-device",
+          "target": "/blogs/news/anti-choking-device"
+        }
+      },
+      "why": "R6b fix P4: dead on live too; \"How to Choose a Real Anti-Choking Device\" -> the buyer's guide article."
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/blogs/news/how-to-save-a-choking-baby",
+          "target": "/blogs/news/choking-first-aid"
+        }
+      },
+      "why": "R6b fix P4: dead on live too; \"How to Save a Choking Baby\" -> the choking first aid guide."
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/blogs/news/how-to-save-choking-baby",
+          "target": "/blogs/news/choking-first-aid"
+        }
+      },
+      "why": "R6b fix P4: dead on live too; \"How to Save a Choking Baby\" -> the choking first aid guide."
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/blogs/saved-lives/life-saved-160",
+          "target": "/blogs/saved-lives/story-160"
+        }
+      },
+      "why": "R6b fix P4: dead on live too; the article \"LIFE SAVED #160\" lives at story-160 (was the optional redirect)."
     }
   ]
 }

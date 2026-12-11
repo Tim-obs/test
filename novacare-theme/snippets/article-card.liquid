@@ -15,6 +15,7 @@
   - heading_tag {String} 'h2' (default) | 'h3'
   - sizes {String} image sizes attribute (optional)
   - loading {String} 'lazy' (default) | 'eager'
+  - fetchpriority {String} 'high' | 'auto' (optional; eager images default to 'high')
   - reveal_index {Number} adds the scroll reveal animation with this index (optional)
 
   Usage:
@@ -61,6 +62,7 @@
           widths: '180, 360, 540, 720, 900, 1260',
           sizes: ac_sizes,
           loading: ac_loading,
+          fetchpriority: fetchpriority,
           class: 'nc-article-card__img',
           alt: ''
         -%}

@@ -372,9 +372,9 @@ check has passed.** Never earlier: with a discount missing or wrong, the theme a
 Online Store › Themes › Nova theme › Customize › Products › **Default product** › section "Product information" ›
 block "Bundle offer" › tick **Add free gifts to the cart** › Save. The same for the **fire-guard** and **visor**
 product templates.
-- The theme's product templates in `/home/user/test/novacare-theme/templates/` are still stubs today (no offer
-  block); the theme team writes them from the offer instances. Do N12b and N12c on the uploaded Nova theme once it
-  carries the three offers, and before anyone tests the gifts.
+- (Updated after theme round R6, see the last section.) The theme's product templates in
+  `/home/user/test/novacare-theme/templates/` now carry the three offers, with the gift toggle OFF. Do N12b and N12c
+  on the uploaded Nova theme, before anyone tests the gifts.
 - If the Nova theme is already published, ask the merchant first (buyers see the change at once).
 - **Acceptance carts** (theme preview, right after the saves): each tier of each offer once. In `/cart.js`, every
   gift line of the case (`lines_at_zero`, line property `_nc_gift`) must be there with `final_line_price` 0,
@@ -608,3 +608,26 @@ discount math of all 12 cases, the gift quantities, the combinations and `checko
 - N4: the lookup reads `availableForSale`; "1PCS" must be available (the offer adds the first available variant).
 - New questions 12 (same offer added twice: once-per-order tier discounts) and 13 (the kit description's $99.99);
   `discounts.md` §3 items 10–11 and a note on discount codes under "Combinations".
+
+### Theme round R6 and payload patches (same day, later)
+
+- **The theme ZIP is complete** (`novacare-build/dist/novacare-theme.zip`, notes in `dist/THEME-NOTES.md`). The 9
+  product templates carry the three offers ("Add free gifts to the cart" OFF), so the "product templates are still
+  stubs" remarks above are out of date. **Theme fix T1 is done:** the cart shows "FREE GIFT" only on a $0.00 line (a
+  charged gift line shows "Gift" and its real price), gift lines have no quantity stepper, removing a bundle line also
+  removes its gift lines (new hidden line properties `_nc_bundle_id`, `_nc_reward`), and the safety net counts free
+  units per variant across all lines (T2). The N16 theme condition is therefore met.
+- **Payload patches applied** with `python3 novacare-build/specs/r6/fix_tomorrow_payloads.py --apply` (R6b critic items;
+  tools/validate.py afterwards: 94 JSON files, 0 problems):
+  - P2/P10: 17 article links to the wrong host `claudeusercontent.com` (also on live) in 6 News articles now point to
+    the store's own pages; the device link uses the Nova handle.
+  - P3: the News blog gets `templateSuffix: "news"` (blog.news.json: list + newsletter, as on live).
+  - P4: 9 redirects for dead article targets (8 are 404 on live too) to the closest existing article (run after N8).
+  - P8: contact-us uses the default page template (null), exactly like live. Question 2 stays open: for the theme's
+    contact form instead, re-run the pages builder and the patch with `--skip P8`.
+- **Re-run the patch after any builder re-run.** `tools/build_blogs.py`, `tools/build_pages.py` and the redirects
+  builder regenerate the patched files; run `fix_tomorrow_payloads.py --apply` again afterwards (it is idempotent),
+  then `tools/validate.py`.
+- Theme settings that depend on decisions here: free shipping option A → Theme settings › Cart › Free shipping
+  threshold 37 (shipped 0 = off, as live); the device story's "Read more reviews" links to the brand's existing
+  Trustpilot profile, as on live (switch it once a novahcare.us profile exists).

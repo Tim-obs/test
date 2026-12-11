@@ -19,6 +19,7 @@
     {%- endunless %}
 
     {% render 'meta-tags' %}
+    {% render 'structured-data' %}
 
     <script>
       document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
@@ -43,6 +44,9 @@
       };
     </script>
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+    {%- if settings.content_protection and request.design_mode == false %}
+      <script src="{{ 'content-protection.js' | asset_url }}" defer="defer"></script>
+    {%- endif %}
 
     {{ content_for_header }}
 
@@ -50,7 +54,7 @@
     {{ 'base.css' | asset_url | stylesheet_tag }}
   </head>
 
-  <body class="nc-body nc-template-{{ template.name | handle }}{% if template.suffix != blank %} nc-template-{{ template.name | handle }}--{{ template.suffix | handle }}{% endif %}{% if settings.button_hover_arrow %} nc-buttons--arrow{% endif %}{% if settings.animations_reveal_on_scroll %} nc-reveal-on{% endif %}{% if settings.animations_hover %} nc-hover-on{% endif %}">
+  <body class="nc-body nc-template-{{ template.name | handle }}{% if template.suffix != blank %} nc-template-{{ template.name | handle }}--{{ template.suffix | handle }}{% endif %}{% if settings.button_hover_arrow %} nc-buttons--arrow{% if settings.button_arrow_touch %} nc-buttons--arrow-touch{% endif %}{% endif %}{% if settings.animations_reveal_on_scroll %} nc-reveal-on{% endif %}{% if settings.animations_hover %} nc-hover-on{% endif %}{% if settings.content_protection and request.design_mode == false %} nc-protect{% endif %}">
     <a class="nc-skip-link nc-button" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
 
     {% sections 'header-group' %}

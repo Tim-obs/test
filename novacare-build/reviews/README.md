@@ -9,12 +9,8 @@ holds the tool that turns the review capture into theme files, and the capture i
 | `capture/` | The review capture: `summary.json` (live totals per product) and one `<handle>.json` per product (every review, in the live widget's featured order). This is a copy of the build capture's `src/apps/reviews/`. |
 | `media_files.txt` | The media files the data uses (`name<TAB>bytes`), written on every run. |
 | `last_run.json` | Report of the last run (counts, chunk sizes, media map). |
+| `media/` | The downloaded review photos and video posters: 509 files, about 41 MB, a copy of the build capture's `src/apps/reviews/media/`. The 488 files listed in `media_files.txt` (39.9 MB) are the ones the data uses; all of them are here. **This folder is the source for N15** (review media to Nova Files, `tomorrow/PLAN.md`). |
 | `media_url_map.json` | Optional, not present yet: URL rewrites for the media (see "Media" below). |
-
-The downloaded media files (photos and video posters) are only in the build scratchpad, in
-`/tmp/claude-0/s/025389632190/scratchpad/src/apps/reviews/media/` (509 files, about 41 MB; the 488 listed in
-`media_files.txt`, 39.9 MB, are used). They were not copied here because of their size. Save them somewhere
-before the scratchpad is cleared if Nova is to host them.
 
 ## What it writes (in `novacare-theme/`)
 
@@ -38,7 +34,7 @@ node novacare-build/scripts/lint.js novacare-theme/snippets/review-summary.liqui
 | Option | Default | Use |
 |---|---|---|
 | `--src DIR` | `capture/` (the scratchpad capture if `capture/` is missing) | Where `summary.json` and the product files are. |
-| `--media DIR` | `<src>/media`, else the scratchpad capture's `media/` | Only used to size the files in `media_files.txt`. |
+| `--media DIR` | `<src>/media`, else the scratchpad capture's `media/` | Only used to size the files in `media_files.txt`. Pass `--media novacare-build/reviews/media` once the scratchpad is gone. |
 | `--theme DIR` | `novacare-theme/` | Theme root to write into. Earlier `reviews-data-*.js` files are deleted first. |
 | `--map FILE` | `media_url_map.json` | Media URL rewrites, if the file exists. |
 | `--nova-files` | off | Serve every captured photo and poster from Nova's Files (see "Media"). |
@@ -69,8 +65,8 @@ Today the review photos and video posters load from Loox's image CDN (`images.lo
 videos are HLS streams on Loox's Cloudflare Stream account. These keep working only while Loox keeps the
 files. To move the photos and posters to Nova:
 
-1. In the Nova admin (Content > Files), upload the files listed in `media_files.txt`, from the capture's
-   `media/` folder, keeping their names.
+1. In the Nova admin (Content > Files), upload the files listed in `media_files.txt`, from
+   `novacare-build/reviews/media/`, keeping their names.
 2. Run `python3 novacare-build/reviews/build_reviews_data.py --nova-files`. Every photo and poster then
    points to `https://cdn.shopify.com/s/files/1/0868/9988/4268/files/<name>`.
 3. Open a few of those URLs to check them. If Shopify renamed a file (it adds a suffix when the name already

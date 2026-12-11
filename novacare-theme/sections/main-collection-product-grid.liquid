@@ -64,6 +64,8 @@
             {%- endif -%}
           </div>
         {%- else -%}
+          {%- comment -%} Heading order: h1 (collection title) > h2 (this, screen readers only) > h3 (product cards) {%- endcomment -%}
+          <h2 class="nc-visually-hidden">{{ 'general.search.products' | t }}</h2>
           <ul class="nc-product-grid nc-main-collection__grid" role="list" style="--nc-cols: {{ pg_cols }}; --nc-cols-mobile: {{ pg_cols_m }};">
             {%- for product in collection.products -%}
               {%- liquid

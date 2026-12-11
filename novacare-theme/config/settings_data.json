@@ -81,7 +81,10 @@
           "avatar_5": "shopify://shop_images/images_5d8f08f2-6521-4c36-90cb-3bf354086aa8.jpg"
         }
       }
-    }
+    },
+    "button_arrow_touch": true,
+    "content_protection": true,
+    "share_image": "shopify://shop_images/Untitled_design_14.jpg"
   },
   "presets": {
     "Default": {
@@ -166,7 +169,10 @@
             "avatar_5": "shopify://shop_images/images_5d8f08f2-6521-4c36-90cb-3bf354086aa8.jpg"
           }
         }
-      }
+      },
+      "button_arrow_touch": true,
+      "content_protection": true,
+      "share_image": "shopify://shop_images/Untitled_design_14.jpg"
     }
   }
 }

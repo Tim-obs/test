@@ -29,7 +29,7 @@ const REMOVED = [
 ];
 
 const DATE_FORMATS = {
-  abbreviated_date: '%b %d, %Y', basic: '%m/%d/%Y', date: '%B %d, %Y', date_at_time: '%B %d, %Y at %-l:%M %P',
+  abbreviated_date: '%b %d, %Y', basic: '%m/%d/%Y', date: '%B %-d, %Y', date_at_time: '%B %d, %Y at %-l:%M %P',
   default: '%a, %b %d, %Y, %-l:%M %P', long: '%B %d, %Y, %-l:%M %P', month_day_year: '%B %d, %Y', on_date: 'on %B %d, %Y',
   short: '%d %b %H:%M', month_year: '%B %Y',
 };
@@ -196,13 +196,22 @@ function registerFilters(engine, h) {
     const { named } = kwargs(args);
     return `<link href="${escapeHtml(url)}" rel="preload" as="${escapeHtml(named.as || 'style')}">`;
   });
-  ext('payment_type_svg_tag', (type, ...args) => {
+  // payment_type_svg_tag: stub icon per payment type (real filter returns Shopify's SVG for shop.enabled_payment_types).
+  reg('payment_type_svg_tag', (type, ...args) => {
     const { named, positional } = kwargs(args);
     return paymentSvg(type, named.class || positional[0]);
   });
   ext('payment_type_img_url', (type) => `https://cdn.shopify.com/s/global/payment_types/${type}.svg`);
   ext('payment_button', () => '<div data-shopify="payment-button" class="shopify-payment-button"><button class="shopify-payment-button__button shopify-payment-button__button--unbranded" type="button">Buy it now</button></div>');
-  ext('payment_terms', () => '<shopify-payment-terms></shopify-payment-terms>');
+  // payment_terms ({{ form | payment_terms }} inside a product form): the real filter prints <shopify-payment-terms>,
+  // which Shop Pay's script fills in the browser. Stub: the same element holding a fixed-height (24px) one-line
+  // placeholder text, so layout and screenshots keep the line's space.
+  reg('payment_terms', (form) => {
+    const p = form && form.__product;
+    const v = p ? p.selected_or_first_available_variant || (p.variants && p.variants[0]) : null;
+    const per = v && v.price != null ? ` of ${escapeHtml(money.money(Math.ceil(Number(v.price) / 4)))}` : '';
+    return `<shopify-payment-terms variant-id="${v ? escapeHtml(v.id) : ''}" shopify-meta="{}"><span class="nc-harness-payment-terms" style="display:block;height:24px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;line-height:24px;color:#5c5c5c">Pay in 4 interest-free installments${per} with Shop Pay <u>Learn more</u></span></shopify-payment-terms>`;
+  });
   ext('video_tag', (video, ...args) => h.videoTag(video, kwargs(args).named));
   ext('media_tag', (media, ...args) => {
     const { named } = kwargs(args);

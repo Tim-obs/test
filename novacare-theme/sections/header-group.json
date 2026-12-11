@@ -8,16 +8,16 @@
         "announcement-device": {
           "type": "announcement",
           "settings": {
-            "text": "📦 Buy 2+ = Free Shipping | Express Shipping Protection 3-5 Days",
+            "text": "📦<strong> Buy 2+ = Free Shipping | Express Shipping Protection 3-5 Days</strong>",
             "link": "",
-            "paths": "/products/novacare-anti-choking-device, /collections/all/products/novacare-anti-choking-device",
+            "paths": "/products/novacare-anti-choking-device, /products/novacare-one-button-anti-choking-device",
             "countries": "US, IE, CA, NZ, AU"
           }
         },
         "announcement-uk": {
           "type": "announcement",
           "settings": {
-            "text": "📦 Buy 2+ & Get Free Shipping · Ends May 31 · Ship from UK",
+            "text": "📦 <strong>Buy 2+ &amp; Get Free Shipping</strong> · Ends May 31 · Ship from UK",
             "link": "",
             "paths": "",
             "countries": "GB"
@@ -26,9 +26,9 @@
         "announcement-fire-guard": {
           "type": "announcement",
           "settings": {
-            "text": "📦  Free Shipping On All Orders · End October 31",
+            "text": "📦 <strong>Free Shipping On All Orders</strong>",
             "link": "",
-            "paths": "/products/novacare-fire-guard, /collections/all/products/novacare-fire-guard",
+            "paths": "/products/novacare-fire-guard",
             "countries": "US, IE, CA, NZ, AU"
           }
         }
@@ -44,7 +44,7 @@
         "font_size": 21,
         "font_size_mobile": 21,
         "autoplay_speed": 5,
-        "text_weight": "900"
+        "text_weight": "700"
       }
     },
     "header": {
@@ -63,7 +63,8 @@
         "padding_top": 20,
         "padding_bottom": 20,
         "padding_top_mobile": 10,
-        "padding_bottom_mobile": 10
+        "padding_bottom_mobile": 10,
+        "desktop_menu_from": 1280
       }
     }
   },

@@ -3,13 +3,17 @@
   - Click mode: a click on the video (the whole box is a button) toggles play / pause, with sound unless data-muted="true".
     The play circle is hidden while playing. The video pauses when it scrolls out of view.
   - Autoplay mode (data-autoplay): core global.js starts / pauses the muted video by visibility and loads its lazy
-    sources. The circle only shows after the video ended (no loop) or was paused by the visitor.
+    sources. The circle only shows after the video ended (no loop) or was paused by the visitor, and always while the
+    video is not playing when the visitor prefers reduced motion (global.js then never starts it).
   - Sliders pause videos of inactive slides by calling element.pause() (or video.pause()).
 */
 (function () {
   'use strict';
 
   if (customElements.get('nc-video-player')) return;
+
+  // prefers-reduced-motion: reduce -> core global.js never starts autoplay videos; the play circle stays visible.
+  const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
   class NcVideoPlayer extends HTMLElement {
     connectedCallback() {
@@ -101,7 +105,8 @@
     update() {
       const playing = !this.video.paused && !this.video.ended;
       this.classList.toggle('is-playing', playing);
-      this.classList.toggle('is-idle', this.autoplay && !playing && (this.userPaused || this.video.ended));
+      const held = !!(reduceMotion && reduceMotion.matches);
+      this.classList.toggle('is-idle', this.autoplay && !playing && (this.userPaused || this.video.ended || held));
       if (this.button) {
         const label = playing ? this.getAttribute('data-label-pause') : this.getAttribute('data-label-play');
         if (label) this.button.setAttribute('aria-label', label);
@@ -110,4 +115,13 @@
   }
 
   customElements.define('nc-video-player', NcVideoPlayer);
+
+  // The preference can change while the page is open: show (or hide) the circle of paused autoplay players at once.
+  if (reduceMotion && reduceMotion.addEventListener) {
+    reduceMotion.addEventListener('change', () => {
+      document.querySelectorAll('nc-video-player').forEach((player) => {
+        if (player._ready) player.update();
+      });
+    });
+  }
 })();

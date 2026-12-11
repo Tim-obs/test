@@ -1,10 +1,16 @@
 {%- comment -%}
   One cart line (shared by the cart drawer and the cart page, so both follow CONTRACTS section 2):
   - line-item properties whose name starts with "_" are never printed;
-  - lines with property _nc_gift get a small "FREE GIFT" tag;
-  - a line whose final line price is 0 shows "FREE" (with the struck original price).
+  - a gift line (property _nc_gift) whose final line price is 0 gets the small "FREE GIFT" tag; a gift line that is
+    still charged shows its real price with a neutral "Gift" label (plus its discount titles, if any);
+  - a line whose final line price is 0 shows "FREE" (with the struck original price);
+  - gift lines have no quantity stepper (static quantity + a hidden updates[] input that keeps the no-JS form's
+    line order); they keep the remove button.
+  The <li> carries data-nc-gift / data-nc-bundle / data-nc-bundle-id / data-nc-reward for global.js: removing a
+  bundle line also removes the gift lines added with it.
   Quantity controls use the global.js hooks ([data-nc-line-key], [data-nc-qty-step], [data-nc-qty-input],
-  [data-nc-line-remove]); the quantity input is named updates[] so a surrounding cart form posts it.
+  [data-nc-line-remove]); each control has a data-nc-focus-id (line key + role) so focus survives a re-render.
+  The quantity input is named updates[] so a surrounding cart form posts it.
   Styles: assets/component-cart-item.css
 
   Parameters:
@@ -25,19 +31,38 @@
     assign cl_img_w3 = cl_img_w | times: 3
     assign cl_widths = cl_img_w | append: ', ' | append: cl_img_w2 | append: ', ' | append: cl_img_w3
     assign cl_sizes = cl_img_w | append: 'px'
+    # On the cart page the first line image is the largest element in view (LCP): load it eagerly.
+    assign cl_loading = 'lazy'
+    if cl_context == 'page' and cl_index == 1
+      assign cl_loading = 'eager'
+    endif
     assign cl_is_gift = false
     if item.properties['_nc_gift'] != blank
       assign cl_is_gift = true
     endif
+    assign cl_gift_free = false
+    if cl_is_gift and item.final_line_price == 0
+      assign cl_gift_free = true
+    endif
+    assign cl_bundle = item.properties['_nc_bundle'] | default: ''
+    assign cl_bundle_id = item.properties['_nc_bundle_id'] | default: ''
     assign cl_line_saving = item.original_line_price | minus: item.final_line_price
     assign cl_id = 'NcCartLine-' | append: cl_context | append: '-' | append: cl_index
     assign cl_title = item.product.title | default: item.title
   -%}
-  <li class="nc-cart-item nc-cart-item--{{ cl_context }}{% if cl_is_gift %} nc-cart-item--gift{% endif %}" id="{{ cl_id }}" data-nc-line-key="{{ item.key }}">
+  <li
+    class="nc-cart-item nc-cart-item--{{ cl_context }}{% if cl_is_gift %} nc-cart-item--gift{% unless cl_gift_free %} nc-cart-item--gift-charged{% endunless %}{% endif %}"
+    id="{{ cl_id }}"
+    data-nc-line-key="{{ item.key }}"
+    {%- if cl_is_gift %} data-nc-gift{% endif -%}
+    {%- if cl_bundle != blank %} data-nc-bundle="{{ cl_bundle | escape }}"{% endif -%}
+    {%- if cl_bundle_id != blank %} data-nc-bundle-id="{{ cl_bundle_id | escape }}"{% endif -%}
+    {%- if item.properties['_nc_reward'] != blank %} data-nc-reward{% endif %}
+  >
     <div class="nc-cart-item__media">
       {%- if item.image != blank -%}
         <a href="{{ item.url }}" class="nc-cart-item__image-link" tabindex="-1" aria-hidden="true">
-          {%- render 'image', image: item.image, widths: cl_widths, sizes: cl_sizes, class: 'nc-cart-item__image', alt: '' -%}
+          {%- render 'image', image: item.image, widths: cl_widths, sizes: cl_sizes, loading: cl_loading, class: 'nc-cart-item__image', alt: '' -%}
         </a>
       {%- else -%}
         {{ 'product-1' | placeholder_svg_tag: 'nc-placeholder nc-cart-item__image' }}
@@ -47,7 +72,7 @@
     <div class="nc-cart-item__details">
       <div class="nc-cart-item__head">
         <a href="{{ item.url }}" class="nc-cart-item__title">{{ cl_title | escape }}</a>
-        <button type="button" class="nc-cart-item__remove" data-nc-line-remove aria-label="{{ 'general.cart.remove' | t: title: cl_title | escape }}">
+        <button type="button" class="nc-cart-item__remove" data-nc-line-remove data-nc-focus-id="{{ item.key }}-remove" aria-label="{{ 'general.cart.remove' | t: title: cl_title | escape }}">
           {%- render 'icon-trash', size: 16 -%}
         </button>
       </div>
@@ -89,43 +114,50 @@
         <span class="nc-cart-item__unit-price">
           {%- if item.final_price == 0 -%}{{ 'general.cart.free' | t }}{%- else -%}{{ item.final_price | money }}{%- endif -%}
         </span>
-        {%- assign cl_gift_label = 'general.cart.free_gift' | t -%}
-        {%- assign cl_gift_label_up = cl_gift_label | upcase -%}
-        {%- if cl_is_gift -%}
-          <span class="nc-cart-item__tag nc-cart-item__tag--gift">{%- render 'icon-tag', size: 10 -%}{{ cl_gift_label }}</span>
-        {%- endif -%}
-        {%- for allocation in item.line_level_discount_allocations -%}
-          {%- assign cl_alloc_title = allocation.discount_application.title | default: '' -%}
-          {%- assign cl_alloc_up = cl_alloc_title | upcase -%}
-          {%- if cl_alloc_title != blank -%}
-            {%- comment -%} A gift line already shows the FREE GIFT tag: skip a discount of the same name. {%- endcomment -%}
-            {%- unless cl_is_gift and cl_alloc_up == cl_gift_label_up -%}
-              <span class="nc-cart-item__tag">{%- render 'icon-tag', size: 10 -%}{{ cl_alloc_title | escape }}</span>
-            {%- endunless -%}
+        {%- if cl_gift_free -%}
+          {%- comment -%} The FREE GIFT tag stands for the discount that made the gift free (its title is not repeated). {%- endcomment -%}
+          <span class="nc-cart-item__tag nc-cart-item__tag--gift">{%- render 'icon-tag', size: 10 -%}{{ 'general.cart.free_gift' | t }}</span>
+        {%- else -%}
+          {%- if cl_is_gift -%}
+            <span class="nc-cart-item__tag nc-cart-item__tag--neutral">{{ 'general.cart.gift' | t }}</span>
           {%- endif -%}
-        {%- endfor -%}
+          {%- for allocation in item.line_level_discount_allocations -%}
+            {%- assign cl_alloc_title = allocation.discount_application.title | default: '' -%}
+            {%- if cl_alloc_title != blank -%}
+              <span class="nc-cart-item__tag">{%- render 'icon-tag', size: 10 -%}{{ cl_alloc_title | escape }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
       </div>
 
       <div class="nc-cart-item__bottom">
-        <div class="nc-quantity nc-cart-item__quantity">
-          <button type="button" class="nc-quantity__button" data-nc-qty-step="-1" aria-label="{{ 'general.cart.decrease' | t: title: cl_title | escape }}">
-            {%- render 'icon-minus', size: 12 -%}
-          </button>
-          <input
-            class="nc-quantity__input"
-            type="number"
-            name="updates[]"
-            id="{{ cl_id }}-qty"
-            value="{{ item.quantity }}"
-            min="0"
-            inputmode="numeric"
-            data-nc-qty-input
-            aria-label="{{ 'general.cart.quantity' | t: title: cl_title | escape }}"
-          >
-          <button type="button" class="nc-quantity__button" data-nc-qty-step="1" aria-label="{{ 'general.cart.increase' | t: title: cl_title | escape }}">
-            {%- render 'icon-plus', size: 12 -%}
-          </button>
-        </div>
+        {%- if cl_is_gift -%}
+          <div class="nc-cart-item__quantity nc-cart-item__quantity--static">
+            <span class="nc-cart-item__quantity-text">{{ 'general.cart.gift_quantity' | t: quantity: item.quantity }}</span>
+            <input type="hidden" name="updates[]" value="{{ item.quantity }}">
+          </div>
+        {%- else -%}
+          <div class="nc-quantity nc-cart-item__quantity">
+            <button type="button" class="nc-quantity__button" data-nc-qty-step="-1" data-nc-focus-id="{{ item.key }}-dec" aria-label="{{ 'general.cart.decrease' | t: title: cl_title | escape }}">
+              {%- render 'icon-minus', size: 12 -%}
+            </button>
+            <input
+              class="nc-quantity__input"
+              type="number"
+              name="updates[]"
+              id="{{ cl_id }}-qty"
+              value="{{ item.quantity }}"
+              min="0"
+              inputmode="numeric"
+              data-nc-qty-input
+              data-nc-focus-id="{{ item.key }}-qty"
+              aria-label="{{ 'general.cart.quantity' | t: title: cl_title | escape }}"
+            >
+            <button type="button" class="nc-quantity__button" data-nc-qty-step="1" data-nc-focus-id="{{ item.key }}-inc" aria-label="{{ 'general.cart.increase' | t: title: cl_title | escape }}">
+              {%- render 'icon-plus', size: 12 -%}
+            </button>
+          </div>
+        {%- endif -%}
         <div class="nc-cart-item__totals">
           {%- if cl_line_saving > 0 -%}
             <s class="nc-cart-item__line-compare"><span class="nc-visually-hidden">{{ 'general.price.regular_price' | t }}</span>{{ item.original_line_price | money }}</s>

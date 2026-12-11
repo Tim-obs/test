@@ -12,6 +12,8 @@
   - product {Object} required
   - section {Object} required (blocks + settings: media_ratio, media_width, show_thumbnails, mobile_arrows,
                      mobile_dots, mobile_full_bleed)
+    media_ratio 'natural' (live): every slide keeps its media's own shape (contained, never cropped), the viewer is as
+    tall as the tallest slide and thumbnails stay square.
   - title {String} displayed product title (alt text fallback)
 {%- endcomment -%}
 {%- liquid
@@ -51,7 +53,11 @@
   assign g_vw = g_width | minus: 4
   assign g_sizes = '(min-width: 1400px) ' | append: g_max_px | append: 'px, (min-width: 990px) ' | append: g_vw | append: 'vw, (min-width: 750px) calc(100vw - 100px), 100vw'
 
+  assign g_natural = false
   case section.settings.media_ratio
+    when 'natural'
+      assign g_ratio = 1
+      assign g_natural = true
     when 'portrait'
       assign g_ratio = 0.8
     when 'landscape'
@@ -125,6 +131,7 @@
         section_id: g_sid,
         sizes: g_sizes,
         eager: g_eager,
+        natural: g_natural,
         video_url: block.settings.video_url,
         video_hls_url: block.settings.video_hls_url,
         autoplay: block.settings.autoplay,
@@ -169,6 +176,7 @@
         section_id: g_sid,
         sizes: g_sizes,
         eager: g_eager,
+        natural: g_natural,
         media_id: media.id,
         video: g_video
       -%}
@@ -182,7 +190,7 @@
 {%- endif -%}
 
 <nc-media-gallery
-  class="nc-gallery{% if section.settings.mobile_full_bleed %} nc-gallery--bleed{% endif %}{% if g_count > 1 %} nc-gallery--multi{% endif %}"
+  class="nc-gallery{% if section.settings.mobile_full_bleed %} nc-gallery--bleed{% endif %}{% if g_count > 1 %} nc-gallery--multi{% endif %}{% if g_natural %} nc-gallery--natural{% endif %}"
   data-section-id="{{ g_sid }}"
   style="--g-ratio: {{ g_ratio }};"
 >
@@ -239,7 +247,14 @@
         {%- render 'product-icon', icon: 'caret' -%}
       </button>
       <ul class="nc-gallery__thumb-list" data-nc-thumb-list role="list" aria-label="{{ 'products.gallery.thumbnails' | t }}">
-        {{- g_thumbs -}}
+        {%- comment -%}
+          Thumbs are 116px at 1440 next to the arrows, 133px without them (--fit): ask for the file that fills them.
+        {%- endcomment -%}
+        {%- if g_count < g_per_view -%}
+          {{- g_thumbs | replace: '(min-width: 990px) 116px', '(min-width: 990px) 133px' -}}
+        {%- else -%}
+          {{- g_thumbs -}}
+        {%- endif -%}
       </ul>
       <button type="button" class="nc-gallery__thumbs-arrow nc-gallery__thumbs-arrow--next" data-nc-thumbs-next aria-label="{{ 'products.gallery.thumbs_next' | t }}"{% if g_count <= g_per_view %} disabled{% endif %}>
         {%- render 'product-icon', icon: 'caret' -%}

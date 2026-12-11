@@ -5,7 +5,7 @@
     "section-divider": {
       "type": "section-divider",
       "settings": {
-        "shape": "wave",
+        "shape": "waves_animated",
         "color_top": "#FFFFFF",
         "color_shape": "#1F4F7A",
         "flip": false,

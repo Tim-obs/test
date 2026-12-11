@@ -190,6 +190,10 @@ function toImage(input) {
     if (input.featured_media && input.featured_media.preview_image) return toImage(input.featured_media.preview_image);
     if (input.image) return toImage(input.image); // line item, article, collection
     if (input.src && typeof input.src === 'string') return new ImageDrop({ base: input.src.split('?')[0], width: input.width, height: input.height, alt: input.alt });
+    // country (localization.country, localization.available_countries): Shopify's image_url returns the flag SVG.
+    if (typeof input.iso_code === 'string' && /^[A-Z]{2}$/.test(input.iso_code) && input.currency) {
+      return new ImageDrop({ base: `https://cdn.shopify.com/static/images/flags/${input.iso_code.toLowerCase()}.svg`, width: 4, height: 3, alt: input.name || '' });
+    }
     return null;
   }
   if (typeof input === 'string') {

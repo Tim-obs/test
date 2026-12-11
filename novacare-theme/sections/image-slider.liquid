@@ -128,7 +128,7 @@
         endunless
       -%}
       <div class="nc-islider__header nc-text-{{ ss.heading_alignment }}{% if ss.reveal %} nc-reveal{% endif %}">
-        <h2 class="nc-heading nc-{{ ss.heading_size }} nc-islider__heading"{% if h_style != blank %} style="{{ h_style | strip }}"{% endif %}>
+        <h2 class="nc-heading nc-heading-{{ ss.heading_size }} nc-islider__heading"{% if h_style != blank %} style="{{ h_style | strip }}"{% endif %}>
           {{- ss.heading -}}
         </h2>
       </div>

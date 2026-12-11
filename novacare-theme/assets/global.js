@@ -5,7 +5,9 @@
     routes,                       // { root, cart, cart_add, cart_change, cart_update, search, predictive_search }
     money(cents, format?),        // "$59.99" using the shop money format
     debounce(fn, wait),
-    cart: { get(), add(items, opts?), change(key, quantity, opts?), update(updates, opts?), open() },
+    cart: { get(), add(items, opts?), change(key, quantity, opts?), update(updates, opts?), open(), trimGifts(cart, opts?) },
+    //   change/update run trimGifts on the result (opts.trim === false skips it): gift units that no free unit
+    //   of the same variant covers are removed (docs/CONTRACTS.md section 2).
     refreshSections(ids | sectionsJson),   // re-render [data-nc-refresh-section] elements via the Section Rendering API
     init(root),                   // (re)initialise reveal-on-scroll + lazy videos inside root
     trapFocus(container, elementToFocus?), releaseFocus(),
@@ -24,7 +26,8 @@
   - [data-nc-line-key="KEY"] line wrapper with [data-nc-qty-step="-1|1"] buttons, [data-nc-qty-input] and [data-nc-line-remove]
   - [data-nc-cart-count] elements get the item count (hidden when 0)
   - [data-nc-refresh-section="SECTION_ID"] element re-rendered after every cart change
-  - .nc-reveal -> .is-revealed when scrolled into view; video[data-nc-autoplay] plays only while visible
+  - .nc-reveal -> .is-revealed when scrolled into view; video[data-nc-autoplay] plays only while visible, and never by
+    itself with prefers-reduced-motion: reduce (poster + play control instead)
   - [data-nc-scroll-top] button -> .is-visible after scrolling down, scrolls to top on click
   - details[data-nc-close-outside] closes on outside click / Escape
   - [data-nc-autosubmit] select / checkbox submits its form on change (number inputs: on blur)
@@ -126,9 +129,15 @@
   var FOCUSABLE =
     'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex="-1"]), [contenteditable="true"], summary';
 
+  // Visible, reachable controls only: skips [hidden]/[inert]/aria-hidden subtrees, visibility:hidden and the
+  // content of closed <details> (its own <summary> stays focusable).
   function focusables(container) {
     return Array.prototype.filter.call(container.querySelectorAll(FOCUSABLE), function (el) {
-      return el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0;
+      if (!(el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0)) return false;
+      if (el.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
+      var closed = el.parentElement && el.parentElement.closest('details:not([open])');
+      if (closed && !(el.matches('summary') && el.parentElement === closed)) return false;
+      return window.getComputedStyle(el).visibility !== 'hidden';
     });
   }
 
@@ -231,9 +240,120 @@
     throw error;
   }
 
+  /* ---------------------------------------------- gift lines (CONTRACTS s2) */
+  // A gift line has the property _nc_gift. Native "Buy X get Y" discounts cannot read line properties, so a
+  // free unit of a product can land on any line of that product (a gift line or an add-on line). The safety
+  // net therefore counts free units per variant over ALL lines and only removes the gift units that no
+  // free unit covers.
+  function isGiftItem(item) {
+    return !!(item && item.properties && item.properties._nc_gift);
+  }
+
+  function freeUnits(item) {
+    var unit = Number(item.original_price) || 0;
+    var qty = Number(item.quantity) || 0;
+    if (unit <= 0) return qty;
+    var off = (Number(item.original_line_price) || 0) - (Number(item.final_line_price) || 0);
+    return Math.max(0, Math.min(qty, Math.floor((off + 0.5) / unit)));
+  }
+
+  // { lineKey: newQuantity } for the gift units that are not free, or null when every gift unit is free.
+  function giftTrimUpdates(cartJson) {
+    var items = (cartJson && cartJson.items) || [];
+    var variants = {};
+    var bundles = {};
+    items.forEach(function (item) {
+      var props = item.properties || {};
+      if (!isGiftItem(item) && props._nc_bundle) bundles[props._nc_bundle_id || 'title:' + props._nc_bundle] = true;
+    });
+    items.forEach(function (item) {
+      var v = variants[item.variant_id] || (variants[item.variant_id] = { gifts: [], giftUnits: 0, free: 0 });
+      v.free += freeUnits(item);
+      if (isGiftItem(item)) {
+        v.gifts.push(item);
+        v.giftUnits += Number(item.quantity) || 0;
+      }
+    });
+    var updates = null;
+    Object.keys(variants).forEach(function (id) {
+      var v = variants[id];
+      var excess = v.giftUnits - v.free;
+      if (excess <= 0) return;
+      // Cut gifts of bundles that are gone first, then the most charged lines.
+      v.gifts
+        .map(function (item) {
+          var props = item.properties || {};
+          var orphan = !bundles[props._nc_bundle_id || 'title:' + props._nc_bundle];
+          return { item: item, orphan: orphan ? 1 : 0 };
+        })
+        .sort(function (a, b) {
+          return b.orphan - a.orphan || (Number(b.item.final_line_price) || 0) - (Number(a.item.final_line_price) || 0);
+        })
+        .forEach(function (entry) {
+          if (excess <= 0) return;
+          var cut = Math.min(excess, Number(entry.item.quantity) || 0);
+          updates = updates || {};
+          updates[entry.item.key] = entry.item.quantity - cut;
+          excess -= cut;
+        });
+    });
+    return updates;
+  }
+
+  // Lines removed together with a bundle line: its gifts (same _nc_bundle_id; lines without an id match by
+  // _nc_bundle title) and, when no other bundle line stays in the cart, the once-per-cart reward gifts.
+  function bundleCompanions(lineEl) {
+    var root = lineEl.closest('[data-nc-refresh-section]') || document;
+    var key = lineEl.getAttribute('data-nc-line-key');
+    var id = lineEl.getAttribute('data-nc-bundle-id') || '';
+    var title = lineEl.getAttribute('data-nc-bundle') || '';
+    var all = Array.prototype.slice.call(root.querySelectorAll('[data-nc-line-key]'));
+    var otherBundles = all.filter(function (el) {
+      return el !== lineEl && el.hasAttribute('data-nc-bundle') && !el.hasAttribute('data-nc-gift');
+    });
+    return all
+      .filter(function (el) {
+        if (el === lineEl || !el.hasAttribute('data-nc-gift')) return false;
+        var sameBundle = id ? el.getAttribute('data-nc-bundle-id') === id : !el.getAttribute('data-nc-bundle-id') && el.getAttribute('data-nc-bundle') === title;
+        if (!sameBundle) return false;
+        return !el.hasAttribute('data-nc-reward') || !otherBundles.length;
+      })
+      .map(function (el) {
+        return el.getAttribute('data-nc-line-key');
+      })
+      .filter(function (k) {
+        return k && k !== key;
+      });
+  }
+
   var cart = {
     get: function () {
       return request(cartUrl(routes.cart));
+    },
+
+    // Safety net: removes gift units that are no longer free (see giftTrimUpdates). Resolves with the cart
+    // (the trimmed one when something was removed, with .trimmedGifts = [{ key, title, from, to }]).
+    trimGifts: function (full, opts) {
+      opts = opts || {};
+      var round = opts.round || 1;
+      var updates = giftTrimUpdates(full);
+      if (!updates) return Promise.resolve(full);
+      var trimmed = (full.items || [])
+        .filter(function (item) {
+          return Object.prototype.hasOwnProperty.call(updates, item.key);
+        })
+        .map(function (item) {
+          return { key: item.key, title: item.title, from: item.quantity, to: updates[item.key] };
+        });
+      return cart.update(updates, { sections: opts.sections, silent: true, trim: false }).then(function (next) {
+        var done = (full.trimmedGifts || []).concat(trimmed);
+        if (round < 2 && giftTrimUpdates(next)) {
+          next.trimmedGifts = done;
+          return cart.trimGifts(next, { sections: opts.sections, round: round + 1 });
+        }
+        next.trimmedGifts = done;
+        return next;
+      });
     },
 
     // items: [{ id, quantity, properties, selling_plan }] or a single item object
@@ -276,6 +396,9 @@
       }
       return request(cartUrl(routes.cart_change), { method: 'POST', body: body })
         .then(function (full) {
+          return opts.trim === false ? full : cart.trimGifts(full, { sections: sections });
+        })
+        .then(function (full) {
           if (!opts.silent) dispatch('nc:cart:updated', full);
           return full;
         })
@@ -295,6 +418,9 @@
         body.sections_url = window.location.pathname;
       }
       return request(cartUrl(routes.cart_update), { method: 'POST', body: body })
+        .then(function (full) {
+          return opts.trim === false || !updates ? full : cart.trimGifts(full, { sections: sections });
+        })
         .then(function (full) {
           if (!opts.silent) dispatch('nc:cart:updated', full);
           return full;
@@ -319,7 +445,7 @@
       if (!fresh) return;
       document.querySelectorAll(selector).forEach(function (target) {
         var active = document.activeElement;
-        var focusId = active && target.contains(active) ? active.id || active.getAttribute('data-nc-focus-id') : null;
+        var focusId = active && target.contains(active) ? active.getAttribute('data-nc-focus-id') || active.id : null;
         target.innerHTML = fresh.innerHTML;
         Array.prototype.forEach.call(fresh.attributes, function (attr) {
           if (attr.name !== 'id') target.setAttribute(attr.name, attr.value);
@@ -368,7 +494,14 @@
     var missing = ids.filter(function (id) {
       return got.indexOf(id) === -1;
     });
-    if (missing.length) refreshSections(missing);
+    var notify = function () {
+      if (!detail.trimmedGifts || !detail.trimmedGifts.length) return;
+      document.querySelectorAll('[data-nc-cart-notice][data-nc-gifts-removed]').forEach(function (box) {
+        box.textContent = box.getAttribute('data-nc-gifts-removed');
+      });
+    };
+    if (missing.length) refreshSections(missing).then(notify);
+    else notify();
   });
 
   // Fallback: no drawer on the page -> go to the cart page.
@@ -437,8 +570,20 @@
     pendingLines[key] = true;
     line.classList.add('is-loading');
     line.setAttribute('aria-busy', 'true');
-    cart
-      .change(key, quantity)
+    // Removing a bundle line removes the gift lines added with it in the same request (CONTRACTS s2).
+    var companions = quantity === 0 && line.hasAttribute('data-nc-bundle') && !line.hasAttribute('data-nc-gift') ? bundleCompanions(line) : [];
+    var job;
+    if (companions.length) {
+      var updates = {};
+      updates[key] = 0;
+      companions.forEach(function (k) {
+        updates[k] = 0;
+      });
+      job = cart.update(updates);
+    } else {
+      job = cart.change(key, quantity);
+    }
+    job
       .catch(function (error) {
         var box = line.closest('[data-nc-refresh-section]');
         var target = (box && box.querySelector('[data-nc-cart-error]')) || document.querySelector('[data-nc-cart-error]');
@@ -491,6 +636,17 @@
     if (line) changeLine(line, Math.max(0, parseInt(input.value, 10) || 0));
   });
 
+  // Enter in a cart quantity box updates that line; it never submits the surrounding cart form (whose
+  // default button is the checkout button).
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing) return;
+    var input = event.target.closest && event.target.closest('[data-nc-qty-input]');
+    if (!input) return;
+    event.preventDefault();
+    var line = input.closest('[data-nc-line-key]');
+    if (line && input.value !== input.defaultValue) changeLine(line, Math.max(0, parseInt(input.value, 10) || 0));
+  });
+
   /* ------------------------------------------ auto-submit selects / filters */
   // <select data-nc-autosubmit> (sort, localization) and filter checkboxes submit their form on change.
   document.addEventListener('change', function (event) {
@@ -541,7 +697,8 @@
   var revealObserver = null;
   var videoObserver = null;
   var designMode = !!(window.Shopify && window.Shopify.designMode);
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var reduceMotion = !!(motionQuery && motionQuery.matches);
 
   function reveal(el) {
     el.classList.add('is-revealed');
@@ -579,11 +736,30 @@
     if (p && p.catch) p.catch(function () {});
   }
 
+  // prefers-reduced-motion: reduce -> autoplay videos are never started by the theme. They keep their poster and get a
+  // play control: the play circle of <nc-video-player> (assets/video-player.js shows it), otherwise the native controls
+  // (sources load only when the visitor presses play: preload none).
+  function holdVideo(video) {
+    if (!video.paused) video.pause();
+    var player = video.closest ? video.closest('nc-video-player') : null;
+    if ((player && player.querySelector('.nc-video-player__button')) || video.hasAttribute('controls')) return;
+    video.setAttribute('controls', '');
+    video.preload = 'none';
+    var lazy = video.querySelectorAll('source[data-src]');
+    if (!lazy.length) return;
+    Array.prototype.forEach.call(lazy, function (source) {
+      source.src = source.getAttribute('data-src');
+      source.removeAttribute('data-src');
+    });
+    video.load();
+  }
+
   function initVideos(root) {
     var videos = root.querySelectorAll ? root.querySelectorAll('video[data-nc-autoplay]') : [];
     if (!videos.length) return;
+    if (reduceMotion) Array.prototype.forEach.call(videos, holdVideo);
     if (!('IntersectionObserver' in window)) {
-      Array.prototype.forEach.call(videos, playVideo);
+      if (!reduceMotion) Array.prototype.forEach.call(videos, playVideo);
       return;
     }
     if (!videoObserver) {
@@ -592,6 +768,7 @@
           entries.forEach(function (entry) {
             var video = entry.target;
             if (entry.isIntersecting) {
+              if (reduceMotion) return; // the visitor starts it; out of view it is still paused (below)
               video.querySelectorAll('source[data-src]').forEach(function (source) {
                 source.src = source.getAttribute('data-src');
                 source.removeAttribute('data-src');
@@ -608,6 +785,22 @@
     }
     Array.prototype.forEach.call(videos, function (video) {
       videoObserver.observe(video);
+    });
+  }
+
+  // The preference can change while the page is open (OS setting): hold the videos at once, or let the observer
+  // start the visible ones again (observe() reports the current intersection).
+  if (motionQuery && motionQuery.addEventListener) {
+    motionQuery.addEventListener('change', function (event) {
+      reduceMotion = event.matches;
+      Array.prototype.forEach.call(document.querySelectorAll('video[data-nc-autoplay]'), function (video) {
+        if (reduceMotion) {
+          holdVideo(video);
+        } else if (videoObserver) {
+          videoObserver.unobserve(video);
+          videoObserver.observe(video);
+        }
+      });
     });
   }
 

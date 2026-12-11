@@ -10,12 +10,13 @@
 //   ?section_id=<id> / ?sections=a,b      Section Rendering API on any storefront URL
 //   /search/suggest(.json)  /recommendations/products(.json)
 //   /__harness/                           index of pre-rendered pages and routes; /__harness/cart?state=device1 resets the cart
-// Usage: node harness/serve.js [--port 8787] [--host 127.0.0.1] [--theme <dir>] [--out-dir <dir>] [--cart <state>] [--missing-gifts]
+//                                         (&discounts=props|none|bxgy|bxgy-reverse picks the discount simulation, lib/cart.js)
+// Usage: node harness/serve.js [--port 8787] [--host 127.0.0.1] [--theme <dir>] [--out-dir <dir>] [--cart <state>] [--discounts <mode>] [--missing-gifts]
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const { Harness } = require('./lib/theme');
-const { MemoryCart } = require('./lib/cart');
+const { MemoryCart, DISCOUNT_MODES } = require('./lib/cart');
 const { routeFor } = require('./lib/router');
 const { HARNESS_DIR, parseArgs, takeWarnings, escapeHtml, decodeEntities } = require('./lib/util');
 
@@ -140,11 +141,13 @@ function createServer(opts = {}) {
     return state.ready;
   }
 
-  function resetCart(name) {
+  function resetCart(name, discounts) {
     const h = state.harness;
     const def = h.store.carts[name];
     if (!def) throw Object.assign(new Error(`unknown cart state "${name}" (available: ${Object.keys(h.store.carts).join(', ')})`), { status: 400 });
-    state.cart = new MemoryCart(h.store, def.lines.filter((l) => h.store.variantsById.has(String(l.variant_id))));
+    const mode = discounts || opts.discounts || def.discounts || 'props';
+    if (!DISCOUNT_MODES.includes(mode)) throw Object.assign(new Error(`unknown discounts mode "${mode}" (available: ${DISCOUNT_MODES.join(', ')})`), { status: 400 });
+    state.cart = new MemoryCart(h.store, def.lines.filter((l) => h.store.variantsById.has(String(l.variant_id))), { discounts: mode });
   }
 
   const send = (res, status, body, type = 'text/plain; charset=utf-8', extra = {}) => {
@@ -163,7 +166,7 @@ function createServer(opts = {}) {
   }
 
   function cartPageOpts() {
-    return { cartLines: state.cart.lines, cartMeta: { note: state.cart.note, attributes: state.cart.attributes } };
+    return { cartLines: state.cart.lines, cartMeta: { note: state.cart.note, attributes: state.cart.attributes, discounts: state.cart.discounts } };
   }
 
   async function renderSections(ids, pageUrl) {
@@ -248,7 +251,7 @@ function createServer(opts = {}) {
     const h = state.harness;
     const q = queryObject(url);
     const route = routeFor(h, url.pathname, q);
-    const pageOpts = { ...route, ...cartPageOpts() };
+    const pageOpts = { ...route, ...cartPageOpts(), query: q };
     if (q.section_id || q.sections) {
       if (q.section_id) {
         const html = await h.renderSectionById(String(q.section_id), pageOpts);
@@ -314,7 +317,7 @@ function createServer(opts = {}) {
       }
       if (p === '/__harness' || p === '/__harness/') return send(res, 200, indexPage(), MIME['.html']);
       if (p === '/__harness/cart') {
-        resetCart(String(url.searchParams.get('state') || 'empty'));
+        resetCart(String(url.searchParams.get('state') || 'empty'), url.searchParams.get('discounts') || undefined);
         if (/text\/html/.test(String(req.headers.accept || ''))) return send(res, 302, '', 'text/plain', { Location: '/__harness/' });
         return sendJson(res, 200, state.cart.get().toJSON());
       }
@@ -350,9 +353,17 @@ function createServer(opts = {}) {
       }
       if (p === '/checkout' || p.startsWith('/checkouts/')) return send(res, 200, '<!doctype html><meta charset="utf-8"><title>Checkout</title><h1>Checkout (harness stub)</h1><p><a href="/cart">Back to cart</a></p>', MIME['.html']);
       if (req.method === 'POST') {
-        // contact / customer / localization forms: accept and bounce back (never leaves this machine).
-        await readBody(req);
-        return send(res, 302, '', 'text/plain', { Location: req.headers.referer || '/' });
+        // contact / customer / localization forms: accept and bounce back (never leaves this machine). Like Shopify, a
+        // contact or customer (newsletter) form comes back with ?contact_posted=true / ?customer_posted=true.
+        const posted = await readBody(req);
+        let location = req.headers.referer || '/';
+        const flag = posted && posted.form_type === 'contact' ? 'contact_posted' : posted && posted.form_type === 'customer' ? 'customer_posted' : null;
+        if (flag) {
+          const back = new URL(location, 'http://harness.local');
+          back.searchParams.set(flag, 'true');
+          location = back.pathname + back.search;
+        }
+        return send(res, 302, '', 'text/plain', { Location: location });
       }
       return await renderPage(req, res, url);
     } catch (e) {
@@ -393,12 +404,12 @@ async function start(opts = {}) {
 if (require.main === module) {
   const args = parseArgs(process.argv.slice(2), ['missing-gifts', 'help', 'quiet']);
   if (args.help) {
-    console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(2, 16).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(2, 17).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
     process.exit(0);
   }
   const port = parseInt(args.port, 10) || 8787;
   const host = typeof args.host === 'string' ? args.host : '127.0.0.1';
-  const server = createServer({ themeDir: args.theme, outDir: args['out-dir'], cart: args.cart, missingGifts: !!args['missing-gifts'], log: !args.quiet });
+  const server = createServer({ themeDir: args.theme, outDir: args['out-dir'], cart: args.cart, discounts: typeof args.discounts === 'string' ? args.discounts : undefined, missingGifts: !!args['missing-gifts'], log: !args.quiet });
   server
     .ready()
     .then(() => listen(server, port, host))

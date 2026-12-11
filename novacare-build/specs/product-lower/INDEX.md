@@ -418,7 +418,8 @@ Outputs the merchant code **raw**: no page-width container, because every mercha
 ## 7. Fixes (applied in the content files / JSON unless marked "theme")
 1. **Domain** (CONVENTIONS):
    - FAQ links "novacareus.com": text -> "novahcare.us", href -> `/`. Applies to jpmd9G main, lower-B and fire-guard (cards 1-2); the warranty link is relative.
-   - iW3AAJ Trustpilot URL: domain -> novahcare.us. The merchant must confirm, see 8.1.
+   - iW3AAJ Trustpilot URL: domain -> novahcare.us, then (R6b fix P1) "Read more reviews" -> `#reviews` because the
+     novahcare.us profile does not exist; "4.6 on Trustpilot" stays plain text. The merchant must confirm, see 8.1.
    - `support@novacareus.com` is kept unchanged (visor FAQ and guarantee).
    - The validator asserts that no `novacareus.com` link is left.
 2. **Handles:**
@@ -473,11 +474,11 @@ Outputs the merchant code **raw**: no page-width container, because every mercha
     - **Layout:** the hVpMtC desktop meta column is left-aligned (optional centring).
 
 ## 8. Blocked / unclear
-1. **Trustpilot (iW3AAJ):** the live card links trustpilot.com/review/<old domain> ("4.6 on Trustpilot"). A profile for novahcare.us probably does not exist. Merchant decision:
+1. **Trustpilot (iW3AAJ):** the live card links trustpilot.com/review/<old domain> ("4.6 on Trustpilot"). A profile for novahcare.us probably does not exist. Shipped default (R6b P1): the link goes to the page's own reviews (`#reviews`) and the rating is plain text. Merchant decision (MQ1):
    - keep the novahcare.us URL,
    - point to an existing profile,
    - or remove the link and rating.
-2. **Christmas (hVpMtC):** "Order by December 12" and the limited edition are date-sensitive; today is 2026-12-11. The merchant must update or remove the section after the cut-off. Optional: hide it with a date check.
+2. **Christmas (hVpMtC):** "Order by December 12" and the limited edition are date-sensitive; today is 2026-12-11. Shipped default (R6b P7): the "Order by December 12" item shows until the end of Dec 12, 2026, US Eastern, and is removed after it (Liquid at render time + an inline script for cached pages); the rest of the card stays. Merchant decision (MQ3): new wording from Dec 13, and when the Christmas section and the Christmas Gift Service product come down.
 3. **Nova data that must exist** (admin/page agents):
    - blog `saved-lives` with its articles (#176/#175/#174; #175 image is `175_2.jpg` on Nova). Until then featured-blog renders nothing.
    - pages `/pages/register-warranty` (UmNbHJ button, FAQ) and `/pages/share-your-life-saved-story` (zp9qqr).

@@ -141,6 +141,29 @@ nc-media-gallery {
   object-fit: cover;
 }
 
+/* Media shape "Each media's own shape" (live): every slide keeps its media's proportions and is never cropped. The
+   viewer is as tall as the tallest slide; shorter slides sit at the top (e.g. the first-aid kit: 390 px image + 97 px
+   below it at 390 wide, because its 2nd image is 4:5). From 750px a slide is at most the viewport height - 170px
+   (min 300px), so a tall image does not push the thumbnails off screen (live: 730 px at 1440 x 900). */
+.nc-gallery--natural .nc-gallery__track {
+  align-items: flex-start;
+}
+
+.nc-gallery--natural .nc-gallery__frame {
+  aspect-ratio: var(--s-ratio, 1);
+}
+
+.nc-gallery--natural .nc-gallery__frame > img,
+.nc-gallery--natural .nc-gallery__frame > video {
+  object-fit: contain;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-gallery--natural .nc-gallery__frame {
+    max-height: max(300px, calc(100vh - 170px));
+  }
+}
+
 /* Images fade in once loaded (only when media-gallery.js runs; the first image is never faded) */
 nc-media-gallery:defined .nc-gallery__img--fade {
   opacity: 0;
@@ -264,11 +287,13 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
   transform: translateX(-50%);
 }
 
+/* 24 x 24 hit area (WCAG 2.2 target size); the visible dot (::before) stays 6 / 9 px.
+   The buttons may shrink so a product with many media never widens the row past the slide on a narrow phone. */
 .nc-gallery__dot {
   position: relative;
-  flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
+  flex: 0 1 auto;
+  width: 24px;
+  height: 24px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -536,6 +561,18 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
   }
 }
 
+/* Shop Pay installments line (price block setting); Shopify renders the text inside <shopify-payment-terms>. */
+.nc-product__installments {
+  margin-top: 0.6rem;
+  color: var(--nc-color-text);
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.nc-product__installments-form {
+  margin: 0;
+}
+
 .nc-product__price-note {
   margin-top: 2px;
   font-size: 13px;
@@ -550,7 +587,7 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
 .nc-product__info > .nc-product__variants,
 .nc-product__info > .nc-product__quantity,
 .nc-product__info > .nc-product__description,
-.nc-product__info > .nc-trust {
+.nc-product__info > .nc-ptrust {
   margin-top: 15px;
   margin-bottom: 15px;
 }
@@ -933,7 +970,7 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
 }
 
 /* ------------------------------------------------------------------------------------- 7. Trust lines */
-.nc-trust {
+.nc-ptrust {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -942,30 +979,30 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
   line-height: 1.5;
 }
 
-.nc-trust__item {
+.nc-ptrust__item {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.nc-trust__item + .nc-trust__item {
+.nc-ptrust__item + .nc-ptrust__item {
   margin-top: 8px;
 }
 
-.nc-trust__icon {
+.nc-ptrust__icon {
   flex: 0 0 auto;
   display: flex;
   color: var(--mp-trust-icon, var(--mp-accent));
 }
 
-.nc-trust--grid {
+.nc-ptrust--grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   grid-auto-flow: column;
   gap: 8px;
 }
 
-.nc-trust--grid .nc-trust__item {
+.nc-ptrust--grid .nc-ptrust__item {
   flex-direction: column;
   justify-content: center;
   gap: 6px;
@@ -1124,9 +1161,10 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
   }
 }
 
-/* Keep the end of the page (payment icons, copyright) above the bar while it is shown: the footer grows by the bar's
-   height, like the live store (98 px below the copyright at 1440, 85 / 122 px at 390). */
-.nc-sticky-atc-visible .nc-footer {
+/* Keep the end of the page (payment icons, copyright) above the bar: once the bar has shown, the footer grows by the
+   bar's height and keeps it (live adds a footer-coloured spacer of the bar's height the first time the bar shows:
+   98 px below the copyright at 1440, 85 / 122 px at 390). */
+.nc-sticky-atc-seen .nc-footer {
   padding-bottom: calc(var(--nc-footer-pb, 15px) + var(--nc-sticky-atc-height, 0px));
 }
 

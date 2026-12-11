@@ -90,7 +90,7 @@
         endunless
       -%}
       <div class="nc-testimonials__header{% if ss.reveal %} nc-reveal{% endif %}">
-        <h2 class="nc-heading nc-{{ ss.heading_size }}"{% if h_style != blank %} style="{{ h_style | strip }}"{% endif %}>{{ ss.heading }}</h2>
+        <h2 class="nc-heading nc-heading-{{ ss.heading_size }}"{% if h_style != blank %} style="{{ h_style | strip }}"{% endif %}>{{ ss.heading }}</h2>
       </div>
     {%- endif -%}
 

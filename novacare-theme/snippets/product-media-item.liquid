@@ -12,6 +12,7 @@
   - media_id {Number} product media id (only for product media; used to jump to a variant's media)
   - sizes {String} sizes attribute for slide images
   - eager {Boolean} first slide: eager + fetchpriority high, no fade-in
+  - natural {Boolean} the slide frame takes the media's own proportions (--s-ratio), media_ratio 'natural'
   - video_url, video_hls_url {String} / video {Object} (Shopify-hosted product video)
   - autoplay, loop, muted, controls {Boolean} video flags (defaults false = live: tap to play with sound, no controls)
   - block_attributes {String} the media block's shopify_attributes (slides from "Gallery image / video" blocks), so the
@@ -54,12 +55,17 @@
     {%- if media_id != blank %} data-media-id="{{ media_id }}"{% endif %}
     {%- if block_attributes != blank %} {{ block_attributes }}{% endif %}
   >
-    <div class="nc-gallery__frame">
+    <div class="nc-gallery__frame"{% if natural and image != blank %} style="--s-ratio: {{ image.aspect_ratio | default: 1 }};"{% endif %}>
       {%- if kind == 'video' -%}
         {%- liquid
           assign mi_overlay = true
           if autoplay or controls
             assign mi_overlay = false
+          endif
+          # With a poster nothing needs the video file before play: tap to play and data-nc-autoplay both call play().
+          assign mi_preload = 'metadata'
+          if image != blank
+            assign mi_preload = 'none'
           endif
         -%}
         {%- render 'video',
@@ -72,7 +78,7 @@
           loop: loop,
           muted: muted,
           controls: controls,
-          preload: 'metadata',
+          preload: mi_preload,
           class: 'nc-gallery__video',
           label: alt
         -%}

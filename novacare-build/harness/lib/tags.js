@@ -190,7 +190,10 @@ function registerTags(engine, h) {
         }
         const hidden = [['form_type', type], ['utf8', '✓'], ...(s.extra ? s.extra(st) : [])];
         if (attrs.return_to != null) hidden.push(['return_to', attrs.return_to]);
-        const form = { id, errors: null, 'posted_successfully?': false, author: '', body: '', email: '', name: '', phone: '', password_needed: false, address1: '', address2: '', city: '', company: '', country: '', first_name: '', last_name: '', province: '', zip: '', set_as_default_checkbox: '' };
+        const form = { id, errors: null, 'posted_successfully?': false, author: '', body: '', email: '', name: '', phone: '', password_needed: false, address1: '', address2: '', city: '', company: '', country: '', first_name: '', last_name: '', province: '', zip: '', set_as_default_checkbox: '', __product: type === 'product' ? obj : null };
+        // Shopify redirects a posted contact / customer form to ?contact_posted=true / ?customer_posted=true (serve.js does too).
+        const q = st.query || {};
+        if ((type === 'contact' && q.contact_posted === 'true') || (type === 'customer' && q.customer_posted === 'true')) form['posted_successfully?'] = true;
         ctx.push({ form });
         const inner = yield this.liquid.renderer.renderTemplates(this.templates, ctx);
         ctx.pop();

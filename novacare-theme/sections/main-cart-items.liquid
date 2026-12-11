@@ -1,6 +1,7 @@
 {%- comment -%}
   Cart page items. Empty state: "Your cart is empty" + button + "Have an account?" login prompt.
-  Filled: title row ("Your cart" + continue link), PRODUCT / QUANTITY / TOTAL header and the lines
+  Filled: title row ("Your cart" + continue link), free-shipping bar (Theme settings > Cart; off at 0),
+  PRODUCT / QUANTITY / TOTAL header and the lines
   (snippets/cart-line-item.liquid, context 'page' - same rules as the drawer: no "_" properties, FREE GIFT tag, FREE at 0).
   The whole section is re-rendered by global.js after every cart change ([data-nc-refresh-section]).
 {%- endcomment -%}
@@ -37,6 +38,8 @@
           <h1 class="nc-main-cart__title">{{ 'cart.title' | t }}</h1>
           <a href="{{ ci_link }}" class="nc-main-cart__continue">{{ ci_label | escape }}</a>
         </div>
+        {%- comment -%} Theme settings > Cart > Free shipping threshold (0 = off), same bar as the drawer {%- endcomment -%}
+        {%- render 'cart-free-shipping' -%}
 
         <form action="{{ routes.cart_url }}" method="post" id="NcCartForm" class="nc-main-cart__form" novalidate>
           <div class="nc-main-cart__head" aria-hidden="true">
@@ -50,6 +53,7 @@
             {%- endfor -%}
           </ul>
           <p class="nc-main-cart__error" data-nc-cart-error role="alert" hidden></p>
+          <p class="nc-cart-notice" data-nc-cart-notice data-nc-gifts-removed="{{ 'general.cart.gifts_removed' | t | escape }}" role="status"></p>
           <noscript>
             <button type="submit" class="nc-button nc-button--secondary nc-button--small nc-main-cart__update" name="update">{{ 'cart.update' | t }}</button>
           </noscript>

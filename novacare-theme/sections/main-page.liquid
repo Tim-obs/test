@@ -4,7 +4,7 @@
   Live: title 55.25/68 (42.25/52 mobile), 40px (30px) below it, no padding above, the footer divider follows directly.
   The title keeps the classes "main-page-title page-title": merchant content hides it with those (register-warranty).
   The content wrapper uses .nc-prose (assets/component-prose.css), not the shared .nc-rte class: .nc-rte rules (one class +
-  one element) would beat the merchant's own one-class rules (.nc-eyebrow, .nc-hours, .nc-tip li ...).
+  one element) would beat the merchant's own one-class rules (contact-us eyebrow, hours, tip list ...).
 {%- endcomment -%}
 {{ 'component-prose.css' | asset_url | stylesheet_tag }}
 {{ 'section-main-page.css' | asset_url | stylesheet_tag }}
@@ -17,7 +17,7 @@
 <div class="nc-main-page nc-section">
   <div class="nc-page-width{% if section.settings.narrow %} nc-page-width--narrow{% endif %}">
     {%- if section.settings.show_title -%}
-      <h1 class="nc-main-page__title nc-h0 main-page-title page-title">{{ page.title | escape }}</h1>
+      <h1 class="nc-main-page__title nc-heading-h0 main-page-title page-title">{{ page.title | escape }}</h1>
     {%- endif -%}
     {%- if page.content != blank -%}
       <div class="nc-main-page__content nc-prose">{{ page.content }}</div>

@@ -102,12 +102,19 @@
               {%- endif -%}
             </div>
           {%- else -%}
+            {%- comment -%} Heading order: h1 (search title) > h2 (this, screen readers only) > h3 (result cards) {%- endcomment -%}
+            <h2 class="nc-visually-hidden">{{ ms_count_text }}</h2>
             <ul class="nc-product-grid nc-main-search__grid" role="list" style="--nc-cols: {{ ms_cols }}; --nc-cols-mobile: {{ ms_cols_m }};">
               {%- for item in search.results -%}
                 {%- liquid
+                  # First row eager; only the first result asks for high priority (as the collection grid)
                   assign ms_loading = 'lazy'
+                  assign ms_priority = 'auto'
                   if forloop.index <= ms_cols and paginate.current_page == 1
                     assign ms_loading = 'eager'
+                    if forloop.first
+                      assign ms_priority = 'high'
+                    endif
                   endif
                 -%}
                 <li class="nc-product-grid__item">
@@ -120,7 +127,8 @@
                         show_quick_add: section.settings.show_quick_add,
                         show_secondary_image: section.settings.show_secondary_image,
                         sizes: ms_sizes,
-                        loading: ms_loading
+                        loading: ms_loading,
+                        fetchpriority: ms_priority
                       -%}
                     {%- when 'article' -%}
                       {%- liquid
@@ -137,7 +145,8 @@
                         badge: ms_badge,
                         heading_tag: 'h3',
                         sizes: ms_sizes,
-                        loading: ms_loading
+                        loading: ms_loading,
+                        fetchpriority: ms_priority
                       -%}
                     {%- else -%}
                       {%- liquid
@@ -154,7 +163,8 @@
                         badge: ms_badge,
                         heading_tag: 'h3',
                         sizes: ms_sizes,
-                        loading: ms_loading
+                        loading: ms_loading,
+                        fetchpriority: ms_priority
                       -%}
                   {%- endcase -%}
                 </li>

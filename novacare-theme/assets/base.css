@@ -37,6 +37,18 @@ body {
   overflow-wrap: break-word;
 }
 
+/* Live's body is a grid whose content row takes the free height, so on a page shorter than the window (policies
+   such as contact information or the legal notice) the footer sits at the bottom of the window, not above a white
+   band. A flex column gives the same result: the header and footer keep their height, main grows. */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.nc-main {
+  flex: 1 0 auto;
+}
+
 .nc-main:focus {
   outline: none;
 }
@@ -47,22 +59,24 @@ video {
   height: auto;
 }
 
+/* Live: every image is vertical-align: bottom (no baseline gap under inline images). */
 img {
   border-style: none;
+  vertical-align: bottom;
 }
 
 svg {
   overflow: hidden;
 }
 
+/* Form controls take the page font, but keep the browser's line-height and letter-spacing (normal), like the
+   live site: merchant buttons and fields measured there compute letter-spacing/line-height "normal". */
 button,
 input,
 select,
 textarea {
   font-family: inherit;
   font-size: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
   color: inherit;
 }
 
@@ -100,7 +114,7 @@ hr {
   --nc-h2-size: calc(var(--nc-heading-scale) * 20px);   /* 26px    */
   --nc-h3-size: calc(var(--nc-heading-scale) * 17px);   /* 22.1px  */
   --nc-h4-size: calc(var(--nc-heading-scale) * 15px);   /* 19.5px  */
-  --nc-h5-size: calc(var(--nc-heading-scale) * 10px);   /* 13px    */
+  --nc-h5-size: calc(var(--nc-heading-scale) * 12px);   /* 15.6px  */
   --nc-h6-size: calc(var(--nc-heading-scale) * 10px);   /* 13px    */
 }
 
@@ -115,7 +129,8 @@ hr {
 }
 
 h1, h2, h3, h4, h5, h6,
-.nc-h0, .nc-h1, .nc-h2, .nc-h3, .nc-h4, .nc-h5, .nc-h6 {
+.nc-heading-h0, .nc-heading-h1, .nc-heading-h2, .nc-heading-h3,
+.nc-heading-h4, .nc-heading-h5, .nc-heading-h6 {
   font-family: var(--nc-font-heading-family);
   font-style: var(--nc-font-heading-style);
   font-weight: var(--nc-font-heading-weight);
@@ -125,17 +140,18 @@ h1, h2, h3, h4, h5, h6,
   overflow-wrap: break-word;
 }
 
-.nc-h0 { font-size: var(--nc-h0-size); }
-h1, .nc-h1 { font-size: var(--nc-h1-size); }
-h2, .nc-h2 { font-size: var(--nc-h2-size); }
-h3, .nc-h3 { font-size: var(--nc-h3-size); }
-h4, .nc-h4 { font-size: var(--nc-h4-size); }
-h5, .nc-h5 { font-size: var(--nc-h5-size); }
-h6, .nc-h6 { font-size: var(--nc-h6-size); }
+.nc-heading-h0 { font-size: var(--nc-h0-size); }
+h1, .nc-heading-h1 { font-size: var(--nc-h1-size); }
+h2, .nc-heading-h2 { font-size: var(--nc-h2-size); }
+h3, .nc-heading-h3 { font-size: var(--nc-h3-size); }
+h4, .nc-heading-h4 { font-size: var(--nc-h4-size); }
+h5, .nc-heading-h5 { font-size: var(--nc-h5-size); }
+h6, .nc-heading-h6 { font-size: var(--nc-h6-size); }
 
+/* Relative like the live site: 700 in body text, 900 inside bold text (headings, 600-weight merchant copy). */
 b,
 strong {
-  font-weight: var(--nc-font-body-weight-bold);
+  font-weight: bolder;
 }
 
 a {
@@ -216,8 +232,10 @@ blockquote {
   overflow-wrap: break-word;
 }
 
-.nc-rte > :first-child { margin-top: 0; }
-.nc-rte > :last-child { margin-bottom: 0; }
+/* Live keeps the heading margins at the first/last child (measured: an article's first h2 keeps 0.83em); only the
+   other blocks lose their outer margin. */
+.nc-rte > :first-child:not(h1, h2, h3, h4, h5, h6) { margin-top: 0; }
+.nc-rte > :last-child:not(h1, h2, h3, h4, h5, h6) { margin-bottom: 0; }
 
 .nc-rte p,
 .nc-rte ul,
@@ -226,12 +244,13 @@ blockquote {
   margin: 1em 0;
 }
 
+/* Heading margins = the browser defaults the live rich text keeps */
 .nc-rte h1 { margin: 0.67em 0; }
 .nc-rte h2 { margin: 0.83em 0; }
-.nc-rte h3,
-.nc-rte h4 { margin: 1em 0; }
-.nc-rte h5,
-.nc-rte h6 { margin: 1.33em 0; }
+.nc-rte h3 { margin: 1em 0; }
+.nc-rte h4 { margin: 1.33em 0; }
+.nc-rte h5 { margin: 1.67em 0; }
+.nc-rte h6 { margin: 2.33em 0; }
 
 .nc-rte ul,
 .nc-rte ol {
@@ -258,7 +277,6 @@ blockquote {
 .nc-rte img {
   max-width: 100%;
   height: auto;
-  vertical-align: middle;
 }
 
 .nc-rte iframe,
@@ -353,7 +371,8 @@ blockquote {
   color: var(--nc-color-sale-text);
 }
 
-.nc-section--accent :is(h1, h2, h3, h4, h5, h6, .nc-h0, .nc-h1, .nc-h2, .nc-h3, .nc-h4, .nc-h5, .nc-h6) {
+.nc-section--accent :is(h1, h2, h3, h4, h5, h6, .nc-heading-h0, .nc-heading-h1, .nc-heading-h2, .nc-heading-h3,
+  .nc-heading-h4, .nc-heading-h5, .nc-heading-h6) {
   color: inherit;
 }
 
@@ -538,31 +557,47 @@ blockquote {
   color: var(--nc-btn-color);
 }
 
-/* Hover arrow (live site: the button grows by 30px and a 32x10 arrow slides in from the right) */
+/* Button arrow (measured on the live site): a solid arrow 2em x .65em whose right edge sits one button padding
+   (30px) from the right. At rest it is parked just outside the button and clipped; on hover / keyboard focus
+   (>= 750px with a mouse) the button grows by one padding and the arrow slides in by 1em. Touch screens have no
+   hover: with the setting "Show the arrow on touch screens" (body .nc-buttons--arrow-touch) the arrow is shown at
+   rest, over the end of the label, as the live site does on phones. Full-width and disabled buttons never get it. */
+.nc-buttons--arrow .nc-button:not(.nc-button--no-arrow):not(.nc-button--icon):not(.nc-button--link) {
+  overflow: hidden;
+}
+
 .nc-buttons--arrow .nc-button:not(.nc-button--no-arrow):not(.nc-button--icon):not(.nc-button--link)::after {
   content: '';
   position: absolute;
   top: 50%;
-  right: calc(var(--nc-button-padding) * 0.5);
-  width: 32px;
-  height: 10px;
-  margin-top: -5px;
+  right: var(--nc-button-padding);
+  width: 2em;
+  height: 0.65em;
   background-color: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 10'%3E%3Cpath d='M0 4.25h29.2L25.6.9 26.6 0 32 5l-5.4 5-1-.9 3.6-3.35H0z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 10'%3E%3Cpath d='M0 4.25h29.2L25.6.9 26.6 0 32 5l-5.4 5-1-.9 3.6-3.35H0z'/%3E%3C/svg%3E") center / contain no-repeat;
-  opacity: 0;
-  transform: translateX(12px);
-  transition: opacity var(--nc-duration-default) ease-in-out, transform var(--nc-duration-default) ease-in-out;
+  -webkit-clip-path: polygon(0 32%, 70% 32%, 70% 0, 100% 50%, 70% 100%, 70% 68%, 0 68%);
+  clip-path: polygon(0 32%, 70% 32%, 70% 0, 100% 50%, 70% 100%, 70% 68%, 0 68%);
+  transform: translate(calc(100% + var(--nc-button-padding)), -50%);
+  transition: transform var(--nc-duration-default) ease-in-out;
   pointer-events: none;
 }
 
-@media (hover: hover) {
-  .nc-buttons--arrow .nc-button:not(.nc-button--no-arrow):not(.nc-button--icon):not(.nc-button--link):not(.nc-button--full):not([disabled]):not([aria-disabled='true']):hover {
+@media screen and (min-width: 750px) and (hover: hover) {
+  .nc-buttons--arrow .nc-button:not(.nc-button--no-arrow):not(.nc-button--icon):not(.nc-button--link):not(.nc-button--full):not([disabled]):not([aria-disabled='true']):is(:hover, :focus-visible) {
     padding-right: calc(var(--nc-button-padding) * 2);
   }
-  .nc-buttons--arrow .nc-button:not(.nc-button--no-arrow):not(.nc-button--icon):not(.nc-button--link):not(.nc-button--full):not([disabled]):not([aria-disabled='true']):hover::after {
-    opacity: 1;
-    transform: translateX(0);
+  .nc-buttons--arrow .nc-button:not(.nc-button--no-arrow):not(.nc-button--icon):not(.nc-button--link):not(.nc-button--full):not([disabled]):not([aria-disabled='true']):is(:hover, :focus-visible)::after {
+    transform: translate(1em, -50%);
+  }
+}
+
+/* Touch: measured on the live phone screenshots (5 buttons at 390 px: home x3, cart, "View all"), the arrow rests about
+   1 px right of its parked spot (4% of its width) with its top edge on the button's middle line, so it sits slightly
+   low over the end of the label. A button that fills its row (live "full width" class, e.g. the newsletter "Sign up")
+   shows no arrow at rest on phones (5 of 5 live pages, next to buttons that do) but keeps the hover slide-in: add
+   .nc-button--no-touch-arrow. */
+@media (hover: none) {
+  .nc-buttons--arrow.nc-buttons--arrow-touch .nc-button:not(.nc-button--no-arrow):not(.nc-button--no-touch-arrow):not(.nc-button--icon):not(.nc-button--link):not(.nc-button--full):not([disabled]):not([aria-disabled='true'])::after {
+    transform: translate(4%, 0);
   }
 }
 
@@ -595,16 +630,17 @@ blockquote {
 }
 
 .nc-button--small {
+  --nc-button-padding: 1.5rem;
   min-height: 38px;
   min-width: 0;
-  padding: 0 1.5rem;
   font-size: 1.3rem;
 }
 
 .nc-button--pill {
+  --nc-button-padding: 2rem;
   min-height: 0;
   min-width: 0;
-  padding: 1rem 2rem;
+  padding: 1rem var(--nc-button-padding);
   border-radius: 30px;
   font-size: 1.3rem;
   text-transform: uppercase;
@@ -829,12 +865,12 @@ textarea.nc-field__input ~ .nc-field__label {
   padding-right: 5rem;
 }
 
-.nc-form-row + .nc-form-row {
+.nc-field-row + .nc-field-row {
   margin-top: 1.6rem;
 }
 
 @media screen and (min-width: 750px) {
-  .nc-form-row--split {
+  .nc-field-row--split {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.6rem;
@@ -1062,7 +1098,7 @@ textarea.nc-field__input ~ .nc-field__label {
   }
 }
 
-.nc-badge {
+.nc-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -1076,7 +1112,7 @@ textarea.nc-field__input ~ .nc-field__label {
   letter-spacing: 1px;
 }
 
-.nc-badge--outline {
+.nc-pill--outline {
   background-color: transparent;
   color: var(--nc-color-accent);
   box-shadow: inset 0 0 0 1px currentColor;
@@ -1418,16 +1454,43 @@ a.nc-pagination__item:hover {
 /* ==========================================================================
    11. Shopify defaults
    ========================================================================== */
+/* Policy pages (/policies/*): Shopify renders the markup. Live = Shopify's policy stylesheet + the theme's h1: a
+   613.5 px text column (about 65ch) with 20 px side padding and a centred title at the h1 size (39 / 29.25 px).
+   Spacing measured on the live pages: title and first line within 1 px at 1440 and 390; with this width the six
+   policies wrap exactly as live (page heights within 1 px; 612 px made the terms of service 115 px taller). */
 .shopify-policy__container {
-  max-width: calc(var(--nc-page-width-narrow) + 2 * var(--nc-page-padding));
+  box-sizing: content-box;
+  max-width: 61.35rem;
   margin: 0 auto;
-  padding: 4rem var(--nc-page-padding);
+  padding: 2rem 2rem 3rem;
 }
 
 .shopify-policy__title h1 {
-  margin: 0 0 3rem;
-  font-size: var(--nc-h0-size);
+  margin: 0 0 1.9rem;
   text-align: center;
+}
+
+@media screen and (min-width: 750px) {
+  .shopify-policy__container {
+    padding-top: 2.6rem;
+  }
+
+  .shopify-policy__title h1 {
+    margin-bottom: 2.7rem;
+  }
+}
+
+/* The policy text, as on live: lists indented 20 px with the markers inside, so wrapped lines start under the
+   marker (the browser default puts them 40 px in, outside: the privacy policy grew by 125 / 469 px), and no bottom
+   margin on a closing paragraph (contact, refund and terms end 15 px higher on live; a closing heading or a
+   paragraph nested in a div keeps its margin, as on the legal notice, shipping and privacy pages). */
+.shopify-policy__body :is(ul, ol) {
+  padding-left: 2rem;
+  list-style-position: inside;
+}
+
+.shopify-policy__body .rte > p:last-child {
+  margin-bottom: 0;
 }
 
 .shopify-challenge__container {
@@ -1439,4 +1502,22 @@ a.nc-pagination__item:hover {
 
 .shopify-payment-button__button--unbranded {
   width: 100%;
+}
+
+/* ==========================================================================
+   Content protection (theme settings > Content protection). layout/theme.liquid adds body.nc-protect and loads
+   assets/content-protection.js only when the setting is on and never in the theme editor. Form fields stay
+   selectable (iOS Safari cannot type into a field that inherits user-select: none).
+   ========================================================================== */
+.nc-protect {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.nc-protect :is(input, textarea, select, [contenteditable]:not([contenteditable='false'])),
+.nc-protect :is(input, textarea, select, [contenteditable]:not([contenteditable='false'])) * {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }

@@ -112,7 +112,9 @@
           }
           this.close();
         });
-        this.mq = window.matchMedia('(min-width: 990px)');
+        // The drawer closes once the inline menu takes over (section setting "Show the full menu from screen width").
+        const desktopFrom = parseInt(this.dataset.desktopFrom, 10) || 990;
+        this.mq = window.matchMedia(`(min-width: ${desktopFrom}px)`);
         this.onMq = () => {
           if (this.mq.matches) this.close(true);
         };

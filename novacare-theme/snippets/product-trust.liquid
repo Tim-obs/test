@@ -5,7 +5,7 @@
   Parameters:
   - block {Object} the trust block (settings: layout, icon_1..4, text_1..4)
 {%- endcomment -%}
-<ul class="nc-product__block nc-trust nc-trust--{{ block.settings.layout | default: 'list' }} nc-product__block--{{ block.id }}" role="list" {{ block.shopify_attributes }}>
+<ul class="nc-product__block nc-ptrust nc-ptrust--{{ block.settings.layout | default: 'list' }} nc-product__block--{{ block.id }}" role="list" {{ block.shopify_attributes }}>
   {%- for i in (1..4) -%}
     {%- liquid
       assign tr_key = 'text_' | append: i
@@ -14,11 +14,11 @@
       assign tr_icon = block.settings[tr_key]
     -%}
     {%- if tr_text != blank -%}
-      <li class="nc-trust__item">
+      <li class="nc-ptrust__item">
         {%- if tr_icon != blank and tr_icon != 'none' -%}
-          <span class="nc-trust__icon">{%- render 'product-icon', icon: tr_icon, size: 22 -%}</span>
+          <span class="nc-ptrust__icon">{%- render 'product-icon', icon: tr_icon, size: 22 -%}</span>
         {%- endif -%}
-        <span class="nc-trust__text">{{ tr_text }}</span>
+        <span class="nc-ptrust__text">{{ tr_text }}</span>
       </li>
     {%- endif -%}
   {%- endfor -%}

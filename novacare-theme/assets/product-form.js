@@ -33,6 +33,8 @@
 
   Sticky bar [data-nc-sticky-atc]: shown while the main Add to cart button is above the viewport; toggles
   html.nc-sticky-atc-visible and sets --nc-sticky-atc-height on <html> (the back-to-top button moves above the bar).
+  The first time it shows, html.nc-sticky-atc-seen is added and stays: the footer keeps room for the bar from then on
+  (like the live store's footer spacer), so the page height does not change each time the bar toggles.
 
   Collapsible tabs <details data-nc-tab>: animated open / close (grid rows 0fr <-> 1fr, .4s); native without JS.
   Quantity steppers [data-nc-quantity-step="-1|1"] around [data-nc-quantity-input].
@@ -349,6 +351,12 @@
       this.clearError();
       if (variant) {
         if (this.idInput) this.idInput.value = variant.id;
+        // Shop Pay installments line of the price block (its own form): follow the variant.
+        document.querySelectorAll('[data-nc-installments="' + this.sectionId + '"] input[name="id"]').forEach((el) => {
+          if (el.value === String(variant.id)) return;
+          el.value = variant.id;
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        });
         this.syncPicker(variant.options || []);
         if (this.stickySelect && this.stickySelect.value !== String(variant.id)) this.stickySelect.value = String(variant.id);
         this.updateUrl(variant);
@@ -635,7 +643,10 @@
       this.stickyVisible = visible;
       this.sticky.classList.toggle('is-visible', visible);
       document.documentElement.classList.toggle('nc-sticky-atc-visible', visible);
-      if (visible) this.updateStickyHeight();
+      if (visible) {
+        this.updateStickyHeight();
+        document.documentElement.classList.add('nc-sticky-atc-seen');
+      }
     }
 
     updateStickyHeight() {

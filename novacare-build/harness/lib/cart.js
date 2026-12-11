@@ -1,9 +1,52 @@
 'use strict';
 // Cart model shared by render (Liquid `cart` object) and serve.js (/cart.js JSON API).
-// Gift rule (stands in for the store's automatic discount): a line whose properties contain a key with
-// "gift" in its name and a truthy value (e.g. {"_nc_gift": "true"}) is priced at $0 with a
-// "FREE GIFT" discount allocation.
+// Discount simulation ("discounts" option; serve.js/render.js --discounts <mode>, or "discounts" in a carts.json state):
+//   props (default)  a line whose properties contain a key with "gift" in its name and a truthy value
+//                    (e.g. {"_nc_gift": "1"}) is priced at $0 with a "FREE GIFT" allocation (the old rule).
+//   none             no automatic discounts at all (the store before tomorrow's discounts exist): gifts are charged.
+//   bxgy             tomorrow's native automatic discounts D1-D4 (novacare-build/tomorrow/discounts.md), which cannot
+//                    read line properties: per device 1 adult-mask-child-mask + 1 universal-guide-tube free, per 2
+//                    devices 2 pouches free, 1 free-2-years-warranty once per order with a device, fire guard or
+//                    visor. Free units go to the lines of that product in cart order.
+//   bxgy-reverse     same, but free units go to the LAST lines first (worst case: an add-on line takes the free unit
+//                    and the gift line of the same product stays charged).
 const { hash32, warn } = require('./util');
+
+const DISCOUNT_MODES = ['props', 'none', 'bxgy', 'bxgy-reverse'];
+const DEVICE_HANDLES = ['novacare-anti-choking-device', 'novacare-one-button-anti-choking-device'];
+const MAIN_HANDLES = [...DEVICE_HANDLES, 'novacare-fire-guard', 'novacare-2-in-1-day-night-anti-glare-visor'];
+
+// Returns Map(index -> { units, title }) of free units per line.
+function freeUnits(items, mode) {
+  const out = new Map();
+  if (mode === 'none') return out;
+  if (mode === 'props' || !DISCOUNT_MODES.includes(mode)) {
+    items.forEach((it, i) => {
+      if (isGiftLine(it.properties)) out.set(i, { units: it.quantity, title: 'FREE GIFT' });
+    });
+    return out;
+  }
+  const count = (handles) => items.reduce((s, it) => s + (handles.includes(it.product.handle) ? it.quantity : 0), 0);
+  const devices = count(DEVICE_HANDLES);
+  const rules = [
+    { handle: 'adult-mask-child-mask', free: devices, title: 'FREE Adult + Child Mask' },
+    { handle: 'universal-guide-tube', free: devices, title: 'FREE Universal Guide Tube' },
+    { handle: 'novacare-emergency-access-pouch', free: Math.floor(devices / 2) * 2, title: 'FREE NovaCare Pouch' },
+    { handle: 'free-2-years-warranty', free: count(MAIN_HANDLES) > 0 ? 1 : 0, title: 'FREE Lifetime Warranty' },
+  ];
+  for (const r of rules) {
+    let left = r.free;
+    const idx = items.map((it, i) => (it.product.handle === r.handle ? i : -1)).filter((i) => i >= 0);
+    if (mode === 'bxgy-reverse') idx.reverse();
+    for (const i of idx) {
+      if (left <= 0) break;
+      const units = Math.min(left, items[i].quantity);
+      out.set(i, { units, title: r.title });
+      left -= units;
+    }
+  }
+  return out;
+}
 
 function isGiftLine(props) {
   return Object.entries(props || {}).some(([k, v]) => /gift/i.test(k) && v != null && v !== '' && String(v).toLowerCase() !== 'false' && v !== false);
@@ -15,7 +58,15 @@ function lineKey(variantId, props) {
 }
 
 // lines: [{ variant_id, quantity, properties }]
-function buildCart(lines, store, { note = null, attributes = {} } = {}) {
+function buildCart(lines, store, { note = null, attributes = {}, discounts = 'props' } = {}) {
+  const base = [];
+  for (const l of lines || []) {
+    const variant = store.variantsById.get(String(l.variant_id));
+    const qty = Math.max(0, parseInt(l.quantity, 10) || 0);
+    if (variant && qty) base.push({ product: variant.product, quantity: qty, properties: l.properties || {} });
+  }
+  const free = freeUnits(base, discounts);
+  let baseIndex = -1;
   const items = [];
   for (const l of lines || []) {
     const variant = store.variantsById.get(String(l.variant_id));
@@ -27,19 +78,21 @@ function buildCart(lines, store, { note = null, attributes = {} } = {}) {
     const qty = Math.max(0, parseInt(l.quantity, 10) || 0);
     if (!qty) continue;
     const props = l.properties || {};
-    const gift = isGiftLine(props);
+    baseIndex += 1;
+    const fr = free.get(baseIndex);
     const original = variant.price;
-    const final = gift ? 0 : original;
-    const discountAmount = (original - final) * qty;
-    const discountApp = gift ? { title: 'FREE GIFT', type: 'automatic', value_type: 'percentage', value: 100, target_type: 'line_item', target_selection: 'entitled', allocation_method: 'each', total_allocated_amount: discountAmount } : null;
+    const discountAmount = fr ? original * fr.units : 0;
+    const finalLine = original * qty - discountAmount;
+    const final = Math.round(finalLine / qty);
+    const discountApp = fr ? { title: fr.title, type: 'automatic', value_type: 'percentage', value: 100, target_type: 'line_item', target_selection: 'entitled', allocation_method: 'each', total_allocated_amount: discountAmount } : null;
     const image = variant.featured_image || product.featured_image || null;
     const item = {
       id: variant.id, variant_id: variant.id, product_id: product.id, key: lineKey(variant.id, props), quantity: qty,
       title: product.has_only_default_variant ? product.title : `${product.title} - ${variant.title}`,
       product_title: product.title, variant_title: product.has_only_default_variant ? null : variant.title,
       sku: variant.sku, vendor: product.vendor, url: variant.url, image, properties: props,
-      original_price: original, final_price: final, price: final, original_line_price: original * qty, final_line_price: final * qty,
-      line_price: final * qty, total_discount: discountAmount, line_level_total_discount: discountAmount,
+      original_price: original, final_price: final, price: final, original_line_price: original * qty, final_line_price: finalLine,
+      line_price: finalLine, total_discount: discountAmount, line_level_total_discount: discountAmount,
       line_level_discount_allocations: discountApp ? [{ amount: discountAmount, discount_application: discountApp }] : [],
       discounts: discountApp ? [{ amount: discountAmount, title: discountApp.title }] : [],
       options_with_values: product.has_only_default_variant ? [] : product.options.map((name, i) => ({ name, value: variant.options[i] })),
@@ -89,14 +142,15 @@ function buildCart(lines, store, { note = null, attributes = {} } = {}) {
 
 // In-memory cart used by serve.js (mutable line list).
 class MemoryCart {
-  constructor(store, lines = []) {
+  constructor(store, lines = [], { discounts = 'props' } = {}) {
     this.store = store;
     this.lines = lines.map((l) => ({ ...l, properties: l.properties || {} }));
     this.note = null;
     this.attributes = {};
+    this.discounts = discounts;
   }
   get() {
-    return buildCart(this.lines, this.store, { note: this.note, attributes: this.attributes });
+    return buildCart(this.lines, this.store, { note: this.note, attributes: this.attributes, discounts: this.discounts });
   }
   add(items) {
     const added = [];
@@ -157,4 +211,4 @@ class MemoryCart {
   }
 }
 
-module.exports = { buildCart, MemoryCart, isGiftLine, lineKey };
+module.exports = { buildCart, MemoryCart, isGiftLine, lineKey, DISCOUNT_MODES };

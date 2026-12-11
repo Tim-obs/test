@@ -93,7 +93,7 @@
                 assign h_style = h_style | append: '--nc-hl: ' | append: ss.highlight_color | append: ';'
               endif
             -%}
-            <h2 id="{{ heading_id }}" class="nc-heading nc-{{ ss.heading_size }} nc-blog__heading"{% if h_style != blank %} style="{{ h_style | strip }}"{% endif %}>{{ ss.heading }}</h2>
+            <h2 id="{{ heading_id }}" class="nc-heading nc-heading-{{ ss.heading_size }} nc-blog__heading"{% if h_style != blank %} style="{{ h_style | strip }}"{% endif %}>{{ ss.heading }}</h2>
           {%- endif -%}
           {%- if ss.show_view_all and has_posts -%}
             <a href="{{ blog.url }}" class="nc-blog__view-all-link nc-link">
@@ -132,7 +132,7 @@
                     </div>
                   {%- endif -%}
                   <div class="nc-blog-card__content">
-                    <h3 class="nc-blog-card__title nc-h2">
+                    <h3 class="nc-blog-card__title nc-heading-h2">
                       <a href="{{ article.url }}" class="nc-blog-card__link">{{ article.title | escape }}</a>
                     </h3>
                     {%- if ss.show_date or ss.show_author -%}
@@ -165,7 +165,7 @@
                     </div>
                   {%- endif -%}
                   <div class="nc-blog-card__content">
-                    <h3 class="nc-blog-card__title nc-h2">{{ 'sections.featured_blog.placeholder_title' | t }}</h3>
+                    <h3 class="nc-blog-card__title nc-heading-h2">{{ 'sections.featured_blog.placeholder_title' | t }}</h3>
                     {%- if ss.show_date -%}
                       <p class="nc-blog-card__meta">
                         <span class="nc-blog-card__date">{{ 'now' | date: format: 'date' }}</span>

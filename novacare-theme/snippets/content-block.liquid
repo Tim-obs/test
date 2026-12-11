@@ -30,7 +30,7 @@
     {%- if bs.heading != blank -%}
       {%- liquid
         assign h_size = bs.heading_size | default: 'h1'
-        assign h_class = 'nc-heading nc-' | append: h_size
+        assign h_class = 'nc-heading nc-heading-' | append: h_size
         assign h_style = ''
         if bs.heading_color != blank
           assign h_style = h_style | append: 'color: ' | append: bs.heading_color | append: '; '

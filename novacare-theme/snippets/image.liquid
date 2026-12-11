@@ -42,18 +42,32 @@
 {%- if image != blank -%}
   {%- liquid
     assign largest = img_widths | split: ',' | last | strip | plus: 0
-    if width and height
-      assign img_url = image | image_url: width: width, height: height, crop: img_crop
-    elsif width
-      assign img_url = image | image_url: width: width
-    elsif height
-      assign img_url = image | image_url: height: height
-    else
-      assign img_url = image | image_url: width: largest
+    # Shopify drops the widths above the original. When the original sits between two widths (a 1080px upload with
+    # 750 / 1100 asked), offer the original as the last candidate, as Dawn does, so a 3x phone gets 1080px, not 750px.
+    assign img_own = image.width | plus: 0
+    if img_own > 0 and img_own < largest
+      assign img_list = ''
+      assign img_arr = img_widths | split: ','
+      for img_w in img_arr
+        assign img_wn = img_w | strip | plus: 0
+        if img_wn > 0 and img_wn < img_own
+          assign img_list = img_list | append: img_wn | append: ', '
+        endif
+      endfor
+      assign img_widths = img_list | append: img_own
     endif
   -%}
+  {%- comment -%} image_url and image_tag stay in one output so Theme Check sees the Shopify CDN URL (RemoteAsset). {%- endcomment -%}
   {%- capture img_html -%}
-    {{- img_url | image_tag: widths: img_widths, sizes: img_sizes, loading: img_loading, fetchpriority: img_priority, class: img_class, alt: img_alt -}}
+    {%- if width and height -%}
+      {{- image | image_url: width: width, height: height, crop: img_crop | image_tag: widths: img_widths, sizes: img_sizes, loading: img_loading, fetchpriority: img_priority, class: img_class, alt: img_alt -}}
+    {%- elsif width -%}
+      {{- image | image_url: width: width | image_tag: widths: img_widths, sizes: img_sizes, loading: img_loading, fetchpriority: img_priority, class: img_class, alt: img_alt -}}
+    {%- elsif height -%}
+      {{- image | image_url: height: height | image_tag: widths: img_widths, sizes: img_sizes, loading: img_loading, fetchpriority: img_priority, class: img_class, alt: img_alt -}}
+    {%- else -%}
+      {{- image | image_url: width: largest | image_tag: widths: img_widths, sizes: img_sizes, loading: img_loading, fetchpriority: img_priority, class: img_class, alt: img_alt -}}
+    {%- endif -%}
   {%- endcapture -%}
   {%- if attributes != blank -%}
     {%- assign img_open = '<img ' | append: attributes | append: ' ' -%}

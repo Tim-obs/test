@@ -1,12 +1,16 @@
 {%- comment -%}
   Free-shipping progress message + bar, driven by Theme settings > Cart (cart_free_shipping_threshold in the store
-  currency; 0 = off). Renders nothing when the threshold is 0 or the cart is empty.
+  currency; 0 = off). Renders nothing when the threshold is 0, the cart is empty, or the cart is in another currency
+  than the store (Liquid has no exchange rate, so the amount left could not be shown correctly).
   Styles: assets/component-cart-item.css (.nc-free-shipping)
 
   Usage: {% render 'cart-free-shipping' %}
 {%- endcomment -%}
 {%- liquid
   assign fs_threshold = settings.cart_free_shipping_threshold | default: 0 | times: 100 | round
+  if cart.currency.iso_code != blank and cart.currency.iso_code != shop.currency
+    assign fs_threshold = 0
+  endif
 -%}
 {%- if fs_threshold > 0 and cart.item_count > 0 -%}
   {%- liquid

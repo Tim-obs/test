@@ -1,13 +1,15 @@
 {%- comment -%}
   Announcement bar (native rebuild of the live Annify bar): one or more messages, each optionally limited to
-  certain page paths and visitor countries. Several visible messages fade into each other
-  (assets/announcement-bar.js, paused on hover/focus and while off screen). Live default: one static message,
-  shown only on the device product page for US, IE, CA, NZ and AU visitors.
+  pages whose address contains a given path and to visitor countries (Shopify market country). Several visible
+  messages fade into each other (assets/announcement-bar.js, paused on hover/focus and while off screen).
+  Live: one static message on the device page and one on the fire guard page (US, IE, CA, NZ, AU), plus a GB-only
+  message. Rendered on the server, so the header does not jump when it appears.
 {%- endcomment -%}
 {{ 'section-announcement-bar.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign ab_country = localization.country.iso_code | default: '' | upcase
   assign ab_path = request.path | default: '/' | downcase
+  assign ab_root = routes.root_url | default: '/' | downcase
   assign ab_count = 0
 -%}
 {%- capture ab_slides -%}
@@ -19,19 +21,15 @@
         assign ab_show = false
         assign ab_list = ab_paths | split: ','
         for ab_p in ab_list
-          assign ab_p = ab_p | strip
+          assign ab_p = ab_p | remove: '*' | strip
           if ab_p == blank
             continue
           endif
-          assign ab_last = ab_p | slice: -1
-          if ab_last == '*'
-            assign ab_len = ab_p.size | minus: 1
-            assign ab_prefix = ab_p | slice: 0, ab_len
-            assign ab_head = ab_path | slice: 0, ab_len
-            if ab_head == ab_prefix
+          if ab_p == '/'
+            if ab_path == '/' or ab_path == ab_root
               assign ab_show = true
             endif
-          elsif ab_path == ab_p
+          elsif ab_path contains ab_p
             assign ab_show = true
           endif
         endfor
@@ -59,9 +57,9 @@
         {{ block.shopify_attributes }}
       >
         {%- if block.settings.link != blank -%}
-          <a href="{{ block.settings.link }}" class="nc-announcement__text nc-announcement__link">{{ block.settings.text | escape }}</a>
+          <a href="{{ block.settings.link }}" class="nc-announcement__text nc-announcement__link">{{ block.settings.text }}</a>
         {%- else -%}
-          <p class="nc-announcement__text">{{ block.settings.text | escape }}</p>
+          <p class="nc-announcement__text">{{ block.settings.text }}</p>
         {%- endif -%}
       </div>
     {%- endif -%}
@@ -73,7 +71,7 @@
       --nc-ab-bg: {{ section.settings.color_background }};
       --nc-ab-color: {{ section.settings.color_text }};
       --nc-ab-font-size: {{ section.settings.font_size_mobile }}px;
-      --nc-ab-weight: {{ section.settings.text_weight | default: 900 }};
+      --nc-ab-weight: {{ section.settings.text_weight | default: 700 }};
     }
     @media screen and (min-width: 750px) {
       #shopify-section-{{ section.id }} {
@@ -116,7 +114,8 @@
         { "value": "800", "label": "Extra bold" },
         { "value": "900", "label": "Black" }
       ],
-      "default": "900"
+      "default": "700",
+      "info": "Bold parts of the text (B in the text editor) are one step heavier."
     },
     { "type": "range", "id": "autoplay_speed", "label": "Change message every", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5, "info": "Used when more than one message is visible." }
   ],
@@ -125,9 +124,9 @@
       "type": "announcement",
       "name": "Announcement",
       "settings": [
-        { "type": "text", "id": "text", "label": "Text", "default": "Welcome to our store" },
+        { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Welcome to our store", "info": "Do not add links inside the text when the Link setting is used." },
         { "type": "url", "id": "link", "label": "Link" },
-        { "type": "text", "id": "paths", "label": "Show only on these pages", "info": "Comma-separated paths, e.g. /products/novacare-anti-choking-device. End a path with * to include everything below it (e.g. /products/*). Leave empty to show on every page." },
+        { "type": "text", "id": "paths", "label": "Show only on these pages", "info": "Comma-separated. The message shows on every page whose address contains one of them, e.g. /products/novacare-anti-choking-device (also covers /collections/all/products/novacare-anti-choking-device). Enter / for the home page only. Leave empty to show on every page." },
         { "type": "text", "id": "countries", "label": "Show only to visitors from", "info": "Comma-separated two-letter country codes, e.g. US, CA, AU. Leave empty for all countries." }
       ]
     }

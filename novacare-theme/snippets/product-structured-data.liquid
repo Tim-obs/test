@@ -1,11 +1,12 @@
 {%- comment -%}
   Product JSON-LD for the main product section (schema.org Product + one Offer per variant + AggregateRating when
   review data exists). "@id" = <shop url><product url>#product, so other sections (e.g. reviews) can reference the
-  same Product node.
+  same Product node. "name" is always product.title (the reviews section and the Google / Shopping feed use the
+  same name), even when the section shows a title override.
 
   Parameters:
   - product {Object} required
-  - title {String} displayed title
+  - title {String} displayed title (not used for "name", see above)
   - image {Object} main image (first gallery media), optional
   - rating {Number} average rating (0 = none), rating_count {Number} number of reviews (0 = none)
 {%- endcomment -%}
@@ -34,7 +35,7 @@
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": {{ sd_id | json }},
-    "name": {{ title | default: product.title | json }},
+    "name": {{ product.title | json }},
     "url": {{ sd_url | json }},
     {%- if sd_image != blank %}
     "image": [{{ sd_image | json }}],

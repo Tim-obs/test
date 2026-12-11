@@ -174,7 +174,7 @@ Composites: `/tmp/claude-0/s/025389632190/scratchpad/build/tmp/reviews/cmp_*.png
   and before qdtVDC. On lower-B and fire-guard it goes after jpmd9G and before qdtVDC. On visor it goes last.
 - Product (main): `{% render 'review-badge', product: product, style: 'main' %}` gives `data-nc-rating` and
   `data-nc-review-count`. The section's JSON-LD reuses your Product `@id` with the same aggregateRating.
-- Core: `snippets/stars.liquid` rounds half stars differently from Loox. The review badges use their own stars.
+- Core: the old `snippets/stars.liquid` (it rounded half stars differently from Loox) was unused and was removed in R6b. The review badges draw their own stars.
 - Global: the warnings for `bundle-offer.js`, the footer's `payment_type_svg_tag` and `image_url` are not from reviews
   files.
 - Merchant / admin (Nova): upload the files in `novacare-build/reviews/media_files.txt` to Content > Files, then

@@ -24,6 +24,7 @@
             "size_mobile": 25,
             "show_compare": true,
             "show_sale_badge": false,
+            "show_installments": true,
             "note": "",
             "only_handles": ""
           }
@@ -79,7 +80,7 @@
         "padding_bottom": 36,
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 16,
-        "media_ratio": "square",
+        "media_ratio": "natural",
         "media_radius": 12,
         "show_thumbnails": true,
         "thumbnails_per_view": 5,
@@ -273,7 +274,7 @@
         "color_shape": "#1f4f7a",
         "flip": false,
         "height": 35,
-        "height_mobile": 15,
+        "height_mobile": 17,
         "fluid_height": true,
         "fluid_ratio": 2.4
       }
@@ -490,7 +491,7 @@
     "custom_liquid_hA9KRX": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "<style>\n  .ncm-vs-header {\n    padding: 0px 24px 20px; text-align: center; }\n  .ncm-vs-title { margin: 0; text-transform: uppercase; font-weight: 900; letter-spacing: .6px; line-height: 1.25; font-size: clamp(26px, 5.2vw, 68px); background: linear-gradient(180deg,#01396E 0%,#0A4F8A 55%,#1B6FAE 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; }\n  .ncm-vs-title .ncm-line { display: block; }\n  .ncm-vs-word { background: linear-gradient(180deg, #c0392b 0%, #ef4444 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; margin-right: 6px; }\n</style>\n<div class=\"ncm-vs-header\">\n  <h2 class=\"ncm-vs-title\">\n    <span class=\"ncm-line\" style=\"font-size: clamp(28px, 8vw, 90px);\">One Button.</span>\n    <span class=\"ncm-line\" style=\"white-space:nowrap;\"><span class=\"ncm-vs-word\">VS</span>Old Technology.</span>\n  </h2>\n</div>\n",
+        "custom_liquid": "<style>\n  .ncm-vs-header {\n    padding: 0px 24px 20px; text-align: center; }\n  .ncm-vs-title { margin: 0; text-transform: uppercase; font-weight: 900; letter-spacing: .6px; line-height: 1.25; font-size: clamp(26px, 5.2vw, 68px); background: linear-gradient(180deg,#01396E 0%,#0A4F8A 55%,#1B6FAE 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; }\n  .ncm-vs-title .ncm-line { display: block; }\n  .ncm-vs-word { background: linear-gradient(180deg, #c0392b 0%, #ef4444 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; margin-right: 6px; }\n</style>\n<div class=\"ncm-vs-header\">\n  <h2 class=\"ncm-vs-title\">\n    <span class=\"ncm-line\" style=\"font-size: clamp(28px, 8vw, 90px);\">One Button.</span>\n    <span class=\"ncm-line\"><span class=\"ncm-vs-word\">VS</span>Old Technology.</span>\n  </h2>\n</div>\n",
         "background_color": "#ffffff",
         "padding_top": 0,
         "padding_bottom": 0,
@@ -714,6 +715,7 @@
         "show_item_type": true,
         "show_replies": true,
         "truncate_lines": 0,
+        "truncate_chars": 500,
         "write_review_mode": "form",
         "write_review_heading": "Your honest rating helps the next family decide before they ever need it.",
         "write_review_new_tab": false,

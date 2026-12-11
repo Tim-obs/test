@@ -61,7 +61,7 @@
           >
           <label class="nc-field__label" for="{{ nl_input_id }}">{{ nl_label | escape }}</label>
         </div>
-        <button type="submit" class="nc-button nc-newsletter__button" name="commit">
+        <button type="submit" class="nc-button nc-button--no-touch-arrow nc-newsletter__button" name="commit">
           {{- nl_button | escape -}}
         </button>
         {%- if form.errors -%}

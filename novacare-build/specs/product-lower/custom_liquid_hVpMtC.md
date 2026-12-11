@@ -14,7 +14,9 @@ Shots: `shots/custom_liquid_hVpMtC_desktop.png`, `shots/custom_liquid_hVpMtC_mob
     **Nova:** `https://cdn.shopify.com/videos/c/vp/3aee97deace645ec9f26043863f08856/3aee97deace645ec9f26043863f08856.HD-720p-1.6Mbps-104727777.mp4`
     (fallback `...SD-480p-0.9Mbps-104727777.mp4`), poster
     `https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/3aee97deace645ec9f26043863f08856.thumbnail.0000000000.jpg`
-    (540 x 960); `autoplay muted loop playsinline`, no controls, preload metadata; 9:16.
+    (540 x 960); `autoplay muted loop playsinline`, no controls, preload metadata; 9:16. In the theme (qa-platform,
+    R6b): `data-nc-autoplay` + `data-src` sources + `preload="none"`, core global.js loads and plays it in view (with
+    prefers-reduced-motion it is never started and gets native controls).
     aria-label "NovaCare Christmas gift set: festive pouch, canvas tote and keepsake keychain".
   - h3 "The NovaCare Christmas Gift Set"
   - Sub: "The most thoughtful gift for parents, grandparents and new families — wrapped and ready in our limited Christmas set."
@@ -22,7 +24,7 @@ Shots: `shots/custom_liquid_hVpMtC_desktop.png`, `shots/custom_liquid_hVpMtC_mob
     1. "Unwraps beautifully — festive pouch, canvas tote & keepsake keychain. No wrapping needed."
     2. `<mark>`"Limited Christmas Edition — only 2,000 gift sets."`</mark>` " Once they're gone, they're gone."
     3. "The Family 4-Pack includes a **FREE gift set with every device — a total of $27.96, free.** Mom's kitchen. Grandma's house. Yours."
-    4. "**Order by December 12** — it's under the tree before Christmas Eve."
+    4. "**Order by December 12** — it's under the tree before Christmas Eve." (removed after the cut-off, see 2. below)
   - CTA: "GIVE PROTECTION THIS CHRISTMAS →" (href `#ProductInfo`, onclick smooth-scroll to top - the product form)
   - Stock line: "🎄 Limited to 2,000 sets this Christmas"
 
@@ -79,7 +81,11 @@ Shots: `shots/custom_liquid_hVpMtC_desktop.png`, `shots/custom_liquid_hVpMtC_mob
    Fixed in the content file with the Nova H.264 renditions + poster + width/height (verified 200 OK: 720p 8.6 MB, 480p 5.2 MB).
    The section becomes ~270 px taller than the live Chrome screenshots (same as live in Safari).
 2. **Date-sensitive copy**: "Order by December 12" and the whole Christmas edition - today is 2026-12-11, so the cut-off is
-   tomorrow. Merchant must update or remove the section (or we hide it with a date check) after the cut-off.
+   tomorrow. Shipped default (R6b fix P7): item 4 shows until the end of December 12, 2026, US Eastern
+   (2026-12-13 05:00 UTC), then it is removed - by Liquid at render time (`'now' | date: '%s'` < 1797138000) and by a
+   small inline script (`li[data-ncm-until]`) when a page cached before the cut-off is served. Nothing else changes.
+   Merchant decision MQ3: new wording from Dec 13, and when the Christmas section and the Christmas Gift Service
+   product come down.
 3. Desktop: label and date sit left in their column while the title/card column is centred (`justify-content` only set
    for mobile). Optional: add `justify-content: center` to `.xmas-story-meta` at >=750 (Vivian section does this) - left as
    live by default.

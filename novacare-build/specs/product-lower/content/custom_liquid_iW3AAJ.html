@@ -5,9 +5,11 @@
     product (verified on christmas-gift-service, which shares product.json);
   - duplicate .vivian-card rule (1px #e0e3e6 border, always overridden by the following 2px #1f4f7a rule) removed;
   - var(--font-heading-family, ...) -> var(--nc-font-heading-family, Poppins, sans-serif);
-  - Trustpilot link: domain in the URL replaced by novahcare.us (CONVENTIONS). The live profile is
-    trustpilot.com/review/<old domain> with "4.6 on Trustpilot"; a profile for novahcare.us probably does not exist yet ->
-    MERCHANT DECISION (see INDEX "blocked / unclear"): keep this URL, point to an existing profile, or remove the link + rating.
+  - Trustpilot link: "Read more reviews" links to the brand's existing Trustpilot profile
+    (trustpilot.com/review/novacareus.com), exactly as live. That profile carries the "4.6 on Trustpilot" rating; a
+    novahcare.us profile does not exist. scripts/lint.js allows exactly this URL. Merchant question: switch it to a
+    novahcare.us profile once one exists (R6b P1 had used #reviews as an interim default; the orchestrator restored live);
+  - .vivian-origin wraps (flex-wrap: wrap; white-space: normal) instead of live's nowrap: 320 px overflow fix (R6b);
   - the section's dead "custom CSS" (.nc-4min-body rules) is dropped.
   Fonts: system stack (-apple-system / Segoe UI / Arial) for the card, Poppins 800 for the label (needs weight 800).
   Section settings: custom-liquid, background #ffffff, padding_top 0, padding_bottom 20, padding_top_mobile 0, padding_bottom_mobile 15.
@@ -51,7 +53,7 @@
   #vivian-review-preview .vivian-full { margin: 1px 0 13px; }
   #vivian-review-preview .vivian-full p { margin: 0 0 10px; }
   #vivian-review-preview .vivian-full p:last-child { margin-bottom: 0; }
-  #vivian-review-preview .vivian-origin { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 14px; margin: 0; padding-top: 10px; border-top: 1px solid #eceef0; white-space: nowrap; }
+  #vivian-review-preview .vivian-origin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: 0; padding-top: 10px; border-top: 1px solid #eceef0; white-space: normal; }
   #vivian-review-preview .vivian-tp-cta { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; color: #01396E; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   #vivian-review-preview .vivian-tp-cta:hover { text-decoration: none; }
   #vivian-review-preview .vivian-tp-rating { display: inline-flex; align-items: center; gap: 5px; color: #1b2026; font-size: 13px; font-weight: 700; }
@@ -150,7 +152,7 @@
       </details>
 
       <p class="vivian-origin">
-        <a class="vivian-tp-cta" href="https://www.trustpilot.com/review/novahcare.us" target="_blank" rel="noopener">Read more reviews &rarr;</a>
+        <a class="vivian-tp-cta" href="https://www.trustpilot.com/review/novacareus.com" target="_blank" rel="noopener">Read more reviews &rarr;</a>
         <span class="vivian-tp-rating"><span class="vivian-tp-star" aria-hidden="true">★</span>4.6 on Trustpilot</span>
       </p>
     </article>

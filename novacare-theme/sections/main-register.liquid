@@ -10,7 +10,7 @@
   }
 {%- endstyle -%}
 <nc-customer class="nc-customer nc-customer--narrow nc-section nc-page-width">
-  <h1 class="nc-customer__title nc-h1">{{ 'customer.register.title' | t }}</h1>
+  <h1 class="nc-customer__title nc-heading-h1">{{ 'customer.register.title' | t }}</h1>
   {%- form 'create_customer', class: 'nc-customer__form', novalidate: 'novalidate' -%}
     {%- render 'form-errors', form: form, id: 'NcRegisterErrors' -%}
     <div class="nc-field">

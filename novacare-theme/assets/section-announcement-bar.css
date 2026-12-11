@@ -1,5 +1,6 @@
-/* Announcement bar (live Annify bar, measured): min height 40px, #1F4F7A, Poppins 700 21px / 1.2 white, centered,
-   padding 5px 10px, letter-spacing .96px (.9px mobile); 3 lines = 86px at 390px. Not sticky. */
+/* Announcement bar (live Annify bar, measured): min height 40px, #1F4F7A, Poppins 700 21px / 1.2 white (bold parts
+   900), padding 5px 10px, letter-spacing .96px (.9px mobile); 3 lines = 85.6px at 390px. Lines are centred on
+   phones; on wider screens the block is centred and wrapped lines start at the left, as live. Not sticky. */
 .nc-announcement {
   background-color: var(--nc-ab-bg, var(--nc-color-accent));
   color: var(--nc-ab-color, #fff);
@@ -40,6 +41,7 @@
 @media screen and (min-width: 750px) {
   .nc-announcement__text {
     letter-spacing: 0.096rem;
+    text-align: start;
   }
 }
 

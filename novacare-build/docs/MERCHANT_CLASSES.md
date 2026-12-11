@@ -80,17 +80,23 @@ CSS selectors in `<style>`, JS class APIs (`classList`, `className`, `querySelec
 | `is-open` | `assets/reviews.js` (reviews) | 505 classList, 516 classList | shared generic state class; both sides scope it (`.is-open > .nc-overlay` / `.qna-card.is-open`) - no visible effect | ok (scoped) |
 | `is-open` | `assets/header.js` (global) | 97 classList, 104 classList, 124 classList, 136 classList | shared generic state class; both sides scope it (`.is-open > .nc-overlay` / `.qna-card.is-open`) - no visible effect | ok (scoped) |
 | `main-page-title` | `sections/main-page.liquid` (pages) | 20 class attribute |  | intentional: the merchant CSS hides the page title through these names (section 3) |
-| `nc-badge` | `assets/base.css` (core) | 1065 css selector | base.css `.nc-badge` adds `line-height 1.9` + `letter-spacing 1px` to the share-story hero badge (merchant rule `.nc-report-hero .nc-badge` does not set them) | REPORTED to core |
-| `nc-badge` | `assets/component-prose.css` (pages) | 108 css selector | base.css `.nc-badge` adds `line-height 1.9` + `letter-spacing 1px` to the share-story hero badge (merchant rule `.nc-report-hero .nc-badge` does not set them) | intentional: scoped `:where(.nc-prose) .nc-badge` gives the merchant badge back its live line-height/letter-spacing (undoes base.css) |
-| `nc-form-row` | `assets/base.css` (core) | 832 css selector | base.css `.nc-form-row + .nc-form-row { margin-top: 1.6rem }` adds 16px between the share-story form rows (merchant: margin-bottom 20 only) | REPORTED to core |
-| `nc-h2` | `sections/reviews.liquid` (reviews) | 139 class attribute | merchant contact-us CSS `.nc-h2 { 24px 800 centred navy, margin 40px 0 6px }` restyles any theme element with `nc-h2` shown on /pages/contact-us | REPORTED to reviews |
-| `nc-h2` | `sections/featured-blog.liquid` (content) | 135 class attribute, 168 class attribute | merchant contact-us CSS `.nc-h2 { 24px 800 centred navy, margin 40px 0 6px }` restyles any theme element with `nc-h2` shown on /pages/contact-us | REPORTED to content |
-| `nc-h2` | `assets/base.css` (core) | 118 css selector, 130 css selector, 356 css selector | merchant contact-us CSS `.nc-h2 { 24px 800 centred navy, margin 40px 0 6px }` restyles any theme element with `nc-h2` shown on /pages/contact-us | REPORTED to core |
-| `nc-trust` | `assets/section-main-product.css` (product) | 552 css selector, 957 css selector | latent: merchant contact-us CSS `.nc-trust` / `.nc-trust div` would restyle the product trust row if both ever share a page | REPORTED to product |
-| `nc-trust` | `snippets/product-trust.liquid` (product) | 8 class attribute | latent: merchant contact-us CSS `.nc-trust` / `.nc-trust div` would restyle the product trust row if both ever share a page | REPORTED to product |
+| `nc-badge` | `assets/base.css` (core) | 1065 css selector | base.css `.nc-badge` adds `line-height 1.9` + `letter-spacing 1px` to the share-story hero badge (merchant rule `.nc-report-hero .nc-badge` does not set them) | FIXED (qa-visual, R6b): renamed to `.nc-pill` / `.nc-pill--outline` |
+| `nc-badge` | `assets/component-prose.css` (pages) | 108 css selector | base.css `.nc-badge` adds `line-height 1.9` + `letter-spacing 1px` to the share-story hero badge (merchant rule `.nc-report-hero .nc-badge` does not set them) | FIXED (qa-visual, R6b): the undo rule was removed with the rename (nothing left to undo) |
+| `nc-form-row` | `assets/base.css` (core) | 832 css selector | base.css `.nc-form-row + .nc-form-row { margin-top: 1.6rem }` adds 16px between the share-story form rows (merchant: margin-bottom 20 only) | FIXED (qa-visual, R6b): renamed to `.nc-field-row` (+ `--split`) |
+| `nc-h2` | `sections/reviews.liquid` (reviews) | 139 class attribute | merchant contact-us CSS `.nc-h2 { 24px 800 centred navy, margin 40px 0 6px }` restyles any theme element with `nc-h2` shown on /pages/contact-us | FIXED (qa-visual, R6b): `nc-heading-h2` |
+| `nc-h2` | `sections/featured-blog.liquid` (content) | 135 class attribute, 168 class attribute | merchant contact-us CSS `.nc-h2 { 24px 800 centred navy, margin 40px 0 6px }` restyles any theme element with `nc-h2` shown on /pages/contact-us | FIXED (qa-visual, R6b): `nc-heading-h2` |
+| `nc-h2` | `assets/base.css` (core) | 118 css selector, 130 css selector, 356 css selector | merchant contact-us CSS `.nc-h2 { 24px 800 centred navy, margin 40px 0 6px }` restyles any theme element with `nc-h2` shown on /pages/contact-us | FIXED (qa-visual, R6b): the whole scale is `.nc-heading-h0` ... `.nc-heading-h6` |
+| `nc-trust` | `assets/section-main-product.css` (product) | 552 css selector, 957 css selector | latent: merchant contact-us CSS `.nc-trust` / `.nc-trust div` would restyle the product trust row if both ever share a page | FIXED (qa-visual, R6b): renamed to `nc-ptrust` |
+| `nc-trust` | `snippets/product-trust.liquid` (product) | 8 class attribute | latent: merchant contact-us CSS `.nc-trust` / `.nc-trust div` would restyle the product trust row if both ever share a page | FIXED (qa-visual, R6b): renamed to `nc-ptrust` |
 | `page-title` | `sections/main-page.liquid` (pages) | 20 class attribute |  | intentional: the merchant CSS hides the page title through these names (section 3) |
 
-Fixes recommended to other owners (they own the files):
+Status 2026-12-11 (qa-visual, R6b): every row above is fixed or intentional. Proof: a word-boundary scan of the whole
+theme for the 83 reserved `nc-*` merchant names finds 0 hits, and a browser check of the CSSOM of 15 pages (theme
+stylesheets, nested @media included) finds 0 theme rules whose selector holds a merchant class (section 3 names and the
+scoped `.is-open > .nc-overlay` excepted). The contact-us page body renders as live with the default page template
+(diff 1.47 % / 0.95 %, height -1 / 0 px).
+
+Fixes recommended to other owners (done by qa-visual in R6b, kept for history):
 - core / `assets/base.css`: rename the `.nc-badge` utility (e.g. `.nc-tag-badge`) and the `.nc-form-row` helpers (e.g. `.nc-field-row`, `.nc-field-row--split`), and consider renaming `.nc-h2` (merchant contact-us CSS defines it). Until then no section may put `nc-h2` on markup that can render on /pages/contact-us (header, footer, cart drawer, main-page, main-contact).
 - product / `sections/main-product.liquid` + `assets/section-main-product.css`: rename `nc-trust` (latent).
 - content / `sections/featured-blog.liquid`: replace `nc-h2` with the `h2` element / own class (latent; not on the contact page today).

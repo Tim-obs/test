@@ -9,6 +9,7 @@
   assign body_font_bold = body_font | font_modify: 'weight', 'bold'
   assign body_font_italic = body_font | font_modify: 'style', 'italic'
   assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+  assign body_font_500 = body_font | font_modify: 'weight', '500'
   assign body_font_600 = body_font | font_modify: 'weight', '600'
   assign body_font_800 = body_font | font_modify: 'weight', '800'
   assign body_font_900 = body_font | font_modify: 'weight', '900'
@@ -26,6 +27,7 @@
   {{ body_font_bold | font_face: font_display: 'swap' }}
   {{ body_font_italic | font_face: font_display: 'swap' }}
   {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+  {%- if body_font_500 %}{{ body_font_500 | font_face: font_display: 'swap' }}{% endif %}
   {%- if body_font_600 %}{{ body_font_600 | font_face: font_display: 'swap' }}{% endif %}
   {%- if body_font_800 %}{{ body_font_800 | font_face: font_display: 'swap' }}{% endif %}
   {%- if body_font_900 %}{{ body_font_900 | font_face: font_display: 'swap' }}{% endif %}

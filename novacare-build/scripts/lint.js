@@ -81,6 +81,7 @@ function conventionOffenses(root) {
     while ((m = oldDomain.exec(src))) {
       const before = src.slice(Math.max(0, m.index - 8), m.index).toLowerCase();
       if (before.endsWith('support@')) continue; // the support address stays unchanged
+      if (src.slice(Math.max(0, m.index - 22), m.index).toLowerCase().endsWith('trustpilot.com/review/')) continue; // the brand's existing Trustpilot profile (as live)
       add(file, lineOf(src, m.index), 'error', 'NovaOldDomain', 'old domain novacareus.com hardcoded: use relative URLs / routes (text says novahcare.us; only support@novacareus.com stays)');
     }
     if (ext === '.liquid') {

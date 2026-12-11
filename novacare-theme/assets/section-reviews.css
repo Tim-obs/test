@@ -53,6 +53,20 @@
   container: nc-reviews / inline-size;
 }
 
+/* Live: the review widget keeps a minimum height, so a product with a single short review has the same empty space
+   below its card. Measured on the live fire blanket and christmas pages (one review each): header top to the next
+   section = 326 px + its spacing at 1440, 305 px at 390 (the widget switches at a 600 px viewport). Taller lists are
+   not affected; the empty state (no reviews) does not reserve it either, as on live. */
+.nc-reviews__body--reserve {
+  min-height: 326px;
+}
+
+@media screen and (max-width: 600px) {
+  .nc-reviews__body--reserve {
+    min-height: 305px;
+  }
+}
+
 /* ------------------------------------------------------------------ buttons */
 .nc-reviews__btn {
   display: inline-flex;

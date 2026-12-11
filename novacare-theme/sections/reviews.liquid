@@ -50,6 +50,8 @@
   assign rv_show_media = section.settings.show_photos
   assign rv_show_item = section.settings.show_item_type
   assign rv_show_reply = section.settings.show_replies
+  # Live cuts long card texts after 500 characters + "…"; the review popup shows the full text.
+  assign rv_chars = section.settings.truncate_chars | default: 0 | plus: 0
   assign rv_store = shop.name | default: 'NovaCare'
 
   if rv_count >= 1000
@@ -136,12 +138,12 @@
       </svg>
 
       {%- if section.settings.heading != blank -%}
-        <h2 class="nc-reviews__heading nc-h2">{{ section.settings.heading | escape }}</h2>
+        <h2 class="nc-reviews__heading nc-heading-h2">{{ section.settings.heading | escape }}</h2>
       {%- else -%}
         <h2 class="nc-visually-hidden">{{ 'reviews.section.label' | t }}</h2>
       {%- endif -%}
 
-      <div class="nc-reviews__body">
+      <div class="nc-reviews__body{% if rv_has %} nc-reviews__body--reserve{% endif %}">
         {%- if rv_has -%}
           {%- liquid
             assign rv_r2 = rv_avg | times: 2 | ceil
@@ -323,7 +325,15 @@
                       {%- if s <= r_rating -%}{{ rv_star_full }}{%- else -%}{{ rv_star_empty }}{%- endif -%}
                     {%- endfor -%}
                   </div>
-                  <p class="nc-review__text{% if section.settings.truncate_lines > 0 %} is-clamped{% endif %}">{{ f[6] | escape }}</p>
+                  {%- liquid
+                    assign r_text = f[6]
+                    assign r_cut = false
+                    if rv_chars > 0 and r_text.size > rv_chars
+                      assign r_text = r_text | slice: 0, rv_chars | rstrip
+                      assign r_cut = true
+                    endif
+                  -%}
+                  <p class="nc-review__text{% if section.settings.truncate_lines > 0 %} is-clamped{% endif %}">{{ r_text | escape }}{% if r_cut %}…{% endif %}</p>
                   {%- if rv_show_item and f[7] != blank -%}
                     <p class="nc-review__meta">
                       <span class="nc-review__meta-label">{{ 'reviews.section.item_type' | t }}</span>
@@ -349,6 +359,11 @@
                     if r_w < 1 or r_h < 1
                       assign r_w = 3
                       assign r_h = 4
+                    endif
+                    # The visible "+N" badge (more photos) is part of the name too (WCAG 2.5.3 label in name).
+                    if r_mcount > 1
+                      assign r_more = r_mcount | minus: 1
+                      assign r_media_label = r_media_label | append: ' +' | append: r_more
                     endif
                   -%}
                   <button
@@ -419,6 +434,7 @@
               "showItemType": {{ rv_show_item | json }},
               "showReplies": {{ rv_show_reply | json }},
               "truncateLines": {{ section.settings.truncate_lines | default: 0 }},
+              "truncateChars": {{ rv_chars }},
               "store": {{ rv_store | json }},
               "locale": {{ request.locale.iso_code | default: 'en' | json }},
               "strings": {
@@ -726,6 +742,17 @@
       "id": "show_replies",
       "label": "Show store replies",
       "default": true
+    },
+    {
+      "type": "range",
+      "id": "truncate_chars",
+      "label": "Cut long review texts after",
+      "info": "Number of characters shown on the card before \"…\". The review popup always shows the full text. 0 shows the full text on the card. Live store: 500.",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "unit": "chr",
+      "default": 0
     },
     {
       "type": "range",

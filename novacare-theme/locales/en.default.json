@@ -57,7 +57,13 @@
       "decrease": "Decrease quantity for {{ title }}",
       "increase": "Increase quantity for {{ title }}",
       "quantity": "Quantity for {{ title }}",
-      "free_shipping_progress": "Free shipping progress"
+      "free_shipping_progress": "Free shipping progress",
+      "gift": "Gift",
+      "gift_quantity": "Quantity: {{ quantity }}",
+      "gifts_removed": "Free gifts that no longer apply were removed from your cart."
+    },
+    "breadcrumbs": {
+      "home": "Home"
     }
   },
   "header": {

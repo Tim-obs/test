@@ -3,7 +3,8 @@
    - closes on [data-nc-cart-close] (close button, overlay), Escape, or when another page section asks;
    - focus is trapped in the panel while open (NC.trapFocus) and returned to the opener on close;
    - its content is re-rendered by global.js (data-nc-refresh-section) after every cart change: focus then goes back
-     to the same control of the same line (quantity buttons, input, remove), or to the close button. */
+     to the same control of the same line (quantity buttons, input, remove), or to the close button;
+   - theme editor: selecting or re-rendering the section shows the drawer without taking focus; deselect hides it. */
 (function () {
   'use strict';
   if (customElements.get('nc-cart-drawer')) return;
@@ -100,16 +101,22 @@
       NC.trapFocus(this.panel, target || this.focusTarget());
     }
 
-    open() {
+    /* options.preview (theme editor select / re-render): show the drawer but leave focus where it is, so typing in the
+       editor sidebar is never interrupted. The trap starts with the first cart change made in the preview. */
+    open(options) {
       if (this.classList.contains('is-open')) return;
-      this.opener = document.activeElement;
+      var preview = !!(options && options.preview);
+      this.opener = preview ? null : document.activeElement;
       this.classList.add('is-open');
       document.body.classList.add('nc-scroll-lock');
+      if (preview) return;
       var trapped = false;
       var trap = () => {
         if (trapped || !this.classList.contains('is-open') || !window.NC) return;
         trapped = true;
-        NC.trapFocus(this.panel, this.focusTarget());
+        // A shopper who already clicked or typed inside the panel during the slide-in keeps that focus.
+        var active = document.activeElement;
+        NC.trapFocus(this.panel, active && active !== document.body && this.panel.contains(active) ? active : this.focusTarget());
       };
       this.panel.addEventListener(
         'transitionend',
@@ -122,11 +129,12 @@
       setTimeout(trap, 400);
     }
 
-    close() {
+    close(options) {
       if (!this.classList.contains('is-open')) return;
       this.classList.remove('is-open');
       document.body.classList.remove('nc-scroll-lock');
       if (window.NC) NC.releaseFocus();
+      if (options && options.preview) return;
       if (this.opener && typeof this.opener.focus === 'function' && document.contains(this.opener)) {
         this.opener.focus({ preventScroll: true });
       }
@@ -135,20 +143,20 @@
 
   customElements.define('nc-cart-drawer', NcCartDrawer);
 
-  /* Theme editor: show the drawer while its section is selected or being edited. */
+  /* Theme editor: show the drawer while its section is selected or being edited (without taking focus). */
   function editorDrawer(event) {
     return event.target && event.target.querySelector ? event.target.querySelector('nc-cart-drawer') : null;
   }
   document.addEventListener('shopify:section:select', function (event) {
     var drawer = editorDrawer(event);
-    if (drawer) drawer.open();
+    if (drawer) drawer.open({ preview: true });
   });
   document.addEventListener('shopify:section:load', function (event) {
     var drawer = editorDrawer(event);
-    if (drawer) drawer.open();
+    if (drawer) drawer.open({ preview: true });
   });
   document.addEventListener('shopify:section:deselect', function (event) {
     var drawer = editorDrawer(event);
-    if (drawer) drawer.close();
+    if (drawer) drawer.close({ preview: true });
   });
 })();

@@ -44,7 +44,7 @@ sections and AI-generated sections, which are merchant content).
 
 ## File and code conventions
 - Section files: descriptive kebab-case names (`image-with-text.liquid`, `main-product.liquid`, ...). Snippets for
-  shared parts (`image.liquid`, `video.liquid`, `price.liquid`, `stars.liquid`, `product-card.liquid`, `icon-*.liquid`).
+  shared parts (`image.liquid`, `video.liquid`, `price.liquid`, `product-card.liquid`, `review-badge.liquid`, `icon-*.liquid`).
 - CSS: global tokens/utilities in `assets/base.css`. Each section has its own `assets/section-<name>.css`, included at
   the top of the section with `{{ 'section-<name>.css' | asset_url | stylesheet_tag }}`. Shared components:
   `assets/component-<name>.css`. Per-instance values (colours, paddings from settings) go in a `{% style %}` block
@@ -76,7 +76,9 @@ sections and AI-generated sections, which are merchant content).
   `image_tag`, `img_url`, `money`, `money_with_currency`, `money_without_trailing_zeros`, `t`, `json`, `handleize`,
   `url_escape`, `stylesheet_tag`, `script_tag`, `placeholder_svg_tag`, `font_face`, `font_url`, `font_modify`,
   `color_to_rgb`, `color_modify`, `color_brightness`, `color_mix`, `within`, `link_to`, `default_pagination`,
-  `structured_data`, `time_tag`, `date`, `strip_html`, `truncate`, `truncatewords`, `escape`, `newline_to_br`, `pluralize`.
+  `structured_data`, `time_tag`, `date`, `strip_html`, `truncate`, `truncatewords`, `escape`, `newline_to_br`, `pluralize`,
+  `payment_type_svg_tag` (payment icons) and `payment_terms` (`{{ form | payment_terms }}` inside a product form: the
+  Shop Pay Installments line; the harness prints a fixed-height placeholder).
   Do not use `{% include %}`, `{% stylesheet %}` or `{% javascript %}`.
 - Never hardcode the old domain `novacareus.com` in links; use relative URLs or Liquid routes. Text content that names
   the domain should say `novahcare.us` (the support e-mail address support@novacareus.com stays unchanged).

@@ -9,6 +9,7 @@
   - use_variant {Boolean} always show the selected/first available variant price, never "From" (default false)
   - price {Number} price in cents (optional override, e.g. a bundle tier total)
   - compare_at_price {Number} compare-at price in cents (optional override)
+  - show_compare {Boolean} false hides the compare-at price (and with it the sale badge) (default true)
   - quantity {Number} multiplies price and compare-at price (default 1)
   - show_badge {Boolean} show the sale badge when on sale (default false)
   - badge_text {String} badge text, "[percent]" and "[amount]" are replaced. Default: theme setting "Sale badge text"
@@ -52,6 +53,9 @@
     assign p_compare = p_target.compare_at_price | default: 0 | plus: 0
   endif
 
+  if show_compare == false
+    assign p_compare = 0
+  endif
   assign p_qty = quantity | default: 1 | plus: 0
   if p_qty < 1
     assign p_qty = 1

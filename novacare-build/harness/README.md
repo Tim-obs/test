@@ -51,7 +51,7 @@ node harness/render.js --all                                  # every file in te
 node harness/render.js --template product --eval "{{ product.price | money }} {{ 'products.add_to_cart' | t }}"
 ```
 
-Options: `--handle`, `--article <blog>/<handle>`, `--variant <id>`, `--cart empty|device1|device2gifts`,
+Options: `--handle`, `--article <blog>/<handle>`, `--variant <id>`, `--cart empty|device1|device2gifts|giftCharged|pouchMix`, `--discounts props|none|bxgy|bxgy-reverse`,
 `--cart-json <file>` (lines `[{ "variant_id": 68781809860844, "quantity": 1, "properties": {} }]`), `--missing-gifts`,
 `--q`, `--page`, `--path`, `--out <file>`, `--theme <dir>`, `--no-layout` (template content only, in a minimal shell
 with base.css + global.js), `--no-groups` (skip header-group/footer-group), `--strict` (exit 2 on warnings), `--quiet`.
@@ -124,6 +124,17 @@ Unknown setting ids (not in the schema) produce a warning, as Shopify would reje
 - Carts: `empty`, `device1` (1 x 1PCS), `device2gifts` (2 x 1PCS with `_nc_bundle: "Buy 2"` + 4 gift lines with
   `_nc_gift: "1"`; gift lines are $0 through a simulated automatic "FREE GIFT" discount allocation, like the admin
   discount will do; `--missing-gifts` drops them). Any cart line whose properties contain a truthy `*gift*` key is free.
+- Gift-line carts (CONTRACTS section 2): `giftCharged` (Buy 1 device + its gifts with `_nc_bundle_id` "b1", plus a
+  2-unit pouch gift line of a removed "Buy 2"; default discounts `bxgy` → the pouch gift line is charged) and
+  `pouchMix` (Buy 2 + gifts + an add-on pouch and Express Shipping Protection with `_nc_addon`; default discounts
+  `bxgy-reverse` → the add-on pouch takes a free unit and one gift pouch unit is charged).
+- Discount simulation (lib/cart.js; `--discounts`, `&discounts=` or a cart state's `"discounts"`): `props` (default,
+  the rule above), `none` (no discounts: gifts are charged), `bxgy` (tomorrow's native D1-D4 by product handle:
+  per device 1 mask + 1 guide tube, per 2 devices 2 pouches, 1 warranty once per order; free units go to lines in
+  cart order) and `bxgy-reverse` (same, last lines first = worst case).
+- `payment_type_svg_tag` prints a stub icon; `{{ form | payment_terms }}` prints `<shopify-payment-terms>` with a
+  fixed-height (24px) one-line placeholder; `country | image_url` returns Shopify's flag SVG
+  (`https://cdn.shopify.com/static/images/flags/<iso>.svg`).
 - shop (money format `${{amount}}`, USD, domain novahcare.us), request (`design_mode` false, locale en), routes,
   localization (US/USD), template, page_title, canonical_url, settings (config/settings_data.json `current` over
   settings_schema.json defaults), recommendations, predictive_search.
@@ -144,7 +155,7 @@ node harness/serve.js [--port 8787] [--theme <dir>] [--cart device1]
   `/products/<h>.js`, `/search/suggest.json`, `/recommendations/products.json`.
 - Section Rendering API on any page: `?section_id=template--1__main` or `?sections=sections--1__header,template--1__main`
   (a section file name such as `?section_id=cart-drawer` renders that file with defaults; a bare template key 404s).
-- `/__harness/cart?state=device2gifts` resets the cart.
+- `/__harness/cart?state=device2gifts` resets the cart (`&discounts=bxgy` picks the discount simulation; `serve.js --discounts <mode>` sets the default).
 
 ## shoot.js: screenshots (harness or live)
 

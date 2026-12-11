@@ -14,7 +14,7 @@
         "type": "image_picker",
         "id": "logo",
         "label": "Logo",
-        "info": "Default logo for the header, password page and cart. The header section can override it."
+        "info": "Shown in the header, on the password page and on gift cards. Without a logo, the store name is shown as text."
       },
       {
         "type": "range",
@@ -399,6 +399,13 @@
         "id": "button_hover_arrow",
         "label": "Show sliding arrow on hover",
         "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "button_arrow_touch",
+        "label": "Show the arrow on touch screens",
+        "info": "Phones and tablets have no hover, so the arrow sits inside the button at rest, next to the label (as on the current store). Needs the sliding arrow setting above.",
+        "default": true
       }
     ]
   },
@@ -670,6 +677,22 @@
         "type": "checkbox",
         "id": "animations_hover",
         "label": "Zoom images on hover",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Content protection",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Discourages casual copying of your texts and images. Determined visitors can still copy content, and search engines are not affected."
+      },
+      {
+        "type": "checkbox",
+        "id": "content_protection",
+        "label": "Block right-click and text selection",
+        "info": "Form fields (search, quantity, contact form, reviews) stay selectable and accept paste. Always off in the theme editor.",
         "default": true
       }
     ]

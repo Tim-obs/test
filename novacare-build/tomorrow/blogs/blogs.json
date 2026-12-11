@@ -7,7 +7,7 @@
       "New Shopify stores already contain a blog \"News\" (handle news). Run the lookup first: if a blog with the handle exists, do NOT blogCreate it again (Shopify would make \"news-1\") - use its id (if_handle_already_exists.blogUpdate).",
       "commentPolicy CLOSED is inferred: live article pages show no comment form, comment count or comment list. Confirm with the source Blogs query (commentPolicy) tomorrow and copy that value.",
       "Live blog pages have no custom SEO (title tag = blog title, no meta description) -> nothing to set.",
-      "Live renders the two blogs with DIFFERENT blog templates (section ids {\"saved-lives\": [\"28546835611881\"], \"news\": [\"28546835644649\"]}) - one blog uses an alternate template (news has a newsletter section, saved-lives has not). The Nova theme ships one blog.json, so templateSuffix stays null for both; if the source Blogs query shows a templateSuffix, use it only if the Nova theme has that blog.<suffix>.json."
+      "Live renders the two blogs with DIFFERENT blog templates (news has a newsletter section, saved-lives has not). The Nova theme ships blog.json and blog.news.json (main-blog + newsletter), so news gets templateSuffix \"news\" and saved-lives stays null (R6b fix P3). If the theme is not uploaded yet when N7 runs, Shopify may refuse the suffix: then create the blog with null and set \"news\" after the upload."
     ]
   },
   "lookup": {
@@ -65,7 +65,7 @@
           "title": "News",
           "handle": "news",
           "commentPolicy": "CLOSED",
-          "templateSuffix": null
+          "templateSuffix": "news"
         }
       },
       "if_handle_already_exists": {
@@ -75,7 +75,7 @@
           "blog": {
             "title": "News",
             "commentPolicy": "CLOSED",
-            "templateSuffix": null
+            "templateSuffix": "news"
           }
         }
       }

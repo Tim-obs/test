@@ -1,5 +1,8 @@
 {%- comment -%}
   <title>, description, canonical, Open Graph and Twitter tags. Rendered once in the <head> of every layout.
+  Sharing image: page_image (Shopify: product / article / collection image, else the social sharing image from
+  Online Store > Preferences), then the product / article / collection image, then Theme settings > Default social
+  sharing image. og:image:width/height describe the image actually linked (at most 1200px wide).
   Usage: {% render 'meta-tags' %}
 {%- endcomment -%}
 {%- liquid
@@ -17,10 +20,26 @@
   endcase
   assign og_image = page_image
   if og_image == blank
+    case request.page_type
+      when 'product'
+        assign og_image = product.featured_media.preview_image
+      when 'article'
+        assign og_image = article.image
+      when 'collection'
+        assign og_image = collection.image
+    endcase
+  endif
+  if og_image == blank
     assign og_image = settings.share_image
   endif
   if og_image != blank
     assign og_image_url = og_image | image_url: width: 1200 | prepend: 'https:' | replace: 'https:https:', 'https:' | replace: 'https:http:', 'http:'
+    assign og_image_width = og_image.width | default: 0
+    assign og_image_height = og_image.height | default: 0
+    if og_image_width > 1200
+      assign og_image_height = og_image_height | times: 1200.0 | divided_by: og_image_width | round
+      assign og_image_width = 1200
+    endif
   endif
   if current_tags
     assign meta_tags = current_tags | join: ', '
@@ -44,8 +63,10 @@
 {%- if og_image != blank %}
 <meta property="og:image" content="{{ og_image_url }}">
 <meta property="og:image:secure_url" content="{{ og_image_url }}">
-<meta property="og:image:width" content="{{ og_image.width }}">
-<meta property="og:image:height" content="{{ og_image.height }}">
+{%- if og_image_width > 0 and og_image_height > 0 %}
+<meta property="og:image:width" content="{{ og_image_width }}">
+<meta property="og:image:height" content="{{ og_image_height }}">
+{%- endif %}
 {%- endif %}
 {%- if request.page_type == 'product' and product %}
 <meta property="og:price:amount" content="{{ product.price | divided_by: 100.0 | round: 2 }}">

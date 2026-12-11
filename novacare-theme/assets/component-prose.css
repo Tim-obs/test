@@ -1,6 +1,6 @@
 /* Merchant rich text: page bodies (sections/main-page.liquid) and blog post bodies (sections/main-article.liquid).
    Wrapper class: nc-prose. The shared .nc-rte class is not used there on purpose: its rules (one class + one element)
-   would beat the merchant's own one-class rules (.nc-eyebrow, .nc-hours, .nc-tip li ...). These defaults use :where()
+   would beat the merchant's own one-class rules (contact-us eyebrow, hours, tip list ...). These defaults use :where()
    so their specificity stays at zero or one element and any merchant rule wins, as against the browser defaults on live.
    Live defaults: p 16/28.8 (15/27) with 1em margins, lists indented 20px with the markers inside (wrapped lines start
    under the marker) and no item spacing, hr 1px rgba(18,18,18,.2) with 70px (50px) margins, links accent .85 without
@@ -29,7 +29,7 @@
 }
 
 /* The one rule that outranks merchant CSS on purpose: live drops the bottom margin of the last list item even when the
-   merchant gives items a margin (contact-us .nc-tip li { margin: 3px 0 } ends flush). */
+   merchant gives items a margin (the contact-us tip list items have margin: 3px 0 and end flush). */
 .nc-prose li:last-child {
   margin-bottom: 0;
 }
@@ -75,16 +75,20 @@
   aspect-ratio: 16 / 9;
 }
 
-:where(.nc-prose) :where(table) {
-  width: 100%;
-  margin: 1em 0;
+/* Tables without a class, as on live (measured on the baby gag reflex article: equal 626 px columns, 14 px text on a
+   25.2 px line, cells middle-aligned, 1px cell borders in the text colour at 20%, the outer edge drawn 1px outside as
+   an outline). Merchant inline styles (width, padding, borders) still win; the live theme sets no width or margin. */
+:where(.nc-prose) :where(table:not([class])) {
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 1.4rem;
+  border-style: hidden;
+  box-shadow: 0 0 0 0.1rem rgba(var(--nc-color-text-rgb), 0.2);
 }
 
-:where(.nc-prose) :where(th, td) {
-  padding: 0.8rem 1.2rem;
-  border: 1px solid rgba(var(--nc-color-text-rgb), 0.15);
-  text-align: left;
-  vertical-align: top;
+:where(.nc-prose) :where(table:not([class])) :where(th, td) {
+  padding: 1em;
+  border: 0.1rem solid rgba(var(--nc-color-text-rgb), 0.2);
 }
 
 /* Merchant forms (register-warranty, share-your-life-saved-story): live controls kept the browser's line-height and
@@ -100,14 +104,6 @@
 /* Live checkboxes had a 5px right margin (browser default 3px). */
 :where(.nc-prose) :where(input[type='checkbox']) {
   margin-right: 5px;
-}
-
-/* base.css styles .nc-badge (theme badge), a class the merchant also uses for its own badge (share-your-life-saved-story);
-   give the merchant badge back the inherited line-height and letter-spacing it had on live. Equal specificity, and the
-   merchant's own <style> comes later in the page, so its rules still win. */
-:where(.nc-prose) .nc-badge {
-  line-height: inherit;
-  letter-spacing: inherit;
 }
 
 @media screen and (min-width: 750px) {

@@ -29,9 +29,12 @@
   Adding (CONTRACTS section 2): cancels the 'nc:product:submit' of its section (main button, "Buy it now", sticky bar)
   and adds with NC.cart.add:
   - the first available variant x tier quantity, properties { _nc_bundle: tier title };
-  - with data-add-gifts="true": the tier's gift rows and the unlocked cards that have a product, properties
-    { _nc_gift: '1', _nc_bundle } (a card's product at most once per cart). If the add fails because of a gift line it
-    is retried without gifts; gift lines still charged after adding (no automatic discount yet) are removed again;
+  - with data-add-gifts="true": the main line also gets _nc_bundle_id (a short id per bundle; a second add of the
+    same tier reuses the id of that tier's line already in the cart, so the lines merge), and the tier's gift rows
+    and the unlocked cards that have a product are added with { _nc_gift: '1', _nc_bundle, _nc_bundle_id } (cards
+    also _nc_reward: '1'; a card's product at most once per cart). If the add fails because of a gift line it is
+    retried without gifts. Then NC.cart.trimGifts removes the gift units that no free unit of the same product
+    covers (free units counted over all lines, so an add-on line that took the discount does not cost a gift);
   - checked add-ons x 1, properties { _nc_addon: '1' }.
   Then: "Skip the cart" on, or "Buy it now" -> /checkout; else the cart drawer opens. Errors (sold out, 422...) are
   shown by the product form under the buttons and in the sticky bar (el.showError of <nc-product-form>).
@@ -305,6 +308,7 @@
         quantity: Math.max(1, parseInt(input.value, 10) || 1),
         properties: { _nc_bundle: title }
       };
+      const withGifts = this.getAttribute('data-add-gifts') === 'true';
       const addons = Array.from(this.querySelectorAll('.nc-bundle__addon-input:checked'))
         .map((box) => ({ id: num(box.getAttribute('data-addon-variant-id')), quantity: 1, properties: { _nc_addon: '1' } }))
         .filter((item) => item.id);
@@ -319,7 +323,17 @@
       this.showError('');
 
       try {
-        let gifts = this.getAttribute('data-add-gifts') === 'true' ? await this.giftItems(input, title) : [];
+        let gifts = [];
+        if (withGifts) {
+          let current = null;
+          try {
+            current = await NC.cart.get();
+          } catch (error) {
+            current = null;
+          }
+          main.properties._nc_bundle_id = this.bundleId(current, title, main.id);
+          gifts = this.giftItems(input, title, main.properties._nc_bundle_id, current);
+        }
         let cart;
         try {
           cart = await NC.cart.add([main].concat(gifts, addons), options);
@@ -329,7 +343,7 @@
           gifts = [];
           cart = await NC.cart.add([main].concat(addons), options);
         }
-        if (gifts.length) cart = await this.removeChargedGifts(cart, options);
+        if (gifts.length) cart = await this.trimGifts(cart, options);
 
         if (form) {
           form.afterAdd(cart, goCheckout ? 'checkout' : 'drawer');
@@ -349,16 +363,28 @@
       }
     }
 
+    // The bundle id of this add: the id of the same tier's line of this variant already in the cart (the lines
+    // merge), else a new short id.
+    bundleId(cart, title, variantId) {
+      const line = ((cart && cart.items) || []).find((item) => {
+        const props = item.properties || {};
+        return !props._nc_gift && props._nc_bundle === title && props._nc_bundle_id && num(item.variant_id) === variantId;
+      });
+      if (line) return String(line.properties._nc_bundle_id);
+      return Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 6);
+    }
+
     // Gift lines of the selected tier + unlocked cards with a product (a card's product only once per cart).
-    async giftItems(input, title) {
+    giftItems(input, title, bundleId, cart) {
       const items = [];
+      const props = { _nc_gift: '1', _nc_bundle: title, _nc_bundle_id: bundleId };
       const bar = input.closest('.nc-bundle__bar');
       if (bar) {
         bar.querySelectorAll('[data-gift-variant-id]').forEach((row) => {
           items.push({
             id: num(row.getAttribute('data-gift-variant-id')),
             quantity: Math.max(1, parseInt(row.getAttribute('data-gift-quantity'), 10) || 1),
-            properties: { _nc_gift: '1', _nc_bundle: title }
+            properties: Object.assign({}, props)
           });
         });
       }
@@ -367,12 +393,6 @@
         (card) => !card.classList.contains('is-locked')
       );
       if (cards.length) {
-        let cart = null;
-        try {
-          cart = await window.NC.cart.get();
-        } catch (error) {
-          cart = null;
-        }
         const taken = new Set(
           ((cart && cart.items) || [])
             .filter((line) => line.properties && line.properties._nc_gift)
@@ -383,26 +403,23 @@
           const id = card.getAttribute('data-gift-variant-id');
           if (taken.has(id)) return;
           taken.add(id);
-          items.push({ id: num(id), quantity: 1, properties: { _nc_gift: '1', _nc_bundle: title } });
+          items.push({ id: num(id), quantity: 1, properties: Object.assign({ _nc_reward: '1' }, props) });
         });
       }
       return items.filter((item) => item.id);
     }
 
-    // Safety net: a gift line that still costs money (its automatic discount is missing) is removed again.
-    async removeChargedGifts(cart, options) {
-      const charged = ((cart && cart.items) || []).filter(
-        (line) => line.properties && line.properties._nc_gift && num(line.final_line_price) > 0
-      );
-      if (!charged.length) return cart;
+    // Safety net: gift units that are still charged (their automatic discount is missing) are removed again.
+    async trimGifts(cart, options) {
+      const NC = window.NC;
+      const result = await NC.cart.trimGifts(cart, options);
+      const trimmed = (result && result.trimmedGifts) || [];
+      if (!trimmed.length) return cart;
       console.warn(
         '[bundle offer] Removed gift lines that were still charged (create the automatic "Buy X get Y" discounts first):',
-        charged.map((line) => line.title)
+        trimmed.map((line) => line.title + (line.to ? ' (' + line.from + ' -> ' + line.to + ')' : ''))
       );
-      let result = cart;
-      for (const line of charged) {
-        result = await window.NC.cart.change(line.key, 0, options);
-      }
+      if (!options.sections || options.sections.length) NC.dispatch('nc:cart:updated', result);
       return result;
     }
 

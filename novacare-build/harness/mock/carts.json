@@ -61,5 +61,121 @@
    "universal-guide-tube (+ FREE 4 Universal Guide Tube)",
    "free-2-years-warranty ({{product}})"
   ]
+ },
+ "giftCharged": {
+  "description": "Buy 1 device (bundle id b1) + its mask, tube and warranty gifts, plus 2 pouch gift units left from a removed \"Buy 2\" (bundle id b2). Default discounts \"bxgy\" (native D1-D4): the pouch gift line is charged.",
+  "discounts": "bxgy",
+  "lines": [
+   {
+    "variant_id": 68781809860844,
+    "quantity": 1,
+    "properties": {
+     "_nc_bundle": "Buy 1",
+     "_nc_bundle_id": "b1"
+    }
+   },
+   {
+    "variant_id": 50108147859689,
+    "quantity": 1,
+    "properties": {
+     "_nc_gift": "1",
+     "_nc_bundle": "Buy 1",
+     "_nc_bundle_id": "b1"
+    }
+   },
+   {
+    "variant_id": 50108148154601,
+    "quantity": 1,
+    "properties": {
+     "_nc_gift": "1",
+     "_nc_bundle": "Buy 1",
+     "_nc_bundle_id": "b1"
+    }
+   },
+   {
+    "variant_id": 50107807269097,
+    "quantity": 1,
+    "properties": {
+     "_nc_gift": "1",
+     "_nc_bundle": "Buy 1",
+     "_nc_bundle_id": "b1",
+     "_nc_reward": "1"
+    }
+   },
+   {
+    "variant_id": 51510576939241,
+    "quantity": 2,
+    "properties": {
+     "_nc_gift": "1",
+     "_nc_bundle": "Buy 2",
+     "_nc_bundle_id": "b2"
+    }
+   }
+  ]
+ },
+ "pouchMix": {
+  "description": "Buy 2 devices (bundle id b3) + gifts, plus 1 pouch and 1 Express Shipping Protection bought as add-ons (_nc_addon). Default discounts \"bxgy-reverse\": the add-on pouch takes a free unit first, so 1 gift pouch unit is charged.",
+  "discounts": "bxgy-reverse",
+  "lines": [
+   {
+    "variant_id": 68781809860844,
+    "quantity": 2,
+    "properties": {
+     "_nc_bundle": "Buy 2",
+     "_nc_bundle_id": "b3"
+    }
+   },
+   {
+    "variant_id": 51510576939241,
+    "quantity": 2,
+    "properties": {
+     "_nc_gift": "1",
+     "_nc_bundle": "Buy 2",
+     "_nc_bundle_id": "b3"
+    }
+   },
+   {
+    "variant_id": 50108147859689,
+    "quantity": 2,
+    "properties": {
+     "_nc_gift": "1",
+     "_nc_bundle": "Buy 2",
+     "_nc_bundle_id": "b3"
+    }
+   },
+   {
+    "variant_id": 50108148154601,
+    "quantity": 2,
+    "properties": {
+     "_nc_gift": "1",
+     "_nc_bundle": "Buy 2",
+     "_nc_bundle_id": "b3"
+    }
+   },
+   {
+    "variant_id": 50107807269097,
+    "quantity": 1,
+    "properties": {
+     "_nc_gift": "1",
+     "_nc_bundle": "Buy 2",
+     "_nc_bundle_id": "b3",
+     "_nc_reward": "1"
+    }
+   },
+   {
+    "variant_id": 51510576939241,
+    "quantity": 1,
+    "properties": {
+     "_nc_addon": "1"
+    }
+   },
+   {
+    "variant_id": 50998685401321,
+    "quantity": 1,
+    "properties": {
+     "_nc_addon": "1"
+    }
+   }
+  ]
  }
 }

@@ -126,11 +126,16 @@
   transition: color var(--nc-duration-short, 0.1s) ease;
 }
 
-.nc-footer__link:hover,
-.nc-footer__link[aria-current='page'] {
+.nc-footer__link:hover {
   color: var(--nc-footer-text, #fff);
   text-decoration: underline;
   text-underline-offset: 0.3rem;
+}
+
+/* The link of the page being viewed: full white like live (the others are at 90%), but no underline - the live
+   screenshots of about-us, legal disclaimer, regulatory notice and register warranty show none at 1440 or 390. */
+.nc-footer__link[aria-current='page'] {
+  color: var(--nc-footer-text, #fff);
 }
 
 .nc-footer__text {

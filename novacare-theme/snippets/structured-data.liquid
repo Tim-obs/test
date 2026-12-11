@@ -1,0 +1,105 @@
+{%- comment -%}
+  Site-wide JSON-LD (schema.org), rendered once in the <head> of layout/theme.liquid:
+  - Organization on every page (as on the current store). "sameAs" lists only the social links filled in under
+    Theme settings > Social media.
+  - WebSite + SearchAction on the home page.
+  - BreadcrumbList on product, collection, blog, article and page templates (Home > collection > product when the
+    product is opened from a collection, Home > blog > article for articles).
+  Product JSON-LD comes from snippets/product-structured-data.liquid (main product: offers + rating) and the
+  reviews section (rating + reviews). Both use the "@id" <shop url><product url>#product, so search engines read
+  them as one product. Articles get theirs from main-article (structured_data filter).
+  Usage: {% render 'structured-data' %}
+{%- endcomment -%}
+{%- liquid
+  assign sd_home = shop.url | append: routes.root_url
+  assign sd_org_id = shop.url | append: '/#organization'
+  assign sd_logo = ''
+  if settings.logo != blank
+    assign sd_logo = settings.logo | image_url: width: 500
+    unless sd_logo contains '://'
+      assign sd_logo = 'https:' | append: sd_logo
+    endunless
+  endif
+  assign sd_social_keys = 'facebook,instagram,tiktok,youtube,twitter,pinterest' | split: ','
+  assign sd_has_social = false
+-%}
+{%- capture sd_same_as -%}
+  {%- for sd_key in sd_social_keys -%}
+    {%- assign sd_setting = 'social_' | append: sd_key | append: '_link' -%}
+    {%- assign sd_link = settings[sd_setting] | strip -%}
+    {%- if sd_link != blank -%}
+      {%- if sd_has_social %}, {% endif -%}
+      {{- sd_link | json -}}
+      {%- assign sd_has_social = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": {{ sd_org_id | json }},
+    "name": {{ shop.name | json }},
+    "url": {{ sd_home | json }}
+    {%- if sd_logo != blank -%},
+    "logo": {{ sd_logo | json }}
+    {%- endif -%}
+    {%- if sd_has_social -%},
+    "sameAs": [{{ sd_same_as }}]
+    {%- endif %}
+  }
+</script>
+{%- if request.page_type == 'index' %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": {{ shop.url | append: '/#website' | json }},
+    "name": {{ shop.name | json }},
+    "url": {{ sd_home | json }},
+    "publisher": { "@id": {{ sd_org_id | json }} },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": {{ shop.url | append: routes.search_url | append: '?q={search_term_string}' | json }}
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+</script>
+{%- endif %}
+{%- capture sd_crumbs -%}
+  {%- case request.page_type -%}
+    {%- when 'product' -%}
+      {%- assign sd_position = 2 -%}
+      {%- if collection.handle != blank -%}
+        { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": {{ shop.url | append: collection.url | json }} },
+        {%- assign sd_position = 3 -%}
+      {%- endif -%}
+      { "@type": "ListItem", "position": {{ sd_position }}, "name": {{ product.title | json }}, "item": {{ shop.url | append: product.url | json }} }
+    {%- when 'collection' -%}
+      {%- if collection.handle != blank -%}
+        { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": {{ shop.url | append: collection.url | json }} }
+      {%- endif -%}
+    {%- when 'blog' -%}
+      { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": {{ shop.url | append: blog.url | json }} }
+    {%- when 'article' -%}
+      { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": {{ shop.url | append: blog.url | json }} },
+      { "@type": "ListItem", "position": 3, "name": {{ article.title | json }}, "item": {{ shop.url | append: article.url | json }} }
+    {%- when 'page' -%}
+      { "@type": "ListItem", "position": 2, "name": {{ page.title | json }}, "item": {{ shop.url | append: page.url | json }} }
+  {%- endcase -%}
+{%- endcapture -%}
+{%- if sd_crumbs != blank %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": {{ 'general.breadcrumbs.home' | t | json }}, "item": {{ sd_home | json }} },
+      {{ sd_crumbs }}
+    ]
+  }
+</script>
+{%- endif %}

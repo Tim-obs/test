@@ -154,6 +154,7 @@
       this.initial = Math.max(1, Number(config.initial) || 4);
       this.perPage = Math.max(1, Number(config.perPage) || 4);
       this.lines = Number(config.truncateLines) || 0;
+      this.chars = Math.max(0, Number(config.truncateChars) || 0);
       this.sort = 'featured';
       this.filter = 0;
       this.all = null;
@@ -288,7 +289,7 @@
       html += '</div>';
       html += `<time class="nc-review__date" datetime="${isoDate(review.t)}">${esc(formatDate(review.t, this.locale, 'short'))}</time>`;
       html += `<div class="nc-review__stars" role="img" aria-label="${esc(fill(strings.rating, { rating: review.r }))}">${starsHtml(review.r)}</div>`;
-      html += `<p class="nc-review__text${this.lines ? ' is-clamped' : ''}">${esc(review.b)}</p>`;
+      html += `<p class="nc-review__text${this.lines ? ' is-clamped' : ''}">${esc(this.cardText(review.b))}</p>`;
       if (this.config.showItemType && review.it) {
         html += `<p class="nc-review__meta"><span class="nc-review__meta-label">${esc(strings.itemType)}</span><span class="nc-review__meta-value">${esc(review.it)}</span></p>`;
       }
@@ -304,7 +305,9 @@
             ? fill(strings.openVideo, { author: review.a })
             : fill(strings.openPhoto, { index: 1, total: media.length, author: review.a });
         const background = first.c ? ` background-color: ${esc(first.c)};` : '';
-        html += `<button type="button" class="nc-review__media" style="--nc-rv-ar: ${width} / ${height};${background}" aria-haspopup="dialog" aria-label="${esc(label)}" data-nc-media="0">`;
+        // The visible "+N" badge (more photos) is part of the name too (WCAG 2.5.3 label in name).
+        const more = media.length > 1 ? ` +${media.length - 1}` : '';
+        html += `<button type="button" class="nc-review__media" style="--nc-rv-ar: ${width} / ${height};${background}" aria-haspopup="dialog" aria-label="${esc(label + more)}" data-nc-media="0">`;
         html += `<img src="${esc(first.s || first.l)}" alt="${esc(first.a)}" width="${width}" height="${height}" loading="lazy" decoding="async">`;
         if (media.length > 1) html += `<span class="nc-review__media-count" aria-hidden="true">${ICONS.photos}+${media.length - 1}</span>`;
         if (first.t === 'v') html += `<span class="nc-review__play" aria-hidden="true">${ICONS.play}</span>`;
@@ -313,6 +316,16 @@
       html += `<button type="button" class="nc-review__open" aria-haspopup="dialog" data-nc-open><span class="nc-visually-hidden">${esc(fill(strings.openReview, { author: review.a }))}</span></button>`;
       html += '</article>';
       return html;
+    }
+
+    // "Cut long review texts after" setting (live: 500): the card shows the first N characters + "…"; the popup keeps
+    // the full text. Counts code points, so an emoji is never split.
+    cardText(text) {
+      const value = String(text || '');
+      if (!this.chars) return value;
+      const chars = Array.from(value);
+      if (chars.length <= this.chars) return value;
+      return `${chars.slice(0, this.chars).join('').trimEnd()}\u2026`;
     }
 
     renderList(reviews) {

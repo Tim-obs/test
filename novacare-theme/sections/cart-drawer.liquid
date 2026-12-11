@@ -87,6 +87,7 @@
 
             <div class="nc-cart-drawer__footer">
               <p class="nc-form-message nc-form-message--error" data-nc-cart-error role="alert" hidden></p>
+              <p class="nc-cart-notice" data-nc-cart-notice data-nc-gifts-removed="{{ 'general.cart.gifts_removed' | t | escape }}" role="status"></p>
               <div class="nc-cart-drawer__totals" role="status">
                 {%- if cart.total_discount > 0 -%}
                   <p class="nc-cart-drawer__row nc-cart-drawer__row--savings">

@@ -60,18 +60,20 @@
   justify-content: center;
 }
 
+/* min-width 0: with many slides on a narrow phone the dots shrink instead of widening the page */
 .nc-slider__dots {
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  min-width: 0;
   height: 29px;
-  padding: 11px 10px 0;
+  padding: 5px 10px 0;
 }
 
 @media screen and (min-width: 750px) {
   .nc-slider__dots {
     height: 34px;
-    padding-top: 16px;
+    padding-top: 10px;
   }
 }
 
@@ -96,14 +98,16 @@
   }
 }
 
+/* 24 x 24 hit area (WCAG 2.2 target size). The 6px top padding keeps the visible dot where the old 18px button
+   had it (20px below the top of the dots row on phones, 25px on desktop) inside an unchanged row height. */
 .nc-slider__dot {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   margin: 0;
-  padding: 6px;
+  padding: 6px 0 0;
   border: 0;
   background: none;
   color: var(--nc-slider-dot-color, #121212);
