@@ -1,0 +1,16 @@
+{% layout none %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  {%- assign gc_value = gift_card.initial_value | money -%}
+  <title>{{ 'gift_cards.issued.title' | t: value: gc_value, shop: shop.name }}</title>
+  {{ content_for_header }}
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+</head>
+<body class="nc-gift-card">
+  <h1>{{ shop.name }}</h1>
+  <p class="nc-gift-card__balance">{{ gift_card.balance | money }}</p>
+  <p class="nc-gift-card__code">{{ gift_card.code }}</p>
+</body>
+</html>

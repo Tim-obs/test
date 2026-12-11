@@ -1,0 +1,21 @@
+[
+  { "name": "theme_info", "theme_name": "Harness test theme", "theme_version": "1.0.0", "theme_author": "NovaCare harness", "theme_documentation_url": "https://novahcare.us", "theme_support_url": "https://novahcare.us" },
+  { "name": "Colors", "settings": [
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#121212" },
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_accent", "label": "Accent", "default": "#1F4F7A" },
+    { "type": "color", "id": "color_button", "label": "Button", "default": "#1F4F7A" },
+    { "type": "color", "id": "color_button_text", "label": "Button text", "default": "#FFFFFF" }
+  ] },
+  { "name": "Typography", "settings": [
+    { "type": "font_picker", "id": "type_heading_font", "label": "Headings", "default": "poppins_n7" },
+    { "type": "font_picker", "id": "type_body_font", "label": "Body", "default": "poppins_n4" }
+  ] },
+  { "name": "Layout", "settings": [
+    { "type": "range", "id": "page_width", "label": "Page width", "min": 1000, "max": 1600, "step": 100, "unit": "px", "default": 1200 },
+    { "type": "range", "id": "button_radius", "label": "Button radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 8 }
+  ] },
+  { "name": "Logo", "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" }
+  ] }
+]

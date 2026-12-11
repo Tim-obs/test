@@ -1,0 +1,14 @@
+{%- comment -%}
+  Responsive image (CONVENTIONS). Params: image, widths ('375, 750, ...'), sizes, loading ('lazy'|'eager'), class, alt
+{%- endcomment -%}
+{%- if image != blank -%}
+  {%- liquid
+    assign img_alt = alt | default: image.alt
+    assign max_w = widths | split: ',' | last | strip | plus: 0
+  -%}
+  {%- if loading == 'eager' -%}
+    {{ image | image_url: width: max_w | image_tag: widths: widths, sizes: sizes, loading: 'eager', fetchpriority: 'high', class: class, alt: img_alt }}
+  {%- else -%}
+    {{ image | image_url: width: max_w | image_tag: widths: widths, sizes: sizes, loading: 'lazy', class: class, alt: img_alt }}
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "g1": { "type": "gift", "settings": { "handle": "novacare-emergency-access-pouch" } },
+        "g2": { "type": "gift", "settings": { "handle": "does-not-exist" } },
+        "d": { "type": "description" }
+      },
+      "block_order": [ "g1", "g2", "d" ]
+    }
+  },
+  "order": [ "main" ]
+}

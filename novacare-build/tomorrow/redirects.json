@@ -1,0 +1,78 @@
+{
+  "_meta": {
+    "what": "URL redirects for Nova (Online Store > Navigation > URL redirects). One urlRedirectCreate per item.",
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "order": "Run AFTER the target pages/products exist. Redirects only fire for paths that 404 on Nova.",
+    "notes": [
+      "Tomorrow export ALL urlRedirects of the SOURCE store (PLAN step S2) and recreate each one whose target exists on Nova (map targets through the same path rewrites: /products/novacare-one-button-anti-choking-device -> /products/novacare-anti-choking-device, /apps/track-my-order -> /pages/track-order). Skip duplicates of the paths below.",
+      "christmas-gift-service-🎁: if Nova stores the product handle differently (emoji dropped or percent-encoded differently), add a redirect from /products/christmas-gift-service-%F0%9F%8E%81 to the handle Nova returns.",
+      "All other live URLs (pages, blogs, articles, policies, other products, /collections/all, /collections/frontpage) keep the same path on Nova -> no redirect needed.",
+      "Dead links on live (404 there too, linked from article bodies): /blogs/news/anti-choking-device-buyers-guide, /blogs/news/anti-choking-device-faq, /blogs/news/best-anti-choking-device-families, /blogs/news/gagging-vs-choking-babies-toddlers-tell-difference, /blogs/news/how-to-choose-anti-choking-device, /blogs/news/how-to-save-a-choking-baby, /blogs/news/how-to-save-choking-baby, /blogs/saved-lives/life-saved-160. They are kept in the article bodies as on live; no redirect target exists except the optional one below."
+    ],
+    "optional": [
+      {
+        "mutation": "urlRedirectCreate",
+        "variables": {
+          "urlRedirect": {
+            "path": "/blogs/saved-lives/life-saved-160",
+            "target": "/blogs/saved-lives/story-160"
+          }
+        },
+        "why": "OPTIONAL fix (404 on live too): the article \"LIFE SAVED #160\" lives at story-160; the News article lives-saved-2026-report links to life-saved-160."
+      }
+    ]
+  },
+  "items": [
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/products/novacare-one-button-anti-choking-device",
+          "target": "/products/novacare-anti-choking-device"
+        }
+      },
+      "why": "main product handle differs on Nova (350 links on live, ads, Google index)"
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/apps/track-my-order",
+          "target": "/pages/track-order"
+        }
+      },
+      "why": "live order tracking is an app page (Synctrack app proxy); Nova uses the native page. Shopify applies a redirect only when the path 404s - fine as long as no app proxy is installed on /apps/track-my-order on Nova. Verify after creating: GET https://novahcare.us/apps/track-my-order must 301 to /pages/track-order."
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/collections/all/products/novacare-one-button-anti-choking-device",
+          "target": "/collections/all/products/novacare-anti-choking-device"
+        }
+      },
+      "why": "collection-scoped product URL of the main product (catalog grid links on live use /products/..., this covers shared/indexed collection-scoped links)"
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/collections/frontpage/products/novacare-one-button-anti-choking-device",
+          "target": "/collections/frontpage/products/novacare-anti-choking-device"
+        }
+      },
+      "why": "same for the \"Home page\" collection (frontpage)"
+    },
+    {
+      "mutation": "urlRedirectCreate",
+      "variables": {
+        "urlRedirect": {
+          "path": "/products/novacare-family-safety-kit",
+          "target": "/products/novacare-family-hero-kit"
+        }
+      },
+      "why": "INFERRED: product descriptions (fire blanket, first aid kit, family hero kit) link to /products/novacare-family-safety-kit, an older handle of the Family Hero Kit; Shopify most likely keeps an automatic redirect for it on the source store - confirm in the source urlRedirects export."
+    }
+  ]
+}

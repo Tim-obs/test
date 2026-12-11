@@ -1,0 +1,21 @@
+<div class="nc-featured nc-page-width">
+  {%- if section.settings.heading != blank -%}<h2 class="nc-featured__heading">{{ section.settings.heading }}</h2>{%- endif -%}
+  <ul class="nc-grid" role="list">
+    {%- for product in section.settings.collection.products limit: section.settings.limit -%}
+      <li>{% render 'product-card', product: product %}</li>
+    {%- else -%}
+      <li>{{ 'product-1' | placeholder_svg_tag: 'nc-placeholder' }}</li>
+    {%- endfor -%}
+  </ul>
+</div>
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Featured" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 12, "step": 1, "default": 4 }
+  ],
+  "presets": [ { "name": "Featured collection" } ]
+}
+{% endschema %}

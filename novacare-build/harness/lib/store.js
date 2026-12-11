@@ -36,6 +36,9 @@ class OptionValueDrop extends Drop {
   valueOf() {
     return this.name;
   }
+  toString() {
+    return String(this.name);
+  }
   toJSON() {
     return this.name;
   }
@@ -66,7 +69,7 @@ function productJson(p) {
   };
 }
 
-function buildProduct(src, registry) {
+function buildProduct(src, registry, selectedVariantId = null) {
   const p = {};
   p.id = src.id;
   p.title = src.title;
@@ -134,8 +137,11 @@ function buildProduct(src, registry) {
   p.compare_at_price_varies = cmp.length ? p.compare_at_price_min !== p.compare_at_price_max : false;
   p.available = p.variants.some((v) => v.available);
   p.first_available_variant = p.variants.find((v) => v.available) || p.variants[0] || null;
-  p.selected_variant = null;
-  p.selected_or_first_available_variant = p.first_available_variant;
+  // ?variant=<id> on a product URL selects that variant (like Shopify).
+  const sel = selectedVariantId != null ? p.variants.find((v) => String(v.id) === String(selectedVariantId)) || null : null;
+  if (sel) sel.selected = true;
+  p.selected_variant = sel;
+  p.selected_or_first_available_variant = sel || p.first_available_variant;
   p.has_only_default_variant = p.variants.length === 1 && p.variants[0].title === 'Default Title';
 
   const selected = p.selected_or_first_available_variant;
@@ -232,11 +238,21 @@ function loadStore({ mockDir, registry, missingGifts = false }) {
     if (key) shop[key] = pol;
   }
 
+  const srcByHandle = new Map(productsSrc.map((p) => [p.handle, p]));
   return {
     meta,
     shop,
     products,
     productsByHandle,
+    // Fresh copy of a product with `selected_variant` set (for ?variant=<id>); null when the handle is unknown.
+    productWithVariant(handle, variantId) {
+      const src = srcByHandle.get(handle);
+      const base = productsByHandle.get(handle);
+      if (!src || !base) return null;
+      const p = buildProduct(src, registry, variantId);
+      p.collections = base.collections;
+      return p;
+    },
     variantsById,
     collections,
     blogs,

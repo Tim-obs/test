@@ -1,0 +1,16 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "care": { "type": "menu", "settings": { "menu": "footer" } },
+        "terms": { "type": "menu", "settings": { "heading": "Terms", "menu": "terms" } },
+        "txt": { "type": "text", "settings": { "text": "<p>Questions? support@novacareus.com</p>" } }
+      },
+      "block_order": [ "care", "terms", "txt" ]
+    }
+  },
+  "order": [ "footer" ]
+}

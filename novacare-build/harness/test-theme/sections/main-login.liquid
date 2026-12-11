@@ -1,0 +1,11 @@
+<div class="nc-login nc-page-width">
+  <h1>{{ 'customer.login.title' | t }}</h1>
+  {%- form 'customer_login', novalidate: 'novalidate' -%}
+    <label>{{ 'customer.login.email' | t }} <input type="email" name="customer[email]" autocomplete="email"></label>
+    <label>{{ 'customer.login.password' | t }} <input type="password" name="customer[password]" autocomplete="current-password"></label>
+    <button class="nc-button">{{ 'customer.login.submit' | t }}</button>
+  {%- endform -%}
+</div>
+{% schema %}
+{ "name": "Login", "settings": [] }
+{% endschema %}

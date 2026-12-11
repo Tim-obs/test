@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "status": "OPTIONAL - price tier, not a gift. Needed only if the Nova visor offer keeps adding the \"1 Visor\" variant x quantity like Kaching does.",
+    "live_bar": {
+      "title": "2 Visors",
+      "subtitle": "Driver + passenger covered",
+      "badge": "MOST POPULAR",
+      "quantity": 2,
+      "total_usd": 59.99,
+      "full_price": "$110.00"
+    },
+    "native_rule": "$50.01 off once per order on the visor when the cart has >= 2 visors -> 2 x $55.00 - $50.01 = $59.99",
+    "differences": [
+      "Three tier discounts on one product: they must NOT stack. combinesWith.productDiscounts is false here so Shopify picks the best tier; check with draftOrderCalculate that the warranty gift still applies next to a tier (if it does not, set productDiscounts true on all three tiers AND on the warranty discount and re-check that tiers do not stack).",
+      "Minimum quantity counts only the visor (the discount's own products).",
+      "Alternative without discounts: price the visor variants as the tiers (1 Visor 36.99, 2 Visors 59.99, 3 Visors 74.99) and let the theme add the matching variant - changes live product data, needs the merchant's OK."
+    ]
+  },
+  "mutation": "discountAutomaticBasicCreate",
+  "variables": {
+    "automaticBasicDiscount": {
+      "title": "2 Visors",
+      "startsAt": "2026-12-11T00:00:00Z",
+      "combinesWith": {
+        "productDiscounts": false,
+        "orderDiscounts": false,
+        "shippingDiscounts": true
+      },
+      "minimumRequirement": {
+        "quantity": {
+          "greaterThanOrEqualToQuantity": "2"
+        }
+      },
+      "customerGets": {
+        "items": {
+          "products": {
+            "productsToAdd": [
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
+            ]
+          }
+        },
+        "value": {
+          "discountAmount": {
+            "amount": "50.01",
+            "appliesOnEachItem": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{%- comment -%}
+  Numbered pagination for {% paginate %} blocks.
+
+  Parameters:
+  - paginate {Object} the paginate object. Required.
+  - anchor {String} appended to every link, e.g. '#ProductGrid' (optional)
+  - class {String} extra classes (optional)
+
+  Usage (inside {% paginate collection.products by 12 %} ... {% endpaginate %}):
+  {% render 'pagination', paginate: paginate, anchor: '#ProductGrid' %}
+{%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="nc-pagination{% if class %} {{ class }}{% endif %}" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+    <ul class="nc-pagination__list" role="list">
+      {%- if paginate.previous -%}
+        <li>
+          <a class="nc-pagination__item nc-pagination__item--arrow" href="{{ paginate.previous.url }}{{ anchor }}" aria-label="{{ 'general.pagination.previous' | t }}">
+            {%- render 'icon-chevron-left', size: 18 -%}
+          </a>
+        </li>
+      {%- endif -%}
+      {%- for part in paginate.parts -%}
+        <li>
+          {%- if part.is_link -%}
+            <a class="nc-pagination__item" href="{{ part.url }}{{ anchor }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">{{ part.title }}</a>
+          {%- elsif part.title == paginate.current_page -%}
+            <span class="nc-pagination__item nc-pagination__item--current" aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">{{ part.title }}</span>
+          {%- else -%}
+            <span class="nc-pagination__item nc-pagination__item--gap">{{ part.title }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      {%- if paginate.next -%}
+        <li>
+          <a class="nc-pagination__item nc-pagination__item--arrow" href="{{ paginate.next.url }}{{ anchor }}" aria-label="{{ 'general.pagination.next' | t }}">
+            {%- render 'icon-chevron-right', size: 18 -%}
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </nav>
+{%- endif -%}

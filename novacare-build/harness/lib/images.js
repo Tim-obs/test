@@ -38,6 +38,9 @@ class ImageDrop extends Drop {
   valueOf() {
     return this.src;
   }
+  toString() {
+    return this.src;
+  }
   toJSON() {
     return { alt: this.alt || null, id: this.id, position: this.position, preview_image: { aspect_ratio: this.aspect_ratio, height: this.height, width: this.width, src: this.src }, aspect_ratio: this.aspect_ratio, height: this.height, media_type: 'image', src: this.src, width: this.width };
   }
@@ -77,6 +80,9 @@ class VideoDrop extends Drop {
   }
   valueOf() {
     return this.preview_image ? this.preview_image.src : '';
+  }
+  toString() {
+    return this.valueOf();
   }
   toJSON() {
     return { alt: this.alt || null, id: this.id, position: this.position, preview_image: this.preview_image ? this.preview_image.toJSON().preview_image : null, aspect_ratio: this.aspect_ratio, duration: this.duration, media_type: 'video', sources: this.sources };

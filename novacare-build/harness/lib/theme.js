@@ -25,6 +25,9 @@ class TemplateDrop extends Drop {
   valueOf() {
     return `${this.directory ? this.directory + '/' : ''}${this.name}${this.suffix ? '.' + this.suffix : ''}`;
   }
+  toString() {
+    return this.valueOf();
+  }
   toJSON() {
     return this.valueOf();
   }
@@ -109,6 +112,7 @@ class Harness {
   }
 
   reloadTheme() {
+    this.__sig = null;
     const loc = path.join(this.themeDir, 'locales', 'en.default.json');
     this.locale = fs.existsSync(loc) ? readJsonFile(loc) : {};
     if (!fs.existsSync(loc)) warn('locales/en.default.json missing: every | t lookup will be "translation missing"');
@@ -167,21 +171,31 @@ class Harness {
     return err;
   }
 
+  // Parsed templates are cached by content hash (always safe); `cache: false` only disables LiquidJS's
+  // own snippet cache so serve.js picks up edited snippets without a restart.
   parse(src, file) {
-    if (this.cacheTemplates) {
-      const key = `${file}:${src.length}:${hash32(src)}`;
-      if (this.parsed.has(key)) return this.parsed.get(key);
-      const tpl = this.engine.parse(src, file);
-      this.parsed.set(key, tpl);
-      return tpl;
-    }
-    return this.engine.parse(src, file);
+    const key = `${file}:${src.length}:${hash32(src)}`;
+    if (this.parsed.has(key)) return this.parsed.get(key);
+    const tpl = this.engine.parse(src, file);
+    if (this.parsed.size > 2000) this.parsed.clear();
+    this.parsed.set(key, tpl);
+    return tpl;
   }
 
-  async renderLiquid(src, file, globals, where) {
+  // Reloads locales/settings when their files changed (serve.js calls this per request).
+  reloadIfChanged() {
+    const files = ['locales/en.default.json', 'config/settings_schema.json', 'config/settings_data.json'].map((f) => path.join(this.themeDir, f));
+    const sig = files.map((f) => (fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0)).join(':');
+    if (this.__sig && this.__sig !== sig) this.reloadTheme();
+    this.__sig = sig;
+  }
+
+  // `scope` holds per-render variables that Shopify does NOT expose inside {% render %}ed snippets
+  // (section, block); `globals` holds the Shopify objects that every snippet can read.
+  async renderLiquid(src, file, globals, where, scope = {}) {
     try {
       const tpl = this.parse(src, file);
-      return await this.engine.render(tpl, {}, { globals });
+      return await this.engine.render(tpl, scope, { globals });
     } catch (e) {
       throw this.wrapError(e, where);
     }
@@ -245,30 +259,39 @@ class Harness {
     return `<video ${attrs.join(' ')}>${sources.map((s) => `<source src="${escapeHtml(s.url)}" type="${escapeHtml(s.mime_type || (s.format === 'm3u8' ? 'application/x-mpegURL' : 'video/mp4'))}">`).join('')}${poster ? `<img src="${escapeHtml(poster)}">` : ''}</video>`;
   }
 
+  // Shopify's structured_data filter returns the JSON-LD object only; themes wrap it:
+  //   <script type="application/ld+json">{{ product | structured_data }}</script>
   structuredData(obj) {
     if (!obj || typeof obj !== 'object') return '';
     const origin = `https://${SHOP_HOST}`;
+    const text = (html) => stripHtml(html || '').replace(/\s+/g, ' ').trim();
     let data;
-    if (obj.object_type === 'product' || obj.variants) {
-      data = {
-        '@context': 'http://schema.org/', '@type': 'Product', '@id': `${origin}${obj.url}#product`, name: obj.title, url: `${origin}${obj.url}`,
-        image: (obj.images || []).map((i) => i.src), description: stripHtml(obj.description || '').replace(/\s+/g, ' ').trim(),
-        sku: obj.selected_or_first_available_variant ? obj.selected_or_first_available_variant.sku : undefined,
-        brand: { '@type': 'Brand', name: obj.vendor || this.store.shop.name },
-        offers: (obj.variants || []).map((v) => ({ '@type': 'Offer', '@id': `${origin}${v.url}`, availability: v.available ? 'http://schema.org/InStock' : 'http://schema.org/OutOfStock', price: (v.price / 100).toFixed(2), priceCurrency: 'USD', url: `${origin}${v.url}`, sku: v.sku || undefined })),
-      };
+    if (obj.object_type === 'product' || (Array.isArray(obj.variants) && obj.handle)) {
+      const offer = (v) => ({ '@id': `${v.url}#offer`, '@type': 'Offer', availability: v.available ? 'http://schema.org/InStock' : 'http://schema.org/OutOfStock', price: (v.price / 100).toFixed(2), priceCurrency: this.store.shop.currency || 'USD', url: `${origin}${v.url}` });
+      const img = (v) => (v.featured_image || obj.featured_image ? (v.featured_image || obj.featured_image).src : undefined);
+      const base = { '@context': 'http://schema.org/', '@id': `${obj.url}#product`, brand: { '@type': 'Brand', name: obj.vendor || this.store.shop.name }, category: obj.type || undefined, description: text(obj.description), name: obj.title, url: `${origin}${obj.url}` };
+      if ((obj.variants || []).length > 1) {
+        data = {
+          ...base, '@type': 'ProductGroup', productGroupID: String(obj.id),
+          hasVariant: obj.variants.map((v) => ({ '@id': `${v.url}#variant`, '@type': 'Product', image: img(v), name: `${obj.title} - ${v.title}`, offers: offer(v), sku: v.sku || undefined })),
+          variesBy: (obj.options || []).map((o) => (/colou?r/i.test(o) ? 'https://schema.org/color' : /size/i.test(o) ? 'https://schema.org/size' : o)),
+        };
+      } else {
+        const v = (obj.variants || [])[0];
+        data = { ...base, '@type': 'Product', image: obj.featured_image ? [obj.featured_image.src] : undefined, offers: v ? [offer(v)] : [], sku: v && v.sku ? v.sku : undefined };
+      }
     } else if (obj.object_type === 'article') {
       data = {
-        '@context': 'http://schema.org/', '@type': 'BlogPosting', headline: obj.title, url: `${origin}${obj.url}`,
-        mainEntityOfPage: { '@type': 'WebPage', '@id': `${origin}${obj.url}` }, image: obj.image ? obj.image.src : undefined,
-        datePublished: obj.published_at, dateModified: obj.updated_at, author: { '@type': 'Person', name: obj.author },
-        publisher: { '@type': 'Organization', name: this.store.shop.name }, articleBody: stripHtml(obj.content || '').replace(/\s+/g, ' ').trim().slice(0, 5000),
+        '@context': 'http://schema.org/', '@type': 'BlogPosting', articleBody: text(obj.content), author: { '@type': 'Person', name: obj.author },
+        dateModified: obj.updated_at, datePublished: obj.published_at, headline: obj.title,
+        image: obj.image ? { '@type': 'ImageObject', height: obj.image.height, url: obj.image.src, width: obj.image.width } : undefined,
+        mainEntityOfPage: { '@id': `${origin}${obj.url}`, '@type': 'WebPage' }, publisher: { '@type': 'Organization', name: this.store.shop.name }, url: `${origin}${obj.url}`,
       };
     } else {
-      warn('structured_data: only product and article objects are supported');
+      warn('structured_data: only product and article objects are supported (returned empty)');
       return '';
     }
-    return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+    return JSON.stringify(data).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
   }
 
   // ------------------------------------------------------------ templates
@@ -369,8 +392,13 @@ class Harness {
     const textDesc = (html) => stripHtml(html || '').replace(/\s+/g, ' ').trim().slice(0, 160);
     switch (pageType) {
       case 'product': {
-        const h = opts.handle || st.meta.main_product_handle;
+        const bySuffix = !opts.handle && t.suffix ? st.products.find((x) => x.template_suffix === t.suffix) : null;
+        const h = opts.handle || (bySuffix && bySuffix.handle) || st.meta.main_product_handle;
         g.product = pick(st.products, h, 'Product');
+        if (opts.variant != null && opts.variant !== '') {
+          g.product = st.productWithVariant(h, opts.variant) || g.product;
+          if (!g.product.selected_variant) warn(`--variant ${opts.variant} is not a variant of ${h} (selected_variant stays nil)`);
+        }
         p = g.product.url;
         pageTitle = g.product.title;
         pageDescription = textDesc(g.product.description);
@@ -395,7 +423,8 @@ class Harness {
         pageTitle = 'Your Shopping Cart';
         break;
       case 'page': {
-        const def = t.suffix === 'contact' && st.pages.some((x) => x.handle === 'contact-us') ? 'contact-us' : st.pages.some((x) => x.handle === 'about-us') ? 'about-us' : (st.pages[0] || {}).handle;
+        const bySuffix = t.suffix ? st.pages.find((x) => x.template_suffix === t.suffix) : null;
+        const def = bySuffix ? bySuffix.handle : st.pages.some((x) => x.handle === 'about-us') ? 'about-us' : (st.pages[0] || {}).handle;
         const h = opts.handle || def;
         g.page = pick(st.pages, h, 'Page');
         p = g.page.url;
@@ -540,11 +569,6 @@ class Harness {
     );
   }
 
-  withSection(globals, section) {
-    const g = { ...globals, section };
-    Object.defineProperty(g, '__state', { value: globals.__state, enumerable: false, configurable: true });
-    return g;
-  }
 
   // ------------------------------------------------------------ sections
   sectionSource(type, where) {
@@ -554,12 +578,27 @@ class Harness {
     return { file, src, schema: parseSchema(src, this.rel(file)) };
   }
 
-  async renderLiquidSettings(defs, settings, globals, where) {
+  async renderLiquidSettings(defs, settings, globals, where, scope) {
     for (const d of defs || []) {
       if (d && d.type === 'liquid' && typeof settings[d.id] === 'string' && settings[d.id]) {
-        settings[d.id] = await this.renderLiquid(settings[d.id], `${where} (liquid setting ${d.id})`, globals, `${where} liquid setting "${d.id}"`);
+        settings[d.id] = await this.renderLiquid(settings[d.id], `${where} (liquid setting ${d.id})`, globals, `${where} liquid setting "${d.id}"`, scope);
       }
     }
+  }
+
+  // JSON template / section group "custom_css": a list of CSS rules scoped to the section.
+  customCss(id, data, where) {
+    const list = data && data.custom_css;
+    if (!Array.isArray(list) || !list.length) return '';
+    const scoped = list
+      .map((rule) => String(rule).trim())
+      .filter(Boolean)
+      .map((rule) => {
+        if (/^@media/.test(rule)) return rule.replace(/\{([^{}]*)\{/, (m, sel) => `{#shopify-section-${id} ${sel.trim()} {`);
+        return rule.replace(/^([^{]+)\{/, (m, sel) => `${sel.split(',').map((x) => `#shopify-section-${id} ${x.trim()}`).join(', ')} {`);
+      });
+    if (!scoped.length) warn(`${where}: custom_css is empty`);
+    return scoped.length ? `<style data-shopify>${scoped.join('\n')}</style>` : '';
   }
 
   async renderSectionInstance({ type, id, data = {}, location, index, groupName, where }, state) {
@@ -570,15 +609,15 @@ class Harness {
     const settings = await resolveSettings(defs, raw, state.env, where);
     const blocks = await resolveBlocks(schema, data, state.env, where);
     const section = { id, settings, blocks, index: index || 1, index0: (index || 1) - 1, location: location || 'template' };
-    const g = this.withSection(state.globals, section);
-    await this.renderLiquidSettings(defs, settings, g, where);
-    for (const b of blocks) await this.renderLiquidSettings(b.__defs, b.settings, g, `${where} block ${b.id}`);
+    const g = state.globals;
+    await this.renderLiquidSettings(defs, settings, g, where, { section });
+    for (const b of blocks) await this.renderLiquidSettings(b.__defs, b.settings, g, `${where} block ${b.id}`, { section, block: b });
     const t0 = Date.now();
-    const inner = await this.renderLiquid(src, file, g, where);
+    const inner = await this.renderLiquid(src, file, g, where, { section });
     state.sectionsRendered.push({ id, type, ms: Date.now() - t0, bytes: inner.length });
     const tag = (schema && schema.tag) || 'div';
     const classes = ['shopify-section', groupName ? `shopify-section-group-${groupName}` : null, schema && schema.class].filter(Boolean).join(' ');
-    return `<${tag} id="shopify-section-${id}" class="${classes}">${inner}</${tag}>`;
+    return `<${tag} id="shopify-section-${id}" class="${classes}">${this.customCss(id, data, where)}${inner}</${tag}>`;
   }
 
   presetData(schema, type) {
@@ -729,6 +768,13 @@ class Harness {
       return { html: this.minimalShell(content, state, `isolated section ${type}`), state };
     }
     return { html: await this.renderLayout('theme', state, content), state };
+  }
+
+  // Renders a Liquid string in the context of a page (tests, `render.js --eval`).
+  async renderString(src, opts = {}) {
+    const t = this.findTemplateOrVirtual(opts.template || 'index');
+    const state = await this.buildState(opts, t);
+    return this.renderLiquid(String(src), '(eval)', state.globals, '--eval', opts.scope || {});
   }
 
   findTemplateOrVirtual(template) {

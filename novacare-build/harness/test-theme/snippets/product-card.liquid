@@ -1,0 +1,9 @@
+<a class="nc-card" href="{{ product.url }}">
+  {%- if product.featured_image -%}
+    {% render 'image', image: product.featured_image, widths: '300, 600', sizes: '(min-width: 990px) 25vw, 50vw', class: 'nc-card__img' %}
+  {%- else -%}
+    {{ 'product-1' | placeholder_svg_tag: 'nc-card__img nc-placeholder' }}
+  {%- endif -%}
+  <span class="nc-card__title">{{ product.title | escape }}</span>
+  {% render 'price', product: product %}
+</a>

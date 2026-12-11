@@ -1,0 +1,14 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement",
+      "settings": { "background": "#0B2545" },
+      "blocks": { "m1": { "type": "message", "settings": { "text": "<strong>FREE</strong> shipping on all orders" } } },
+      "block_order": [ "m1" ]
+    },
+    "header": { "type": "header", "settings": { "logo_width": 110 } }
+  },
+  "order": [ "announcement", "header" ]
+}

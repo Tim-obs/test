@@ -1,0 +1,66 @@
+{%- comment -%}
+  Responsive image (image_url + image_tag with srcset).
+
+  Parameters:
+  - image {Object} image object (image_picker setting, media.preview_image, product.featured_image, article.image ...). Required.
+  - widths {String} comma-separated srcset widths. Default: '375, 550, 750, 1100, 1500, 1780, 2000, 2500'
+               (widths larger than the original image are dropped by Shopify).
+  - sizes {String} sizes attribute. Default: '100vw'
+  - loading {String} 'lazy' (default) | 'eager'. Eager images get fetchpriority="high" unless fetchpriority is passed.
+  - fetchpriority {String} 'high' | 'low' | 'auto' (optional)
+  - class {String} class attribute. Default: 'nc-image'
+  - alt {String} alt text. Default: image.alt (escaped). Pass alt: '' for decorative images.
+  - width / height {Number} request a fixed size; with both, the image is cropped (see crop). Optional.
+  - crop {String} crop position when width and height are both given: 'center' (default) | 'top' | 'bottom' | 'left' | 'right'
+  - placeholder {String} placeholder_svg_tag name used when image is blank ('product-1', 'image', 'lifestyle-1' ...). Optional.
+  - attributes {String} extra raw attributes inserted into the <img> tag, e.g. 'data-nc-zoom draggable="false"'. Optional.
+
+  Usage:
+  {% render 'image', image: section.settings.image, widths: '375, 750, 1100, 1500', sizes: '(min-width: 990px) 50vw, 100vw', class: 'nc-iwt__img' %}
+  {% render 'image', image: product.featured_media.preview_image, loading: 'eager', sizes: '(min-width: 990px) 55vw, 100vw' %}
+{%- endcomment -%}
+{%- liquid
+  assign img_widths = widths | default: '375, 550, 750, 1100, 1500, 1780, 2000, 2500'
+  assign img_sizes = sizes | default: '100vw'
+  assign img_loading = loading | default: 'lazy'
+  assign img_priority = fetchpriority
+  if img_priority == blank
+    if img_loading == 'eager'
+      assign img_priority = 'high'
+    else
+      assign img_priority = 'auto'
+    endif
+  endif
+  if alt == nil
+    assign img_alt = image.alt | escape
+  else
+    assign img_alt = alt | escape
+  endif
+  assign img_class = class | default: 'nc-image'
+  assign img_crop = crop | default: 'center'
+-%}
+{%- if image != blank -%}
+  {%- liquid
+    assign largest = img_widths | split: ',' | last | strip | plus: 0
+    if width and height
+      assign img_url = image | image_url: width: width, height: height, crop: img_crop
+    elsif width
+      assign img_url = image | image_url: width: width
+    elsif height
+      assign img_url = image | image_url: height: height
+    else
+      assign img_url = image | image_url: width: largest
+    endif
+  -%}
+  {%- capture img_html -%}
+    {{- img_url | image_tag: widths: img_widths, sizes: img_sizes, loading: img_loading, fetchpriority: img_priority, class: img_class, alt: img_alt -}}
+  {%- endcapture -%}
+  {%- if attributes != blank -%}
+    {%- assign img_open = '<img ' | append: attributes | append: ' ' -%}
+    {{- img_html | replace_first: '<img ', img_open -}}
+  {%- else -%}
+    {{- img_html -}}
+  {%- endif -%}
+{%- elsif placeholder != blank -%}
+  {{- placeholder | placeholder_svg_tag: 'nc-placeholder' -}}
+{%- endif -%}

@@ -42,9 +42,11 @@ function escapeAttr(s) {
 }
 
 function handleize(s) {
+  // Like Shopify: lowercase, drop quotes/brackets, every run of other non-alphanumeric chars -> '-'.
+  // NFD (not NFKD) strips accents but keeps symbols such as ™ out of the handle.
   return String(s == null ? '' : s)
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')

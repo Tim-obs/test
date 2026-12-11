@@ -1,0 +1,23 @@
+/*
+ * Harness test template (JSON templates may start with a comment block, like Shopify's).
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": { "image": "shopify://shop_images/01_Shopify_Hero.png", "padding": 48 },
+      "blocks": {
+        "h": { "type": "heading", "settings": { "text": "Harness <em>test</em> hero" } },
+        "t": { "type": "text", "settings": { "text": "<p>Rendered offline with LiquidJS.</p>" } },
+        "b": { "type": "button", "settings": { "label": "Shop the device", "link": "shopify://products/novacare-anti-choking-device" } },
+        "b2": { "type": "button", "settings": { "label": "Hidden: link to a missing product", "link": "shopify://products/not-a-product" } },
+        "p1": { "type": "product", "settings": { "product_handle": "novacare-anti-choking-device" } },
+        "p2": { "type": "product", "settings": { "product_handle": "novacare-fire-guard" } }
+      },
+      "block_order": [ "h", "t", "b", "b2", "p1", "p2" ],
+      "custom_css": [ ".nc-hero__heading { letter-spacing: 0.02em; }" ]
+    },
+    "products": { "type": "featured-collection", "settings": { "heading": "Our products", "collection": "all", "limit": 4 } }
+  },
+  "order": [ "hero", "products" ]
+}

@@ -1,0 +1,38 @@
+<div class="nc-cart nc-page-width">
+  <h1>{{ 'cart.title' | t }}</h1>
+  {%- if cart.item_count == 0 -%}
+    <p class="nc-cart__empty">{{ 'cart.empty' | t }}</p>
+  {%- else -%}
+    <p class="nc-cart__count">{{ 'cart.item_count' | t: count: cart.item_count }}</p>
+    {%- form 'cart', cart, class: 'nc-cart__form' -%}
+      <table class="nc-cart__table">
+        {%- for item in cart.items -%}
+          <tr class="nc-cart__line{% if item.final_price == 0 %} nc-cart__line--gift{% endif %}" data-key="{{ item.key }}">
+            <td>{%- if item.image -%}{{ item.image | image_url: width: 120 | image_tag: loading: 'lazy', class: 'nc-cart__img' }}{%- endif -%}</td>
+            <td>
+              <a href="{{ item.url }}">{{ item.product.title }}</a>
+              {%- unless item.product.has_only_default_variant %}<br><small>{{ item.variant.title }}</small>{% endunless -%}
+              {%- for p in item.properties -%}
+                {%- assign key_first = p | first | slice: 0 -%}
+                {%- unless key_first == '_' -%}<br><small>{{ p | first }}: {{ p | last }}</small>{%- endunless -%}
+              {%- endfor -%}
+            </td>
+            <td><input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity"></td>
+            <td>
+              {%- if item.original_line_price != item.final_line_price -%}<s>{{ item.original_line_price | money }}</s> {% endif -%}
+              {{ item.final_line_price | money }}
+              {%- for allocation in item.line_level_discount_allocations -%}
+                <br><small>{{ allocation.discount_application.title }} (-{{ allocation.amount | money }})</small>
+              {%- endfor -%}
+            </td>
+          </tr>
+        {%- endfor -%}
+      </table>
+      <p class="nc-cart__subtotal">{{ 'cart.subtotal' | t }}: <strong>{{ cart.total_price | money_with_currency }}</strong></p>
+      <button type="submit" name="checkout" class="nc-button">Check out</button>
+    {%- endform -%}
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

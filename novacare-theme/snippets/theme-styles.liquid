@@ -1,0 +1,115 @@
+{%- comment -%}
+  Global font faces + CSS custom properties built from the theme settings. Rendered in the <head> of every layout
+  (layout/theme.liquid, layout/password.liquid, templates/gift_card.liquid). Variable reference: docs/CORE.md.
+  Usage: {% render 'theme-styles' %}
+{%- endcomment -%}
+{%- liquid
+  assign body_font = settings.type_body_font
+  assign heading_font = settings.type_heading_font
+  assign body_font_bold = body_font | font_modify: 'weight', 'bold'
+  assign body_font_italic = body_font | font_modify: 'style', 'italic'
+  assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+  assign body_font_600 = body_font | font_modify: 'weight', '600'
+  assign body_font_800 = body_font | font_modify: 'weight', '800'
+  assign body_font_900 = body_font | font_modify: 'weight', '900'
+
+  assign text_alpha = settings.text_opacity | default: 90 | divided_by: 100.0
+  assign border_alpha = settings.border_opacity | default: 8 | divided_by: 100.0
+  assign overlay_alpha = settings.overlay_opacity | default: 50 | divided_by: 100.0
+  assign input_alpha = settings.input_border_opacity | default: 60 | divided_by: 100.0
+  assign shadow_alpha = settings.card_shadow_opacity | default: 10 | divided_by: 100.0
+  assign heading_scale = settings.heading_scale | default: 130 | divided_by: 100.0
+  assign body_ls = settings.body_letter_spacing | default: 60 | divided_by: 1000.0
+-%}
+{% style %}
+  {{ body_font | font_face: font_display: 'swap' }}
+  {{ body_font_bold | font_face: font_display: 'swap' }}
+  {{ body_font_italic | font_face: font_display: 'swap' }}
+  {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+  {%- if body_font_600 %}{{ body_font_600 | font_face: font_display: 'swap' }}{% endif %}
+  {%- if body_font_800 %}{{ body_font_800 | font_face: font_display: 'swap' }}{% endif %}
+  {%- if body_font_900 %}{{ body_font_900 | font_face: font_display: 'swap' }}{% endif %}
+  {{ heading_font | font_face: font_display: 'swap' }}
+
+  :root {
+    --nc-font-body-family: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --nc-font-body-style: {{ body_font.style }};
+    --nc-font-body-weight: {{ body_font.weight }};
+    --nc-font-body-weight-bold: {{ body_font_bold.weight | default: 700 }};
+    --nc-font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --nc-font-heading-style: {{ heading_font.style }};
+    --nc-font-heading-weight: {{ heading_font.weight }};
+
+    --nc-font-body-size: {{ settings.body_font_size_mobile | default: 15 }}px;
+    --nc-body-line-height: 1.8;
+    --nc-body-letter-spacing: {{ body_ls }}em;
+    --nc-heading-scale: {{ heading_scale }};
+    --nc-heading-line-height: calc(1 + 0.3 / var(--nc-heading-scale));
+    --nc-heading-letter-spacing: calc(var(--nc-heading-scale) * 0.6px);
+
+    --nc-color-text: {{ settings.color_text }};
+    --nc-color-text-rgb: {{ settings.color_text.red }}, {{ settings.color_text.green }}, {{ settings.color_text.blue }};
+    --nc-color-body-text: rgba(var(--nc-color-text-rgb), {{ text_alpha }});
+    --nc-color-text-muted: rgba(var(--nc-color-text-rgb), 0.7);
+    --nc-color-heading: {{ settings.color_heading }};
+    --nc-color-background: {{ settings.color_background }};
+    --nc-color-background-rgb: {{ settings.color_background.red }}, {{ settings.color_background.green }}, {{ settings.color_background.blue }};
+    --nc-color-background-2: {{ settings.color_background_2 }};
+    --nc-color-accent: {{ settings.color_accent }};
+    --nc-color-accent-rgb: {{ settings.color_accent.red }}, {{ settings.color_accent.green }}, {{ settings.color_accent.blue }};
+    --nc-color-link: {{ settings.color_link }};
+    --nc-color-price: {{ settings.color_price }};
+    --nc-color-sale: {{ settings.color_sale }};
+    --nc-color-sale-text: {{ settings.color_sale_text }};
+    --nc-color-star: {{ settings.color_star }};
+    --nc-color-star-empty: rgba(var(--nc-color-text-rgb), 0.15);
+    --nc-color-error: {{ settings.color_error }};
+    --nc-color-success: {{ settings.color_success }};
+    --nc-color-button: {{ settings.color_button }};
+    --nc-color-button-text: {{ settings.color_button_text }};
+    --nc-color-button-secondary: {{ settings.color_button_secondary }};
+    --nc-color-border: rgba({{ settings.color_border.red }}, {{ settings.color_border.green }}, {{ settings.color_border.blue }}, {{ border_alpha }});
+    --nc-color-overlay: rgba({{ settings.color_overlay.red }}, {{ settings.color_overlay.green }}, {{ settings.color_overlay.blue }}, {{ overlay_alpha }});
+
+    --nc-page-width: {{ settings.page_width | default: 1400 }}px;
+    --nc-page-width-narrow: {{ settings.page_width_narrow | default: 726 }}px;
+    --nc-page-padding: {{ settings.page_padding_mobile | default: 15 }}px;
+    --nc-grid-gap: {{ settings.grid_gap_mobile | default: 20 }}px;
+    --nc-radius-media: {{ settings.media_radius | default: 12 }}px;
+
+    --nc-radius-button: {{ settings.button_radius | default: 8 }}px;
+    --nc-button-height: {{ settings.button_height | default: 49 }}px;
+    --nc-button-padding: {{ settings.button_padding | default: 30 }}px;
+    --nc-button-font-size: {{ settings.button_font_size | default: 16 }}px;
+    --nc-button-text-transform: {% if settings.button_uppercase %}uppercase{% else %}none{% endif %};
+
+    --nc-radius-input: {{ settings.input_radius | default: 6 }}px;
+    --nc-input-height: 45px;
+    --nc-input-border: rgba(var(--nc-color-text-rgb), {{ input_alpha }});
+
+    --nc-radius-card: {{ settings.card_radius_mobile | default: 6 }}px;
+    --nc-card-shadow: 2px 6px 15px rgba(var(--nc-color-text-rgb), {{ shadow_alpha }});
+
+    --nc-logo-width: {{ settings.logo_width_mobile | default: 130 }}px;
+    --nc-header-height: 65px;
+    --nc-duration-short: 0.1s;
+    --nc-duration-default: 0.3s;
+    --nc-duration-reveal: 0.65s;
+  }
+
+  @media screen and (min-width: 750px) {
+    :root {
+      --nc-font-body-size: {{ settings.body_font_size | default: 16 }}px;
+      --nc-page-padding: {{ settings.page_padding_desktop | default: 50 }}px;
+      --nc-logo-width: {{ settings.logo_width | default: 200 }}px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    :root {
+      --nc-grid-gap: {{ settings.grid_gap_desktop | default: 40 }}px;
+      --nc-radius-card: {{ settings.card_radius | default: 12 }}px;
+      --nc-header-height: 162px;
+    }
+  }
+{% endstyle %}

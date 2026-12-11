@@ -57,6 +57,8 @@ function applyFormat(cents, format) {
 }
 
 function isBlankAmount(v) {
+  // LiquidJS passes the `nil` literal as a NullDrop (valueOf() -> null).
+  if (v != null && typeof v === 'object' && typeof v.valueOf === 'function') v = v.valueOf();
   return v == null || v === '' || (typeof v === 'number' && Number.isNaN(v));
 }
 

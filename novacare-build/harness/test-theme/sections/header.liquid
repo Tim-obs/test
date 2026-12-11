@@ -1,0 +1,30 @@
+{{ 'section-header.css' | asset_url | stylesheet_tag }}
+<header class="nc-header">
+  <div class="nc-header__inner nc-page-width">
+    <a href="{{ routes.root_url }}" class="nc-header__logo">
+      {%- if settings.logo -%}
+        {{ settings.logo | image_url: width: 240 | image_tag: width: section.settings.logo_width, alt: shop.name, class: 'nc-header__logo-img', loading: 'eager' }}
+      {%- else -%}
+        {{ shop.name }}
+      {%- endif -%}
+    </a>
+    <nav class="nc-header__nav" aria-label="Main">
+      <ul class="nc-header__menu">
+        {%- for link in section.settings.menu.links -%}
+          <li><a href="{{ link.url }}" class="nc-header__link{% if link.active %} nc-header__link--active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <a href="{{ routes.cart_url }}" class="nc-header__cart">{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "Header",
+  "class": "nc-section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 50, "max": 300, "step": 10, "unit": "px", "default": 120 }
+  ]
+}
+{% endschema %}

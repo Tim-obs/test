@@ -1,0 +1,49 @@
+{
+  "_meta": {
+    "what": "Live has one collection besides /collections/all: \"Home page\" (handle frontpage), a manual collection with the main product only (src/html/collections__frontpage.html). Every new Shopify store already has this collection, so normally only the product is added.",
+    "live_members": [
+      "novacare-anti-choking-device"
+    ],
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "notes": [
+      "/collections/all on live lists all 13 products -> every product must be published to the Online Store (publish block in each products/*.json).",
+      "Description, image, sort order, SEO and metafields of the source collection are not public: take them from the source Collections query (PLAN step S2) and add them to collectionUpdate if they are set."
+    ]
+  },
+  "lookup": {
+    "query": "query Frontpage { collectionByHandle(handle: \"frontpage\") { id title handle products(first: 20) { nodes { handle } } } }"
+  },
+  "if_exists": {
+    "mutation": "collectionAddProducts",
+    "variables": {
+      "id": "<<GID:collection:frontpage>>",
+      "productIds": [
+        "<<GID:product:novacare-anti-choking-device>>"
+      ]
+    }
+  },
+  "if_missing": {
+    "mutation": "collectionCreate",
+    "variables": {
+      "input": {
+        "title": "Home page",
+        "handle": "frontpage",
+        "products": [
+          "<<GID:product:novacare-anti-choking-device>>"
+        ]
+      }
+    },
+    "then": {
+      "mutation": "publishablePublish",
+      "variables": {
+        "id": "<<GID:collection:frontpage>>",
+        "input": [
+          {
+            "publicationId": "<<GID:publication:online-store>>"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "_meta": {
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "combines": "combinesWith: Kaching's own discount combinations are not public. productDiscounts=true so every gift discount (each on its own gift line) and the visor tiers can apply together; shippingDiscounts=true so free shipping still applies; orderDiscounts=false (a discount code then competes with the gifts) - copy the combinesWith of the source store's Kaching automatic app discount (PLAN step S2, Discounts query) if it differs.",
+    "live_offer": [
+      {
+        "bar": "Buy 1",
+        "subtitle": "Every Home Needs One",
+        "device_qty": 1,
+        "price": "$69.99",
+        "gifts": [
+          {
+            "product": "adult-mask-child-mask",
+            "cart_qty": 1,
+            "text": "+ FREE 1 Adult + Child Mask"
+          },
+          {
+            "product": "universal-guide-tube",
+            "cart_qty": 1,
+            "text": "+ FREE 2 Universal Guide Tube"
+          }
+        ]
+      },
+      {
+        "bar": "Buy 2",
+        "subtitle": "Kitchen + Living Room",
+        "device_qty": 2,
+        "price": "$139.98",
+        "gifts": [
+          {
+            "product": "novacare-emergency-access-pouch",
+            "cart_qty": 2,
+            "text": "+ FREE 2 NovaCare Pouch"
+          },
+          {
+            "product": "adult-mask-child-mask",
+            "cart_qty": 2,
+            "text": "+ FREE 2 Adult + Child Mask"
+          },
+          {
+            "product": "universal-guide-tube",
+            "cart_qty": 2,
+            "text": "+ FREE 4 Universal Guide Tube"
+          }
+        ]
+      },
+      {
+        "bar": "Buy 4",
+        "subtitle": "Full Home Protection",
+        "device_qty": 4,
+        "price": "$279.96",
+        "gifts": [
+          {
+            "product": "novacare-emergency-access-pouch",
+            "cart_qty": 4,
+            "text": "+ FREE 4 NovaCare Pouch"
+          },
+          {
+            "product": "adult-mask-child-mask",
+            "cart_qty": 4,
+            "text": "+ FREE 4 Adult + Child Mask"
+          },
+          {
+            "product": "universal-guide-tube",
+            "cart_qty": 4,
+            "text": "+ FREE 8 Universal Guide Tube"
+          }
+        ]
+      }
+    ],
+    "theme_dependency": "Native discounts never ADD items: the Nova product form (<nc-bundle-offer>) must add the gift lines to the cart together with the devices, exactly like Kaching does (same quantities as live, nested under the device line with parent_id if used), and keep them in sync when the device quantity changes.",
+    "gift": "novacare-emergency-access-pouch (NovaCare Emergency Access Pouch, $15.00)",
+    "live_rule": "Buy 1 -> no pouch; Buy 2 -> 2 pouches; Buy 4 -> 4 pouches (100% off). Its value is included in the crossed-out bar price ($169.98 / $339.96).",
+    "native_rule": "Buy 2 devices -> 2 pouches free, at most 2 times per order (2 devices -> 2, 3 -> 2, 4+ -> 4).",
+    "differences": [
+      "The \"add a pouch\" checkbox upsell stays full price on live; natively an extra pouch is only free while the order has unused pouch uses (e.g. Buy 2 + upsell = 3 pouches -> 2 free + 1 paid: same as live)."
+    ]
+  },
+  "mutation": "discountAutomaticBxgyCreate",
+  "variables": {
+    "automaticBxgyDiscount": {
+      "title": "FREE NovaCare Emergency Access Pouch",
+      "startsAt": "2026-12-11T00:00:00Z",
+      "combinesWith": {
+        "productDiscounts": true,
+        "orderDiscounts": false,
+        "shippingDiscounts": true
+      },
+      "usesPerOrderLimit": "2",
+      "customerBuys": {
+        "items": {
+          "products": {
+            "productsToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          }
+        },
+        "value": {
+          "quantity": "2"
+        }
+      },
+      "customerGets": {
+        "items": {
+          "products": {
+            "productsToAdd": [
+              "<<GID:product:novacare-emergency-access-pouch>>"
+            ]
+          }
+        },
+        "value": {
+          "discountOnQuantity": {
+            "quantity": "2",
+            "effect": {
+              "percentage": 1.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

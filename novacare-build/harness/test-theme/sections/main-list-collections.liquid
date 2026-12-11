@@ -1,0 +1,11 @@
+<div class="nc-collections nc-page-width">
+  <h1>{{ 'templates.collections.title' | t }}</h1>
+  <ul class="nc-grid" role="list">
+    {%- for collection in collections -%}
+      <li><a href="{{ collection.url }}">{{ collection.title }} ({{ collection.products_count }})</a></li>
+    {%- endfor -%}
+  </ul>
+</div>
+{% schema %}
+{ "name": "Collections list", "settings": [] }
+{% endschema %}

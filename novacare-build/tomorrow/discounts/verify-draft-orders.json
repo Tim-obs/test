@@ -1,0 +1,226 @@
+{
+  "_meta": {
+    "what": "Read-only checks after the discounts exist: draftOrderCalculate computes a draft order WITHOUT saving it. Compare subtotal (after discounts) with expected_subtotal_usd and look at each line's discount. Prices are the live USD base prices.",
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "mutation_text": "mutation Calc($input: DraftOrderInput!) { draftOrderCalculate(input: $input) { calculatedDraftOrder { subtotalPriceSet { shopMoney { amount } } totalDiscountsSet { shopMoney { amount } } appliedDiscount { title } lineItems { title quantity originalTotalSet { shopMoney { amount } } discountedTotalSet { shopMoney { amount } } } availableShippingRates { title price { amount } } } userErrors { field message } } }",
+    "notes": [
+      "acceptAutomaticDiscounts:true asks Shopify to apply automatic discounts to the draft (unverified field name; if rejected, test with a real cart on the storefront instead).",
+      "Add shippingAddress (a US address) to see availableShippingRates and the free-shipping effect."
+    ]
+  },
+  "cases": [
+    {
+      "name": "Buy 1",
+      "variables": {
+        "input": {
+          "lineItems": [
+            {
+              "variantId": "<<GID:variant:novacare-anti-choking-device:first>>",
+              "quantity": 1
+            },
+            {
+              "variantId": "<<GID:variant:adult-mask-child-mask:default>>",
+              "quantity": 1
+            },
+            {
+              "variantId": "<<GID:variant:universal-guide-tube:default>>",
+              "quantity": 1
+            },
+            {
+              "variantId": "<<GID:variant:free-2-years-warranty:default>>",
+              "quantity": 1
+            }
+          ],
+          "acceptAutomaticDiscounts": true
+        }
+      },
+      "expected_subtotal_usd": "69.99",
+      "expect": "gifts 0.00; shipping not free"
+    },
+    {
+      "name": "Buy 2",
+      "variables": {
+        "input": {
+          "lineItems": [
+            {
+              "variantId": "<<GID:variant:novacare-anti-choking-device:first>>",
+              "quantity": 2
+            },
+            {
+              "variantId": "<<GID:variant:adult-mask-child-mask:default>>",
+              "quantity": 2
+            },
+            {
+              "variantId": "<<GID:variant:universal-guide-tube:default>>",
+              "quantity": 2
+            },
+            {
+              "variantId": "<<GID:variant:free-2-years-warranty:default>>",
+              "quantity": 1
+            },
+            {
+              "variantId": "<<GID:variant:novacare-emergency-access-pouch:default>>",
+              "quantity": 2
+            }
+          ],
+          "acceptAutomaticDiscounts": true
+        }
+      },
+      "expected_subtotal_usd": "139.98",
+      "expect": "gifts 0.00; free shipping (<= $9 rates)"
+    },
+    {
+      "name": "Buy 4",
+      "variables": {
+        "input": {
+          "lineItems": [
+            {
+              "variantId": "<<GID:variant:novacare-anti-choking-device:first>>",
+              "quantity": 4
+            },
+            {
+              "variantId": "<<GID:variant:adult-mask-child-mask:default>>",
+              "quantity": 4
+            },
+            {
+              "variantId": "<<GID:variant:universal-guide-tube:default>>",
+              "quantity": 4
+            },
+            {
+              "variantId": "<<GID:variant:free-2-years-warranty:default>>",
+              "quantity": 1
+            },
+            {
+              "variantId": "<<GID:variant:novacare-emergency-access-pouch:default>>",
+              "quantity": 4
+            }
+          ],
+          "acceptAutomaticDiscounts": true
+        }
+      },
+      "expected_subtotal_usd": "279.96",
+      "expect": "gifts 0.00; free shipping"
+    },
+    {
+      "name": "Buy 2 + both checkbox upsells",
+      "variables": {
+        "input": {
+          "lineItems": [
+            {
+              "variantId": "<<GID:variant:novacare-anti-choking-device:first>>",
+              "quantity": 2
+            },
+            {
+              "variantId": "<<GID:variant:adult-mask-child-mask:default>>",
+              "quantity": 2
+            },
+            {
+              "variantId": "<<GID:variant:universal-guide-tube:default>>",
+              "quantity": 2
+            },
+            {
+              "variantId": "<<GID:variant:free-2-years-warranty:default>>",
+              "quantity": 1
+            },
+            {
+              "variantId": "<<GID:variant:novacare-emergency-access-pouch:default>>",
+              "quantity": 2
+            },
+            {
+              "variantId": "<<GID:variant:express-shipping-protection:default>>",
+              "quantity": 1
+            },
+            {
+              "variantId": "<<GID:variant:novacare-emergency-access-pouch:default>>",
+              "quantity": 1
+            }
+          ],
+          "acceptAutomaticDiscounts": true
+        }
+      },
+      "expected_subtotal_usd": "159.97",
+      "expect": "live cart total 159.97: upsell pouch and Express Shipping Protection at full price"
+    },
+    {
+      "name": "Visor 1",
+      "variables": {
+        "input": {
+          "lineItems": [
+            {
+              "variantId": "<<GID:variant:novacare-2-in-1-day-night-anti-glare-visor:1 Visor>>",
+              "quantity": 1
+            },
+            {
+              "variantId": "<<GID:variant:free-2-years-warranty:default>>",
+              "quantity": 1
+            }
+          ],
+          "acceptAutomaticDiscounts": true
+        }
+      },
+      "expected_subtotal_usd": "36.99",
+      "expect": "only with the optional visor tiers; warranty 0.00"
+    },
+    {
+      "name": "Visor 2",
+      "variables": {
+        "input": {
+          "lineItems": [
+            {
+              "variantId": "<<GID:variant:novacare-2-in-1-day-night-anti-glare-visor:1 Visor>>",
+              "quantity": 2
+            },
+            {
+              "variantId": "<<GID:variant:free-2-years-warranty:default>>",
+              "quantity": 1
+            }
+          ],
+          "acceptAutomaticDiscounts": true
+        }
+      },
+      "expected_subtotal_usd": "59.99",
+      "expect": "only with the optional visor tiers"
+    },
+    {
+      "name": "Visor 3",
+      "variables": {
+        "input": {
+          "lineItems": [
+            {
+              "variantId": "<<GID:variant:novacare-2-in-1-day-night-anti-glare-visor:1 Visor>>",
+              "quantity": 3
+            },
+            {
+              "variantId": "<<GID:variant:free-2-years-warranty:default>>",
+              "quantity": 1
+            }
+          ],
+          "acceptAutomaticDiscounts": true
+        }
+      },
+      "expected_subtotal_usd": "74.99",
+      "expect": "only with the optional visor tiers"
+    },
+    {
+      "name": "Fire guard Buy 1",
+      "variables": {
+        "input": {
+          "lineItems": [
+            {
+              "variantId": "<<GID:variant:novacare-fire-guard:default>>",
+              "quantity": 1
+            },
+            {
+              "variantId": "<<GID:variant:free-2-years-warranty:default>>",
+              "quantity": 1
+            }
+          ],
+          "acceptAutomaticDiscounts": true
+        }
+      },
+      "expected_subtotal_usd": "37.99",
+      "expect": "warranty 0.00"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{%- comment -%}
+  Price: current price, compare-at price (struck through, after the price) and an optional "SAVE x%" badge.
+  All divisions are guarded: no output ever contains NaN / Infinity / -Infinity.
+
+  Parameters:
+  - product {Object} product. Without `variant`, the selected or first available variant is used; when the product's
+                     prices vary and use_variant is false, "From <lowest price>" is shown.
+  - variant {Object} variant (optional; wins over product)
+  - use_variant {Boolean} always show the selected/first available variant price, never "From" (default false)
+  - price {Number} price in cents (optional override, e.g. a bundle tier total)
+  - compare_at_price {Number} compare-at price in cents (optional override)
+  - quantity {Number} multiplies price and compare-at price (default 1)
+  - show_badge {Boolean} show the sale badge when on sale (default false)
+  - badge_text {String} badge text, "[percent]" and "[amount]" are replaced. Default: theme setting "Sale badge text"
+  - show_sold_out {Boolean} print a "Sold out" label when unavailable (default false)
+  - size {String} 'small' | 'medium' (default) | 'large' | 'card' -> class nc-price--<size>
+  - class {String} extra classes
+  - id {String} id attribute (for JS updates; optional)
+
+  Output classes: .nc-price, .nc-price--on-sale, .nc-price--sold-out, .nc-price__current, .nc-price__compare, .nc-price__badge
+
+  Usage:
+  {% render 'price', product: product, show_badge: true %}
+  {% render 'price', variant: product.selected_or_first_available_variant, size: 'large', id: 'Price-' | append: section.id %}
+  {% render 'price', price: 11998, compare_at_price: 13998 %}
+{%- endcomment -%}
+{%- liquid
+  assign p_target = variant
+  assign p_from = false
+  if p_target == blank and product != blank
+    assign p_target = product.selected_or_first_available_variant
+    if use_variant != true and product.price_varies
+      assign p_from = true
+    endif
+  endif
+
+  if price != nil
+    assign p_price = price | plus: 0
+  elsif p_from
+    assign p_price = product.price_min | plus: 0
+  else
+    assign p_price = p_target.price | default: 0 | plus: 0
+  endif
+
+  if compare_at_price != nil
+    assign p_compare = compare_at_price | plus: 0
+  elsif p_from
+    assign p_compare = product.compare_at_price_min | default: 0 | plus: 0
+  else
+    assign p_compare = p_target.compare_at_price | default: 0 | plus: 0
+  endif
+
+  assign p_qty = quantity | default: 1 | plus: 0
+  if p_qty < 1
+    assign p_qty = 1
+  endif
+  assign p_price = p_price | times: p_qty
+  assign p_compare = p_compare | times: p_qty
+
+  assign p_on_sale = false
+  if p_compare > p_price
+    assign p_on_sale = true
+  endif
+
+  assign p_available = true
+  if p_target != blank and p_target.available == false
+    assign p_available = false
+  elsif product != blank and variant == blank and product.available == false
+    assign p_available = false
+  endif
+
+  assign p_percent = 0
+  assign p_saving = 0
+  if p_on_sale and p_compare > 0
+    assign p_saving = p_compare | minus: p_price
+    assign p_percent = p_saving | times: 100.0 | divided_by: p_compare | round
+  endif
+
+  if settings.currency_code_enabled
+    assign p_price_money = p_price | money_with_currency
+    assign p_compare_money = p_compare | money_with_currency
+    assign p_saving_money = p_saving | money_with_currency
+  else
+    assign p_price_money = p_price | money
+    assign p_compare_money = p_compare | money
+    assign p_saving_money = p_saving | money
+  endif
+
+  assign p_badge = badge_text | default: settings.card_sale_badge_text | default: 'SAVE [percent]%'
+  assign p_percent_str = p_percent | append: ''
+  assign p_badge = p_badge | replace: '[percent]', p_percent_str | replace: '[amount]', p_saving_money
+-%}
+<div
+  class="nc-price nc-price--{{ size | default: 'medium' }}{% if p_on_sale %} nc-price--on-sale{% endif %}{% unless p_available %} nc-price--sold-out{% endunless %}{% if class %} {{ class }}{% endif %}"
+  {%- if id %} id="{{ id }}"{% endif %}
+  data-price="{{ p_price }}"
+  data-compare-at-price="{{ p_compare }}"
+>
+  {%- if p_on_sale -%}
+    <span class="nc-visually-hidden">{{ 'general.price.sale_price' | t }}</span>
+    <span class="nc-price__current">
+      {%- if p_from -%}{{ 'general.price.from' | t }} {% endif -%}
+      {{- p_price_money -}}
+    </span>
+    <span class="nc-visually-hidden">{{ 'general.price.regular_price' | t }}</span>
+    <s class="nc-price__compare">{{ p_compare_money }}</s>
+    {%- if show_badge and p_percent > 0 -%}
+      <span class="nc-price__badge">{{ p_badge }}</span>
+    {%- endif -%}
+  {%- else -%}
+    <span class="nc-visually-hidden">{{ 'general.price.regular_price' | t }}</span>
+    <span class="nc-price__current">
+      {%- if p_from -%}{{ 'general.price.from' | t }} {% endif -%}
+      {{- p_price_money -}}
+    </span>
+  {%- endif -%}
+  {%- if show_sold_out and p_available == false -%}
+    <span class="nc-price__sold-out">{{ 'general.price.sold_out' | t }}</span>
+  {%- endif -%}
+</div>

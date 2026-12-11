@@ -1,0 +1,77 @@
+{%- comment -%}
+  Self-hosted video (mp4 from Nova's CDN; see docs/nova_videos.json). Autoplay videos are muted + playsinline and only
+  start when they scroll into view (IntersectionObserver in assets/global.js); they pause again when out of view.
+
+  Parameters:
+  - video_url {String} mp4 URL (section setting "video_url"). Required unless `video` is given.
+  - video_hls_url {String} optional HLS (.m3u8) URL, offered first (Safari / iOS play it natively, other browsers skip it).
+  - video {Object} optional Shopify video object (setting type "video"); its mp4 source is used when video_url is blank.
+  - poster {Object|String} poster image object (image_picker) or a full image URL (e.g. the preview_url from nova_videos.json).
+  - poster_width {Number} poster width requested from the CDN. Default 1500.
+  - autoplay {Boolean} default false. Implies muted + playsinline.
+  - loop {Boolean} default false
+  - muted {Boolean} default false (forced true when autoplay)
+  - controls {Boolean} default: true when not autoplay, false when autoplay
+  - preload {String} default 'metadata' ('none' for many videos below the fold)
+  - class {String} class for the <video> element. Default 'nc-video'
+  - label {String} aria-label (describe the video when it carries information). Optional.
+  - width / height {Number} intrinsic size attributes (helps avoid layout shift). Optional.
+
+  Usage:
+  {% render 'video', video_url: section.settings.video_url, video_hls_url: section.settings.video_hls_url,
+     poster: section.settings.video_poster, autoplay: true, loop: true, class: 'nc-hero__video' %}
+{%- endcomment -%}
+{%- liquid
+  assign v_mp4 = video_url
+  assign v_hls = video_hls_url
+  if v_mp4 == blank and video != blank
+    for source in video.sources
+      if source.format == 'mp4' and v_mp4 == blank
+        assign v_mp4 = source.url
+      elsif source.format == 'm3u8' and v_hls == blank
+        assign v_hls = source.url
+      endif
+    endfor
+  endif
+  assign v_poster = ''
+  assign v_poster_width = poster_width | default: 1500
+  if poster != blank
+    if poster.src != blank or poster.width != blank
+      assign v_poster = poster | image_url: width: v_poster_width
+    else
+      assign v_poster = poster
+    endif
+  elsif video != blank and video.preview_image != blank
+    assign v_poster = video.preview_image | image_url: width: 1500
+  endif
+  assign v_autoplay = false
+  if autoplay
+    assign v_autoplay = true
+  endif
+  assign v_controls = true
+  if v_autoplay
+    assign v_controls = false
+  endif
+  if controls == true
+    assign v_controls = true
+  elsif controls == false
+    assign v_controls = false
+  endif
+  assign v_preload = preload | default: 'metadata'
+-%}
+{%- if v_mp4 != blank or v_hls != blank -%}
+  <video
+    class="{{ class | default: 'nc-video' }}"
+    playsinline
+    preload="{{ v_preload }}"
+    {%- if v_poster != blank %} poster="{{ v_poster }}"{% endif %}
+    {%- if v_autoplay %} muted data-nc-autoplay{% elsif muted %} muted{% endif %}
+    {%- if loop %} loop{% endif %}
+    {%- if v_controls %} controls{% endif %}
+    {%- if width and height %} width="{{ width }}" height="{{ height }}"{% endif %}
+    {%- if label != blank %} aria-label="{{ label | escape }}"{% endif %}
+  >
+    {%- if v_hls != blank -%}<source src="{{ v_hls }}" type="application/x-mpegURL">{%- endif -%}
+    {%- if v_mp4 != blank -%}<source src="{{ v_mp4 }}" type="video/mp4">{%- endif -%}
+  </video>
+{%- endif -%}

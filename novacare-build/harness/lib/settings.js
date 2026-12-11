@@ -45,6 +45,9 @@ class ColorSchemeDrop extends Drop {
   valueOf() {
     return this.id;
   }
+  toString() {
+    return String(this.id);
+  }
   toJSON() {
     return this.id;
   }

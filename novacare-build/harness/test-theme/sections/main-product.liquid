@@ -1,0 +1,58 @@
+{{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+<div class="nc-product nc-page-width">
+  <div class="nc-product__media">
+    {%- for media in product.media limit: 3 -%}
+      {%- if media.media_type == 'image' -%}
+        {% render 'image', image: media, widths: '360, 720, 1080', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'lazy', class: 'nc-product__img' %}
+      {%- elsif media.media_type == 'video' -%}
+        <video class="nc-product__video" muted playsinline preload="metadata" poster="{{ media.preview_image | image_url: width: 720 }}">
+          {%- for source in media.sources -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endfor -%}
+        </video>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="nc-product__info">
+    <h1 class="nc-product__title">{{ product.title | escape }}</h1>
+    {% render 'price', product: product, variant: current_variant %}
+    {%- form 'product', product, id: 'nc-product-form', class: 'nc-product-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+      <input type="hidden" name="id" value="{{ current_variant.id }}">
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <fieldset class="nc-product__option">
+            <legend>{{ option.name }}</legend>
+            {%- for value in option.values -%}
+              <label><input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}> {{ value }}</label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endfor -%}
+      {%- endunless -%}
+      <button type="submit" name="add" class="nc-button"{% unless current_variant.available %} disabled{% endunless %}>
+        {%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+      </button>
+    {%- endform -%}
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'gift' -%}
+          {%- assign gift = all_products[block.settings.handle] -%}
+          {%- if gift -%}
+            <p class="nc-product__gift" {{ block.shopify_attributes }}>{{ 'products.product.gift_free_html' | t: title: gift.title }} <s>{{ gift.price | money }}</s></p>
+          {%- endif -%}
+        {%- when 'description' -%}
+          <div class="nc-product__description" {{ block.shopify_attributes }}>{{ product.description | strip_html | truncatewords: 40 }}</div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</div>
+<script type="application/json" data-product-json>{{ product | json }}</script>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{
+  "name": "Product",
+  "settings": [],
+  "blocks": [
+    { "type": "gift", "name": "Gift", "settings": [ { "type": "text", "id": "handle", "label": "Gift product handle" } ] },
+    { "type": "description", "name": "Description", "limit": 1, "settings": [] }
+  ]
+}
+{% endschema %}

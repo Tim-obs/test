@@ -1,0 +1,21 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .nc-announcement { background: {{ section.settings.background }}; color: {{ section.settings.text_color }}; }
+{%- endstyle -%}
+<div class="nc-announcement" role="region" aria-label="Announcement">
+  {%- for block in section.blocks -%}
+    <p class="nc-announcement__item" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+  {%- endfor -%}
+</div>
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Background", "default": "#1F4F7A" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#FFFFFF" }
+  ],
+  "blocks": [
+    { "type": "message", "name": "Message", "settings": [ { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Free shipping" } ] }
+  ],
+  "presets": [ { "name": "Announcement bar", "blocks": [ { "type": "message" } ] } ]
+}
+{% endschema %}

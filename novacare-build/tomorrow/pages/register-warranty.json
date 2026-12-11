@@ -21,7 +21,8 @@
       },
       {
         "kind": "script fetch()",
-        "endpoint": "api.u"
+        "endpoint": "api.u",
+        "note": "URL comes from a variable (loop over the geo-IP lookup URLs listed below)"
       },
       {
         "kind": "script URL",
@@ -29,11 +30,13 @@
       },
       {
         "kind": "script URL",
-        "url": "https://your-uk-store.com/pages/warranty"
+        "url": "https://your-uk-store.com/pages/warranty",
+        "note": "placeholder domain in the merchant script (also broken on live)"
       },
       {
         "kind": "script URL",
-        "url": "https://your-ca-store.com/pages/warranty"
+        "url": "https://your-ca-store.com/pages/warranty",
+        "note": "placeholder domain in the merchant script (also broken on live)"
       },
       {
         "kind": "script URL",
@@ -54,10 +57,6 @@
       {
         "kind": "script URL",
         "url": "https://ipapi.co/json/"
-      },
-      {
-        "kind": "script URL",
-        "url": "https://schema.org"
       }
     ],
     "notes": [

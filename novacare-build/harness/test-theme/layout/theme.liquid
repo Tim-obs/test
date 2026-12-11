@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page_title }}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+  {%- if page_description != blank %}
+  <meta name="description" content="{{ page_description | escape }}">
+  {%- endif %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  {{ content_for_header }}
+  {%- liquid
+    assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+  -%}
+  {% style %}
+    {{ settings.type_body_font | font_face: font_display: 'swap' }}
+    {{ body_font_bold | font_face: font_display: 'swap' }}
+    {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+    :root {
+      --nc-font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+      --nc-font-body-weight: {{ settings.type_body_font.weight }};
+      --nc-font-heading-family: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+      --nc-font-heading-weight: {{ settings.type_heading_font.weight }};
+      --nc-color-text: {{ settings.color_text }};
+      --nc-color-text-rgb: {{ settings.color_text.red }}, {{ settings.color_text.green }}, {{ settings.color_text.blue }};
+      --nc-color-background: {{ settings.color_background }};
+      --nc-color-accent: {{ settings.color_accent }};
+      --nc-color-accent-soft: {{ settings.color_accent | color_modify: 'alpha', 0.12 }};
+      --nc-color-button: {{ settings.color_button }};
+      --nc-color-button-text: {{ settings.color_button_text }};
+      --nc-color-border: {{ settings.color_text | color_mix: settings.color_background, 15 }};
+      --nc-page-width: {{ settings.page_width }}px;
+      --nc-radius-button: {{ settings.button_radius }}px;
+    }
+  {% endstyle %}
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'global.js' | asset_url }}" defer></script>
+</head>
+<body class="nc-template-{{ template.name | handleize }}{% if template.suffix %} nc-template-suffix-{{ template.suffix }}{% endif %}">
+  <a class="nc-skip" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
+  {% sections 'header-group' %}
+  <main id="MainContent" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+  {% sections 'footer-group' %}
+</body>
+</html>

@@ -29,9 +29,17 @@ def find_forms(body):
         for m in re.finditer(r'fetch\(\s*([A-Za-z_][\w.]*|["\'][^"\']+["\'])', txt):
             arg = m.group(1).strip('"\'')
             const = re.search(r'\b' + re.escape(arg) + r'\s*=\s*["\']([^"\']+)["\']', txt)
-            out.append({'kind': 'script fetch()', 'endpoint': const.group(1) if const else arg})
+            ep = {'kind': 'script fetch()', 'endpoint': const.group(1) if const else arg}
+            if not const and not arg.startswith(('http', '/')):
+                ep['note'] = 'URL comes from a variable (loop over the geo-IP lookup URLs listed below)'
+            out.append(ep)
         for m in re.finditer(r'https?://[^\s"\'<>)]+', txt):
-            out.append({'kind': 'script URL', 'url': m.group(0)})
+            if m.group(0).rstrip('/') in ('https://schema.org', 'http://schema.org'):
+                continue  # JSON-LD vocabulary, not an endpoint
+            ep = {'kind': 'script URL', 'url': m.group(0)}
+            if re.search(r'your-[a-z]+-store\.com', m.group(0)):
+                ep['note'] = 'placeholder domain in the merchant script (also broken on live)'
+            out.append(ep)
     return out
 
 

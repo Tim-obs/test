@@ -1,0 +1,72 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_background }}">
+    {%- if settings.favicon != blank %}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif %}
+    {%- unless settings.type_body_font.system? and settings.type_heading_font.system? %}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless %}
+    {%- unless settings.type_body_font.system? %}
+      <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless %}
+    {%- unless settings.type_heading_font.system? %}
+      <link rel="preload" as="font" href="{{ settings.type_heading_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless %}
+
+    {% render 'meta-tags' %}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      window.NC_CONFIG = {
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cart_add: {{ routes.cart_add_url | json }},
+          cart_change: {{ routes.cart_change_url | json }},
+          cart_update: {{ routes.cart_update_url | json }},
+          search: {{ routes.search_url | json }},
+          predictive_search: {{ routes.predictive_search_url | json }}
+        },
+        moneyFormat: {{ shop.money_format | json }},
+        cartType: {{ settings.cart_type | json }},
+        reveal: {{ settings.animations_reveal_on_scroll | json }},
+        strings: {
+          cartError: {{ 'general.cart.error' | t | json }},
+          cartQuantityError: {{ 'general.cart.quantity_error' | t | json }},
+          loading: {{ 'general.accessibility.loading' | t | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+
+    {{ content_for_header }}
+
+    {% render 'theme-styles' %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+  </head>
+
+  <body class="nc-body nc-template-{{ template.name | handle }}{% if template.suffix != blank %} nc-template-{{ template.name | handle }}--{{ template.suffix | handle }}{% endif %}{% if settings.button_hover_arrow %} nc-buttons--arrow{% endif %}{% if settings.animations_reveal_on_scroll %} nc-reveal-on{% endif %}{% if settings.animations_hover %} nc-hover-on{% endif %}">
+    <a class="nc-skip-link nc-button" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="nc-main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- if settings.cart_type == 'drawer' -%}
+      {% section 'cart-drawer' %}
+    {%- endif -%}
+
+    <ul hidden>
+      <li id="nc-a11y-new-window">{{ 'general.accessibility.new_window' | t }}</li>
+    </ul>
+  </body>
+</html>

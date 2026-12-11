@@ -1,0 +1,10 @@
+.nc-product { display: grid; gap: 3rem; padding-top: 4rem; padding-bottom: 4rem; }
+@media (min-width: 990px) { .nc-product { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+.nc-product__media { display: grid; gap: 1rem; }
+.nc-product__img { width: 100%; border-radius: 12px; }
+.nc-product__title { font-size: 3.2rem; }
+.nc-product__option { border: 0; padding: 0; margin: 1.6rem 0; }
+.nc-product__option legend { font-weight: 600; margin-bottom: .6rem; }
+.nc-product__option label { margin-right: 1.6rem; }
+.nc-product-form .nc-button { width: 100%; margin-top: 1rem; }
+.nc-product__gift { background: var(--nc-color-accent-soft); padding: 1rem 1.4rem; border-radius: 8px; }

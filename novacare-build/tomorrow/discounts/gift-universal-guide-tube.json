@@ -1,0 +1,122 @@
+{
+  "_meta": {
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "combines": "combinesWith: Kaching's own discount combinations are not public. productDiscounts=true so every gift discount (each on its own gift line) and the visor tiers can apply together; shippingDiscounts=true so free shipping still applies; orderDiscounts=false (a discount code then competes with the gifts) - copy the combinesWith of the source store's Kaching automatic app discount (PLAN step S2, Discounts query) if it differs.",
+    "live_offer": [
+      {
+        "bar": "Buy 1",
+        "subtitle": "Every Home Needs One",
+        "device_qty": 1,
+        "price": "$69.99",
+        "gifts": [
+          {
+            "product": "adult-mask-child-mask",
+            "cart_qty": 1,
+            "text": "+ FREE 1 Adult + Child Mask"
+          },
+          {
+            "product": "universal-guide-tube",
+            "cart_qty": 1,
+            "text": "+ FREE 2 Universal Guide Tube"
+          }
+        ]
+      },
+      {
+        "bar": "Buy 2",
+        "subtitle": "Kitchen + Living Room",
+        "device_qty": 2,
+        "price": "$139.98",
+        "gifts": [
+          {
+            "product": "novacare-emergency-access-pouch",
+            "cart_qty": 2,
+            "text": "+ FREE 2 NovaCare Pouch"
+          },
+          {
+            "product": "adult-mask-child-mask",
+            "cart_qty": 2,
+            "text": "+ FREE 2 Adult + Child Mask"
+          },
+          {
+            "product": "universal-guide-tube",
+            "cart_qty": 2,
+            "text": "+ FREE 4 Universal Guide Tube"
+          }
+        ]
+      },
+      {
+        "bar": "Buy 4",
+        "subtitle": "Full Home Protection",
+        "device_qty": 4,
+        "price": "$279.96",
+        "gifts": [
+          {
+            "product": "novacare-emergency-access-pouch",
+            "cart_qty": 4,
+            "text": "+ FREE 4 NovaCare Pouch"
+          },
+          {
+            "product": "adult-mask-child-mask",
+            "cart_qty": 4,
+            "text": "+ FREE 4 Adult + Child Mask"
+          },
+          {
+            "product": "universal-guide-tube",
+            "cart_qty": 4,
+            "text": "+ FREE 8 Universal Guide Tube"
+          }
+        ]
+      }
+    ],
+    "theme_dependency": "Native discounts never ADD items: the Nova product form (<nc-bundle-offer>) must add the gift lines to the cart together with the devices, exactly like Kaching does (same quantities as live, nested under the device line with parent_id if used), and keep them in sync when the device quantity changes.",
+    "gift": "universal-guide-tube (Universal Guide Tube, $16.99 - sold as a 2-pack: the offer text says \"FREE 2\" for cart quantity 1, \"FREE 4\" for 2, \"FREE 8\" for 4)",
+    "live_rule": "1 unit per device in every bar: Buy 1 -> 1, Buy 2 -> 2, Buy 4 -> 4 (100% off).",
+    "native_rule": "Buy 1 device -> 1 guide tube unit free, repeated, at most 4 per order.",
+    "differences": [
+      "Same as the mask: Buy 3 gets 3; separately bought tubes become free up to the number of devices."
+    ]
+  },
+  "mutation": "discountAutomaticBxgyCreate",
+  "variables": {
+    "automaticBxgyDiscount": {
+      "title": "FREE Universal Guide Tube",
+      "startsAt": "2026-12-11T00:00:00Z",
+      "combinesWith": {
+        "productDiscounts": true,
+        "orderDiscounts": false,
+        "shippingDiscounts": true
+      },
+      "usesPerOrderLimit": "4",
+      "customerBuys": {
+        "items": {
+          "products": {
+            "productsToAdd": [
+              "<<GID:product:novacare-anti-choking-device>>"
+            ]
+          }
+        },
+        "value": {
+          "quantity": "1"
+        }
+      },
+      "customerGets": {
+        "items": {
+          "products": {
+            "productsToAdd": [
+              "<<GID:product:universal-guide-tube>>"
+            ]
+          }
+        },
+        "value": {
+          "discountOnQuantity": {
+            "quantity": "1",
+            "effect": {
+              "percentage": 1.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

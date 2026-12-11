@@ -1,0 +1,12 @@
+<div class="nc-contact nc-page-width">
+  {%- form 'contact', class: 'nc-contact__form' -%}
+    {%- if form.posted_successfully? -%}<p>{{ 'contact.form.thanks' | t }}</p>{%- endif -%}
+    <label>{{ 'contact.form.name' | t }} <input type="text" name="contact[name]" value="{{ form.name }}"></label>
+    <label>{{ 'contact.form.email' | t }} <input type="email" name="contact[email]" value="{{ form.email }}" required></label>
+    <label>{{ 'contact.form.message' | t }} <textarea name="contact[body]">{{ form.body }}</textarea></label>
+    <button type="submit" class="nc-button">{{ 'contact.form.send' | t }}</button>
+  {%- endform -%}
+</div>
+{% schema %}
+{ "name": "Contact form", "settings": [], "presets": [ { "name": "Contact form" } ] }
+{% endschema %}

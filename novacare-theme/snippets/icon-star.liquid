@@ -1,0 +1,5 @@
+{%- comment -%}
+  Icon "star" (original line icon, 24x24 grid, inherits currentColor).
+  Usage: {% render 'icon-star' %}  optional: class: 'extra-class', size: 20 (px, default 24)
+{%- endcomment -%}
+<svg class="nc-icon nc-icon--star{% if class %} {{ class }}{% endif %}" width="{{ size | default: 24 }}" height="{{ size | default: 24 }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 1.4 14.7 8.88 22.65 9.14 16.37 14.02 18.58 21.66 12 17.2 5.42 21.66 7.63 14.02 1.35 9.14 9.3 8.88Z"/></svg>

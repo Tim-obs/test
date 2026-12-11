@@ -1,0 +1,10 @@
+<article class="nc-article nc-page-width">
+  <h1>{{ article.title | escape }}</h1>
+  <p class="nc-article__meta">{{ article.published_at | date: format: 'date' }} &middot; {{ article.author }} &middot; <a href="{{ blog.url }}">{{ blog.title }}</a></p>
+  {%- if article.image -%}{% render 'image', image: article.image, widths: '800, 1200', sizes: '100vw', loading: 'eager', class: 'nc-article__img' %}{%- endif -%}
+  <div class="nc-rte">{{ article.content }}</div>
+</article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

@@ -77,6 +77,9 @@ class FontDrop extends Drop {
   valueOf() {
     return this.family;
   }
+  toString() {
+    return this.family;
+  }
   toJSON() {
     return this.__handle;
   }

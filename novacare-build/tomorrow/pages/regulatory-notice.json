@@ -9,12 +9,7 @@
     "seo": [
       "live SEO title/description are Shopify defaults (page title / content excerpt) -> nothing to set"
     ],
-    "forms_and_endpoints": [
-      {
-        "kind": "script URL",
-        "url": "https://schema.org"
-      }
-    ],
+    "forms_and_endpoints": [],
     "notes": [
       "Content contains <script> tags (merchant content). Check after pageCreate that the body was stored unchanged (body read-back) - if Shopify strips scripts the interactive parts stop working."
     ],

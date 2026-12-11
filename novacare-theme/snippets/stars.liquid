@@ -1,0 +1,106 @@
+{%- comment -%}
+  Star rating (5 stars) + optional review count + optional link to the reviews section.
+  Rounding: a fraction >= .7 counts as a full star, .3-.69 as a half star (4.7 -> 5 full stars, like the live cards).
+
+  Parameters:
+  - rating {Number} rating 0-5 (e.g. 4.7). Optional when `product` has the metafield reviews.rating.
+  - count {Number} number of reviews. Optional; falls back to the metafield reviews.rating_count.
+  - product {Object} optional: reads product.metafields.reviews.rating (type rating) / reviews.rating_count when
+                     rating / count are not passed.
+  - size {Number} star size in px (default 16)
+  - show_count {Boolean} default true (count is only printed when > 0)
+  - count_format {String} 'parens' -> "(159)" (default) | 'reviews' -> "(5,241 Reviews)" | 'plain' -> "159"
+  - link {Boolean|String} true -> wraps everything in <a href="#reviews">; a string is used as the href. Default false.
+  - class {String} extra classes
+  - gap {Number} space between stars in px (default 2)
+
+  Output: nothing when the rating is 0 / missing.
+
+  Usage:
+  {% render 'stars', rating: 4.7, count: 159 %}
+  {% render 'stars', product: product, link: true, size: 18, count_format: 'reviews' %}
+{%- endcomment -%}
+{%- liquid
+  assign s_rating = rating
+  if s_rating == nil and product != blank
+    assign s_mf = product.metafields.reviews.rating.value
+    if s_mf.rating != nil
+      assign s_rating = s_mf.rating
+    else
+      assign s_rating = s_mf
+    endif
+  endif
+  assign s_rating = s_rating | default: 0 | plus: 0
+  if s_rating > 5
+    assign s_rating = 5
+  endif
+
+  assign s_count = count
+  if s_count == nil and product != blank
+    assign s_count = product.metafields.reviews.rating_count.value
+  endif
+  assign s_count = s_count | default: 0 | plus: 0
+
+  assign s_r10 = s_rating | times: 10 | round
+  assign s_full = s_r10 | divided_by: 10
+  assign s_frac = s_r10 | modulo: 10
+  assign s_half = false
+  if s_frac >= 7
+    assign s_full = s_full | plus: 1
+  elsif s_frac >= 3
+    assign s_half = true
+  endif
+  if s_full > 5
+    assign s_full = 5
+  endif
+  assign s_half_index = s_full | plus: 1
+
+  if s_count >= 1000
+    assign s_thousands = s_count | divided_by: 1000
+    assign s_rest = s_count | modulo: 1000 | prepend: '00' | slice: -3, 3
+    assign s_count_str = s_thousands | append: ',' | append: s_rest
+  else
+    assign s_count_str = s_count | append: ''
+  endif
+
+  assign s_href = ''
+  if link == true
+    assign s_href = '#reviews'
+  elsif link != blank and link != false
+    assign s_href = link
+  endif
+  assign s_tag = 'div'
+  if s_href != ''
+    assign s_tag = 'a'
+  endif
+  assign s_rating_str = s_rating | round: 1 | append: ''
+-%}
+{%- if s_rating > 0 -%}
+  <{{ s_tag }}
+    class="nc-stars{% if class %} {{ class }}{% endif %}"
+    {%- if s_tag == 'a' %} href="{{ s_href }}"{% endif %}
+    style="--nc-star-size: {{ size | default: 16 }}px; --nc-star-gap: {{ gap | default: 2 }}px;"
+  >
+    <span class="nc-stars__icons" role="img" aria-label="{{ 'general.stars.rating' | t: rating: s_rating_str }}">
+      {%- for i in (1..5) -%}
+        {%- if i <= s_full -%}
+          <svg class="nc-stars__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.4 14.7 8.88 22.65 9.14 16.37 14.02 18.58 21.66 12 17.2 5.42 21.66 7.63 14.02 1.35 9.14 9.3 8.88Z"/></svg>
+        {%- elsif s_half and i == s_half_index -%}
+          <svg class="nc-stars__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nc-stars__empty" d="M12 1.4 14.7 8.88 22.65 9.14 16.37 14.02 18.58 21.66 12 17.2 5.42 21.66 7.63 14.02 1.35 9.14 9.3 8.88Z"/><path fill="currentColor" d="M12 1.4 12 17.2 5.42 21.66 7.63 14.02 1.35 9.14 9.3 8.88Z"/></svg>
+        {%- else -%}
+          <svg class="nc-stars__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nc-stars__empty" d="M12 1.4 14.7 8.88 22.65 9.14 16.37 14.02 18.58 21.66 12 17.2 5.42 21.66 7.63 14.02 1.35 9.14 9.3 8.88Z"/></svg>
+        {%- endif -%}
+      {%- endfor -%}
+    </span>
+    {%- if show_count != false and s_count > 0 -%}
+      <span class="nc-stars__count" aria-hidden="true">
+        {%- case count_format -%}
+          {%- when 'reviews' -%}({{ 'general.stars.count_reviews' | t: count: s_count_str }})
+          {%- when 'plain' -%}{{ s_count_str }}
+          {%- else -%}({{ s_count_str }})
+        {%- endcase -%}
+      </span>
+      <span class="nc-visually-hidden">{{ 'general.stars.count_label' | t: count: s_count_str }}</span>
+    {%- endif -%}
+  </{{ s_tag }}>
+{%- endif -%}

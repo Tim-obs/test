@@ -1,0 +1,243 @@
+{
+  "_meta": {
+    "what": "Navigation for Nova: main menu (8 flat items) and the two footer link lists. Item titles verbatim from live.",
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "order": "Run AFTER pages, blogs and products exist (resourceId placeholders must resolve).",
+    "notes": [
+      "menuUpdate REPLACES the whole item list: the Nova defaults (main menu Home/Catalog/Contact, footer Search) disappear - intended.",
+      "Default menus (main-menu, footer) keep their handle: handle is omitted in menuUpdate on purpose.",
+      "\"Order Tracking\" points to the new native page /pages/track-order (live: /apps/track-my-order app page); \"All products\" in the footer points to the main product /products/novacare-anti-choking-device (live: /products/novacare-one-button-anti-choking-device).",
+      "If a resourceId placeholder cannot be resolved (resource missing), use {\"type\": \"HTTP\", \"url\": <nova_url from items_live_to_nova>} for that item instead.",
+      "Menu item input fields used: title, type, url (FRONTPAGE/CATALOG/HTTP) or resourceId (PAGE/BLOG/PRODUCT); no nested items on live."
+    ]
+  },
+  "lookup": {
+    "query": "query NovaMenus { menus(first: 25) { nodes { id title handle isDefault items { id title type url resourceId } } } }"
+  },
+  "menus": [
+    {
+      "_meta": {
+        "source": "build/inventory/home/header.html (desktop ul.list-menu--inline; the mobile drawer has the same 8 links, flat, no submenus)",
+        "menu_title_note": "The menu title is not public; \"Main menu\" is the Shopify default title of the main-menu (kept).",
+        "items_live_to_nova": [
+          {
+            "title": "Home",
+            "live_href": "/",
+            "nova_url": "/",
+            "type": "FRONTPAGE"
+          },
+          {
+            "title": "Product",
+            "live_href": "/collections/all",
+            "nova_url": "/collections/all",
+            "type": "CATALOG"
+          },
+          {
+            "title": "Order Tracking",
+            "live_href": "/apps/track-my-order",
+            "nova_url": "/pages/track-order",
+            "type": "PAGE"
+          },
+          {
+            "title": "Life Saved Stories",
+            "live_href": "/blogs/saved-lives",
+            "nova_url": "/blogs/saved-lives",
+            "type": "BLOG"
+          },
+          {
+            "title": "News",
+            "live_href": "/blogs/news",
+            "nova_url": "/blogs/news",
+            "type": "BLOG"
+          },
+          {
+            "title": "Product Authentication",
+            "live_href": "/pages/register-warranty",
+            "nova_url": "/pages/register-warranty",
+            "type": "PAGE"
+          },
+          {
+            "title": "Contact Us",
+            "live_href": "/pages/contact-us",
+            "nova_url": "/pages/contact-us",
+            "type": "PAGE"
+          },
+          {
+            "title": "Share Your Life Saved Story",
+            "live_href": "/pages/share-your-life-saved-story",
+            "nova_url": "/pages/share-your-life-saved-story",
+            "type": "PAGE"
+          }
+        ]
+      },
+      "mutation": "menuUpdate",
+      "variables": {
+        "id": "<<GID:menu:main-menu>>",
+        "title": "Main menu",
+        "items": [
+          {
+            "title": "Home",
+            "type": "FRONTPAGE",
+            "url": "/"
+          },
+          {
+            "title": "Product",
+            "type": "CATALOG",
+            "url": "/collections/all"
+          },
+          {
+            "title": "Order Tracking",
+            "type": "PAGE",
+            "resourceId": "<<GID:page:track-order>>"
+          },
+          {
+            "title": "Life Saved Stories",
+            "type": "BLOG",
+            "resourceId": "<<GID:blog:saved-lives>>"
+          },
+          {
+            "title": "News",
+            "type": "BLOG",
+            "resourceId": "<<GID:blog:news>>"
+          },
+          {
+            "title": "Product Authentication",
+            "type": "PAGE",
+            "resourceId": "<<GID:page:register-warranty>>"
+          },
+          {
+            "title": "Contact Us",
+            "type": "PAGE",
+            "resourceId": "<<GID:page:contact-us>>"
+          },
+          {
+            "title": "Share Your Life Saved Story",
+            "type": "PAGE",
+            "resourceId": "<<GID:page:share-your-life-saved-story>>"
+          }
+        ]
+      }
+    },
+    {
+      "_meta": {
+        "source": "build/inventory/home/footer.html (footer link-list block headed \"Customer Care\")",
+        "menu_title_note": "Menu title = the footer block heading shown on live (\"Customer Care\"). The real source menu title/handle is not public - compare with the source Menus query (PLAN step S2) and use the source title if it differs.",
+        "handle_note": "default Nova menu \"footer\" (exists on every new store) -> menuUpdate",
+        "items_live_to_nova": [
+          {
+            "title": "About us",
+            "live_href": "/pages/about-us",
+            "nova_url": "/pages/about-us",
+            "type": "PAGE"
+          },
+          {
+            "title": "Order Tracking",
+            "live_href": "/apps/track-my-order",
+            "nova_url": "/pages/track-order",
+            "type": "PAGE"
+          },
+          {
+            "title": "All products",
+            "live_href": "/products/novacare-one-button-anti-choking-device",
+            "nova_url": "/products/novacare-anti-choking-device",
+            "type": "PRODUCT"
+          },
+          {
+            "title": "Register Warranty",
+            "live_href": "/pages/register-warranty",
+            "nova_url": "/pages/register-warranty",
+            "type": "PAGE"
+          }
+        ]
+      },
+      "mutation": "menuUpdate",
+      "variables": {
+        "id": "<<GID:menu:footer>>",
+        "title": "Customer Care",
+        "items": [
+          {
+            "title": "About us",
+            "type": "PAGE",
+            "resourceId": "<<GID:page:about-us>>"
+          },
+          {
+            "title": "Order Tracking",
+            "type": "PAGE",
+            "resourceId": "<<GID:page:track-order>>"
+          },
+          {
+            "title": "All products",
+            "type": "PRODUCT",
+            "resourceId": "<<GID:product:novacare-anti-choking-device>>"
+          },
+          {
+            "title": "Register Warranty",
+            "type": "PAGE",
+            "resourceId": "<<GID:page:register-warranty>>"
+          }
+        ]
+      }
+    },
+    {
+      "_meta": {
+        "source": "build/inventory/home/footer.html (footer link-list block headed \"Terms\")",
+        "menu_title_note": "Menu title = the footer block heading shown on live (\"Terms\"). The real source menu title/handle is not public - compare with the source Menus query (PLAN step S2) and use the source title if it differs.",
+        "handle_note": "NEW menu \"terms\" (handle guessed; the live handle is not public). The Nova theme team must point the 2nd footer link list at the handle used here.",
+        "items_live_to_nova": [
+          {
+            "title": "Legal Disclaimer",
+            "live_href": "/pages/legal-disclaimer",
+            "nova_url": "/pages/legal-disclaimer",
+            "type": "PAGE"
+          },
+          {
+            "title": "Regulatory Notice",
+            "live_href": "/pages/regulatory-notice",
+            "nova_url": "/pages/regulatory-notice",
+            "type": "PAGE"
+          },
+          {
+            "title": "Terms & Conditions",
+            "live_href": "/pages/terms-conditions",
+            "nova_url": "/pages/terms-conditions",
+            "type": "PAGE"
+          },
+          {
+            "title": "Shipping & Refund Policy",
+            "live_href": "/pages/shipping-refund-policy",
+            "nova_url": "/pages/shipping-refund-policy",
+            "type": "PAGE"
+          }
+        ]
+      },
+      "mutation": "menuCreate",
+      "variables": {
+        "title": "Terms",
+        "handle": "terms",
+        "items": [
+          {
+            "title": "Legal Disclaimer",
+            "type": "PAGE",
+            "resourceId": "<<GID:page:legal-disclaimer>>"
+          },
+          {
+            "title": "Regulatory Notice",
+            "type": "PAGE",
+            "resourceId": "<<GID:page:regulatory-notice>>"
+          },
+          {
+            "title": "Terms & Conditions",
+            "type": "PAGE",
+            "resourceId": "<<GID:page:terms-conditions>>"
+          },
+          {
+            "title": "Shipping & Refund Policy",
+            "type": "PAGE",
+            "resourceId": "<<GID:page:shipping-refund-policy>>"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "accessibility": { "skip_to_text": "Skip to content" },
+  "general": { "cart": "Cart", "search": "Search", "password": { "title": "Opening soon" } },
+  "products": { "product": { "add_to_cart": "Add to cart", "sold_out": "Sold out", "on_sale": "Sale", "gift_free_html": "<strong>FREE</strong> gift: {{ title }}" } },
+  "cart": { "title": "Your cart", "empty": "Your cart is empty", "subtotal": "Subtotal", "item_count": { "one": "{{ count }} item", "other": "{{ count }} items" } },
+  "blogs": { "article": { "by_author": "by {{ author }}", "read_more": "Read more" } },
+  "templates": {
+    "404": { "title": "Page not found", "subtext": "The page you were looking for does not exist." },
+    "search": { "title": "Search results", "results_with_count": { "one": "{{ count }} result for “{{ terms }}”", "other": "{{ count }} results for “{{ terms }}”" } },
+    "collections": { "title": "Collections" }
+  },
+  "customer": { "login": { "title": "Login", "email": "Email", "password": "Password", "submit": "Sign in" } },
+  "contact": { "form": { "send": "Send", "name": "Name", "email": "Email", "message": "Message", "thanks": "Thanks for contacting us." } },
+  "gift_cards": { "issued": { "title": "Here's your {{ value }} gift card for {{ shop }}!" } }
+}

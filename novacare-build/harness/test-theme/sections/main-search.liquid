@@ -1,0 +1,19 @@
+<div class="nc-search nc-page-width">
+  <h1>{{ 'templates.search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search">
+    <input type="search" name="q" value="{{ search.terms | escape }}" aria-label="{{ 'general.search' | t }}">
+  </form>
+  {%- if search.performed -%}
+    <p>{{ 'templates.search.results_with_count' | t: count: search.results_count, terms: search.terms }}</p>
+    {%- paginate search.results by 10 -%}
+      <ul>
+        {%- for item in search.results -%}
+          <li data-type="{{ item.object_type }}"><a href="{{ item.url }}">{{ item.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}
