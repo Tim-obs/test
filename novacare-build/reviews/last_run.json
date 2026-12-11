@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-11 02:43 UTC",
+ "generated_at": "2026-12-11 16:43 UTC",
  "source": "/home/user/test/novacare-build/reviews/capture",
- "media_map": null,
+ "media_map": "/home/user/test/novacare-build/reviews/media_url_map.json",
  "nova_files": false,
- "media_urls_rewritten": 0,
+ "media_urls_rewritten": 488,
  "products": [
   {
    "handle": "novacare-one-button-anti-choking-device",
@@ -18,9 +18,9 @@
    "avg_used": 4.7,
    "chunks": 3,
    "bytes": [
-    25701,
-    123166,
-    89012
+    27617,
+    123030,
+    92943
    ]
   },
   {
@@ -34,7 +34,7 @@
    "avg_used": 4.7,
    "chunks": 2,
    "bytes": [
-    15717,
+    16470,
     18757
    ]
   },
@@ -49,7 +49,7 @@
    "avg_used": 4.5,
    "chunks": 2,
    "bytes": [
-    10272,
+    10458,
     16319
    ]
   },
@@ -64,7 +64,7 @@
    "avg_used": 4.7,
    "chunks": 2,
    "bytes": [
-    14986,
+    15434,
     13060
    ]
   },
@@ -79,7 +79,7 @@
    "avg_used": 4.8,
    "chunks": 2,
    "bytes": [
-    28114,
+    29994,
     10179
    ]
   },
@@ -94,7 +94,7 @@
    "avg_used": 4.7,
    "chunks": 2,
    "bytes": [
-    13400,
+    13826,
     7803
    ]
   },
@@ -109,7 +109,7 @@
    "avg_used": 4.8,
    "chunks": 1,
    "bytes": [
-    7397
+    7593
    ]
   },
   {
@@ -123,7 +123,7 @@
    "avg_used": 4.2,
    "chunks": 1,
    "bytes": [
-    3635
+    3671
    ]
   },
   {

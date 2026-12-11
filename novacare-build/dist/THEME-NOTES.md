@@ -2,31 +2,48 @@
 
 Date: 11 December 2026.
 
+## Live status (v4, 11 December 2026)
+
+**NovaCare v4 is the live theme on novahcare.us** (theme id 191590007020). The earlier uploads stay in Online Store ›
+Themes, unpublished; you can delete them.
+
 | | |
 |---|---|
-| File to upload | `novacare-build/dist/novacare-theme.zip` |
-| Size | 601,188 bytes (0.57 MB), 213 files. The upload limit is 50 MB. |
-| Theme name inside | NovaCare 1.0.0 (Online Store 2.0, original code) |
-| Checked | Shopify upload rules: 0 errors, 0 warnings. All 97 Liquid files pass a strict parse with the official Liquid parser. All 30 templates render without errors. |
-| SHA-256 | `93bbdd8e8c58f204a8c494ed399588ee8a23834e160e6a9d97cd61a5df52af58` |
+| ZIP of the live theme | `novacare-build/dist/novacare-theme.zip`, 602,867 bytes, 214 files |
+| Checked | Shopify upload rules 0 errors / 0 warnings; 98 Liquid files pass a strict parse; 30 templates render; 12 real cart tests on the live store pass (below) |
 
-**Version 2 (same day).** The first upload showed errors on Shopify: a code error at the top of every page, and
-"Translation missing" on buttons and review counts. Both are fixed:
+What is set up in the store:
 
-- One line of search data had a `{...}` that Shopify's parser reads as the end of the code. It is rewritten.
-- One review-policy text was 1,078 characters. Shopify drops the whole translations file when any text is over
-  1,000 characters, so every button label went missing. The text is now split in two.
-- Four texts used by scripts now keep their quote marks and apostrophes (they showed as `&quot;` / `&#39;`).
+- **Products:** 12 products (prices, compare-at, descriptions, SEO, templates, media in the live order) plus the
+  main device, all published to the Online Store.
+- **Free gifts:** 4 separate **$0.00 gift products** (`adult-mask-child-mask-gift`, `universal-guide-tube-gift`,
+  `novacare-emergency-access-pouch-gift`, `lifetime-warranty-gift`). Tag `nc-free-gift`, product type "Free gift",
+  hidden from search, compare-at = their real value. The offer adds them to the cart; checkout shows them at $0.
+  This replaces Kaching. Native "Buy X get Y" discounts cannot free several gifts per device, so they were not used.
+- **Bundle prices:** automatic discounts "Buy 2" and "BUY 4" (fire guard) and "2 Visors" / "3 Visors".
+- **Pages (11), blogs (News, Life Saved Stories), articles, menus** (Main menu, Customer Care footer, Terms),
+  **14 URL redirects** (old handles, the old order-tracking app URL, dead blog links).
+- **Review photos:** in Content › Files and served from Shopify's CDN instead of Loox.
 
-Upload this ZIP as a new theme (or replace the files of the first one) and delete the first upload.
+Real cart tests on the live store (offer → cart): device Buy 1 / 2 / 4 = $59.99 / $119.98 / $239.96 with
+mask + tube (+ pouch from Buy 2) + warranty at $0; fire guard 1 / 2 / 4 = $37.99 / $59.98 / $89.96; visor 1 / 2 / 3
+= $36.99 / $59.99 / $74.99, each with the free warranty. Lowering the bundle quantity in the cart lowers its gifts;
+removing the bundle removes them; a gift product added on its own is removed again; gift product pages have no
+buy button.
 
-The short version:
+**Still to do by you** (the Shopify connection has no permission for these, or they need your decision):
 
-- Upload the ZIP. **Do not publish it yet.**
-- Publish only after tomorrow's admin work is done, and only once the automatic discounts exist and pass their
-  checks. The offer pages show bundle prices and free gifts that only those discounts make true at checkout.
-- "Add free gifts to the cart" is **OFF** in all three offers. Leave it off until the discounts pass their checks
-  (section 4).
+1. **Policies** (Settings › Policies): paste the 6 texts from `novacare-build/dist/policies/` (refund, shipping,
+   privacy, terms of service, contact information, legal notice). Your current privacy policy is Shopify's
+   auto-generated one; keep it if you prefer automatic updates.
+2. **Checkout look** (Settings › Checkout › Customize): logo (Content › Files, the NovaCare logo), accent and
+   button colour `#1F4F7A`, font Poppins, corner radius 8 px. Full value list: `tomorrow/checkout/branding.json`.
+3. **Shipping rate:** US Standard is $8.00 (free from $70) and Express $15.00; the main device ships free (its own
+   profile). The old store's free-shipping tile showed a $3.99 standard rate. If you want the same, set Standard to
+   $3.99 and the free tier to "orders from $37" in Settings › Shipping and delivery (Shopify only allows this rate
+   format to be edited in the admin).
+4. **Review videos:** the 10 review videos still stream from Loox's video host. Upload MP4s to Files if you want
+   them on Shopify too (see `novacare-build/reviews/README.md`).
 
 ---
 
@@ -74,6 +91,9 @@ except the kit description's "$99.99" (question 18).
 ---
 
 ## 2. How to upload (and what not to do yet)
+
+> Done on 11 December 2026: the theme is live and the store data is in place (see "Live status" above). The text
+> below is kept for reference; where it says "do not publish" or "leave gifts off", that no longer applies.
 
 1. Shopify admin › **Online Store › Themes**.
 2. Theme library › **Add theme › Upload zip file** › choose `novacare-theme.zip` › Upload.
@@ -134,6 +154,9 @@ Good to know:
 ---
 
 ## 4. Before you publish: the order that matters
+
+> Done on 11 December 2026: the theme is live and the store data is in place (see "Live status" above). The text
+> below is kept for reference; where it says "do not publish" or "leave gifts off", that no longer applies.
 
 The full steps are in `novacare-build/tomorrow/PLAN.md`. The order matters for three reasons:
 
