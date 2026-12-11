@@ -194,6 +194,8 @@ def check_setting_defs(settings, f, where):
             tr(s['label'], f, w + '.label')
         d = s.get('default', None)
         has_d = 'default' in s
+        if has_d and d == '':
+            err(f, w, 'empty default ""; Shopify refuses the file (leave the default out instead)')
         if t == 'range':
             mn, mx, st = s.get('min'), s.get('max'), s.get('step', 1)
             if not (is_num(mn) and is_num(mx) and is_num(st)) or st <= 0 or mn >= mx:
@@ -202,6 +204,8 @@ def check_setting_defs(settings, f, where):
                 steps = (mx - mn) / st
                 if steps > RANGE_MAX_STEPS + 1e-9:
                     err(f, w, f'range has {steps:.0f} steps; Shopify allows at most {RANGE_MAX_STEPS}')
+                if steps < 2 - 1e-9:
+                    err(f, w, f'range has {steps + 1:.0f} positions; Shopify needs at least 3 (refuses the file)')
                 if not on_step(mx, mn, st):
                     err(f, w, f'range max {mx} is not min + n*step')
                 if not has_d:
