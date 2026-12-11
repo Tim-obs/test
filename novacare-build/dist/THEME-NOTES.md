@@ -5,10 +5,20 @@ Date: 11 December 2026.
 | | |
 |---|---|
 | File to upload | `novacare-build/dist/novacare-theme.zip` |
-| Size | 601,129 bytes (0.57 MB), 213 files. The upload limit is 50 MB. |
+| Size | 601,188 bytes (0.57 MB), 213 files. The upload limit is 50 MB. |
 | Theme name inside | NovaCare 1.0.0 (Online Store 2.0, original code) |
-| Checked | Shopify upload rules: 0 errors, 0 warnings. All 30 templates render without errors. |
-| SHA-256 | `b0957c368af920f579082247f48caf1235c92bdd332a7340014b35e605f2e662` |
+| Checked | Shopify upload rules: 0 errors, 0 warnings. All 97 Liquid files pass a strict parse with the official Liquid parser. All 30 templates render without errors. |
+| SHA-256 | `93bbdd8e8c58f204a8c494ed399588ee8a23834e160e6a9d97cd61a5df52af58` |
+
+**Version 2 (same day).** The first upload showed errors on Shopify: a code error at the top of every page, and
+"Translation missing" on buttons and review counts. Both are fixed:
+
+- One line of search data had a `{...}` that Shopify's parser reads as the end of the code. It is rewritten.
+- One review-policy text was 1,078 characters. Shopify drops the whole translations file when any text is over
+  1,000 characters, so every button label went missing. The text is now split in two.
+- Four texts used by scripts now keep their quote marks and apostrophes (they showed as `&quot;` / `&#39;`).
+
+Upload this ZIP as a new theme (or replace the files of the first one) and delete the first upload.
 
 The short version:
 
@@ -420,6 +430,11 @@ node novacare-build/scripts/lint.js novacare-theme/snippets/review-summary.liqui
 - Then either push the changed files to the Nova theme (PLAN N15 step 3) or build a new ZIP.
 
 **Checks and packaging:**
+
+- `validate_theme.py` now also checks two Shopify rules the offline engine missed: no `}` inside an output tag, and
+  no translation over 1000 characters (or more than 3400 keys). `package_theme.py` also runs
+  `scripts/liquid_parse_check.rb` (needs `gem install liquid`), a strict parse with the official Liquid parser.
+- Translations read by scripts must end in `_html`: Shopify HTML-escapes every other translation.
 
 ```
 python3 novacare-build/scripts/validate_theme.py novacare-theme     # Shopify upload rules: must say 0 errors

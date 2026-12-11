@@ -732,6 +732,54 @@ def check_files():
     return total
 
 
+LIQUID_TOKEN = re.compile(r'(\{%.*?%\}|\{\{.*?\}\}?)', re.S)
+RAW_BODIES = re.compile(r'(\{%-?\s*(raw|schema)\s*-?%\}).*?(\{%-?\s*end\2\s*-?%\})', re.S)
+
+
+def check_liquid_tokens():
+    """Shopify's tokenizer ends an output tag at the first '}': '{{ x | append: '{y}' }}' fails to parse there."""
+    for d in ('layout', 'sections', 'snippets', 'templates', 'blocks'):
+        for root, _dirs, files in os.walk(os.path.join(THEME, d)):
+            for fn in files:
+                if not fn.endswith('.liquid'):
+                    continue
+                p = os.path.join(root, fn)
+                src = RAW_BODIES.sub(lambda m: m.group(1) + m.group(3), open(p, encoding='utf-8').read())
+                for m in LIQUID_TOKEN.finditer(src):
+                    t = m.group(0)
+                    if t.startswith('{{') and not t.endswith('}}'):
+                        err(rel(p), f'line {src[:m.start()].count(chr(10)) + 1}',
+                            'output tag holds a "}" before its closing "}}" (Shopify: "not properly terminated")')
+
+
+def check_locales():
+    """Shopify drops a whole locale file with a value over 1000 characters or more than 3400 keys."""
+    ld = os.path.join(THEME, 'locales')
+    if not os.path.isdir(ld):
+        return
+    for fn in sorted(os.listdir(ld)):
+        if not fn.endswith('.json'):
+            continue
+        p = os.path.join(ld, fn)
+        data = load_json(p)
+        if not isinstance(data, dict):
+            continue
+        count = 0
+        stack = [('', data)]
+        while stack:
+            path, o = stack.pop()
+            for k, v in o.items():
+                kp = f'{path}.{k}' if path else k
+                if isinstance(v, dict):
+                    stack.append((kp, v))
+                else:
+                    count += 1
+                    if isinstance(v, str) and len(v) > 1000:
+                        err(rel(p), kp, f'{len(v)} characters; Shopify refuses the whole file above 1000')
+        if count > 3400:
+            err(rel(p), '', f'{count} keys; Shopify refuses the file above 3400')
+
+
 def main(argv):
     global THEME, SCHEMA_LOCALE, SECTIONS, THEME_BLOCKS
     args = [a for i, a in enumerate(argv) if not a.startswith('--') and (i == 0 or argv[i - 1] != '--json')]
@@ -745,6 +793,8 @@ def main(argv):
     check_groups()
     check_settings_data()
     check_presets()
+    check_liquid_tokens()
+    check_locales()
     errors = [i for i in issues if i[0] == 'ERROR']
     warns = [i for i in issues if i[0] == 'WARN']
     if '--json' in argv:

@@ -144,7 +144,7 @@
     data-variant-id="{{ bo_v.id }}"
     data-skip-cart="{{ bo.skip_cart }}"
     data-add-gifts="{{ bo.add_gifts }}"
-    data-error="{{ 'offer.error' | t | escape }}"
+    data-error="{{ 'offer.error_html' | t | escape }}"
     data-shop-currency="{{ shop.currency }}"
     {%- if bo_convert %} data-convert{% endif %}
     {%- if bo.sync_variants %} data-variant-ids="{{ product.variants | map: 'id' | join: ',' }}"{% endif %}

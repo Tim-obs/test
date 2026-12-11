@@ -62,7 +62,7 @@
       "@type": "SearchAction",
       "target": {
         "@type": "EntryPoint",
-        "urlTemplate": {{ shop.url | append: routes.search_url | append: '?q={search_term_string}' | json }}
+        "urlTemplate": {{ shop.url | append: routes.search_url | append: '?q=' | json | remove_last: '"' }}{search_term_string}"
       },
       "query-input": "required name=search_term_string"
     }

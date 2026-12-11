@@ -499,8 +499,9 @@
       "learn_more": "Learn more",
       "back": "Back to the review",
       "policy_title": "How we verify and process reviews",
-      "policy_text": "We collect, verify and publish our customer reviews ourselves.\n\nAfter an order is delivered, we send a review request to the customer who placed it. Reviews submitted through these requests are marked as \"Verified\" and show the note \"This review was collected from a verified customer who purchased this item.\"\n\nReviews written directly on our website by a visitor are not marked as verified and show the note \"This review was written by a site visitor.\"\n\nSome reviews were imported from an earlier source and show the note \"This review was imported from an external source.\" We may mark a review as verified after checking, by reasonable and proportionate means, that the customer bought or used the product. Those reviews show the note \"This review was marked as verified by the store owner.\"\n\nCustomers rate products from 1 to 5 stars. The average score is a simple mathematical average, rounded to a half or full star. It includes reviews from customers who received a discount on a future purchase for adding a photo or video to their review, whatever their rating or tone.",
-      "unavailable": "This review isn't available anymore."
+      "policy_text_html": "We collect, verify and publish our customer reviews ourselves.\n\nAfter an order is delivered, we send a review request to the customer who placed it. Reviews submitted through these requests are marked as \"Verified\" and show the note \"This review was collected from a verified customer who purchased this item.\"\n\nReviews written directly on our website by a visitor are not marked as verified and show the note \"This review was written by a site visitor.\"\n\n",
+      "policy_text_2_html": "Some reviews were imported from an earlier source and show the note \"This review was imported from an external source.\" We may mark a review as verified after checking, by reasonable and proportionate means, that the customer bought or used the product. Those reviews show the note \"This review was marked as verified by the store owner.\"\n\nCustomers rate products from 1 to 5 stars. The average score is a simple mathematical average, rounded to a half or full star. It includes reviews from customers who received a discount on a future purchase for adding a photo or video to their review, whatever their rating or tone.",
+      "unavailable_html": "This review isn't available anymore."
     },
     "disclosures": {
       "verified_purchase": "This review was collected from a verified customer who purchased this item.",
@@ -535,7 +536,7 @@
     "addons": "Add to your order",
     "opens_in_new_tab": "Opens in a new tab",
     "tier_fallback": "Buy {{ quantity }}",
-    "error": "We couldn't add this bundle to your cart. Please try again.",
+    "error_html": "We couldn't add this bundle to your cart. Please try again.",
     "editor_missing": "Theme editor only - these product handles were not found or are sold out, so their rows show without product data or are hidden: {{ handles }}"
   }
 }

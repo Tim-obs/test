@@ -322,7 +322,7 @@ class Harness {
     }
     const html = /_html$/.test(String(key));
     let s = v.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, name) => (name in named ? String(named[name] == null ? '' : named[name]) : m));
-    if (!html) s = s.replace(/&(?![a-z]+;|#\d+;|#x[0-9a-f]+;)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    if (!html) s = s.replace(/&(?![a-z]+;|#\d+;|#x[0-9a-f]+;)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     return s;
   }
 

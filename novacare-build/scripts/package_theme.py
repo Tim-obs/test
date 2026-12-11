@@ -67,7 +67,20 @@ def main(argv):
             r = subprocess.run([sys.executable, os.path.join(HERE, 'validate_theme.py'), td, '--quiet'],
                                capture_output=True, text=True)
             print('validation of the extracted ZIP:', r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr)
-            return r.returncode
+            if r.returncode:
+                return r.returncode
+            # Strict parse with the Liquid gem (the parser Shopify's is built on), if Ruby and the gem are here.
+            try:
+                p = subprocess.run(['ruby', os.path.join(HERE, 'liquid_parse_check.rb'), td],
+                                   capture_output=True, text=True)
+            except FileNotFoundError:
+                print('strict Liquid parse: skipped (no ruby; `gem install liquid` to enable)')
+                return 0
+            if 'cannot load such file' in p.stderr:
+                print('strict Liquid parse: skipped (`gem install liquid` to enable)')
+                return 0
+            print('strict Liquid parse of the extracted ZIP:', '\n'.join(p.stdout.strip().splitlines()))
+            return p.returncode
 
 
 if __name__ == '__main__':
