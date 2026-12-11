@@ -1,5 +1,6 @@
 import re, sys, json
 R = [
+ (r'a Class I FDA-registered medical device', 'an FDA-registered medical device'),
  (r'Class I FDA-registered medical device', 'FDA-registered medical device'),
  (r'is a Class I medical device currently registering', 'is a medical device currently registering'),
  # list items / table rows that only state the class
