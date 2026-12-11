@@ -21,8 +21,8 @@ browser, so there is nothing to stop.
 | Check | Result |
 |---|---|
 | Path | `/home/user/test/novacare-build/dist/novacare-theme.zip` |
-| Size | 601,089 bytes (0.57 MB); 2,125,279 bytes uncompressed. The limit is 50 MB. |
-| SHA-256 | `1f4b92fe9914120ec498dbc9427642b52aad7712c4912e3e6dff315645348bae` (the same after the final gates) |
+| Size | 601,129 bytes (0.57 MB); 2,125,354 bytes uncompressed. The limit is 50 MB. |
+| SHA-256 | `b0957c368af920f579082247f48caf1235c92bdd332a7340014b35e605f2e662` (re-packaged after the orchestrator restored the live Trustpilot link in `templates/product.json`; first build `1f4b92fe…8bae`) |
 | Entries | 213 files, 0 directory entries, all deflate |
 | Root | `assets config layout locales sections snippets templates`. `blocks/` is empty in the theme, so it is not in the ZIP (optional folder). |
 | Per folder | layout 2, config 2, locales 1, sections 42 (40 sections + 2 group JSONs), snippets 54, templates 30, assets 82 |
