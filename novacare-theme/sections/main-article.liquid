@@ -10,6 +10,9 @@
 {%- endcomment -%}
 {{ 'component-prose.css' | asset_url | stylesheet_tag }}
 {{ 'section-main-article.css' | asset_url | stylesheet_tag }}
+{%- if blog.comments_enabled? -%}
+  {{ 'component-pagination.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 {%- if section.settings.show_share -%}
   <script src="{{ 'share.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
