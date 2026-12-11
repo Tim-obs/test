@@ -1,0 +1,464 @@
+{%- liquid
+  assign ss = section.settings
+  assign blog = ss.blog
+  assign post_limit = ss.post_limit | default: 4
+  assign has_posts = false
+  if blog != blank and blog.articles_count > 0
+    assign has_posts = true
+  endif
+  assign show_placeholders = false
+  if has_posts == false and request.design_mode
+    assign show_placeholders = true
+  endif
+-%}
+{%- if has_posts or show_placeholders -%}
+  {%- liquid
+    assign columns = ss.columns_desktop | default: 4
+    case ss.image_ratio
+      when 'square'
+        assign img_ratio = 1
+      when 'landscape'
+        assign img_ratio = 1.7778
+      when 'adapt'
+        assign img_ratio = 1.66
+        if has_posts
+          for article in blog.articles limit: post_limit
+            if article.image != blank
+              assign img_ratio = article.image.aspect_ratio
+              break
+            endif
+          endfor
+        endif
+      else
+        assign img_ratio = 1.66
+    endcase
+    assign gaps = columns | minus: 1 | times: 40
+    assign size_xl = 1300 | minus: gaps | divided_by: columns
+    assign side_d = gaps | plus: 100
+    assign img_sizes = '(min-width: 1400px) ' | append: size_xl | append: 'px, (min-width: 990px) calc((100vw - ' | append: side_d | append: 'px) / ' | append: columns | append: '), (min-width: 750px) calc((100vw - 120px) / 2), calc(100vw - 30px)'
+    if has_posts
+      assign card_count = blog.articles_count | at_most: post_limit
+    else
+      assign card_count = post_limit
+    endif
+    assign heading_id = 'FeaturedBlogHeading-' | append: section.id
+    assign view_all_label = ss.view_all_label
+    if view_all_label == blank
+      assign view_all_label = 'sections.featured_blog.view_all' | t
+    endif
+  -%}
+  {{ 'component-content-blocks.css' | asset_url | stylesheet_tag }}
+  {{ 'section-featured-blog.css' | asset_url | stylesheet_tag }}
+  {%- if ss.mobile_slider %}
+    <script src="{{ 'slider.js' | asset_url }}" defer="defer"></script>
+  {%- endif %}
+
+  {%- style -%}
+    #shopify-section-{{ section.id }} {
+      --nc-sec-heading: {{ ss.text_color }};
+      --nc-sec-text-body: {{ ss.text_color | color_modify: 'alpha', 0.9 }};
+      --nc-pt: {{ ss.padding_top }}px;
+      --nc-pb: {{ ss.padding_bottom }}px;
+      --nc-pt-m: {{ ss.padding_top_mobile }}px;
+      --nc-pb-m: {{ ss.padding_bottom_mobile }}px;
+      --nc-blog-cols: {{ columns }};
+      --nc-blog-radius: {{ ss.card_radius }}px;
+      --nc-blog-ratio: {{ img_ratio }};
+      {%- if ss.text_color != blank %}
+        --nc-blog-text-rgb: {{ ss.text_color.red }}, {{ ss.text_color.green }}, {{ ss.text_color.blue }};
+      {%- endif %}
+      {%- if ss.background_color != blank and ss.background_color.alpha > 0.99 %}
+        --nc-blog-card-bg: {{ ss.background_color }};
+      {%- endif %}
+    }
+    #shopify-section-{{ section.id }} .nc-blog {
+      {%- if ss.background_color != blank %}
+        background-color: {{ ss.background_color }};
+      {%- endif %}
+      color: {{ ss.text_color }};
+    }
+  {%- endstyle -%}
+
+  <div class="nc-blog{% if ss.mobile_slider %} nc-blog--slider{% endif %}">
+    <div class="nc-page-width nc-page-width--flush-mobile">
+      {%- if ss.heading != blank or ss.show_view_all -%}
+        <div class="nc-blog__header nc-text-{{ ss.heading_alignment }}{% if ss.reveal %} nc-reveal{% endif %}">
+          {%- if ss.heading != blank -%}
+            {%- liquid
+              assign h_style = ''
+              if ss.heading_color != blank
+                assign h_style = h_style | append: 'color: ' | append: ss.heading_color | append: '; '
+              endif
+              if ss.highlight_color != blank
+                assign h_style = h_style | append: '--nc-hl: ' | append: ss.highlight_color | append: ';'
+              endif
+            -%}
+            <h2 id="{{ heading_id }}" class="nc-heading nc-{{ ss.heading_size }} nc-blog__heading"{% if h_style != blank %} style="{{ h_style | strip }}"{% endif %}>{{ ss.heading }}</h2>
+          {%- endif -%}
+          {%- if ss.show_view_all and has_posts -%}
+            <a href="{{ blog.url }}" class="nc-blog__view-all-link nc-link">
+              {{- view_all_label | escape -}}
+              <span class="nc-visually-hidden"> - {{ blog.title | escape }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <nc-slider
+        class="nc-blog__slider{% if ss.reveal %} nc-reveal{% endif %}"
+        data-mode="scroll"
+        style="--nc-reveal-index: 1;"
+        role="region"
+        aria-label="{{ ss.heading | strip_html | strip | default: blog.title | default: 'sections.featured_blog.label' | escape }}"
+      >
+        <ul class="nc-slider__track nc-blog__list" role="list">
+          {%- if has_posts -%}
+            {%- for article in blog.articles limit: post_limit -%}
+              <li class="nc-blog__item">
+                <article class="nc-blog-card">
+                  {%- if ss.show_image -%}
+                    <div class="nc-blog-card__media">
+                      {%- if article.image != blank -%}
+                        {%- assign card_alt = article.image.alt | default: article.title -%}
+                        {%- render 'image',
+                          image: article.image,
+                          widths: '360, 550, 720, 900',
+                          sizes: img_sizes,
+                          alt: card_alt,
+                          class: 'nc-blog-card__image'
+                        -%}
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  <div class="nc-blog-card__content">
+                    <h3 class="nc-blog-card__title nc-h2">
+                      <a href="{{ article.url }}" class="nc-blog-card__link">{{ article.title | escape }}</a>
+                    </h3>
+                    {%- if ss.show_date or ss.show_author -%}
+                      <p class="nc-blog-card__meta">
+                        {%- if ss.show_date -%}
+                          <span class="nc-blog-card__date">{{ article.published_at | time_tag: format: 'date' }}</span>
+                        {%- endif -%}
+                        {%- if ss.show_author and article.author != blank -%}
+                          <span class="nc-blog-card__author">{{ 'blogs.by_author' | t: author: article.author }}</span>
+                        {%- endif -%}
+                      </p>
+                    {%- endif -%}
+                    {%- if ss.show_excerpt -%}
+                      {%- assign excerpt = article.excerpt_or_content | strip_html | strip | truncatewords: ss.excerpt_words -%}
+                      {%- if excerpt != blank -%}
+                        <p class="nc-blog-card__excerpt">{{ excerpt }}</p>
+                      {%- endif -%}
+                    {%- endif -%}
+                  </div>
+                </article>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..card_count) -%}
+              <li class="nc-blog__item">
+                <article class="nc-blog-card">
+                  {%- if ss.show_image -%}
+                    <div class="nc-blog-card__media">
+                      {{ 'image' | placeholder_svg_tag: 'nc-placeholder nc-blog-card__image' }}
+                    </div>
+                  {%- endif -%}
+                  <div class="nc-blog-card__content">
+                    <h3 class="nc-blog-card__title nc-h2">{{ 'sections.featured_blog.placeholder_title' | t }}</h3>
+                    {%- if ss.show_excerpt -%}
+                      <p class="nc-blog-card__excerpt">{{ 'sections.featured_blog.placeholder_excerpt' | t }}</p>
+                    {%- endif -%}
+                  </div>
+                </article>
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+        {%- if ss.mobile_slider and card_count > 1 -%}
+          <div class="nc-blog__nav">
+            <button type="button" class="nc-blog__nav-button nc-blog__nav-button--prev" data-nc-slider-prev aria-label="{{ 'sections.featured_blog.previous' | t | escape }}" disabled>
+              <svg width="6" height="10" viewBox="0 0 6 10" aria-hidden="true" focusable="false"><path d="M5 1 1 5l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="nc-blog__counter">
+              <span data-nc-slider-current>1</span><span aria-hidden="true">/</span><span class="nc-visually-hidden"> {{ 'sections.slider.counter_of' | t }} </span><span data-nc-slider-total>{{ card_count }}</span>
+            </p>
+            <button type="button" class="nc-blog__nav-button nc-blog__nav-button--next" data-nc-slider-next aria-label="{{ 'sections.featured_blog.next' | t | escape }}">
+              <svg width="6" height="10" viewBox="0 0 6 10" aria-hidden="true" focusable="false"><path d="m1 1 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        {%- endif -%}
+      </nc-slider>
+
+      {%- if ss.show_view_all and has_posts -%}
+        <div class="nc-blog__footer">
+          <a href="{{ blog.url }}" class="nc-button">
+            {{- view_all_label | escape -}}
+            <span class="nc-visually-hidden"> - {{ blog.title | escape }}</span>
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "tag": "section",
+  "class": "nc-section-featured-blog",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<strong>Real Saves by NovaCare</strong>",
+      "info": "Bold text uses the highlight colour."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h0",
+          "label": "Extra large"
+        },
+        {
+          "value": "h1",
+          "label": "Large"
+        },
+        {
+          "value": "h2",
+          "label": "Medium"
+        },
+        {
+          "value": "h3",
+          "label": "Small"
+        },
+        {
+          "value": "h4",
+          "label": "Extra small"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading colour",
+      "info": "Leave empty to use the text colour."
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "Highlight colour (bold text)",
+      "default": "#1f4f7a"
+    },
+    {
+      "type": "header",
+      "content": "Posts"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog",
+      "info": "The section stays hidden on the storefront until the blog has at least one post."
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "Number of posts",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show featured image",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "default": "1.66",
+      "options": [
+        {
+          "value": "1.66",
+          "label": "Wide (5:3)"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape (16:9)"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "adapt",
+          "label": "Adapt to the first image"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "excerpt_words",
+      "label": "Excerpt length (words)",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show \"View all\" link",
+      "default": false,
+      "info": "A button below the posts on desktop, a link under the heading on smaller screens."
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "\"View all\" label",
+      "default": "View all"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_slider",
+      "label": "Swipe through posts on mobile and tablet",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "checkbox",
+      "id": "reveal",
+      "label": "Fade in when scrolled into view",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog posts"
+    }
+  ]
+}
+{% endschema %}

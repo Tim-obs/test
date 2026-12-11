@@ -1,43 +1,75 @@
-/* Footer (measured: #1F4F7A background, white 700 headings 23.4px / 20.8px mobile, links 14px rgba(255,255,255,.9),
-   100px logo tile with 12px radius, payment icons 38x24, copyright 11px) */
+/* Footer (measured on the live store at 1440 / 390):
+   - accent background, padding 32/20 (desktop) and 24/15 (mobile)
+   - blocks wrap from the content edge; desktop widths 1/4 (295px) and 1/3 (406px) with 40px gaps;
+     mobile full or half width, 40px row gap
+   - headings 700, 23.4px / 20.8px; links 14px, line 25.2px, rows 35px (desktop) / 40px (mobile)
+   - bottom bar: 1px line at 8% white, payment badges 38x24 in 48x34 cells, copyright 11px centered */
 .nc-footer {
-  padding-top: var(--nc-footer-pt, 32px);
-  padding-bottom: var(--nc-footer-pb, 20px);
+  padding-top: var(--nc-footer-pt, 24px);
+  padding-bottom: var(--nc-footer-pb, 15px);
   background-color: var(--nc-footer-bg, var(--nc-color-accent));
   color: var(--nc-footer-text, #fff);
 }
 
 .nc-footer__top {
-  padding-top: 1rem;
-  padding-bottom: 3.2rem;
+  padding-bottom: 3rem;
 }
 
 .nc-footer__blocks {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4rem 2rem;
+}
+
+.nc-footer__block {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.nc-footer__block--m50 {
+  width: calc((100% - 2rem) / 2);
 }
 
 @media screen and (min-width: 750px) {
+  .nc-footer__top {
+    padding-bottom: 5rem;
+  }
+
   .nc-footer__blocks {
-    grid-template-columns: repeat(var(--nc-footer-cols, 3), minmax(0, 29.5rem));
-    justify-content: center;
-    column-gap: 4rem;
+    gap: 6rem 4rem;
+  }
+
+  .nc-footer__block--d25 {
+    width: calc((100% - 12rem) / 4);
+  }
+
+  .nc-footer__block--d33 {
+    width: calc((100% - 8rem) / 3);
+  }
+
+  .nc-footer__block--d50 {
+    width: calc((100% - 4rem) / 2);
+  }
+
+  .nc-footer__block--d100 {
+    width: 100%;
   }
 }
 
+/* Image block */
 .nc-footer__block--image {
   display: flex;
-}
-
-.nc-footer__block--image.nc-footer__block--center {
   justify-content: center;
+  padding-bottom: 2rem;
 }
 
-@media screen and (min-width: 750px) {
-  .nc-footer__block--image.nc-footer__block--center {
-    justify-content: flex-start;
-  }
+.nc-footer__block--align-left {
+  justify-content: flex-start;
+}
+
+.nc-footer__block--align-right {
+  justify-content: flex-end;
 }
 
 .nc-footer__image-wrap {
@@ -47,6 +79,7 @@
 
 .nc-footer__image-link {
   display: block;
+  border-radius: var(--nc-footer-image-radius, 12px);
 }
 
 .nc-footer__image {
@@ -56,19 +89,23 @@
   border-radius: var(--nc-footer-image-radius, 12px);
 }
 
-.nc-footer__heading {
-  margin: 0 0 1.6rem;
-  color: var(--nc-footer-heading, #fff);
-  font-size: 2.08rem;
-  line-height: 1.3;
-  letter-spacing: 0.06rem;
+.nc-footer__image.nc-placeholder {
+  aspect-ratio: 1;
+  height: auto;
+  background-color: rgba(var(--nc-footer-text-rgb, 255, 255, 255), 0.1);
+  fill: rgba(var(--nc-footer-text-rgb, 255, 255, 255), 0.4);
 }
 
-@media screen and (min-width: 750px) {
-  .nc-footer__heading {
-    margin-bottom: 1.8rem;
-    font-size: 2.34rem;
-  }
+/* Headings and menus */
+.nc-footer__heading {
+  margin: 0 0 2rem;
+  color: var(--nc-footer-heading, #fff);
+  font-family: var(--nc-font-heading-family, inherit);
+  font-size: 2.08rem;
+  font-weight: 700;
+  line-height: 1.23;
+  letter-spacing: 0.078rem;
+  overflow-wrap: break-word;
 }
 
 .nc-footer__menu {
@@ -78,59 +115,143 @@
 }
 
 .nc-footer__link {
-  display: inline-block;
-  padding: 0.65rem 0;
-  color: rgba(255, 255, 255, 0.9);
+  display: block;
+  padding: 0.75rem 0;
+  color: rgba(var(--nc-footer-text-rgb, 255, 255, 255), 0.9);
   font-size: 1.4rem;
-  line-height: 1.6;
-  letter-spacing: 0.09rem;
+  line-height: 1.8;
+  letter-spacing: 0.096rem;
   text-decoration: none;
+  overflow-wrap: break-word;
+  transition: color var(--nc-duration-short, 0.1s) ease;
 }
 
-.nc-footer__link:hover {
-  color: #fff;
+.nc-footer__link:hover,
+.nc-footer__link[aria-current='page'] {
+  color: var(--nc-footer-text, #fff);
   text-decoration: underline;
   text-underline-offset: 0.3rem;
 }
 
 .nc-footer__text {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(var(--nc-footer-text-rgb, 255, 255, 255), 0.9);
   font-size: 1.4rem;
+  line-height: 1.8;
+  letter-spacing: 0.096rem;
+}
+
+.nc-footer__text > :first-child {
+  margin-top: 0;
+}
+
+.nc-footer__text > :last-child {
+  margin-bottom: 0;
 }
 
 .nc-footer__text a {
   color: inherit;
+  text-underline-offset: 0.3rem;
 }
 
+@media screen and (min-width: 750px) {
+  .nc-footer__heading {
+    font-size: 2.34rem;
+  }
+
+  .nc-footer__link {
+    display: inline-block;
+    padding: 0.5rem 0;
+  }
+
+  .nc-footer__menu > li:first-child > .nc-footer__link {
+    padding-top: 0;
+  }
+}
+
+/* Bottom bar */
 .nc-footer__bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 4.4rem;
+  border-top: 1px solid rgba(var(--nc-footer-text-rgb, 255, 255, 255), 0.08);
+  padding-top: 2rem;
+}
+
+.nc-footer__bottom--flush {
+  border-top: 0;
+  padding-top: 0;
 }
 
 .nc-footer__bottom-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.6rem;
   text-align: center;
 }
 
 .nc-footer__social {
   justify-content: center;
+  margin-bottom: 1rem;
 }
 
 .nc-footer__social a {
-  color: #fff;
+  color: var(--nc-footer-text, #fff);
 }
 
-.nc-footer__payment .nc-payment-icons {
+.nc-footer__payment {
+  width: 100%;
+}
+
+.nc-footer__payment-list {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-footer__payment-item {
+  display: flex;
+  padding: 0.5rem;
+}
+
+.nc-footer__payment-item .nc-payment-icon {
+  display: block;
+  width: 3.8rem;
+  height: 2.4rem;
 }
 
 .nc-footer__copyright {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.9);
+  margin: 1rem 0 0;
+  color: rgba(var(--nc-footer-text-rgb, 255, 255, 255), 0.9);
   font-size: 1.1rem;
-  line-height: 1.6;
-  letter-spacing: 0.06rem;
+  line-height: 1.7;
+  letter-spacing: 0.07rem;
+}
+
+.nc-footer__copyright:first-child {
+  margin-top: 0;
+}
+
+.nc-footer__copyright a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nc-footer__copyright a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-footer__bottom {
+    padding-top: 4rem;
+  }
+
+  .nc-footer__payment-list {
+    max-width: none;
+  }
+
+  .nc-footer__copyright {
+    margin-top: 1.1rem;
+  }
 }

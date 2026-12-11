@@ -23,21 +23,27 @@
             "image_width": 100,
             "radius": 12,
             "link": "",
-            "alignment": "center"
+            "alignment": "center",
+            "width_desktop": "33",
+            "width_mobile": "100"
           }
         },
         "customer-care": {
           "type": "link_list",
           "settings": {
             "heading": "Customer Care",
-            "menu": "footer"
+            "menu": "footer",
+            "width_desktop": "25",
+            "width_mobile": "100"
           }
         },
         "terms": {
           "type": "link_list",
           "settings": {
             "heading": "Terms",
-            "menu": "terms"
+            "menu": "terms",
+            "width_desktop": "33",
+            "width_mobile": "50"
           }
         }
       },
@@ -52,7 +58,7 @@
         "color_heading": "#FFFFFF",
         "show_payment_icons": true,
         "show_social": false,
-        "copyright_text": "© 2026, NovaCare, Top C Group LLC® All rights reserved.",
+        "copyright_text": "© [year], [shop], Top C Group LLC® All rights reserved.",
         "padding_top": 32,
         "padding_bottom": 20
       }

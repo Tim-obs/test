@@ -111,6 +111,32 @@
       "decrease": "Decrease quantity",
       "increase": "Increase quantity",
       "view_media": "View image {{ index }}"
+    },
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "buy_now": "Buy it now",
+      "quantity": "Quantity",
+      "quantity_decrease": "Decrease quantity for {{ title }}",
+      "quantity_increase": "Increase quantity for {{ title }}",
+      "variant_label": "Options",
+      "sticky_label": "Add {{ title }} to cart",
+      "rating_placeholder": "Rating stars appear here when this product has reviews."
+    },
+    "gallery": {
+      "label": "Product media",
+      "slide": "slide",
+      "slide_label": "{{ index }} of {{ total }}",
+      "thumbnail_label": "Show media {{ index }} of {{ total }}",
+      "thumbnails": "Media thumbnails",
+      "previous": "Previous media",
+      "next": "Next media",
+      "thumbs_previous": "Scroll thumbnails left",
+      "thumbs_next": "Scroll thumbnails right",
+      "dot_label": "Go to media {{ index }}",
+      "play_video": "Play video",
+      "pause_video": "Pause video"
     }
   },
   "cart": {

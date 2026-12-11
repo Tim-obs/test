@@ -92,7 +92,7 @@
     </div>
   {%- endif -%}
 
-  <div class="nc-footer__bottom{% if section.blocks.size == 0 %} nc-footer__bottom--flush{% endif %}">
+  <div class="nc-footer__bottom{% if f_reveal == 0 %} nc-footer__bottom--flush{% endif %} nc-reveal" style="--nc-reveal-index: {{ f_reveal }};">
     <div class="nc-footer__bottom-inner nc-page-width">
       {%- if section.settings.show_social and f_has_social -%}
         <ul class="nc-social nc-footer__social" role="list">

@@ -167,6 +167,7 @@
     --mp-text: {{ mp_c }};
     --mp-text-rgb: {{ mp_c.red }}, {{ mp_c.green }}, {{ mp_c.blue }};
     --mp-body-text: rgba({{ mp_c.red }}, {{ mp_c.green }}, {{ mp_c.blue }}, 0.9);
+    --mp-input-border: rgba({{ mp_c.red }}, {{ mp_c.green }}, {{ mp_c.blue }}, 0.55);
     {%- endif %}
     {%- if section.settings.color_heading != blank %}
     --mp-heading: {{ section.settings.color_heading }};
@@ -504,6 +505,7 @@
       label: mp_atc_label,
       show_image: section.settings.sticky_atc_image,
       show_select: section.settings.sticky_atc_variant_select,
+      labels: section.settings.sticky_atc_select_labels,
       uppercase: mp_atc_uppercase,
       hover: mp_atc_hover
     -%}
@@ -606,7 +608,13 @@
     { "type": "header", "content": "Sticky add to cart" },
     { "type": "checkbox", "id": "sticky_atc", "label": "Show sticky add-to-cart bar", "default": true },
     { "type": "checkbox", "id": "sticky_atc_image", "label": "Show product image (desktop)", "default": true },
-    { "type": "checkbox", "id": "sticky_atc_variant_select", "label": "Show variant dropdown", "default": false },
+    { "type": "checkbox", "id": "sticky_atc_variant_select", "label": "Show variant dropdown (tablet and desktop)", "default": false },
+    {
+      "type": "textarea",
+      "id": "sticky_atc_select_labels",
+      "label": "Variant dropdown labels",
+      "info": "Optional. One label per line, in variant order, e.g. \"2 Visors (Most Popular)\". Blank = variant names."
+    },
     {
       "type": "select",
       "id": "sticky_atc_price",

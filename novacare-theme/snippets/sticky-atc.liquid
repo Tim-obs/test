@@ -12,7 +12,8 @@
   - section_id {String}
   - label {String} button label
   - show_image {Boolean} default true
-  - show_select {Boolean} show a variant dropdown (products with several variants)
+  - show_select {Boolean} show a variant dropdown (products with several variants; tablet and desktop only, like live)
+  - labels {String} optional dropdown labels, one per line in variant order (blank line = variant name)
   - uppercase {Boolean}, hover {String} 'collapse' | 'theme' (same look as the main button)
 {%- endcomment -%}
 {%- liquid
@@ -25,6 +26,7 @@
   if show_select and product.has_only_default_variant == false
     assign sa_select = true
   endif
+  assign sa_labels = labels | default: '' | newline_to_br | split: '<br />'
 -%}
 <div
   class="nc-sticky-atc{% if sa_select %} nc-sticky-atc--select{% endif %}"
@@ -47,8 +49,10 @@
         <label class="nc-visually-hidden" for="StickyVariant-{{ section_id }}">{{ 'products.product.variant_label' | t }}</label>
         <select id="StickyVariant-{{ section_id }}" class="nc-select nc-sticky-atc__select" data-nc-sticky-select>
           {%- for v in product.variants -%}
+            {%- assign sa_option = sa_labels[forloop.index0] | strip -%}
+            {%- if sa_option == blank -%}{%- assign sa_option = v.title -%}{%- endif -%}
             <option value="{{ v.id }}"{% if v.id == sa_variant.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>
-              {{- v.title | escape }}{% unless v.available %} - {{ 'products.product.sold_out' | t }}{% endunless -%}
+              {{- sa_option | escape }}{% unless v.available %} - {{ 'products.product.sold_out' | t }}{% endunless -%}
             </option>
           {%- endfor -%}
         </select>

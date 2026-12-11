@@ -1,7 +1,11 @@
+/* Section divider: an inline SVG wave scaled to the full width (live: 60px desktop / 30px mobile; two translucent
+   humps at 40% and 20% behind a solid wave in the colour of the next section). The SVG overlaps a 1px bottom border
+   of the same colour, so no hairline shows between the divider and the next section at fractional positions. */
 .nc-divider {
   display: block;
   overflow: hidden;
   line-height: 0;
+  border-bottom: 1px solid currentColor;
 }
 
 .nc-divider__svg {

@@ -13,6 +13,7 @@
   --mp-border: rgba(var(--mp-text-rgb), 0.12);
   --mp-btn-bg: var(--nc-color-button);
   --mp-btn-text: var(--nc-color-button-text);
+  --mp-input-border: var(--nc-input-border);
   display: block;
   padding-top: var(--mp-pt-mobile, 0px);
   padding-bottom: var(--mp-pb-mobile, 16px);
@@ -686,6 +687,52 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
   text-decoration: line-through;
 }
 
+/* Form controls follow the section colours (dark templates); the select caret is drawn in the text colour */
+.nc-product .nc-select,
+.nc-product .nc-quantity {
+  background-color: var(--mp-bg);
+  box-shadow: 0 0 0 1px var(--mp-input-border);
+  color: var(--mp-text);
+}
+
+.nc-product .nc-select:hover {
+  box-shadow: 0 0 0 1px rgba(var(--mp-text-rgb), 0.85);
+}
+
+.nc-product .nc-select:focus,
+.nc-product .nc-quantity:focus-within {
+  box-shadow: 0 0 0 1px var(--mp-text);
+}
+
+.nc-product .nc-select:focus-visible {
+  box-shadow: 0 0 0 1px var(--mp-text), 0 0 0 4px rgba(var(--mp-text-rgb), 0.15);
+}
+
+.nc-variant-picker__select-wrap,
+.nc-sticky-atc__select-wrap {
+  position: relative;
+}
+
+.nc-product .nc-variant-picker__select,
+.nc-product .nc-sticky-atc__select {
+  background-image: none;
+}
+
+.nc-variant-picker__select-wrap::after,
+.nc-sticky-atc__select-wrap::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 1.4rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: -0.8rem;
+  background-color: var(--mp-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
 /* ---------------------------------------------------------------- 5. Add to cart (main + sticky bar) */
 /* Look: 2px inset ring + fill layer (radius - 2px) behind the label. Hover (collapse): the fill shrinks from the
    centre (scaleX 0, .3s), the label turns the button colour, the ring stays -> outlined button. */
@@ -995,7 +1042,7 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
 }
 
 .nc-sticky-atc__select-wrap {
-  flex: 0 1 18rem;
+  flex: 0 1 32rem;
   min-width: 0;
 }
 
@@ -1028,16 +1075,8 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
 }
 
 @media screen and (max-width: 749px) {
-  .nc-sticky-atc--select .nc-sticky-atc__inner {
-    flex-wrap: wrap;
-  }
-
-  .nc-sticky-atc--select .nc-sticky-atc__text {
-    flex-basis: 100%;
-  }
-
-  .nc-sticky-atc--select .nc-sticky-atc__select-wrap {
-    flex: 1 1 0;
+  .nc-sticky-atc__select-wrap {
+    display: none;
   }
 }
 

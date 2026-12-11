@@ -1,6 +1,6 @@
 {%- comment -%}
   Decorative divider between two sections: a layered wave (or curve / slant) in the colour of the next section.
-  Original artwork (inline SVG). Measured live height: 60px desktop / 30px mobile.
+  Original artwork (inline SVG paths fitted to the measured live outline). Live height: 60px desktop / 30px mobile.
 {%- endcomment -%}
 {{ 'section-section-divider.css' | asset_url | stylesheet_tag }}
 {%- style -%}
@@ -16,16 +16,16 @@
   }
 {%- endstyle -%}
 <div class="nc-divider nc-divider--{{ section.settings.shape }}{% if section.settings.flip %} nc-divider--flip{% endif %}" aria-hidden="true">
-  <svg class="nc-divider__svg" viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <svg class="nc-divider__svg" viewBox="0 0 1440 60" preserveAspectRatio="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
     {%- case section.settings.shape -%}
       {%- when 'curve' -%}
-        <path d="M0 100V60Q720-20 1440 60v40Z" fill="currentColor"/>
+        <path d="M0 60V36Q720-12 1440 36v24Z" fill="currentColor"/>
       {%- when 'slant' -%}
-        <path d="M0 100 1440 0v100Z" fill="currentColor"/>
+        <path d="M0 60 1440 0v60Z" fill="currentColor"/>
       {%- else -%}
-        <path d="M0 74C190 36 430 4 700 6c250 2 500 34 740 30v64H0Z" fill="currentColor" opacity=".35"/>
-        <path d="M0 62c260 10 520 22 760 30 260 8 480-10 680-38v46H0Z" fill="currentColor" opacity=".45"/>
-        <path d="M0 52c300 26 620 50 900 40 210-8 380-42 540-52v60H0Z" fill="currentColor"/>
+        <path d="M0,46C16.7,43.4 66.7,34 100,30.2C133.3,26.4 166.7,25.5 200,23.3C233.3,21 266.7,18.6 300,16.6C333.3,14.5 366.7,12.6 400,10.9C433.3,9.3 466.7,7.7 500,6.7C533.3,5.7 566.7,5 600,5C633.3,5 666.7,5.7 700,6.6C733.3,7.5 766.7,8.8 800,10.4C833.3,12 866.7,14.1 900,16C933.3,17.8 966.7,18.9 1000,21.6C1033.3,24.3 1083.3,30.3 1100,32V60H0Z" fill="currentColor" opacity=".4"/>
+        <path d="M40,52C58.3,49.9 115,42.4 150,39.2C185,36 216.7,34.9 250,32.8C283.3,30.6 316.7,28.2 350,26.3C383.3,24.4 416.7,22.6 450,21.3C483.3,19.9 516.7,18.7 550,18.2C583.3,17.7 616.7,17.7 650,18.2C683.3,18.6 716.7,19.8 750,21.1C783.3,22.3 815,23 850,25.8C885,28.6 941.7,36 960,38V60H40Z" fill="currentColor" opacity=".2"/>
+        <path d="M0,29.8C20,31.2 80,35.6 120,38.1C160,40.6 200,42.9 240,44.7C280,46.6 320,48.5 360,49.4C400,50.3 440,50.7 480,50.2C520,49.8 560,48.4 600,46.7C640,45.1 680,42.9 720,40.5C760,38.2 800,35.4 840,32.7C880,30.1 920,27.1 960,24.6C1000,22.1 1040,19.5 1080,17.5C1120,15.6 1160,13.7 1200,12.8C1240,11.9 1280,11.7 1320,12.1C1360,12.5 1420,14.5 1440,15V60H0Z" fill="currentColor"/>
     {%- endcase -%}
   </svg>
 </div>

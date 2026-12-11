@@ -1,0 +1,116 @@
+/* Image banner (sections/image-banner.liquid): full-width image with a content box. Below 750px the box is stacked
+   under the image ("stack") or laid over it ("overlay"). Box content flows normally (block margins collapse). */
+.nc-banner {
+  position: relative;
+}
+
+.nc-banner__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--nc-banner-ratio, 1.7778);
+  background-color: rgba(18, 18, 18, 0.1);
+}
+
+.nc-banner--small .nc-banner__media { aspect-ratio: auto; height: 250px; }
+.nc-banner--medium .nc-banner__media { aspect-ratio: auto; height: 350px; }
+.nc-banner--large .nc-banner__media { aspect-ratio: auto; height: 450px; }
+
+.nc-banner__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nc-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: #000;
+  opacity: var(--nc-banner-overlay, 0);
+  pointer-events: none;
+}
+
+.nc-banner__box {
+  width: 100%;
+  padding: var(--nc-banner-box-py, 40px) var(--nc-banner-box-px, 35px);
+  border-radius: var(--nc-banner-box-r-m, 0px);
+  background-color: var(--nc-banner-box-bg, #fff);
+}
+
+.nc-banner__box > .nc-cb:first-child { margin-top: 0; }
+.nc-banner__box > .nc-cb:last-child { margin-bottom: 0; }
+
+.nc-banner__box--align-m-left { text-align: left; }
+.nc-banner__box--align-m-center { text-align: center; }
+.nc-banner__box--align-m-right { text-align: right; }
+
+/* Mobile overlay: the box sits centred on the image. */
+@media screen and (max-width: 749px) {
+  .nc-banner--mobile-overlay .nc-banner__layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+  }
+
+  .nc-banner--mobile-overlay .nc-banner__inner {
+    width: 100%;
+  }
+
+  .nc-banner--mobile-overlay .nc-banner__box {
+    border-radius: var(--nc-banner-box-r, 24px);
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .nc-banner__layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .nc-banner__inner {
+    display: flex;
+    width: 100%;
+    max-width: var(--nc-page-width, 1400px);
+    height: 100%;
+    margin: 0 auto;
+    padding: var(--nc-banner-pad, 50px);
+  }
+
+  .nc-banner__inner--v-top { align-items: flex-start; }
+  .nc-banner__inner--v-middle { align-items: center; }
+  .nc-banner__inner--v-bottom { align-items: flex-end; }
+  .nc-banner__inner--h-left { justify-content: flex-start; }
+  .nc-banner__inner--h-center { justify-content: center; }
+  .nc-banner__inner--h-right { justify-content: flex-end; }
+
+  .nc-banner__box {
+    width: auto;
+    flex: 0 1 var(--nc-banner-box-w, 900px);
+    max-width: 100%;
+    max-height: 100%;
+    overflow: auto;
+    border-radius: var(--nc-banner-box-r, 24px);
+    pointer-events: auto;
+  }
+
+  .nc-banner__box--align-left { text-align: left; }
+  .nc-banner__box--align-center { text-align: center; }
+  .nc-banner__box--align-right { text-align: right; }
+
+  .nc-banner--small .nc-banner__media { height: 400px; }
+  .nc-banner--medium .nc-banner__media { height: 560px; }
+  .nc-banner--large .nc-banner__media { height: 720px; }
+}
+
+/* No box background: text directly on the image (white box padding removed). */
+.nc-banner--no-box .nc-banner__box {
+  background-color: transparent;
+}
