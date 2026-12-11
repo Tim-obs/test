@@ -2,15 +2,15 @@
 
 Date: 11 December 2026.
 
-## Live status (v4, 11 December 2026)
+## Live status (v5, 11 December 2026)
 
-**NovaCare v4 is the live theme on novahcare.us** (theme id 191590007020). The earlier uploads stay in Online Store ›
-Themes, unpublished; you can delete them.
+**NovaCare v5 is the live theme on novahcare.us** (theme id 191590465772). v5 is v4 with the review photos read from
+Shopify's CDN. The earlier uploads (v1 to v4) stay in Online Store › Themes, unpublished; you can delete them.
 
 | | |
 |---|---|
-| ZIP of the live theme | `novacare-build/dist/novacare-theme.zip`, 602,867 bytes, 214 files |
-| Checked | Shopify upload rules 0 errors / 0 warnings; 98 Liquid files pass a strict parse; 30 templates render; 12 real cart tests on the live store pass (below) |
+| ZIP of the live theme | `novacare-build/dist/novacare-theme.zip`, 601,155 bytes, 214 files |
+| Checked | Shopify upload rules 0 errors / 0 warnings; 98 Liquid files pass a strict parse; 30 templates render; 12 real cart tests on the live v5 store pass (below) |
 
 What is set up in the store:
 
@@ -23,7 +23,9 @@ What is set up in the store:
 - **Bundle prices:** automatic discounts "Buy 2" and "BUY 4" (fire guard) and "2 Visors" / "3 Visors".
 - **Pages (11), blogs (News, Life Saved Stories), articles, menus** (Main menu, Customer Care footer, Terms),
   **14 URL redirects** (old handles, the old order-tracking app URL, dead blog links).
-- **Review photos:** in Content › Files and served from Shopify's CDN instead of Loox.
+- **Review photos:** 488 photos in Content › Files, served from Shopify's CDN instead of Loox. Files also holds 239
+  small `*_thumb` copies that the theme does not use (Shopify renamed them on upload); they are harmless and can be
+  deleted.
 
 Real cart tests on the live store (offer → cart): device Buy 1 / 2 / 4 = $59.99 / $119.98 / $239.96 with
 mask + tube (+ pouch from Buy 2) + warranty at $0; fire guard 1 / 2 / 4 = $37.99 / $59.98 / $89.96; visor 1 / 2 / 3
