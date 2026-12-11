@@ -1,56 +1,137 @@
-{%- comment -%} Customer login + password recovery (toggled with #recover). {%- endcomment -%}
+{%- comment -%}
+  Customer login + password recovery (classic customer accounts).
+  Live uses Shopify's hosted customer accounts, so this page only shows if the store switches back to classic accounts.
+  Layout (specs customers__login.md, token based): 480px column, centred h1, 45px fields 16px apart, full-width button,
+  accent text links. The recover form opens with the #recover anchor (CSS :target), so it works without JavaScript; it
+  is forced open when it comes back with errors. assets/customer.js moves focus to error and success messages.
+{%- endcomment -%}
 {{ 'component-customer.css' | asset_url | stylesheet_tag }}
-<div class="nc-customer nc-customer--narrow nc-page-width">
+<script src="{{ 'customer.js' | asset_url }}" defer="defer"></script>
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nc-section-pt: {{ section.settings.padding_top }}px;
+    --nc-section-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+{%- liquid
+  assign cl_recover_open = false
+  assign cl_recover_success = false
+-%}
+{%- capture cl_recover_form -%}
+  {%- form 'recover_customer_password', class: 'nc-customer__form' -%}
+    {%- if form.errors -%}{%- assign cl_recover_open = true -%}{%- endif -%}
+    {%- if form.posted_successfully? -%}
+      {%- assign cl_recover_success = true -%}
+      <p class="nc-form-message nc-form-message--success" role="status" tabindex="-1" data-nc-focus>{%- render 'icon-check', size: 14 -%}{{ 'customer.recover_password.success' | t }}</p>
+    {%- endif -%}
+    {%- render 'form-errors', form: form, id: 'NcRecoverErrors' -%}
+    <div class="nc-field">
+      <input
+        class="nc-field__input"
+        type="email"
+        id="NcRecoverEmail"
+        name="email"
+        autocomplete="email"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        required
+        placeholder="{{ 'customer.login_page.email' | t }}"
+        {% if form.errors %}aria-invalid="true" aria-describedby="NcRecoverErrors"{% endif %}
+      >
+      <label class="nc-field__label" for="NcRecoverEmail">{{ 'customer.login_page.email' | t }}</label>
+    </div>
+    <button type="submit" class="nc-button nc-button--full">{{ 'customer.login_page.submit' | t }}</button>
+    <a href="#login" class="nc-customer__link">{{ 'customer.login_page.cancel' | t }}</a>
+  {%- endform -%}
+{%- endcapture -%}
+<nc-customer class="nc-customer nc-customer--narrow nc-section nc-page-width{% if cl_recover_open %} nc-customer--recover-open{% endif %}">
   <div class="nc-customer__recover" id="recover" tabindex="-1">
     <h1 class="nc-customer__title nc-h1">{{ 'customer.recover_password.title' | t }}</h1>
     <p class="nc-customer__text">{{ 'customer.recover_password.subtext' | t }}</p>
-    {%- form 'recover_customer_password', class: 'nc-customer__form' -%}
-      {%- if form.posted_successfully? -%}
-        <p class="nc-form-message nc-form-message--success" role="status" tabindex="-1" autofocus>{%- render 'icon-check', size: 14 -%}{{ 'customer.recover_password.success' | t }}</p>
-      {%- endif -%}
-      {%- render 'form-errors', form: form -%}
-      <div class="nc-field">
-        <input class="nc-field__input" type="email" id="NcRecoverEmail" name="email" autocomplete="email" autocorrect="off" autocapitalize="off" required placeholder="{{ 'customer.login_page.email' | t }}">
-        <label class="nc-field__label" for="NcRecoverEmail">{{ 'customer.login_page.email' | t }}</label>
-      </div>
-      <button type="submit" class="nc-button nc-button--full">{{ 'customer.login_page.submit' | t }}</button>
-      <a href="#login" class="nc-customer__link">{{ 'customer.login_page.cancel' | t }}</a>
-    {%- endform -%}
+    {{ cl_recover_form }}
   </div>
 
-  <div class="nc-customer__login" id="login">
+  <div class="nc-customer__login" id="login" tabindex="-1">
     <h1 class="nc-customer__title nc-h1">{{ 'customer.login_page.title' | t }}</h1>
+    {%- if cl_recover_success -%}
+      <p class="nc-form-message nc-form-message--success nc-customer__notice" role="status" tabindex="-1" data-nc-focus>{%- render 'icon-check', size: 14 -%}{{ 'customer.recover_password.success' | t }}</p>
+    {%- endif -%}
     {%- form 'customer_login', class: 'nc-customer__form', novalidate: 'novalidate' -%}
-      {%- render 'form-errors', form: form -%}
+      {%- render 'form-errors', form: form, id: 'NcLoginErrors' -%}
       <div class="nc-field">
-        <input class="nc-field__input" type="email" id="NcLoginEmail" name="customer[email]" autocomplete="email" autocorrect="off" autocapitalize="off" required placeholder="{{ 'customer.login_page.email' | t }}">
+        <input
+          class="nc-field__input"
+          type="email"
+          id="NcLoginEmail"
+          name="customer[email]"
+          autocomplete="email"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          required
+          placeholder="{{ 'customer.login_page.email' | t }}"
+          {% if form.errors contains 'form' or form.errors contains 'email' %}aria-invalid="true" aria-describedby="NcLoginErrors"{% endif %}
+        >
         <label class="nc-field__label" for="NcLoginEmail">{{ 'customer.login_page.email' | t }}</label>
       </div>
       {%- if form.password_needed -%}
         <div class="nc-field">
-          <input class="nc-field__input" type="password" id="NcLoginPassword" name="customer[password]" autocomplete="current-password" required placeholder="{{ 'customer.login_page.password' | t }}">
+          <input
+            class="nc-field__input"
+            type="password"
+            id="NcLoginPassword"
+            name="customer[password]"
+            autocomplete="current-password"
+            required
+            placeholder="{{ 'customer.login_page.password' | t }}"
+            {% if form.errors contains 'form' or form.errors contains 'password' %}aria-invalid="true" aria-describedby="NcLoginErrors"{% endif %}
+          >
           <label class="nc-field__label" for="NcLoginPassword">{{ 'customer.login_page.password' | t }}</label>
         </div>
-        <a href="#recover" class="nc-customer__link">{{ 'customer.login_page.forgot_password' | t }}</a>
+        <a href="#recover" class="nc-customer__link nc-customer__link--start">{{ 'customer.login_page.forgot_password' | t }}</a>
       {%- endif -%}
       <button type="submit" class="nc-button nc-button--full">{{ 'customer.login_page.sign_in' | t }}</button>
       <a href="{{ routes.account_register_url }}" class="nc-customer__link">{{ 'customer.login_page.create_account' | t }}</a>
     {%- endform -%}
+
     {%- if shop.checkout.guest_login -%}
       <div class="nc-customer__guest">
-        <h2 class="nc-h3">{{ 'customer.login_page.guest_title' | t }}</h2>
-        {%- form 'guest_login' -%}
+        <h2 class="nc-customer__subtitle nc-h3">{{ 'customer.login_page.guest_title' | t }}</h2>
+        {%- form 'guest_login', class: 'nc-customer__form' -%}
           <button type="submit" class="nc-button nc-button--secondary nc-button--full">{{ 'customer.login_page.guest_continue' | t }}</button>
         {%- endform -%}
       </div>
     {%- endif -%}
   </div>
-</div>
+</nc-customer>
 
 {% schema %}
 {
   "name": "Customer login",
   "tag": "section",
-  "class": "nc-customer-section"
+  "class": "nc-customer-section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    }
+  ]
 }
 {% endschema %}

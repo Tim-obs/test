@@ -1,3 +1,5 @@
+/* Gift card page (templates/gift_card.liquid, JS: assets/gift-card.js): logo, then a centred card with the balance,
+   the code and its copy button, the expiry or state, the sender's message and the actions. Printable. */
 .nc-gift-card {
   max-width: calc(60rem + 2 * var(--nc-page-padding));
   padding-top: 4rem;
@@ -9,9 +11,23 @@
   margin-bottom: 3rem;
 }
 
+.nc-gift-card__logo-link {
+  display: inline-block;
+  color: var(--nc-color-heading);
+  text-decoration: none;
+}
+
 .nc-gift-card__logo {
   width: var(--nc-logo-width);
   height: auto;
+}
+
+.nc-gift-card__shop {
+  font-family: var(--nc-font-heading-family);
+  font-size: var(--nc-h2-size);
+  font-weight: var(--nc-font-heading-weight);
+  letter-spacing: var(--nc-heading-letter-spacing);
+  line-height: var(--nc-heading-line-height);
 }
 
 .nc-gift-card__card {
@@ -26,6 +42,7 @@
 
 .nc-gift-card__title {
   margin: 0;
+  font-size: var(--nc-h2-size);
 }
 
 .nc-gift-card__balance {
@@ -37,30 +54,94 @@
   line-height: 1.1;
 }
 
+.nc-gift-card__state {
+  margin: 0;
+  padding: 0.2rem 1.2rem;
+  border-radius: 2rem;
+  background-color: rgba(var(--nc-color-text-rgb), 0.08);
+  font-size: 1.3rem;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+}
+
 .nc-gift-card__code-wrap {
   width: 100%;
   max-width: 36rem;
   text-align: left;
 }
 
+.nc-gift-card__code-field {
+  position: relative;
+}
+
 .nc-gift-card__code {
+  padding-right: 5rem;
+  padding-left: 5rem;
   letter-spacing: 0.2rem;
   text-align: center;
 }
 
+.nc-gift-card__copy {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nc-color-text);
+}
+
+.nc-gift-card__copy:hover {
+  color: var(--nc-color-link);
+}
+
+nc-gift-card:not(:defined) .nc-gift-card__copy {
+  display: none;
+}
+
+.nc-gift-card__status {
+  min-height: 2rem;
+  margin: 0.6rem 0 0;
+  text-align: center;
+}
+
 .nc-gift-card__message {
+  align-self: stretch;
   margin: 0;
+  padding: 1.2rem 2rem;
+  border-left: 3px solid var(--nc-color-accent);
+  font-style: italic;
+  text-align: left;
 }
 
 .nc-gift-card__actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
+  align-self: stretch;
   gap: 1rem;
 }
 
-@media print {
+@media screen and (min-width: 750px) {
   .nc-gift-card__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-self: center;
+  }
+}
+
+@media print {
+  .nc-gift-card__actions,
+  .nc-gift-card__copy {
     display: none;
+  }
+
+  .nc-gift-card__card {
+    box-shadow: none;
   }
 }

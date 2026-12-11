@@ -1,6 +1,15 @@
-{%- comment -%} Customer addresses: list, edit, delete, add new. {%- endcomment -%}
+{%- comment -%}
+  Customer addresses: list, edit, delete (with a confirmation, assets/customer.js), add new. Classic customer accounts.
+{%- endcomment -%}
 {{ 'component-customer.css' | asset_url | stylesheet_tag }}
-<div class="nc-customer nc-page-width">
+<script src="{{ 'customer.js' | asset_url }}" defer="defer"></script>
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nc-section-pt: {{ section.settings.padding_top }}px;
+    --nc-section-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+<nc-customer class="nc-customer nc-section nc-page-width">
   <div class="nc-customer__head">
     <h1 class="nc-customer__title nc-h1">{{ 'customer.addresses.title' | t }}</h1>
     <a href="{{ routes.account_url }}" class="nc-customer__link">{{ 'customer.account.return' | t }}</a>
@@ -15,11 +24,11 @@
     {%- endform -%}
   </details>
 
-  <ul class="nc-customer__address-list" role="list">
-    {%- paginate customer.addresses by 10 -%}
+  {%- paginate customer.addresses by 10 -%}
+    <ul class="nc-customer__address-list nc-list-unstyled" role="list">
       {%- for address in customer.addresses -%}
         <li class="nc-customer__address">
-          {%- if address == customer.default_address -%}<p class="nc-badge">{{ 'customer.addresses.default' | t }}</p>{%- endif -%}
+          {%- if address == customer.default_address -%}<p class="nc-customer__default">{{ 'customer.addresses.default' | t }}</p>{%- endif -%}
           {%- render 'customer-address', address: address -%}
           <details class="nc-customer__edit">
             <summary class="nc-button nc-button--secondary nc-button--small">{{ 'customer.addresses.edit' | t }}</summary>
@@ -35,21 +44,37 @@
           </form>
         </li>
       {%- endfor -%}
-      {%- if paginate.pages > 1 -%}{%- render 'pagination', paginate: paginate -%}{%- endif -%}
-    {%- endpaginate -%}
-  </ul>
-</div>
-<script>
-  document.addEventListener('submit', function (event) {
-    var form = event.target.closest && event.target.closest('form[data-nc-confirm]');
-    if (form && !window.confirm(form.getAttribute('data-nc-confirm'))) event.preventDefault();
-  });
-</script>
+    </ul>
+    {%- if paginate.pages > 1 -%}{%- render 'pagination', paginate: paginate, class: 'nc-customer__pagination' -%}{%- endif -%}
+  {%- endpaginate -%}
+</nc-customer>
 
 {% schema %}
 {
   "name": "Customer addresses",
   "tag": "section",
-  "class": "nc-customer-section"
+  "class": "nc-customer-section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    }
+  ]
 }
 {% endschema %}

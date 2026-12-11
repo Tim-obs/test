@@ -1,23 +1,31 @@
 {%- comment -%}
-  Decorative divider between two sections: a layered wave (or curve / slant) in the colour of the next section.
+  Decorative divider between two sections: a layered wave (or curve / slant / arch) in the colour of the next section.
   Original artwork (inline SVG paths fitted to the measured live outline). Live height: 60px desktop / 30px mobile.
 {%- endcomment -%}
 {{ 'section-section-divider.css' | asset_url | stylesheet_tag }}
 {%- style -%}
   #shopify-section-{{ section.id }} .nc-divider {
+    {%- if section.settings.fluid_height %}
+    --nc-divider-height: clamp({{ section.settings.height_mobile }}px, {{ section.settings.fluid_ratio }}vw, {{ section.settings.height }}px);
+    {%- else %}
     --nc-divider-height: {{ section.settings.height_mobile }}px;
+    {%- endif %}
     background-color: {{ section.settings.color_top }};
     color: {{ section.settings.color_shape }};
   }
+  {%- unless section.settings.fluid_height %}
   @media screen and (min-width: 750px) {
     #shopify-section-{{ section.id }} .nc-divider {
       --nc-divider-height: {{ section.settings.height }}px;
     }
   }
+  {%- endunless %}
 {%- endstyle -%}
 <div class="nc-divider nc-divider--{{ section.settings.shape }}{% if section.settings.flip %} nc-divider--flip{% endif %}" aria-hidden="true">
-  <svg class="nc-divider__svg" viewBox="0 0 1440 60" preserveAspectRatio="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <svg class="nc-divider__svg" viewBox="0 0 1440 {% if section.settings.shape == 'arch' %}100{% else %}60{% endif %}" preserveAspectRatio="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
     {%- case section.settings.shape -%}
+      {%- when 'arch' -%}
+        <path d="M0 100Q720-60 1440 100Z" fill="currentColor"/>
       {%- when 'curve' -%}
         <path d="M0 60V36Q720-12 1440 36v24Z" fill="currentColor"/>
       {%- when 'slant' -%}
@@ -43,7 +51,8 @@
       "options": [
         { "value": "wave", "label": "Wave" },
         { "value": "curve", "label": "Curve" },
-        { "value": "slant", "label": "Slant" }
+        { "value": "slant", "label": "Slant" },
+        { "value": "arch", "label": "Arch" }
       ],
       "default": "wave"
     },
@@ -51,7 +60,9 @@
     { "type": "color", "id": "color_shape", "label": "Shape (section below)", "default": "#1F4F7A" },
     { "type": "checkbox", "id": "flip", "label": "Flip horizontally", "default": false },
     { "type": "range", "id": "height", "label": "Height (desktop)", "min": 10, "max": 200, "step": 5, "unit": "px", "default": 60 },
-    { "type": "range", "id": "height_mobile", "label": "Height (mobile)", "min": 10, "max": 120, "step": 5, "unit": "px", "default": 30 }
+    { "type": "range", "id": "height_mobile", "label": "Height (mobile)", "min": 10, "max": 120, "step": 5, "unit": "px", "default": 30 },
+    { "type": "checkbox", "id": "fluid_height", "label": "Scale height with screen width", "info": "Height follows the screen width between the mobile and desktop heights.", "default": false },
+    { "type": "range", "id": "fluid_ratio", "label": "Height (% of screen width)", "min": 1, "max": 10, "step": 0.1, "unit": "%", "default": 2.4 }
   ],
   "presets": [{ "name": "Section divider" }]
 }

@@ -1,6 +1,15 @@
-{%- comment -%} Customer account: order history + default address. {%- endcomment -%}
+{%- comment -%}
+  Customer account: order history and default address (classic customer accounts; live uses Shopify's hosted accounts).
+{%- endcomment -%}
 {{ 'component-customer.css' | asset_url | stylesheet_tag }}
-<div class="nc-customer nc-page-width">
+<script src="{{ 'customer.js' | asset_url }}" defer="defer"></script>
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nc-section-pt: {{ section.settings.padding_top }}px;
+    --nc-section-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+<nc-customer class="nc-customer nc-section nc-page-width">
   <div class="nc-customer__head">
     <h1 class="nc-customer__title nc-h1">{{ 'customer.account.title' | t }}</h1>
     <a href="{{ routes.account_logout_url }}" class="nc-customer__link">{%- render 'icon-account', size: 18 -%}{{ 'customer.account.log_out' | t }}</a>
@@ -48,12 +57,34 @@
       <a href="{{ routes.account_addresses_url }}" class="nc-customer__link">{{ 'customer.account.view_addresses' | t: count: customer.addresses_count }}</a>
     </div>
   </div>
-</div>
+</nc-customer>
 
 {% schema %}
 {
   "name": "Customer account",
   "tag": "section",
-  "class": "nc-customer-section"
+  "class": "nc-customer-section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    }
+  ]
 }
 {% endschema %}

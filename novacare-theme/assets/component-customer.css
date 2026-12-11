@@ -1,7 +1,10 @@
-/* Customer account pages */
+/* Classic customer account pages (sections/main-login, main-register, main-account, main-order, main-addresses,
+   main-activate-account, main-reset-password; JS: assets/customer.js).
+   Live uses Shopify's hosted customer accounts, so these only show if the store goes back to classic accounts.
+   Token-based layout (specs customers__login.md): 480px column for the forms, centred h1 39/48 (29.25/36) with 30px
+   below, 45px fields 16px apart, full-width buttons, 14px accent links underlined on hover. Section padding 52 (39). */
 .nc-customer {
-  padding-top: 3.6rem;
-  padding-bottom: 5.2rem;
+  display: block;
 }
 
 .nc-customer--narrow {
@@ -19,15 +22,29 @@
 }
 
 .nc-customer__title {
-  margin: 0 0 2rem;
+  margin: 0 0 3rem;
+  font-size: var(--nc-h1-size);
 }
 
 .nc-customer__head .nc-customer__title {
   margin: 0;
 }
 
+.nc-customer__subtitle {
+  margin: 0 0 1.6rem;
+}
+
 .nc-customer__text {
-  margin: 0 0 2rem;
+  margin: 0 0 2.4rem;
+}
+
+.nc-customer__title + .nc-customer__text {
+  margin-top: -1.4rem;
+}
+
+.nc-customer__notice {
+  margin: 0 0 1.6rem;
+  text-align: left;
 }
 
 .nc-customer__form {
@@ -37,35 +54,73 @@
   text-align: left;
 }
 
+.nc-customer__form .nc-form-message {
+  margin: 0;
+}
+
 .nc-customer__link {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  color: var(--nc-color-text);
+  color: var(--nc-color-link);
   font-size: 1.4rem;
+  line-height: 1.8;
+  text-decoration: none;
+  text-underline-offset: 0.3rem;
+}
+
+.nc-customer__link:hover {
+  text-decoration: underline;
 }
 
 .nc-customer--narrow .nc-customer__link {
   align-self: center;
 }
 
-/* Login / recover toggle (#recover target) */
+.nc-customer--narrow .nc-customer__link--start {
+  align-self: flex-start;
+  margin-top: -0.6rem;
+}
+
+.nc-customer__row {
+  display: grid;
+  gap: 1.6rem;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-customer__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Login / recover toggle: #recover opens the recover panel (no JavaScript needed); a recover post with errors comes
+   back with nc-customer--recover-open. */
 .nc-customer__recover {
   display: none;
 }
 
-.nc-customer__recover:target {
+.nc-customer__recover:focus,
+.nc-customer__login:focus {
+  outline: none;
+}
+
+.nc-customer__recover:target,
+.nc-customer--recover-open .nc-customer__recover {
   display: block;
 }
 
-.nc-customer__recover:target ~ .nc-customer__login {
+.nc-customer__recover:target ~ .nc-customer__login,
+.nc-customer--recover-open .nc-customer__login {
   display: none;
 }
 
 .nc-customer__guest {
   margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(var(--nc-color-text-rgb), 0.12);
 }
 
+/* Account, order, addresses */
 .nc-customer__columns {
   display: grid;
   gap: 3rem;
@@ -87,12 +142,16 @@
 .nc-customer__table th,
 .nc-customer__table td {
   padding: 1.2rem 1rem;
-  border-bottom: 1px solid var(--nc-color-border);
+  border-bottom: 1px solid rgba(var(--nc-color-text-rgb), 0.12);
   text-align: left;
 }
 
 .nc-customer__table thead th {
   font-weight: var(--nc-font-body-weight-bold);
+}
+
+.nc-customer__table a {
+  color: var(--nc-color-link);
 }
 
 .nc-customer__table--order td:last-child,
@@ -133,9 +192,6 @@
 .nc-customer__address-list {
   display: grid;
   gap: 2rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 @media screen and (min-width: 750px) {
@@ -154,6 +210,22 @@
   box-shadow: var(--nc-card-shadow);
 }
 
+.nc-customer__default {
+  margin: 0;
+  padding: 0.2rem 1rem;
+  border-radius: 2rem;
+  background-color: var(--nc-color-accent);
+  color: var(--nc-color-background);
+  font-size: 1.2rem;
+  line-height: 1.8;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+}
+
 .nc-customer__delete {
   margin: 0;
+}
+
+.nc-customer__pagination {
+  margin-top: 3rem;
 }

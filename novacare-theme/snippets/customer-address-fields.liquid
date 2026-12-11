@@ -7,7 +7,7 @@
   - prefix {String} unique id prefix (e.g. 'new' or address.id)
 {%- endcomment -%}
 {%- assign af = 'NcAddress-' | append: prefix -%}
-<div class="nc-form-row nc-form-row--split">
+<div class="nc-customer__row">
   <div class="nc-field">
     <input class="nc-field__input" type="text" id="{{ af }}-first" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name" placeholder="{{ 'customer.addresses.first_name' | t }}">
     <label class="nc-field__label" for="{{ af }}-first">{{ 'customer.addresses.first_name' | t }}</label>
@@ -29,7 +29,7 @@
   <input class="nc-field__input" type="text" id="{{ af }}-address2" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2" placeholder="{{ 'customer.addresses.address2' | t }}">
   <label class="nc-field__label" for="{{ af }}-address2">{{ 'customer.addresses.address2' | t }}</label>
 </div>
-<div class="nc-form-row nc-form-row--split">
+<div class="nc-customer__row">
   <div class="nc-field">
     <input class="nc-field__input" type="text" id="{{ af }}-city" name="address[city]" value="{{ form.city }}" autocomplete="address-level2" placeholder="{{ 'customer.addresses.city' | t }}">
     <label class="nc-field__label" for="{{ af }}-city">{{ 'customer.addresses.city' | t }}</label>
@@ -39,7 +39,7 @@
     <label class="nc-field__label" for="{{ af }}-zip">{{ 'customer.addresses.zip' | t }}</label>
   </div>
 </div>
-<div class="nc-form-row nc-form-row--split">
+<div class="nc-customer__row">
   <div>
     <label class="nc-label" for="{{ af }}-country">{{ 'customer.addresses.country' | t }}</label>
     <select class="nc-select" id="{{ af }}-country" name="address[country]" autocomplete="country-name">
