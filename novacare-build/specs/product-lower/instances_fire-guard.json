@@ -1,736 +1,736 @@
 [
- {
-  "key": "image_slider_WGfmQJ",
-  "type": "image-slider",
-  "settings": {
-   "heading": "<strong>A House Fire Doubles Every 30 Seconds.</strong> <em>Do You Know What's In Your Panel?</em>",
-   "heading_size": "h3",
-   "heading_alignment": "center",
-   "heading_color": "",
-   "highlight_color": "#ff0000",
-   "highlight_2_color": "#01396e",
-   "em_italic": false,
-   "slides_desktop": 3,
-   "slides_mobile": 2,
-   "gap_desktop": 28,
-   "gap_mobile": 12,
-   "peek_mobile": 0,
-   "full_width_mobile": false,
-   "slide_ratio": "square",
-   "slide_ratio_custom": 100,
-   "slide_radius": 0,
-   "show_arrows_desktop": true,
-   "show_arrows_mobile": true,
-   "show_dots_desktop": true,
-   "show_dots_mobile": false,
-   "autoplay": false,
-   "autoplay_speed": 5,
-   "loop": false,
-   "adaptive_height_mobile": true,
-   "desc_background": "#f3f3f3",
-   "desc_alignment": "center",
-   "background_color": "#ffffff",
-   "background_gradient": "",
-   "text_color": "#121212",
-   "padding_top": 0,
-   "padding_bottom": 0,
-   "padding_top_mobile": 0,
-   "padding_bottom_mobile": 0,
-   "reveal": true
+  {
+    "key": "image_slider_WGfmQJ",
+    "type": "image-slider",
+    "settings": {
+      "heading": "<strong>A House Fire Doubles Every 30 Seconds.</strong> <em>Do You Know What's In Your Panel?</em>",
+      "heading_size": "h3",
+      "heading_alignment": "center",
+      "heading_color": "",
+      "highlight_color": "#ff0000",
+      "highlight_2_color": "#01396e",
+      "em_italic": false,
+      "slides_desktop": 3,
+      "slides_mobile": 2,
+      "gap_desktop": 28,
+      "gap_mobile": 12,
+      "peek_mobile": 0,
+      "full_width_mobile": false,
+      "slide_ratio": "square",
+      "slide_ratio_custom": 100,
+      "slide_radius": 0,
+      "show_arrows_desktop": true,
+      "show_arrows_mobile": true,
+      "show_dots_desktop": true,
+      "show_dots_mobile": false,
+      "autoplay": false,
+      "autoplay_speed": 5,
+      "loop": false,
+      "adaptive_height_mobile": true,
+      "desc_background": "#f3f3f3",
+      "desc_alignment": "center",
+      "background_color": "#ffffff",
+      "background_gradient": "",
+      "text_color": "#121212",
+      "padding_top": 0,
+      "padding_bottom": 0,
+      "padding_top_mobile": 0,
+      "padding_bottom_mobile": 0,
+      "reveal": true
+    },
+    "blocks": {
+      "slide_1": {
+        "type": "slide",
+        "settings": {
+          "image_alt": "Home camera footage: smoke fills a kitchen and living room",
+          "video_url": "https://cdn.shopify.com/videos/c/vp/0d1c3f31aef64082b343fd64dad3ecbc/0d1c3f31aef64082b343fd64dad3ecbc.HD-720p-1.6Mbps-104727780.mp4",
+          "video_hls_url": "https://cdn.shopify.com/videos/c/vp/0d1c3f31aef64082b343fd64dad3ecbc/0d1c3f31aef64082b343fd64dad3ecbc.m3u8",
+          "video_poster": "shopify://shop_images/d9cd7dba10a5418da73570470e1e878c.thumbnail.0000000000.jpg",
+          "video_autoplay": true,
+          "video_muted": true,
+          "video_loop": true,
+          "video_play_button": true,
+          "title": "",
+          "text": ""
+        }
+      },
+      "slide_2": {
+        "type": "slide",
+        "settings": {
+          "image_alt": "Security camera footage of a kitchen at night as a fire starts",
+          "video_url": "https://cdn.shopify.com/videos/c/vp/9a2b3228052f4b34b3607665f7804a95/9a2b3228052f4b34b3607665f7804a95.HD-720p-1.6Mbps-104727781.mp4",
+          "video_hls_url": "https://cdn.shopify.com/videos/c/vp/9a2b3228052f4b34b3607665f7804a95/9a2b3228052f4b34b3607665f7804a95.m3u8",
+          "video_poster": "shopify://shop_images/006b6f1ebac54e139a28adbc9299878d.thumbnail.0000000000.jpg",
+          "video_autoplay": true,
+          "video_muted": true,
+          "video_loop": true,
+          "video_play_button": true,
+          "title": "",
+          "text": ""
+        }
+      },
+      "slide_3": {
+        "type": "slide",
+        "settings": {
+          "image_alt": "An electrical panel bursts into flames",
+          "video_url": "https://cdn.shopify.com/videos/c/vp/db15e2f2c925484da7519cec8a817b23/db15e2f2c925484da7519cec8a817b23.HD-720p-1.6Mbps-104727782.mp4",
+          "video_hls_url": "https://cdn.shopify.com/videos/c/vp/db15e2f2c925484da7519cec8a817b23/db15e2f2c925484da7519cec8a817b23.m3u8",
+          "video_poster": "shopify://shop_images/d3d62af88b2e4a26a6cca12318c0e1ba.thumbnail.0000000000.jpg",
+          "video_autoplay": true,
+          "video_muted": true,
+          "video_loop": false,
+          "video_play_button": true,
+          "title": "",
+          "text": ""
+        }
+      },
+      "slide_4": {
+        "type": "slide",
+        "settings": {
+          "image_alt": "A car burns in a driveway at night",
+          "video_url": "https://cdn.shopify.com/videos/c/vp/8c1641b9a36a4f56964a0d157afc54ed/8c1641b9a36a4f56964a0d157afc54ed.HD-720p-1.6Mbps-104727783.mp4",
+          "video_hls_url": "https://cdn.shopify.com/videos/c/vp/8c1641b9a36a4f56964a0d157afc54ed/8c1641b9a36a4f56964a0d157afc54ed.m3u8",
+          "video_poster": "shopify://shop_images/81c7c117cc4444b0955e7ca29ac2fffb.thumbnail.0000000000.jpg",
+          "video_autoplay": true,
+          "video_muted": true,
+          "video_loop": true,
+          "video_play_button": true,
+          "title": "",
+          "text": ""
+        }
+      },
+      "slide_5": {
+        "type": "slide",
+        "settings": {
+          "image_alt": "People escape a smoke-filled room",
+          "video_url": "https://cdn.shopify.com/videos/c/vp/cd1a9affaebc4418bb49d2559c0e53d5/cd1a9affaebc4418bb49d2559c0e53d5.HD-720p-1.6Mbps-104727784.mp4",
+          "video_hls_url": "https://cdn.shopify.com/videos/c/vp/cd1a9affaebc4418bb49d2559c0e53d5/cd1a9affaebc4418bb49d2559c0e53d5.m3u8",
+          "video_poster": "shopify://shop_images/b79a5ea737ee4784818eb950b278ba19.thumbnail.0000000000.jpg",
+          "video_autoplay": true,
+          "video_muted": true,
+          "video_loop": true,
+          "video_play_button": true,
+          "title": "",
+          "text": ""
+        }
+      }
+    },
+    "block_order": [
+      "slide_1",
+      "slide_2",
+      "slide_3",
+      "slide_4",
+      "slide_5"
+    ]
   },
-  "blocks": {
-   "slide_1": {
-    "type": "slide",
+  {
+    "key": "rich_text_9chAiU",
+    "type": "rich-text",
     "settings": {
-     "image_alt": "Home camera footage: smoke fills a kitchen and living room",
-     "video_url": "https://cdn.shopify.com/videos/c/vp/0d1c3f31aef64082b343fd64dad3ecbc/0d1c3f31aef64082b343fd64dad3ecbc.HD-720p-1.6Mbps-104727780.mp4",
-     "video_hls_url": "https://cdn.shopify.com/videos/c/vp/0d1c3f31aef64082b343fd64dad3ecbc/0d1c3f31aef64082b343fd64dad3ecbc.m3u8",
-     "video_poster": "shopify://shop_images/d9cd7dba10a5418da73570470e1e878c.thumbnail.0000000000.jpg",
-     "video_autoplay": true,
-     "video_muted": true,
-     "video_loop": true,
-     "video_play_button": true,
-     "title": "",
-     "text": ""
-    }
-   },
-   "slide_2": {
-    "type": "slide",
-    "settings": {
-     "image_alt": "Security camera footage of a kitchen at night as a fire starts",
-     "video_url": "https://cdn.shopify.com/videos/c/vp/9a2b3228052f4b34b3607665f7804a95/9a2b3228052f4b34b3607665f7804a95.HD-720p-1.6Mbps-104727781.mp4",
-     "video_hls_url": "https://cdn.shopify.com/videos/c/vp/9a2b3228052f4b34b3607665f7804a95/9a2b3228052f4b34b3607665f7804a95.m3u8",
-     "video_poster": "shopify://shop_images/006b6f1ebac54e139a28adbc9299878d.thumbnail.0000000000.jpg",
-     "video_autoplay": true,
-     "video_muted": true,
-     "video_loop": true,
-     "video_play_button": true,
-     "title": "",
-     "text": ""
-    }
-   },
-   "slide_3": {
-    "type": "slide",
-    "settings": {
-     "image_alt": "An electrical panel bursts into flames",
-     "video_url": "https://cdn.shopify.com/videos/c/vp/db15e2f2c925484da7519cec8a817b23/db15e2f2c925484da7519cec8a817b23.HD-720p-1.6Mbps-104727782.mp4",
-     "video_hls_url": "https://cdn.shopify.com/videos/c/vp/db15e2f2c925484da7519cec8a817b23/db15e2f2c925484da7519cec8a817b23.m3u8",
-     "video_poster": "shopify://shop_images/d3d62af88b2e4a26a6cca12318c0e1ba.thumbnail.0000000000.jpg",
-     "video_autoplay": true,
-     "video_muted": true,
-     "video_loop": false,
-     "video_play_button": true,
-     "title": "",
-     "text": ""
-    }
-   },
-   "slide_4": {
-    "type": "slide",
-    "settings": {
-     "image_alt": "A car burns in a driveway at night",
-     "video_url": "https://cdn.shopify.com/videos/c/vp/8c1641b9a36a4f56964a0d157afc54ed/8c1641b9a36a4f56964a0d157afc54ed.HD-720p-1.6Mbps-104727783.mp4",
-     "video_hls_url": "https://cdn.shopify.com/videos/c/vp/8c1641b9a36a4f56964a0d157afc54ed/8c1641b9a36a4f56964a0d157afc54ed.m3u8",
-     "video_poster": "shopify://shop_images/81c7c117cc4444b0955e7ca29ac2fffb.thumbnail.0000000000.jpg",
-     "video_autoplay": true,
-     "video_muted": true,
-     "video_loop": true,
-     "video_play_button": true,
-     "title": "",
-     "text": ""
-    }
-   },
-   "slide_5": {
-    "type": "slide",
-    "settings": {
-     "image_alt": "People escape a smoke-filled room",
-     "video_url": "https://cdn.shopify.com/videos/c/vp/cd1a9affaebc4418bb49d2559c0e53d5/cd1a9affaebc4418bb49d2559c0e53d5.HD-720p-1.6Mbps-104727784.mp4",
-     "video_hls_url": "https://cdn.shopify.com/videos/c/vp/cd1a9affaebc4418bb49d2559c0e53d5/cd1a9affaebc4418bb49d2559c0e53d5.m3u8",
-     "video_poster": "shopify://shop_images/b79a5ea737ee4784818eb950b278ba19.thumbnail.0000000000.jpg",
-     "video_autoplay": true,
-     "video_muted": true,
-     "video_loop": true,
-     "video_play_button": true,
-     "title": "",
-     "text": ""
-    }
-   }
+      "content_alignment": "center",
+      "content_alignment_mobile": "center",
+      "content_width": "page",
+      "background_color": "",
+      "text_color": "#2e2a39",
+      "padding_top": 20,
+      "padding_bottom": 12,
+      "padding_top_mobile": 15,
+      "padding_bottom_mobile": 9,
+      "reveal": true
+    },
+    "blocks": {
+      "heading_1": {
+        "type": "heading",
+        "settings": {
+          "heading": "<strong>It Always Starts When Everyone's Asleep.</strong>",
+          "heading_size": "h3",
+          "heading_color": "",
+          "highlight_color": "#ff0000",
+          "highlight_2_color": "",
+          "em_italic": true,
+          "effect": "none",
+          "margin_top": 0,
+          "margin_bottom": 0
+        }
+      },
+      "heading_2": {
+        "type": "heading",
+        "settings": {
+          "heading": "<strong>Or not home at all !</strong>",
+          "heading_size": "h3",
+          "heading_color": "",
+          "highlight_color": "#1f4f7a",
+          "highlight_2_color": "",
+          "em_italic": true,
+          "effect": "none",
+          "margin_top": 15,
+          "margin_bottom": 15
+        }
+      }
+    },
+    "block_order": [
+      "heading_1",
+      "heading_2"
+    ]
   },
-  "block_order": [
-   "slide_1",
-   "slide_2",
-   "slide_3",
-   "slide_4",
-   "slide_5"
-  ]
- },
- {
-  "key": "rich_text_9chAiU",
-  "type": "rich-text",
-  "settings": {
-   "content_alignment": "center",
-   "content_alignment_mobile": "center",
-   "content_width": "page",
-   "background_color": "",
-   "text_color": "#2e2a39",
-   "padding_top": 20,
-   "padding_bottom": 12,
-   "padding_top_mobile": 15,
-   "padding_bottom_mobile": 9,
-   "reveal": true
+  {
+    "key": "section_divider_6XB8Bw",
+    "type": "section-divider",
+    "settings": {
+      "shape": "arch",
+      "color_top": "#fffdfd",
+      "color_shape": "#ac0101",
+      "flip": false,
+      "height": 35,
+      "height_mobile": 17,
+      "fluid_height": true,
+      "fluid_ratio": 2.4
+    },
+    "blocks": {},
+    "block_order": []
   },
-  "blocks": {
-   "heading_1": {
-    "type": "heading",
+  {
+    "key": "image_with_text_8CQteV",
+    "type": "image-with-text",
     "settings": {
-     "heading": "<strong>It Always Starts When Everyone's Asleep.</strong>",
-     "heading_size": "h3",
-     "heading_color": "",
-     "highlight_color": "#ff0000",
-     "highlight_2_color": "",
-     "em_italic": true,
-     "effect": "none",
-     "margin_top": 0,
-     "margin_bottom": 0
-    }
-   },
-   "heading_2": {
-    "type": "heading",
-    "settings": {
-     "heading": "<strong>Or not home at all !</strong>",
-     "heading_size": "h3",
-     "heading_color": "",
-     "highlight_color": "#1f4f7a",
-     "highlight_2_color": "",
-     "em_italic": true,
-     "effect": "none",
-     "margin_top": 15,
-     "margin_bottom": 15
-    }
-   }
+      "media_type": "video",
+      "image_alt": "The NovaCare Fire Guard installed inside a home electrical panel",
+      "video_url": "https://cdn.shopify.com/videos/c/vp/0b87b4975bc04252a405776989b181cc/0b87b4975bc04252a405776989b181cc.HD-1080p-2.5Mbps-104727785.mp4",
+      "video_hls_url": "https://cdn.shopify.com/videos/c/vp/0b87b4975bc04252a405776989b181cc/0b87b4975bc04252a405776989b181cc.m3u8",
+      "video_poster": "shopify://shop_images/806a62abed7942d0ba98500c04f6d041.thumbnail.0000000000.jpg",
+      "video_autoplay": true,
+      "video_loop": true,
+      "video_muted": true,
+      "video_controls": false,
+      "video_play_button": false,
+      "play_button_size": 50,
+      "media_ratio": "medium",
+      "media_ratio_custom": 100,
+      "media_radius": 12,
+      "media_position": "right",
+      "mobile_media_position": "top",
+      "content_vertical_alignment": "middle",
+      "content_alignment": "center",
+      "content_alignment_mobile": "center",
+      "content_padding_top": 60,
+      "content_padding_bottom": 70,
+      "content_padding_inner": 70,
+      "content_padding_outer": 70,
+      "content_padding_mobile_y": 20,
+      "content_padding_mobile_x": 0,
+      "content_background": "",
+      "background_color": "#ac0101",
+      "text_color": "#ffffff",
+      "padding_top": 36,
+      "padding_bottom": 36,
+      "padding_top_mobile": 16,
+      "padding_bottom_mobile": 0,
+      "image_loading": "lazy",
+      "reveal": true
+    },
+    "blocks": {
+      "heading": {
+        "type": "heading",
+        "settings": {
+          "heading": "<strong>30 Seconds to Install. 6 Seconds to Act. 10 Years on Guard.</strong>",
+          "heading_size": "h1",
+          "custom_size": 25,
+          "custom_line_height": 110,
+          "heading_color": "",
+          "highlight_color": "#fafbfc",
+          "highlight_2_color": "",
+          "em_italic": true,
+          "effect": "none",
+          "margin_top": 15,
+          "margin_bottom": 0
+        }
+      },
+      "text": {
+        "type": "text",
+        "settings": {
+          "text": "<h5>No wiring. No maintenance. <br/>10 years of watch.</h5>",
+          "text_size": 16,
+          "text_size_mobile": 15,
+          "font": "body",
+          "text_color": "",
+          "strong_color": "",
+          "em_color": "",
+          "margin_top": 0,
+          "margin_bottom": 0
+        }
+      }
+    },
+    "block_order": [
+      "heading",
+      "text"
+    ]
   },
-  "block_order": [
-   "heading_1",
-   "heading_2"
-  ]
- },
- {
-  "key": "section_divider_6XB8Bw",
-  "type": "section-divider",
-  "settings": {
-   "shape": "arch",
-   "color_top": "#fffdfd",
-   "color_shape": "#ac0101",
-   "flip": false,
-   "height": 35,
-   "height_mobile": 17,
-   "fluid_height": true,
-   "fluid_ratio": 2.4
+  {
+    "key": "custom_liquid_QfLXf9",
+    "type": "custom-liquid",
+    "settings": {
+      "custom_liquid": "    <style>\n  .rf-wrap{\n    padding:30px 16px 28px;\n    text-align: center;\n    background-color: #ffffff;\n}\n  .rf-title{\n    margin: 0;\n    text-transform: uppercase;\n    font-weight: 900;\n    letter-spacing: .6px;\n    line-height: 1.15;\n    font-size: clamp(26px, 5.2vw, 68px);\n    background: linear-gradient(180deg,#01396E 0%,#012d58 100%);\n    -webkit-background-clip: text;\n    -webkit-text-fill-color: transparent;\n    background-clip: text;\n    color: transparent;\n  }\n  .rf-title .rf-line{ display:block; }\n  .rf-sub{\n    margin: 14px auto 0;\n    font-size: 15px;\n    font-weight: 500;\n    color: #64748b;\n    max-width: 340px;\n    line-height: 1.5;\n  }\n  .rf-sub span{\n    color: #01396E;\n    font-weight: 700;\n  }\n</style>\n\n<div class=\"rf-wrap\">\n  <h2 class=\"rf-title\">\n   <span class=\"rf-line\">DON'T TAKE</span>\n<span class=\"rf-line\" style=\"white-space:nowrap;\">OUR WORD FOR IT.</span>\n  </h2>\n  <p class=\"rf-sub\" style=\"white-space:nowrap;max-width:none;\"><span>Watch It Happen In Real Time</span></p>\n</div>\n  \n",
+      "background_color": "#ffffff",
+      "padding_top": 0,
+      "padding_bottom": 0,
+      "padding_top_mobile": 0,
+      "padding_bottom_mobile": 0
+    },
+    "blocks": {},
+    "block_order": []
   },
-  "blocks": {},
-  "block_order": []
- },
- {
-  "key": "image_with_text_8CQteV",
-  "type": "image-with-text",
-  "settings": {
-   "media_type": "video",
-   "image_alt": "The NovaCare Fire Guard installed inside a home electrical panel",
-   "video_url": "https://cdn.shopify.com/videos/c/vp/0b87b4975bc04252a405776989b181cc/0b87b4975bc04252a405776989b181cc.HD-1080p-2.5Mbps-104727785.mp4",
-   "video_hls_url": "https://cdn.shopify.com/videos/c/vp/0b87b4975bc04252a405776989b181cc/0b87b4975bc04252a405776989b181cc.m3u8",
-   "video_poster": "shopify://shop_images/806a62abed7942d0ba98500c04f6d041.thumbnail.0000000000.jpg",
-   "video_autoplay": true,
-   "video_loop": true,
-   "video_muted": true,
-   "video_controls": false,
-   "video_play_button": false,
-   "play_button_size": 50,
-   "media_ratio": "medium",
-   "media_ratio_custom": 100,
-   "media_radius": 12,
-   "media_position": "right",
-   "mobile_media_position": "top",
-   "content_vertical_alignment": "middle",
-   "content_alignment": "center",
-   "content_alignment_mobile": "center",
-   "content_padding_top": 60,
-   "content_padding_bottom": 70,
-   "content_padding_inner": 70,
-   "content_padding_outer": 70,
-   "content_padding_mobile_y": 20,
-   "content_padding_mobile_x": 0,
-   "content_background": "",
-   "background_color": "#ac0101",
-   "text_color": "#ffffff",
-   "padding_top": 36,
-   "padding_bottom": 36,
-   "padding_top_mobile": 16,
-   "padding_bottom_mobile": 0,
-   "image_loading": "lazy",
-   "reveal": true
+  {
+    "key": "image_slider_W79EGq",
+    "type": "image-slider",
+    "settings": {
+      "heading": "",
+      "heading_size": "h3",
+      "heading_alignment": "center",
+      "heading_color": "",
+      "highlight_color": "#1f4f7a",
+      "highlight_2_color": "",
+      "em_italic": true,
+      "slides_desktop": 3,
+      "slides_mobile": 2,
+      "gap_desktop": 28,
+      "gap_mobile": 12,
+      "peek_mobile": 0,
+      "full_width_mobile": false,
+      "slide_ratio": "story",
+      "slide_ratio_custom": 177.62,
+      "slide_radius": 0,
+      "show_arrows_desktop": false,
+      "show_arrows_mobile": true,
+      "show_dots_desktop": true,
+      "show_dots_mobile": false,
+      "autoplay": false,
+      "autoplay_speed": 5,
+      "loop": false,
+      "adaptive_height_mobile": true,
+      "desc_background": "#f3f3f3",
+      "desc_alignment": "center",
+      "background_color": "#ffffff",
+      "background_gradient": "",
+      "text_color": "#121212",
+      "padding_top": 0,
+      "padding_bottom": 40,
+      "padding_top_mobile": 0,
+      "padding_bottom_mobile": 30,
+      "reveal": true
+    },
+    "blocks": {
+      "slide_1": {
+        "type": "slide",
+        "settings": {
+          "image_alt": "A Fire Guard mounted on the wall behind a washing machine",
+          "video_url": "https://cdn.shopify.com/videos/c/vp/893711a036c44ce197c37ffdd1a76d5c/893711a036c44ce197c37ffdd1a76d5c.HD-1080p-2.5Mbps-104727787.mp4",
+          "video_hls_url": "https://cdn.shopify.com/videos/c/vp/893711a036c44ce197c37ffdd1a76d5c/893711a036c44ce197c37ffdd1a76d5c.m3u8",
+          "video_poster": "shopify://shop_images/64959d0f8c554c85a85be6ba7f035958.thumbnail.0000000000.jpg",
+          "video_autoplay": false,
+          "video_muted": false,
+          "video_loop": true,
+          "video_play_button": true,
+          "title": "",
+          "text": ""
+        }
+      },
+      "slide_2": {
+        "type": "slide",
+        "settings": {
+          "image_alt": "Hands holding the Fire Guard and its trigger cable",
+          "video_url": "https://cdn.shopify.com/videos/c/vp/e3815d20cd2648e9bb1409d8a02ef857/e3815d20cd2648e9bb1409d8a02ef857.HD-1080p-2.5Mbps-104727788.mp4",
+          "video_hls_url": "https://cdn.shopify.com/videos/c/vp/e3815d20cd2648e9bb1409d8a02ef857/e3815d20cd2648e9bb1409d8a02ef857.m3u8",
+          "video_poster": "shopify://shop_images/1f584c8a4cce41cd8da58979d7dc2944.thumbnail.0000000000.jpg",
+          "video_autoplay": false,
+          "video_muted": false,
+          "video_loop": true,
+          "video_play_button": true,
+          "title": "",
+          "text": ""
+        }
+      },
+      "slide_3": {
+        "type": "slide",
+        "settings": {
+          "image_alt": "Scorch marks on a kitchen wall after an outlet fire",
+          "video_url": "https://cdn.shopify.com/videos/c/vp/29a13e94c4744ac1ac536fd15fe9431b/29a13e94c4744ac1ac536fd15fe9431b.HD-1080p-2.5Mbps-104727789.mp4",
+          "video_hls_url": "https://cdn.shopify.com/videos/c/vp/29a13e94c4744ac1ac536fd15fe9431b/29a13e94c4744ac1ac536fd15fe9431b.m3u8",
+          "video_poster": "shopify://shop_images/950c927325c8473aa64eec63551cfef3.thumbnail.0000000000.jpg",
+          "video_autoplay": false,
+          "video_muted": false,
+          "video_loop": true,
+          "video_play_button": true,
+          "title": "",
+          "text": ""
+        }
+      },
+      "slide_4": {
+        "type": "slide",
+        "settings": {
+          "image_alt": "A man holds up the Fire Guard and a lighter before a fire test",
+          "video_url": "https://cdn.shopify.com/videos/c/vp/e8686eb812e04ff7bba4b21f2b272329/e8686eb812e04ff7bba4b21f2b272329.HD-1080p-2.5Mbps-104727790.mp4",
+          "video_hls_url": "https://cdn.shopify.com/videos/c/vp/e8686eb812e04ff7bba4b21f2b272329/e8686eb812e04ff7bba4b21f2b272329.m3u8",
+          "video_poster": "shopify://shop_images/0626b473646d4b38b2de47d5f1c731c1.thumbnail.0000000000.jpg",
+          "video_autoplay": false,
+          "video_muted": false,
+          "video_loop": true,
+          "video_play_button": true,
+          "title": "",
+          "text": ""
+        }
+      },
+      "slide_5": {
+        "type": "slide",
+        "settings": {
+          "image_alt": "Test board: the Fire Guard above a small fire under a breaker box",
+          "video_url": "https://cdn.shopify.com/videos/c/vp/29e6fb760bf64e4aa73a6049cefff125/29e6fb760bf64e4aa73a6049cefff125.HD-1080p-2.5Mbps-104727791.mp4",
+          "video_hls_url": "https://cdn.shopify.com/videos/c/vp/29e6fb760bf64e4aa73a6049cefff125/29e6fb760bf64e4aa73a6049cefff125.m3u8",
+          "video_poster": "shopify://shop_images/eaf47b6aac844e42825563ffdc6d5850.thumbnail.0000000000.jpg",
+          "video_autoplay": false,
+          "video_muted": false,
+          "video_loop": true,
+          "video_play_button": true,
+          "title": "",
+          "text": ""
+        }
+      },
+      "slide_6": {
+        "type": "slide",
+        "settings": {
+          "image_alt": "Fire test inside a closed electrical cabinet",
+          "video_url": "https://cdn.shopify.com/videos/c/vp/82a470c218ce43a18ad3d4cff10d74cf/82a470c218ce43a18ad3d4cff10d74cf.HD-1080p-2.5Mbps-104727792.mp4",
+          "video_hls_url": "https://cdn.shopify.com/videos/c/vp/82a470c218ce43a18ad3d4cff10d74cf/82a470c218ce43a18ad3d4cff10d74cf.m3u8",
+          "video_poster": "shopify://shop_images/6be24349f61e47bbb853cc127b8dc1fc.thumbnail.0000000000.jpg",
+          "video_autoplay": false,
+          "video_muted": false,
+          "video_loop": true,
+          "video_play_button": true,
+          "title": "",
+          "text": ""
+        }
+      },
+      "slide_7": {
+        "type": "slide",
+        "settings": {
+          "image_alt": "The Fire Guard puts out burning paper under a breaker panel",
+          "video_url": "https://cdn.shopify.com/videos/c/vp/d47acdebc8434ca98daf8a8e3713d8cd/d47acdebc8434ca98daf8a8e3713d8cd.HD-1080p-2.5Mbps-104727793.mp4",
+          "video_hls_url": "https://cdn.shopify.com/videos/c/vp/d47acdebc8434ca98daf8a8e3713d8cd/d47acdebc8434ca98daf8a8e3713d8cd.m3u8",
+          "video_poster": "shopify://shop_images/aba4dee64eda46088d899ee6fb886c41.thumbnail.0000000000.jpg",
+          "video_autoplay": false,
+          "video_muted": false,
+          "video_loop": true,
+          "video_play_button": true,
+          "title": "",
+          "text": ""
+        }
+      }
+    },
+    "block_order": [
+      "slide_1",
+      "slide_2",
+      "slide_3",
+      "slide_4",
+      "slide_5",
+      "slide_6",
+      "slide_7"
+    ]
   },
-  "blocks": {
-   "heading": {
-    "type": "heading",
+  {
+    "key": "custom_liquid_hA9KRX",
+    "type": "custom-liquid",
     "settings": {
-     "heading": "<strong>30 Seconds to Install. 6 Seconds to Act. 10 Years on Guard.</strong>",
-     "heading_size": "h1",
-     "custom_size": 25,
-     "custom_line_height": 110,
-     "heading_color": "",
-     "highlight_color": "#fafbfc",
-     "highlight_2_color": "",
-     "em_italic": true,
-     "effect": "none",
-     "margin_top": 15,
-     "margin_bottom": 0
-    }
-   },
-   "text": {
-    "type": "text",
-    "settings": {
-     "text": "<h5>No wiring. No maintenance. <br/>10 years of watch.</h5>",
-     "text_size": 16,
-     "text_size_mobile": 15,
-     "font": "body",
-     "text_color": "",
-     "strong_color": "",
-     "em_color": "",
-     "margin_top": 0,
-     "margin_bottom": 0
-    }
-   }
+      "custom_liquid": "    <style>\n  .ncm-vs-header {\n    padding: 0px 24px 20px; text-align: center; }\n  .ncm-vs-title { margin: 0; text-transform: uppercase; font-weight: 900; letter-spacing: .6px; line-height: 1.25; font-size: clamp(26px, 5.2vw, 68px); background: linear-gradient(180deg,#01396E 0%,#0A4F8A 55%,#1B6FAE 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; }\n  .ncm-vs-title .ncm-line { display: block; }\n  .ncm-vs-word { background: linear-gradient(180deg, #c0392b 0%, #ef4444 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; margin-right: 6px; }\n</style>\n<div class=\"ncm-vs-header\">\n  <h2 class=\"ncm-vs-title\">\n    <span class=\"ncm-line\" style=\"font-size: clamp(28px, 8vw, 90px);\">Fire Guard.</span>\n    <span class=\"ncm-line\"><span class=\"ncm-vs-word\">VS</span>Fire Extinguisher.</span>\n  </h2>\n</div>\n  \n",
+      "background_color": "#ffffff",
+      "padding_top": 0,
+      "padding_bottom": 0,
+      "padding_top_mobile": 0,
+      "padding_bottom_mobile": 0
+    },
+    "blocks": {},
+    "block_order": []
   },
-  "block_order": [
-   "heading",
-   "text"
-  ]
- },
- {
-  "key": "custom_liquid_QfLXf9",
-  "type": "custom-liquid",
-  "settings": {
-   "custom_liquid": "    <style>\n  .rf-wrap{\n    padding:30px 16px 28px;\n    text-align: center;\n    background-color: #ffffff;\n}\n  .rf-title{\n    margin: 0;\n    text-transform: uppercase;\n    font-weight: 900;\n    letter-spacing: .6px;\n    line-height: 1.15;\n    font-size: clamp(26px, 5.2vw, 68px);\n    background: linear-gradient(180deg,#01396E 0%,#012d58 100%);\n    -webkit-background-clip: text;\n    -webkit-text-fill-color: transparent;\n    background-clip: text;\n    color: transparent;\n  }\n  .rf-title .rf-line{ display:block; }\n  .rf-sub{\n    margin: 14px auto 0;\n    font-size: 15px;\n    font-weight: 500;\n    color: #64748b;\n    max-width: 340px;\n    line-height: 1.5;\n  }\n  .rf-sub span{\n    color: #01396E;\n    font-weight: 700;\n  }\n</style>\n\n<div class=\"rf-wrap\">\n  <h2 class=\"rf-title\">\n   <span class=\"rf-line\">DON'T TAKE</span>\n<span class=\"rf-line\" style=\"white-space:nowrap;\">OUR WORD FOR IT.</span>\n  </h2>\n  <p class=\"rf-sub\" style=\"white-space:nowrap;max-width:none;\"><span>Watch It Happen In Real Time</span></p>\n</div>\n  \n",
-   "background_color": "#ffffff",
-   "padding_top": 0,
-   "padding_bottom": 0,
-   "padding_top_mobile": 0,
-   "padding_bottom_mobile": 0
+  {
+    "key": "image_with_text_RKAUE4",
+    "type": "image-with-text",
+    "settings": {
+      "media_type": "video",
+      "image_alt": "Burned wires and melted breakers inside an electrical panel",
+      "video_url": "https://cdn.shopify.com/videos/c/vp/0589d59306824eef89564bfe2ccf2467/0589d59306824eef89564bfe2ccf2467.HD-720p-1.6Mbps-104727794.mp4",
+      "video_hls_url": "https://cdn.shopify.com/videos/c/vp/0589d59306824eef89564bfe2ccf2467/0589d59306824eef89564bfe2ccf2467.m3u8",
+      "video_poster": "shopify://shop_images/c294e777301e4c3791a1a56e4a6cd962.thumbnail.0000000000.jpg",
+      "video_autoplay": false,
+      "video_loop": true,
+      "video_muted": false,
+      "video_controls": false,
+      "video_play_button": true,
+      "play_button_size": 50,
+      "media_ratio": "large",
+      "media_ratio_custom": 100,
+      "media_radius": 12,
+      "media_position": "left",
+      "mobile_media_position": "top",
+      "content_vertical_alignment": "middle",
+      "content_alignment": "center",
+      "content_alignment_mobile": "center",
+      "content_padding_top": 60,
+      "content_padding_bottom": 70,
+      "content_padding_inner": 70,
+      "content_padding_outer": 70,
+      "content_padding_mobile_y": 20,
+      "content_padding_mobile_x": 0,
+      "content_background": "#ffffff",
+      "background_color": "#ffffff",
+      "text_color": "#121212",
+      "padding_top": 8,
+      "padding_bottom": 12,
+      "padding_top_mobile": 0,
+      "padding_bottom_mobile": 0,
+      "image_loading": "lazy",
+      "reveal": true
+    },
+    "blocks": {
+      "text": {
+        "type": "text",
+        "settings": {
+          "text": "<h3>It's 2026.<br/>Fires should <br/>put themselves out.</h3>",
+          "text_size": 16,
+          "text_size_mobile": 15,
+          "font": "body",
+          "text_color": "#ff0000",
+          "strong_color": "",
+          "em_color": "",
+          "margin_top": 0,
+          "margin_bottom": 0
+        }
+      }
+    },
+    "block_order": [
+      "text"
+    ]
   },
-  "blocks": {},
-  "block_order": []
- },
- {
-  "key": "image_slider_W79EGq",
-  "type": "image-slider",
-  "settings": {
-   "heading": "",
-   "heading_size": "h3",
-   "heading_alignment": "center",
-   "heading_color": "",
-   "highlight_color": "#1f4f7a",
-   "highlight_2_color": "",
-   "em_italic": true,
-   "slides_desktop": 3,
-   "slides_mobile": 2,
-   "gap_desktop": 28,
-   "gap_mobile": 12,
-   "peek_mobile": 0,
-   "full_width_mobile": false,
-   "slide_ratio": "story",
-   "slide_ratio_custom": 177.62,
-   "slide_radius": 0,
-   "show_arrows_desktop": false,
-   "show_arrows_mobile": true,
-   "show_dots_desktop": true,
-   "show_dots_mobile": false,
-   "autoplay": false,
-   "autoplay_speed": 5,
-   "loop": false,
-   "adaptive_height_mobile": true,
-   "desc_background": "#f3f3f3",
-   "desc_alignment": "center",
-   "background_color": "#ffffff",
-   "background_gradient": "",
-   "text_color": "#121212",
-   "padding_top": 0,
-   "padding_bottom": 40,
-   "padding_top_mobile": 0,
-   "padding_bottom_mobile": 30,
-   "reveal": true
+  {
+    "key": "custom_liquid_9URDYT",
+    "type": "custom-liquid",
+    "settings": {
+      "custom_liquid": "    <style>\n  .ncm-5min-section {\n    background: #ffffff;\n    padding: 24px 24px 24px;\n    text-align: center;\n    font-family: var(--nc-font-heading-family, Poppins, sans-serif);\n    position: relative;\n    overflow: hidden;\n  }\n  .ncm-5min-glow-bg {\n    position: absolute;\n    top: 50%;\n    left: 50%;\n    transform: translate(-50%, -50%);\n    width: 260px;\n    height: 260px;\n    background: radial-gradient(circle, rgba(239,68,68,0.06) 0%, transparent 70%);\n    border-radius: 50%;\n    pointer-events: none;\n    animation: ncm-5min-breathe 3s ease-in-out infinite;\n  }\n  @keyframes ncm-5min-breathe {\n    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }\n    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }\n  }\n  .ncm-5min-title {\n    margin: 0 auto 10px;\n    text-transform: uppercase;\n    font-weight: 900;\n    letter-spacing: .6px;\n    line-height: 1.2;\n    font-size: clamp(22px, 4.5vw, 56px);\n    background: linear-gradient(180deg,#01396E 0%,#012d58 100%);\n    -webkit-background-clip: text;\n    -webkit-text-fill-color: transparent;\n    background-clip: text;\n    color: transparent;\n  }\n  .ncm-5min-title .rf-line { display: block; }\n  .ncm-5min-line {\n    width: 36px;\n    height: 1.5px;\n    background: rgba(31,79,122,0.2);\n    margin: 0 auto 10px;\n  }\n  .ncm-5min-number {\n    font-size: 26px;\n    font-weight: 700;\n    color: #ef4444;\n    line-height: 1;\n    white-space: nowrap;\n    letter-spacing: -1px;\n    position: relative;\n    z-index: 1;\n    text-shadow:\n      0 0 14px rgba(239,68,68,0.55),\n      0 0 32px rgba(239,68,68,0.30),\n      0 0 60px rgba(239,68,68,0.15);\n    animation: ncm-5min-glow-pulse 2.5s ease-in-out infinite;\n    margin: 0 0 10px;\n  }\n  @keyframes ncm-5min-glow-pulse {\n    0%, 100% {\n      text-shadow:\n        0 0 14px rgba(239,68,68,0.55),\n        0 0 32px rgba(239,68,68,0.30),\n        0 0 60px rgba(239,68,68,0.15);\n    }\n    50% {\n      text-shadow:\n        0 0 22px rgba(239,68,68,0.80),\n        0 0 44px rgba(239,68,68,0.50),\n        0 0 80px rgba(239,68,68,0.25);\n    }\n  }\n  .ncm-5min-subtitle {\n    font-size: 15px;\n    font-weight: 700;\n    color: #111827;\n    margin: 6px 0 12px;\n    line-height: 1.5;\n  }\n  .ncm-5min-line2 {\n    width: 32px;\n    height: 1.5px;\n    background: #111827;\n    opacity: 0.35;\n    margin: 0 auto 12px;\n  }\n .ncm-5min-body {\n    font-size: 15px;\n    font-weight: 600;\n    color: #01396E;\n    line-height: 1.5;\n    max-width: 600px;\n    margin: 0 auto;\n  }\n  .ncm-5min-body strong {\n    color: #ef4444;\n    font-weight: 600;\n  }\n  /* Hidden on live: the paid theme hides every empty div (div:empty{display:none}), so the glow circle and the two\n     divider lines never show there. Kept hidden to match; delete this rule to show them. */\n  .ncm-5min-glow-bg, .ncm-5min-line, .ncm-5min-line2 { display: none; }\n  @media (prefers-reduced-motion: reduce) {\n    .ncm-5min-glow-bg, .ncm-5min-number { animation: none; }\n  }\n</style>\n<section class=\"ncm-5min-section\">\n  <div class=\"ncm-5min-glow-bg\"></div>\n  <h2 class=\"ncm-5min-title\">\n    <span class=\"rf-line\">EVERY SECOND</span>\n    <span class=\"rf-line\">BEHIND THAT</span>\n    <span class=\"rf-line\">STEEL DOOR COUNTS.</span>\n  </h2>\n  <div class=\"ncm-5min-line\"></div>\n  <div class=\"ncm-5min-number\">3 Minutes.</div>\n  <p class=\"ncm-5min-subtitle\">After that, flashover &mdash; the whole room ignites at once.</p>\n  <div class=\"ncm-5min-line2\"></div>\n  <p class=\"ncm-5min-body\">\n    Every parent prepares for everything.<br>\n    But the fire doesn't care if anyone's home.<br>\n    <strong>Most of the time, it's mom and the kids. Alone.</strong>\n  </p>\n</section>\n  \n",
+      "background_color": "#ffffff",
+      "padding_top": 0,
+      "padding_bottom": 0,
+      "padding_top_mobile": 0,
+      "padding_bottom_mobile": 0
+    },
+    "blocks": {},
+    "block_order": []
   },
-  "blocks": {
-   "slide_1": {
-    "type": "slide",
+  {
+    "key": "image_with_text_UmNbHJ",
+    "type": "image-with-text",
     "settings": {
-     "image_alt": "A Fire Guard mounted on the wall behind a washing machine",
-     "video_url": "https://cdn.shopify.com/videos/c/vp/893711a036c44ce197c37ffdd1a76d5c/893711a036c44ce197c37ffdd1a76d5c.HD-1080p-2.5Mbps-104727787.mp4",
-     "video_hls_url": "https://cdn.shopify.com/videos/c/vp/893711a036c44ce197c37ffdd1a76d5c/893711a036c44ce197c37ffdd1a76d5c.m3u8",
-     "video_poster": "shopify://shop_images/64959d0f8c554c85a85be6ba7f035958.thumbnail.0000000000.jpg",
-     "video_autoplay": false,
-     "video_muted": false,
-     "video_loop": true,
-     "video_play_button": true,
-     "title": "",
-     "text": ""
-    }
-   },
-   "slide_2": {
-    "type": "slide",
-    "settings": {
-     "image_alt": "Hands holding the Fire Guard and its trigger cable",
-     "video_url": "https://cdn.shopify.com/videos/c/vp/e3815d20cd2648e9bb1409d8a02ef857/e3815d20cd2648e9bb1409d8a02ef857.HD-1080p-2.5Mbps-104727788.mp4",
-     "video_hls_url": "https://cdn.shopify.com/videos/c/vp/e3815d20cd2648e9bb1409d8a02ef857/e3815d20cd2648e9bb1409d8a02ef857.m3u8",
-     "video_poster": "shopify://shop_images/1f584c8a4cce41cd8da58979d7dc2944.thumbnail.0000000000.jpg",
-     "video_autoplay": false,
-     "video_muted": false,
-     "video_loop": true,
-     "video_play_button": true,
-     "title": "",
-     "text": ""
-    }
-   },
-   "slide_3": {
-    "type": "slide",
-    "settings": {
-     "image_alt": "Scorch marks on a kitchen wall after an outlet fire",
-     "video_url": "https://cdn.shopify.com/videos/c/vp/29a13e94c4744ac1ac536fd15fe9431b/29a13e94c4744ac1ac536fd15fe9431b.HD-1080p-2.5Mbps-104727789.mp4",
-     "video_hls_url": "https://cdn.shopify.com/videos/c/vp/29a13e94c4744ac1ac536fd15fe9431b/29a13e94c4744ac1ac536fd15fe9431b.m3u8",
-     "video_poster": "shopify://shop_images/950c927325c8473aa64eec63551cfef3.thumbnail.0000000000.jpg",
-     "video_autoplay": false,
-     "video_muted": false,
-     "video_loop": true,
-     "video_play_button": true,
-     "title": "",
-     "text": ""
-    }
-   },
-   "slide_4": {
-    "type": "slide",
-    "settings": {
-     "image_alt": "A man holds up the Fire Guard and a lighter before a fire test",
-     "video_url": "https://cdn.shopify.com/videos/c/vp/e8686eb812e04ff7bba4b21f2b272329/e8686eb812e04ff7bba4b21f2b272329.HD-1080p-2.5Mbps-104727790.mp4",
-     "video_hls_url": "https://cdn.shopify.com/videos/c/vp/e8686eb812e04ff7bba4b21f2b272329/e8686eb812e04ff7bba4b21f2b272329.m3u8",
-     "video_poster": "shopify://shop_images/0626b473646d4b38b2de47d5f1c731c1.thumbnail.0000000000.jpg",
-     "video_autoplay": false,
-     "video_muted": false,
-     "video_loop": true,
-     "video_play_button": true,
-     "title": "",
-     "text": ""
-    }
-   },
-   "slide_5": {
-    "type": "slide",
-    "settings": {
-     "image_alt": "Test board: the Fire Guard above a small fire under a breaker box",
-     "video_url": "https://cdn.shopify.com/videos/c/vp/29e6fb760bf64e4aa73a6049cefff125/29e6fb760bf64e4aa73a6049cefff125.HD-1080p-2.5Mbps-104727791.mp4",
-     "video_hls_url": "https://cdn.shopify.com/videos/c/vp/29e6fb760bf64e4aa73a6049cefff125/29e6fb760bf64e4aa73a6049cefff125.m3u8",
-     "video_poster": "shopify://shop_images/eaf47b6aac844e42825563ffdc6d5850.thumbnail.0000000000.jpg",
-     "video_autoplay": false,
-     "video_muted": false,
-     "video_loop": true,
-     "video_play_button": true,
-     "title": "",
-     "text": ""
-    }
-   },
-   "slide_6": {
-    "type": "slide",
-    "settings": {
-     "image_alt": "Fire test inside a closed electrical cabinet",
-     "video_url": "https://cdn.shopify.com/videos/c/vp/82a470c218ce43a18ad3d4cff10d74cf/82a470c218ce43a18ad3d4cff10d74cf.HD-1080p-2.5Mbps-104727792.mp4",
-     "video_hls_url": "https://cdn.shopify.com/videos/c/vp/82a470c218ce43a18ad3d4cff10d74cf/82a470c218ce43a18ad3d4cff10d74cf.m3u8",
-     "video_poster": "shopify://shop_images/6be24349f61e47bbb853cc127b8dc1fc.thumbnail.0000000000.jpg",
-     "video_autoplay": false,
-     "video_muted": false,
-     "video_loop": true,
-     "video_play_button": true,
-     "title": "",
-     "text": ""
-    }
-   },
-   "slide_7": {
-    "type": "slide",
-    "settings": {
-     "image_alt": "The Fire Guard puts out burning paper under a breaker panel",
-     "video_url": "https://cdn.shopify.com/videos/c/vp/d47acdebc8434ca98daf8a8e3713d8cd/d47acdebc8434ca98daf8a8e3713d8cd.HD-1080p-2.5Mbps-104727793.mp4",
-     "video_hls_url": "https://cdn.shopify.com/videos/c/vp/d47acdebc8434ca98daf8a8e3713d8cd/d47acdebc8434ca98daf8a8e3713d8cd.m3u8",
-     "video_poster": "shopify://shop_images/aba4dee64eda46088d899ee6fb886c41.thumbnail.0000000000.jpg",
-     "video_autoplay": false,
-     "video_muted": false,
-     "video_loop": true,
-     "video_play_button": true,
-     "title": "",
-     "text": ""
-    }
-   }
+      "media_type": "image",
+      "image": "shopify://shop_images/NovaCare_Fire_Guard_Authenticity_Check.jpg",
+      "image_alt": "CE-certified authentic NovaCare Fire Guard with a unique authentication code, next to a crossed-out counterfeit with no certification, no code and no warranty",
+      "media_ratio": "adapt",
+      "media_ratio_custom": 100,
+      "media_radius": 12,
+      "media_position": "left",
+      "mobile_media_position": "top",
+      "content_vertical_alignment": "middle",
+      "content_alignment": "center",
+      "content_alignment_mobile": "center",
+      "content_padding_top": 60,
+      "content_padding_bottom": 70,
+      "content_padding_inner": 70,
+      "content_padding_outer": 70,
+      "content_padding_mobile_y": 20,
+      "content_padding_mobile_x": 0,
+      "content_background": "#ffffff",
+      "background_color": "#ffffff",
+      "text_color": "#121212",
+      "padding_top": 36,
+      "padding_bottom": 36,
+      "padding_top_mobile": 0,
+      "padding_bottom_mobile": 16,
+      "image_loading": "lazy",
+      "reveal": true
+    },
+    "blocks": {
+      "heading": {
+        "type": "heading",
+        "settings": {
+          "heading": "<strong>Don't Gamble With Your Family's Safety — Make Sure It's Authentic.</strong>",
+          "heading_size": "h1",
+          "custom_size": 0,
+          "custom_line_height": 110,
+          "heading_color": "",
+          "highlight_color": "#1f4f7a",
+          "highlight_2_color": "",
+          "em_italic": true,
+          "effect": "none",
+          "margin_top": 15,
+          "margin_bottom": 15
+        }
+      },
+      "text": {
+        "type": "text",
+        "settings": {
+          "text": "<p>Counterfeits are everywhere — <br/>don't risk it.</p><p>Every genuine NovaCare™ is BV-inspected and assigned with a unique authentication code. </p>",
+          "text_size": 14,
+          "text_size_mobile": 14,
+          "font": "body",
+          "text_color": "",
+          "strong_color": "",
+          "em_color": "",
+          "margin_top": 15,
+          "margin_bottom": 15
+        }
+      },
+      "button": {
+        "type": "button",
+        "settings": {
+          "label": "Verify Your Device",
+          "link": "/pages/register-warranty",
+          "style": "primary",
+          "large_text": false,
+          "button_color": "#ca2424",
+          "button_text_color": "#ffffff",
+          "margin_top": 20,
+          "margin_bottom": 0
+        }
+      }
+    },
+    "block_order": [
+      "heading",
+      "text",
+      "button"
+    ]
   },
-  "block_order": [
-   "slide_1",
-   "slide_2",
-   "slide_3",
-   "slide_4",
-   "slide_5",
-   "slide_6",
-   "slide_7"
-  ]
- },
- {
-  "key": "custom_liquid_hA9KRX",
-  "type": "custom-liquid",
-  "settings": {
-   "custom_liquid": "    <style>\n  .ncm-vs-header {\n    padding: 0px 24px 20px; text-align: center; }\n  .ncm-vs-title { margin: 0; text-transform: uppercase; font-weight: 900; letter-spacing: .6px; line-height: 1.25; font-size: clamp(26px, 5.2vw, 68px); background: linear-gradient(180deg,#01396E 0%,#0A4F8A 55%,#1B6FAE 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; }\n  .ncm-vs-title .ncm-line { display: block; }\n  .ncm-vs-word { background: linear-gradient(180deg, #c0392b 0%, #ef4444 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; margin-right: 6px; }\n</style>\n<div class=\"ncm-vs-header\">\n  <h2 class=\"ncm-vs-title\">\n    <span class=\"ncm-line\" style=\"font-size: clamp(28px, 8vw, 90px);\">Fire Guard.</span>\n    <span class=\"ncm-line\"><span class=\"ncm-vs-word\">VS</span>Fire Extinguisher.</span>\n  </h2>\n</div>\n  \n",
-   "background_color": "#ffffff",
-   "padding_top": 0,
-   "padding_bottom": 0,
-   "padding_top_mobile": 0,
-   "padding_bottom_mobile": 0
-  },
-  "blocks": {},
-  "block_order": []
- },
- {
-  "key": "image_with_text_RKAUE4",
-  "type": "image-with-text",
-  "settings": {
-   "media_type": "video",
-   "image_alt": "Burned wires and melted breakers inside an electrical panel",
-   "video_url": "https://cdn.shopify.com/videos/c/vp/0589d59306824eef89564bfe2ccf2467/0589d59306824eef89564bfe2ccf2467.HD-720p-1.6Mbps-104727794.mp4",
-   "video_hls_url": "https://cdn.shopify.com/videos/c/vp/0589d59306824eef89564bfe2ccf2467/0589d59306824eef89564bfe2ccf2467.m3u8",
-   "video_poster": "shopify://shop_images/c294e777301e4c3791a1a56e4a6cd962.thumbnail.0000000000.jpg",
-   "video_autoplay": false,
-   "video_loop": true,
-   "video_muted": false,
-   "video_controls": false,
-   "video_play_button": true,
-   "play_button_size": 50,
-   "media_ratio": "large",
-   "media_ratio_custom": 100,
-   "media_radius": 12,
-   "media_position": "left",
-   "mobile_media_position": "top",
-   "content_vertical_alignment": "middle",
-   "content_alignment": "center",
-   "content_alignment_mobile": "center",
-   "content_padding_top": 60,
-   "content_padding_bottom": 70,
-   "content_padding_inner": 70,
-   "content_padding_outer": 70,
-   "content_padding_mobile_y": 20,
-   "content_padding_mobile_x": 0,
-   "content_background": "#ffffff",
-   "background_color": "#ffffff",
-   "text_color": "#121212",
-   "padding_top": 8,
-   "padding_bottom": 12,
-   "padding_top_mobile": 0,
-   "padding_bottom_mobile": 0,
-   "image_loading": "lazy",
-   "reveal": true
-  },
-  "blocks": {
-   "text": {
-    "type": "text",
+  {
+    "key": "horizontal_ticker_pYnDqP",
+    "type": "horizontal-ticker",
     "settings": {
-     "text": "<h3>It's 2026.<br/>Fires should <br/>put themselves out.</h3>",
-     "text_size": 16,
-     "text_size_mobile": 15,
-     "font": "body",
-     "text_color": "#ff0000",
-     "strong_color": "",
-     "em_color": "",
-     "margin_top": 0,
-     "margin_bottom": 0
-    }
-   }
+      "speed": 116,
+      "speed_mobile": 108,
+      "direction": "left",
+      "pause_on_hover": false,
+      "gap": 100,
+      "gap_mobile": 60,
+      "text_size": 16,
+      "text_size_mobile": 17,
+      "text_color": "#ffffff",
+      "icon_scale": 145,
+      "icon_gap": 36,
+      "background_color": "#ca2424",
+      "padding_top": 16,
+      "padding_bottom": 16,
+      "padding_top_mobile": 12,
+      "padding_bottom_mobile": 12
+    },
+    "blocks": {
+      "item_1": {
+        "type": "text_with_icon",
+        "settings": {
+          "text": "90 Days Risk-Free Guarantee",
+          "icon": "shopify://shop_images/depositphotos_78797118-stock-illustration-refund-icon-from-business-bicolor-removebg-preview.png",
+          "icon_alt": ""
+        }
+      },
+      "item_2": {
+        "type": "text_with_icon",
+        "settings": {
+          "text": "90 Days Risk-Free Guarantee",
+          "icon": "shopify://shop_images/depositphotos_78797118-stock-illustration-refund-icon-from-business-bicolor-removebg-preview.png",
+          "icon_alt": ""
+        }
+      }
+    },
+    "block_order": [
+      "item_1",
+      "item_2"
+    ]
   },
-  "block_order": [
-   "text"
-  ]
- },
- {
-  "key": "custom_liquid_9URDYT",
-  "type": "custom-liquid",
-  "settings": {
-   "custom_liquid": "    <style>\n  .ncm-5min-section {\n    background: #ffffff;\n    padding: 24px 24px 24px;\n    text-align: center;\n    font-family: var(--nc-font-heading-family, Poppins, sans-serif);\n    position: relative;\n    overflow: hidden;\n  }\n  .ncm-5min-glow-bg {\n    position: absolute;\n    top: 50%;\n    left: 50%;\n    transform: translate(-50%, -50%);\n    width: 260px;\n    height: 260px;\n    background: radial-gradient(circle, rgba(239,68,68,0.06) 0%, transparent 70%);\n    border-radius: 50%;\n    pointer-events: none;\n    animation: ncm-5min-breathe 3s ease-in-out infinite;\n  }\n  @keyframes ncm-5min-breathe {\n    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }\n    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }\n  }\n  .ncm-5min-title {\n    margin: 0 auto 10px;\n    text-transform: uppercase;\n    font-weight: 900;\n    letter-spacing: .6px;\n    line-height: 1.2;\n    font-size: clamp(22px, 4.5vw, 56px);\n    background: linear-gradient(180deg,#01396E 0%,#012d58 100%);\n    -webkit-background-clip: text;\n    -webkit-text-fill-color: transparent;\n    background-clip: text;\n    color: transparent;\n  }\n  .ncm-5min-title .rf-line { display: block; }\n  .ncm-5min-line {\n    width: 36px;\n    height: 1.5px;\n    background: rgba(31,79,122,0.2);\n    margin: 0 auto 10px;\n  }\n  .ncm-5min-number {\n    font-size: 26px;\n    font-weight: 700;\n    color: #ef4444;\n    line-height: 1;\n    white-space: nowrap;\n    letter-spacing: -1px;\n    position: relative;\n    z-index: 1;\n    text-shadow:\n      0 0 14px rgba(239,68,68,0.55),\n      0 0 32px rgba(239,68,68,0.30),\n      0 0 60px rgba(239,68,68,0.15);\n    animation: ncm-5min-glow-pulse 2.5s ease-in-out infinite;\n    margin: 0 0 10px;\n  }\n  @keyframes ncm-5min-glow-pulse {\n    0%, 100% {\n      text-shadow:\n        0 0 14px rgba(239,68,68,0.55),\n        0 0 32px rgba(239,68,68,0.30),\n        0 0 60px rgba(239,68,68,0.15);\n    }\n    50% {\n      text-shadow:\n        0 0 22px rgba(239,68,68,0.80),\n        0 0 44px rgba(239,68,68,0.50),\n        0 0 80px rgba(239,68,68,0.25);\n    }\n  }\n  .ncm-5min-subtitle {\n    font-size: 15px;\n    font-weight: 700;\n    color: #111827;\n    margin: 6px 0 12px;\n    line-height: 1.5;\n  }\n  .ncm-5min-line2 {\n    width: 32px;\n    height: 1.5px;\n    background: #111827;\n    opacity: 0.35;\n    margin: 0 auto 12px;\n  }\n .ncm-5min-body {\n    font-size: 15px;\n    font-weight: 600;\n    color: #01396E;\n    line-height: 1.5;\n    max-width: 600px;\n    margin: 0 auto;\n  }\n  .ncm-5min-body strong {\n    color: #ef4444;\n    font-weight: 600;\n  }\n  /* Hidden on live: the paid theme hides every empty div (div:empty{display:none}), so the glow circle and the two\n     divider lines never show there. Kept hidden to match; delete this rule to show them. */\n  .ncm-5min-glow-bg, .ncm-5min-line, .ncm-5min-line2 { display: none; }\n  @media (prefers-reduced-motion: reduce) {\n    .ncm-5min-glow-bg, .ncm-5min-number { animation: none; }\n  }\n</style>\n<section class=\"ncm-5min-section\">\n  <div class=\"ncm-5min-glow-bg\"></div>\n  <h2 class=\"ncm-5min-title\">\n    <span class=\"rf-line\">EVERY SECOND</span>\n    <span class=\"rf-line\">BEHIND THAT</span>\n    <span class=\"rf-line\">STEEL DOOR COUNTS.</span>\n  </h2>\n  <div class=\"ncm-5min-line\"></div>\n  <div class=\"ncm-5min-number\">3 Minutes.</div>\n  <p class=\"ncm-5min-subtitle\">After that, flashover &mdash; the whole room ignites at once.</p>\n  <div class=\"ncm-5min-line2\"></div>\n  <p class=\"ncm-5min-body\">\n    Every parent prepares for everything.<br>\n    But the fire doesn't care if anyone's home.<br>\n    <strong>Most of the time, it's mom and the kids. Alone.</strong>\n  </p>\n</section>\n  \n",
-   "background_color": "#ffffff",
-   "padding_top": 0,
-   "padding_bottom": 0,
-   "padding_top_mobile": 0,
-   "padding_bottom_mobile": 0
-  },
-  "blocks": {},
-  "block_order": []
- },
- {
-  "key": "image_with_text_UmNbHJ",
-  "type": "image-with-text",
-  "settings": {
-   "media_type": "image",
-   "image": "shopify://shop_images/NovaCare_Fire_Guard_Authenticity_Check.jpg",
-   "image_alt": "CE-certified authentic NovaCare Fire Guard with a unique authentication code, next to a crossed-out counterfeit with no certification, no code and no warranty",
-   "media_ratio": "adapt",
-   "media_ratio_custom": 100,
-   "media_radius": 12,
-   "media_position": "left",
-   "mobile_media_position": "top",
-   "content_vertical_alignment": "middle",
-   "content_alignment": "center",
-   "content_alignment_mobile": "center",
-   "content_padding_top": 60,
-   "content_padding_bottom": 70,
-   "content_padding_inner": 70,
-   "content_padding_outer": 70,
-   "content_padding_mobile_y": 20,
-   "content_padding_mobile_x": 0,
-   "content_background": "#ffffff",
-   "background_color": "#ffffff",
-   "text_color": "#121212",
-   "padding_top": 36,
-   "padding_bottom": 36,
-   "padding_top_mobile": 0,
-   "padding_bottom_mobile": 16,
-   "image_loading": "lazy",
-   "reveal": true
-  },
-  "blocks": {
-   "heading": {
-    "type": "heading",
+  {
+    "key": "custom_liquid_jpmd9G",
+    "type": "custom-liquid",
     "settings": {
-     "heading": "<strong>Don't Gamble With Your Family's Safety — Make Sure It's Authentic.</strong>",
-     "heading_size": "h1",
-     "custom_size": 0,
-     "custom_line_height": 110,
-     "heading_color": "",
-     "highlight_color": "#1f4f7a",
-     "highlight_2_color": "",
-     "em_italic": true,
-     "effect": "none",
-     "margin_top": 15,
-     "margin_bottom": 15
-    }
-   },
-   "text": {
-    "type": "text",
-    "settings": {
-     "text": "<p>Counterfeits are everywhere — <br/>don't risk it.</p><p>Every genuine NovaCare™ is BV-inspected and assigned with a unique authentication code. </p>",
-     "text_size": 14,
-     "text_size_mobile": 14,
-     "font": "body",
-     "text_color": "",
-     "strong_color": "",
-     "em_color": "",
-     "margin_top": 15,
-     "margin_bottom": 15
-    }
-   },
-   "button": {
-    "type": "button",
-    "settings": {
-     "label": "Verify Your Device",
-     "link": "/pages/register-warranty",
-     "style": "primary",
-     "large_text": false,
-     "button_color": "#ca2424",
-     "button_text_color": "#ffffff",
-     "margin_top": 20,
-     "margin_bottom": 0
-    }
-   }
+      "custom_liquid": "    <section class=\"qna-wrap\">\n  <div class=\"qna-head\">\n    <div class=\"qna-pill\">EVERYTHING YOU NEED TO KNOW</div>\n    <h2 class=\"qna-title\">You've Got Questions. We've Got Answers.</h2>\n    <p class=\"qna-sub\">No fine print. No confusion. Just the facts.</p>\n  </div>\n\n  <div class=\"qna-grid\" id=\"qnaGrid-{{ section.id }}\">\n\n    <!-- Item 1 - TRUST & VERIFICATION (open by default) -->\n    <article class=\"qna-card is-open\">\n      <div class=\"qna-tag\">TRUST &amp; VERIFICATION</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"true\">\n        <span>I saw a similar device elsewhere. Is it the same thing?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">×</span>\n      </button>\n      <div class=\"qna-a\">\n        <p>NovaCare™ Fire Guard is only available at <a href=\"/\" style=\"color:#ca2424;font-weight:700;text-decoration:underline;\">novahcare.us</a>. Devices that look similar are not the same. When a fire starts inside your electrical panel, you have seconds — a counterfeit device may trigger too late, or not at all. And by then, the fire is already spreading to nearby flammable materials. A fire suppression device only gets one chance to work. All genuine NovaCare™ Fire Guard units are hand-inspected, CE-certified, and backed by our full warranty. Verify your purchase <a href=\"/pages/register-warranty\" style=\"color:#ca2424;font-weight:700;text-decoration:underline;\">here</a>.</p>\n      </div>\n    </article>\n\n    <!-- Item 2 - PRODUCT AUTHENTICITY -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">PRODUCT AUTHENTICITY</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>How do I know my Fire Guard is genuine?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p>Every genuine NovaCare™ Fire Guard is hand-inspected, CE-certified, and only sold through our official store at <a href=\"/\" style=\"color:var(--qna-red);font-weight:700;text-decoration:underline;\">novahcare.us</a>. You can verify your purchase and register your warranty <a href=\"/pages/register-warranty\" style=\"color:#ca2424;font-weight:700;text-decoration:underline;\">here</a>. If your device was not purchased from novahcare.us, it is not a genuine NovaCare™ product — and we cannot guarantee its safety or performance.</p>\n      </div>\n    </article>\n\n    <!-- Item 3 - SAFETY & COMPLIANCE (CE) -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">SAFETY &amp; COMPLIANCE</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>Is the NovaCare™ Fire Guard certified?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p><strong>Yes.</strong> The NovaCare™ Fire Guard is CE certified (Certificate No. 0P260410.YSEUW92) and conforms to <strong>international safety standards for aerosol fire extinguishing systems</strong>.</p>\n      </div>\n    </article>\n\n    <!-- Item 4 - EASY INSTALLATION -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">EASY INSTALLATION</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>Do I need an electrician to install it?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p><strong>No electrician. No tools. No wiring.</strong> Just peel the 3M adhesive backing and stick it inside your electrical panel or above the area you want to protect. Installation takes 30 seconds — then it stands guard 24/7 on its own.</p>\n      </div>\n    </article>\n\n    <!-- Item 5 - WHERE TO USE -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">WHERE TO USE</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>Where should I install it?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p>Anywhere electrical fires start: <strong>breaker panels, fuse boxes, garages, server &amp; media cabinets, EV charger areas, and behind large appliances.</strong> Most homes start with one on the main electrical panel — the #1 source of residential electrical fires — then add more for the garage and car.</p>\n      </div>\n    </article>\n\n    <!-- Item 6 - SERVICE LIFE -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">SERVICE LIFE</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>Does it expire?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p>Fire Guard is maintenance-free for its entire <strong>10-year service life</strong> — no refills, no inspections, no batteries. Built with a <strong>corrosion-, rust-, and mold-resistant</strong> housing, it holds up in garages, basements, and humid spaces where other devices break down. Freezing winters or blazing summers — it works the same, standing guard <strong>365 days a year</strong>. Install it once and forget it. We recommend replacing it after 10 years to guarantee full performance.</p>\n      </div>\n    </article>\n\n    <!-- Item 7 - SHIPPING -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">SHIPPING &amp; DELIVERY</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>How long does shipping take?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p>Orders are processed within 2 business days. Most orders are delivered within 10 business days, depending on your location. Once shipped, you'll receive a tracking number to follow your order.</p>\n      </div>\n    </article>\n\n    <!-- Item 8 - RISK-FREE -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">RISK-FREE</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>What if it doesn't work for me?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p><strong>90-day money-back guarantee.</strong> Install it, live with the peace of mind, and if you're not completely satisfied, return it within 90 days for a full refund. Protecting your home should never feel like a risk.</p>\n      </div>\n    </article>\n\n  </div>\n</section>\n\n<style>\n:root{\n  --qna-red: #ca2424;\n  --qna-ink: #0f172a;\n  --qna-muted: #64748b;\n}\n\n.qna-wrap{\n  padding: 68px 18px;\n  background:\n    radial-gradient(circle at 50% 5%, rgba(202,36,36,.12), transparent 55%),\n    linear-gradient(180deg, rgba(202,36,36,.03), transparent 40%);\n}\n\n.qna-head{\n  max-width: 980px;\n  margin: 0 auto 28px;\n  text-align:center;\n}\n\n.qna-pill{\n  display:inline-block;\n  font-size: 12px;\n  letter-spacing: .08em;\n  padding: 8px 14px;\n  border-radius: 999px;\n  background: rgba(202,36,36,.12);\n  color: var(--qna-red);\n  font-weight: 800;\n}\n\n.qna-title{\n  margin: 14px 0 10px;\n  font-size: 44px;\n  line-height: 1.05;\n  color: var(--qna-ink);\n}\n\n.qna-sub{\n  margin:0;\n  color: var(--qna-muted);\n  font-size: 16px;\n}\n\n.qna-grid{\n  max-width: 980px;\n  margin: 0 auto;\n  display:grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 16px;\n  align-items: start; /* FIX: closed neighbour of an open card is stretched on live */\n}\n\n.qna-card{\n  background:#fff;\n  border: 1px solid rgba(202,36,36,.18);\n  border-radius: 18px;\n  padding: 16px 16px 14px;\n  box-shadow: 0 8px 24px rgba(2,6,23,.06);\n  transition: all .25s ease;\n}\n\n.qna-card.is-open{\n  border-color: var(--qna-red);\n  box-shadow:\n    0 18px 44px rgba(202,36,36,.22),\n    inset 4px 0 0 var(--qna-red);\n}\n\n.qna-tag{\n  font-size: 12px;\n  letter-spacing: .14em;\n  font-weight: 700;\n  text-transform: uppercase;\n  color: var(--qna-red);\n  margin-bottom: 6px;\n}\n\n.qna-q{\n  width:100%;\n  display:flex;\n  align-items:center;\n  justify-content:space-between;\n  gap:10px;\n  text-align:left;\n  border:0;\n  background:transparent;\n  padding: 5px 0;\n  cursor:pointer;\n  font-family: var(--nc-font-heading-family, Poppins, sans-serif);\n  letter-spacing: normal; /* FIX: base.css makes buttons inherit the body letter-spacing */\n  font-size: 24px;\n  font-weight: 800;\n  color: var(--qna-ink);\n  line-height: 1.25;\n  transition: color .25s ease;\n}\n\n.qna-icon{\n  flex: 0 0 40px; /* FIX: live icons are squeezed next to long questions */\n  width:40px;\n  height:40px;\n  border-radius:999px;\n  display:grid;\n  place-items:center;\n  background: #e04b4b;\n  color:#ffffff;\n  font-size:20px;\n  font-weight:700;\n  box-shadow: 0 6px 18px rgba(224,75,75,.35);\n  transition: all .25s ease;\n}\n\n.qna-card.is-open .qna-icon{\n  background: var(--qna-red);\n  color: #fff;\n  transform: rotate(180deg);\n}\n\n.qna-a{\n  display:none;\n  padding-top: 10px;\n  color:#334155;\n  font-size: 14px;\n  line-height: 1.65;\n  border-top: 1px solid rgba(15,23,42,.08);\n  margin-top: 10px;\n}\n\n.qna-card.is-open .qna-a{ display:block; }\n\n@media (hover:hover){\n  .qna-card:hover{\n    border-color: rgba(202,36,36,.55);\n    box-shadow: 0 14px 36px rgba(202,36,36,.16);\n  }\n}\n\n@media (max-width: 900px){\n  .qna-title{font-size: 34px;}\n  .qna-grid{grid-template-columns: 1fr;}\n}\n</style>\n\n<script>\n(function(){\n  const grid = document.getElementById('qnaGrid-{{ section.id }}');\n  if(!grid) return;\n\n  const cards = Array.from(grid.querySelectorAll('.qna-card'));\n\n  function closeAll(){\n    cards.forEach(c=>{\n      c.classList.remove('is-open');\n      const btn = c.querySelector('.qna-q');\n      const icon = c.querySelector('.qna-icon');\n      if(btn) btn.setAttribute('aria-expanded','false');\n      if(icon) icon.textContent = '+';\n    });\n  }\n\n  cards.forEach(c=>{\n    const isOpen = c.classList.contains('is-open');\n    const btn = c.querySelector('.qna-q');\n    const icon = c.querySelector('.qna-icon');\n    if(btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');\n    if(icon) icon.textContent = isOpen ? '×' : '+';\n  });\n\n  cards.forEach(card=>{\n    const btn = card.querySelector('.qna-q');\n    btn && btn.addEventListener('click', ()=>{\n      const isOpen = card.classList.contains('is-open');\n      closeAll();\n      if(!isOpen){\n        card.classList.add('is-open');\n        btn.setAttribute('aria-expanded','true');\n        const icon = card.querySelector('.qna-icon');\n        if(icon) icon.textContent = '×';\n      }\n    });\n  });\n})();\n</script>\n  \n",
+      "background_color": "#ffffff",
+      "padding_top": 0,
+      "padding_bottom": 0,
+      "padding_top_mobile": 0,
+      "padding_bottom_mobile": 0
+    },
+    "blocks": {},
+    "block_order": []
   },
-  "block_order": [
-   "heading",
-   "text",
-   "button"
-  ]
- },
- {
-  "key": "horizontal_ticker_pYnDqP",
-  "type": "horizontal-ticker",
-  "settings": {
-   "speed": 116,
-   "speed_mobile": 108,
-   "direction": "left",
-   "pause_on_hover": false,
-   "gap": 100,
-   "gap_mobile": 60,
-   "text_size": 16,
-   "text_size_mobile": 17,
-   "text_color": "#ffffff",
-   "icon_scale": 145,
-   "icon_gap": 36,
-   "background_color": "#ca2424",
-   "padding_top": 16,
-   "padding_bottom": 16,
-   "padding_top_mobile": 12,
-   "padding_bottom_mobile": 12
+  {
+    "key": "reviews",
+    "type": "reviews",
+    "settings": {}
   },
-  "blocks": {
-   "item_1": {
-    "type": "text_with_icon",
+  {
+    "key": "rich_text_qdtVDC",
+    "type": "rich-text",
     "settings": {
-     "text": "90 Days Risk-Free Guarantee",
-     "icon": "shopify://shop_images/depositphotos_78797118-stock-illustration-refund-icon-from-business-bicolor-removebg-preview.png",
-     "icon_alt": ""
-    }
-   },
-   "item_2": {
-    "type": "text_with_icon",
-    "settings": {
-     "text": "90 Days Risk-Free Guarantee",
-     "icon": "shopify://shop_images/depositphotos_78797118-stock-illustration-refund-icon-from-business-bicolor-removebg-preview.png",
-     "icon_alt": ""
-    }
-   }
-  },
-  "block_order": [
-   "item_1",
-   "item_2"
-  ]
- },
- {
-  "key": "custom_liquid_jpmd9G",
-  "type": "custom-liquid",
-  "settings": {
-   "custom_liquid": "    <section class=\"qna-wrap\">\n  <div class=\"qna-head\">\n    <div class=\"qna-pill\">EVERYTHING YOU NEED TO KNOW</div>\n    <h2 class=\"qna-title\">You've Got Questions. We've Got Answers.</h2>\n    <p class=\"qna-sub\">No fine print. No confusion. Just the facts.</p>\n  </div>\n\n  <div class=\"qna-grid\" id=\"qnaGrid-{{ section.id }}\">\n\n    <!-- Item 1 - TRUST & VERIFICATION (open by default) -->\n    <article class=\"qna-card is-open\">\n      <div class=\"qna-tag\">TRUST &amp; VERIFICATION</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"true\">\n        <span>I saw a similar device elsewhere. Is it the same thing?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">×</span>\n      </button>\n      <div class=\"qna-a\">\n        <p>NovaCare™ Fire Guard is only available at <a href=\"/\" style=\"color:#ca2424;font-weight:700;text-decoration:underline;\">novahcare.us</a>. Devices that look similar are not the same. When a fire starts inside your electrical panel, you have seconds — a counterfeit device may trigger too late, or not at all. And by then, the fire is already spreading to nearby flammable materials. A fire suppression device only gets one chance to work. All genuine NovaCare™ Fire Guard units are hand-inspected, CE-certified, and backed by our full warranty. Verify your purchase <a href=\"/pages/register-warranty\" style=\"color:#ca2424;font-weight:700;text-decoration:underline;\">here</a>.</p>\n      </div>\n    </article>\n\n    <!-- Item 2 - PRODUCT AUTHENTICITY -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">PRODUCT AUTHENTICITY</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>How do I know my Fire Guard is genuine?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p>Every genuine NovaCare™ Fire Guard is hand-inspected, CE-certified, and only sold through our official store at <a href=\"/\" style=\"color:var(--qna-red);font-weight:700;text-decoration:underline;\">novahcare.us</a>. You can verify your purchase and register your warranty <a href=\"/pages/register-warranty\" style=\"color:#ca2424;font-weight:700;text-decoration:underline;\">here</a>. If your device was not purchased from novahcare.us, it is not a genuine NovaCare™ product — and we cannot guarantee its safety or performance.</p>\n      </div>\n    </article>\n\n    <!-- Item 3 - SAFETY & COMPLIANCE (CE) -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">SAFETY &amp; COMPLIANCE</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>Is the NovaCare™ Fire Guard certified?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p><strong>Yes.</strong> The NovaCare™ Fire Guard is CE certified (Certificate No. 0P260410.YSEUW92) and conforms to <strong>international safety standards for aerosol fire extinguishing systems</strong>.</p>\n      </div>\n    </article>\n\n    <!-- Item 4 - EASY INSTALLATION -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">EASY INSTALLATION</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>Do I need an electrician to install it?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p><strong>No electrician. No tools. No wiring.</strong> Just peel the 3M adhesive backing and stick it inside your electrical panel or above the area you want to protect. Installation takes 30 seconds — then it stands guard 24/7 on its own.</p>\n      </div>\n    </article>\n\n    <!-- Item 5 - WHERE TO USE -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">WHERE TO USE</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>Where should I install it?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p>Anywhere electrical fires start: <strong>breaker panels, fuse boxes, garages, server &amp; media cabinets, EV charger areas, and behind large appliances.</strong> Most homes start with one on the main electrical panel — the #1 source of residential electrical fires — then add more for the garage and car.</p>\n      </div>\n    </article>\n\n    <!-- Item 6 - SERVICE LIFE -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">SERVICE LIFE</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>Does it expire?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p>Fire Guard is maintenance-free for its entire <strong>10-year service life</strong> — no refills, no inspections, no batteries. Built with a <strong>corrosion-, rust-, and mold-resistant</strong> housing, it holds up in garages, basements, and humid spaces where other devices break down. Freezing winters or blazing summers — it works the same, standing guard <strong>365 days a year</strong>. Install it once and forget it. We recommend replacing it after 10 years to guarantee full performance.</p>\n      </div>\n    </article>\n\n    <!-- Item 7 - SHIPPING -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">SHIPPING &amp; DELIVERY</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>How long does shipping take?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p>Orders are processed within 2 business days. Most orders are delivered within 10 business days, depending on your location. Once shipped, you'll receive a tracking number to follow your order.</p>\n      </div>\n    </article>\n\n    <!-- Item 8 - RISK-FREE -->\n    <article class=\"qna-card\">\n      <div class=\"qna-tag\">RISK-FREE</div>\n      <button class=\"qna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>What if it doesn't work for me?</span>\n        <span class=\"qna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"qna-a\">\n        <p><strong>90-day money-back guarantee.</strong> Install it, live with the peace of mind, and if you're not completely satisfied, return it within 90 days for a full refund. Protecting your home should never feel like a risk.</p>\n      </div>\n    </article>\n\n  </div>\n</section>\n\n<style>\n:root{\n  --qna-red: #ca2424;\n  --qna-ink: #0f172a;\n  --qna-muted: #64748b;\n}\n\n.qna-wrap{\n  padding: 68px 18px;\n  background:\n    radial-gradient(circle at 50% 5%, rgba(202,36,36,.12), transparent 55%),\n    linear-gradient(180deg, rgba(202,36,36,.03), transparent 40%);\n}\n\n.qna-head{\n  max-width: 980px;\n  margin: 0 auto 28px;\n  text-align:center;\n}\n\n.qna-pill{\n  display:inline-block;\n  font-size: 12px;\n  letter-spacing: .08em;\n  padding: 8px 14px;\n  border-radius: 999px;\n  background: rgba(202,36,36,.12);\n  color: var(--qna-red);\n  font-weight: 800;\n}\n\n.qna-title{\n  margin: 14px 0 10px;\n  font-size: 44px;\n  line-height: 1.05;\n  color: var(--qna-ink);\n}\n\n.qna-sub{\n  margin:0;\n  color: var(--qna-muted);\n  font-size: 16px;\n}\n\n.qna-grid{\n  max-width: 980px;\n  margin: 0 auto;\n  display:grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 16px;\n  align-items: start; /* FIX: closed neighbour of an open card is stretched on live */\n}\n\n.qna-card{\n  background:#fff;\n  border: 1px solid rgba(202,36,36,.18);\n  border-radius: 18px;\n  padding: 16px 16px 14px;\n  box-shadow: 0 8px 24px rgba(2,6,23,.06);\n  transition: all .25s ease;\n}\n\n.qna-card.is-open{\n  border-color: var(--qna-red);\n  box-shadow:\n    0 18px 44px rgba(202,36,36,.22),\n    inset 4px 0 0 var(--qna-red);\n}\n\n.qna-tag{\n  font-size: 12px;\n  letter-spacing: .14em;\n  font-weight: 700;\n  text-transform: uppercase;\n  color: var(--qna-red);\n  margin-bottom: 6px;\n}\n\n.qna-q{\n  width:100%;\n  display:flex;\n  align-items:center;\n  justify-content:space-between;\n  gap:10px;\n  text-align:left;\n  border:0;\n  background:transparent;\n  padding: 5px 0;\n  cursor:pointer;\n  font-family: var(--nc-font-heading-family, Poppins, sans-serif);\n  letter-spacing: normal; /* FIX: base.css makes buttons inherit the body letter-spacing */\n  font-size: 24px;\n  font-weight: 800;\n  color: var(--qna-ink);\n  line-height: 1.25;\n  transition: color .25s ease;\n}\n\n.qna-icon{\n  flex: 0 0 40px; /* FIX: live icons are squeezed next to long questions */\n  width:40px;\n  height:40px;\n  border-radius:999px;\n  display:grid;\n  place-items:center;\n  background: #e04b4b;\n  color:#ffffff;\n  font-size:20px;\n  font-weight:700;\n  box-shadow: 0 6px 18px rgba(224,75,75,.35);\n  transition: all .25s ease;\n}\n\n.qna-card.is-open .qna-icon{\n  background: var(--qna-red);\n  color: #fff;\n  transform: rotate(180deg);\n}\n\n.qna-a{\n  display:none;\n  padding-top: 10px;\n  color:#334155;\n  font-size: 14px;\n  line-height: 1.65;\n  border-top: 1px solid rgba(15,23,42,.08);\n  margin-top: 10px;\n}\n\n.qna-card.is-open .qna-a{ display:block; }\n\n@media (hover:hover){\n  .qna-card:hover{\n    border-color: rgba(202,36,36,.55);\n    box-shadow: 0 14px 36px rgba(202,36,36,.16);\n  }\n}\n\n@media (max-width: 900px){\n  .qna-title{font-size: 34px;}\n  .qna-grid{grid-template-columns: 1fr;}\n}\n</style>\n\n<script>\n(function(){\n  const grid = document.getElementById('qnaGrid-{{ section.id }}');\n  if(!grid) return;\n\n  const cards = Array.from(grid.querySelectorAll('.qna-card'));\n\n  function closeAll(){\n    cards.forEach(c=>{\n      c.classList.remove('is-open');\n      const btn = c.querySelector('.qna-q');\n      const icon = c.querySelector('.qna-icon');\n      if(btn) btn.setAttribute('aria-expanded','false');\n      if(icon) icon.textContent = '+';\n    });\n  }\n\n  cards.forEach(c=>{\n    const isOpen = c.classList.contains('is-open');\n    const btn = c.querySelector('.qna-q');\n    const icon = c.querySelector('.qna-icon');\n    if(btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');\n    if(icon) icon.textContent = isOpen ? '×' : '+';\n  });\n\n  cards.forEach(card=>{\n    const btn = card.querySelector('.qna-q');\n    btn && btn.addEventListener('click', ()=>{\n      const isOpen = card.classList.contains('is-open');\n      closeAll();\n      if(!isOpen){\n        card.classList.add('is-open');\n        btn.setAttribute('aria-expanded','true');\n        const icon = card.querySelector('.qna-icon');\n        if(icon) icon.textContent = '×';\n      }\n    });\n  });\n})();\n</script>\n  \n",
-   "background_color": "#ffffff",
-   "padding_top": 0,
-   "padding_bottom": 0,
-   "padding_top_mobile": 0,
-   "padding_bottom_mobile": 0
-  },
-  "blocks": {},
-  "block_order": []
- },
- {
-  "key": "reviews",
-  "type": "reviews",
-  "settings": {}
- },
- {
-  "key": "rich_text_qdtVDC",
-  "type": "rich-text",
-  "settings": {
-   "content_alignment": "center",
-   "content_alignment_mobile": "center",
-   "content_width": "page",
-   "background_color": "#ffffff",
-   "text_color": "#121212",
-   "padding_top": 40,
-   "padding_bottom": 52,
-   "padding_top_mobile": 30,
-   "padding_bottom_mobile": 39,
-   "reveal": true
-  },
-  "blocks": {
-   "heading": {
-    "type": "heading",
-    "settings": {
-     "heading": "<strong>EVERY HOME NEEDS ONE. DOES YOURS?</strong>",
-     "heading_size": "h2",
-     "heading_color": "",
-     "highlight_color": "#1f4f7a",
-     "highlight_2_color": "",
-     "em_italic": true,
-     "effect": "none",
-     "margin_top": 15,
-     "margin_bottom": 15
-    }
-   },
-   "text": {
-    "type": "text",
-    "settings": {
-     "text": "<p>\"No training. No panic.<br/>Just stick and peace of mind.\"</p>",
-     "text_size": 14,
-     "text_size_mobile": 14,
-     "font": "body",
-     "text_color": "",
-     "strong_color": "",
-     "em_color": "",
-     "margin_top": 15,
-     "margin_bottom": 15
-    }
-   },
-   "atc": {
-    "type": "atc_button",
-    "settings": {
-     "product": "novacare-fire-guard",
-     "label": "PROTECT YOUR FAMILY NOW",
-     "button_color": "#ff0000",
-     "button_text_color": "#ffffff",
-     "hover_style": "fill_wipe",
-     "large_text": false,
-     "margin_top": 0,
-     "margin_bottom": 0,
-     "alignment": "center",
-     "alignment_mobile": "center"
-    }
-   }
-  },
-  "block_order": [
-   "heading",
-   "text",
-   "atc"
-  ]
- }
+      "content_alignment": "center",
+      "content_alignment_mobile": "center",
+      "content_width": "page",
+      "background_color": "#ffffff",
+      "text_color": "#121212",
+      "padding_top": 40,
+      "padding_bottom": 52,
+      "padding_top_mobile": 30,
+      "padding_bottom_mobile": 39,
+      "reveal": true
+    },
+    "blocks": {
+      "heading": {
+        "type": "heading",
+        "settings": {
+          "heading": "<strong>EVERY HOME NEEDS ONE. DOES YOURS?</strong>",
+          "heading_size": "h2",
+          "heading_color": "",
+          "highlight_color": "#1f4f7a",
+          "highlight_2_color": "",
+          "em_italic": true,
+          "effect": "none",
+          "margin_top": 15,
+          "margin_bottom": 15
+        }
+      },
+      "text": {
+        "type": "text",
+        "settings": {
+          "text": "<p>\"No training. No panic.<br/>Just stick and peace of mind.\"</p>",
+          "text_size": 14,
+          "text_size_mobile": 14,
+          "font": "body",
+          "text_color": "",
+          "strong_color": "",
+          "em_color": "",
+          "margin_top": 15,
+          "margin_bottom": 15
+        }
+      },
+      "atc": {
+        "type": "atc_button",
+        "settings": {
+          "product": "novacare-fire-guard",
+          "label": "PROTECT YOUR FAMILY NOW",
+          "button_color": "#ff0000",
+          "button_text_color": "#ffffff",
+          "hover_style": "fill_wipe",
+          "large_text": false,
+          "margin_top": 0,
+          "margin_bottom": 0,
+          "alignment": "center",
+          "alignment_mobile": "center"
+        }
+      }
+    },
+    "block_order": [
+      "heading",
+      "text",
+      "atc"
+    ]
+  }
 ]

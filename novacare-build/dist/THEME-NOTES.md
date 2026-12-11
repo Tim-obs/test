@@ -14,7 +14,8 @@ Date: 11 December 2026.
   to the same address.
 - **Redone images** (same file names on the Shopify CDN, compressed): Product_Hero_Image_2.jpg, HeroImage.png,
   Fire_Guard_96c7bbc3-....jpg, 08.jpg. Copies and the script are in `novacare-build/media-fixes/2026-12-11/`.
-- **v6 theme** (id 191596036332) is uploaded and checked, waiting to be published. ZIP: `novacare-build/dist/novacare-theme.zip`.
+- **No FDA device class:** every "Class I" / "Class II" mention is removed from the theme FAQ, the articles and the comparison tables (script: `media-fixes/2026-12-11/noclass.py`).
+- **v7 theme** (id 191596495084, replaces v6) is uploaded, waiting to be published. ZIP: `novacare-build/dist/novacare-theme.zip`.
 
 ## Live status (v5, 11 December 2026)
 
