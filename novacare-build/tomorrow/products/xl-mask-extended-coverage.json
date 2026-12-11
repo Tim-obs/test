@@ -5,17 +5,36 @@
     "live_product_id": 9271327785193,
     "live_published_at": "2026-05-04T13:13:20-03:00",
     "sources": [
-      "src/json/product_xl-mask-extended-coverage.js.json",
+      "src/json/product_xl-mask-extended-coverage.js.json (everything except prices)",
       "src/html/products__xl-mask-extended-coverage.html",
-      "src/apps/offers/*.json (inventoryPolicy per variant)"
+      "src/apps/offers/*.json (inventoryPolicy per variant)",
+      "US price captures: see prices.variants[].evidence"
     ],
     "api_version": "2025-07",
     "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
     "template": "product.xl-mask.json",
+    "prices": {
+      "market": "US (USD). Nova sells in USD.",
+      "not_used": "The crawl JSON (src/json/product_<handle>.js.json) was served the CA market (CAD price list); its prices are not used anywhere in this file.",
+      "variants": [
+        {
+          "title": "Default Title",
+          "price": "19.99",
+          "compareAtPrice": null,
+          "evidence": [
+            "build/specs/other-pages/data/collections-all_desktop.json and search_desktop.json (US market product cards; the device card reads $59.99): \"NovaCare™ XL Mask — Extended Coverage\" $19.99",
+            "compareAtPrice null: no compare-at price is shown for this product in the US captures. A stored compare-at <= price would display the same; S3 compares with the source Products answer."
+          ]
+        }
+      ],
+      "UNVERIFIED": [],
+      "check_in_S3": "Compare every price and compareAtPrice with the SOURCE store's Products answer (S2). The source admin values are the US base prices; if one differs, the source wins: fix US_PRICES in tools/build_products.py, rebuild, and tell the theme team if an offer total changes."
+    },
     "inferred_or_guessed": [
       "variant Default Title inventoryPolicy DENY: from Kaching storefront capture (public data)",
       "inventoryItem.tracked=false: live variant JSON has inventory_management=null (not tracked) [inferred]",
       "requiresShipping/taxable/sku/weight: from live /products/<handle>.js variant fields",
+      "price/compareAtPrice: US market captures, see _meta.prices (the crawl's CA prices are not used)",
       "inventoryQuantities omitted: inventory is not tracked live; Kaching shows a capped placeholder 100"
     ],
     "not_available_publicly": [
@@ -74,7 +93,8 @@
             }
           ],
           "position": 1,
-          "price": "24.99",
+          "price": "19.99",
+          "compareAtPrice": null,
           "taxable": true,
           "inventoryPolicy": "DENY",
           "inventoryItem": {

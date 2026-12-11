@@ -2,80 +2,21 @@
   "_meta": {
     "api_version": "2025-07",
     "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
-    "combines": "combinesWith: Kaching's own discount combinations are not public. productDiscounts=true so every gift discount (each on its own gift line) and the visor tiers can apply together; shippingDiscounts=true so free shipping still applies; orderDiscounts=false (a discount code then competes with the gifts) - copy the combinesWith of the source store's Kaching automatic app discount (PLAN step S2, Discounts query) if it differs.",
-    "live_offer": [
-      {
-        "bar": "Buy 1",
-        "subtitle": "Every Home Needs One",
-        "device_qty": 1,
-        "price": "$69.99",
-        "gifts": [
-          {
-            "product": "adult-mask-child-mask",
-            "cart_qty": 1,
-            "text": "+ FREE 1 Adult + Child Mask"
-          },
-          {
-            "product": "universal-guide-tube",
-            "cart_qty": 1,
-            "text": "+ FREE 2 Universal Guide Tube"
-          }
-        ]
-      },
-      {
-        "bar": "Buy 2",
-        "subtitle": "Kitchen + Living Room",
-        "device_qty": 2,
-        "price": "$139.98",
-        "gifts": [
-          {
-            "product": "novacare-emergency-access-pouch",
-            "cart_qty": 2,
-            "text": "+ FREE 2 NovaCare Pouch"
-          },
-          {
-            "product": "adult-mask-child-mask",
-            "cart_qty": 2,
-            "text": "+ FREE 2 Adult + Child Mask"
-          },
-          {
-            "product": "universal-guide-tube",
-            "cart_qty": 2,
-            "text": "+ FREE 4 Universal Guide Tube"
-          }
-        ]
-      },
-      {
-        "bar": "Buy 4",
-        "subtitle": "Full Home Protection",
-        "device_qty": 4,
-        "price": "$279.96",
-        "gifts": [
-          {
-            "product": "novacare-emergency-access-pouch",
-            "cart_qty": 4,
-            "text": "+ FREE 4 NovaCare Pouch"
-          },
-          {
-            "product": "adult-mask-child-mask",
-            "cart_qty": 4,
-            "text": "+ FREE 4 Adult + Child Mask"
-          },
-          {
-            "product": "universal-guide-tube",
-            "cart_qty": 4,
-            "text": "+ FREE 8 Universal Guide Tube"
-          }
-        ]
-      }
+    "combines": "combinesWith (spec section 10): every discount combines with other product discounts (several gift and tier discounts share one cart: the warranty gift D4 must apply next to a fire guard or visor tier) and with shipping discounts (free shipping). orderDiscounts=false: none planned; with it a discount code competes with these discounts (merchant's choice). Kaching's own combination settings are not public; compare with the source store's Kaching app discount (PLAN S2 DiscountsFull).",
+    "prices": "US (USD) unit prices from src/apps/offers/rebuild_config.json prices_us_cents (US capture build/specs/product-main/data/); the CA numbers in that file are not used.",
+    "id": "D1",
+    "what": "Free gift: 1 Adult Mask + Child Mask per device ($18.00 each).",
+    "pairs_with": [
+      "Theme editor: Online Store > Themes > Nova theme > Customize > Products > Default product > section \"Product information\" > block \"Bundle offer\"",
+      "tier_1_gift_1 \"+ FREE 1 Adult + Child Mask\" (adult-mask-child-mask x1)",
+      "tier_2_gift_2 \"+ FREE 2 Adult + Child Mask\" (adult-mask-child-mask x2)",
+      "tier_3_gift_2 \"+ FREE 4 Adult + Child Mask\" (adult-mask-child-mask x4)"
     ],
-    "theme_dependency": "Native discounts never ADD items: the Nova product form (<nc-bundle-offer>) must add the gift lines to the cart together with the devices, exactly like Kaching does (same quantities as live, nested under the device line with parent_id if used), and keep them in sync when the device quantity changes.",
-    "gift": "adult-mask-child-mask (Adult Mask + Child Mask, $24.99)",
-    "live_rule": "1 mask per device in every bar: Buy 1 -> 1, Buy 2 -> 2, Buy 4 -> 4 (100% off).",
-    "native_rule": "Buy 1 device -> 1 mask free, repeated per device, at most 4 times per order (usesPerOrderLimit \"4\" = the largest bar).",
+    "rule": "Buy 1 device -> 1 mask 100% off, repeated per device, no per-order limit (spec 10.1: unlimited), so 1 / 2 / 4 devices give 1 / 2 / 4 free masks as the gift rows say.",
+    "expected_carts": "Device Buy 1 $59.99, Buy 2 $119.98, Buy 4 $239.96 (gift lines $0.00).",
     "differences": [
-      "A 3rd device (no Buy 3 bar on live) also unlocks a 3rd free mask.",
-      "Masks bought separately (not as gift) become free too, up to the number of devices (the discount cannot read Kaching-style line properties)."
+      "A mask bought on its own is also free, up to the number of devices in the cart (native discounts cannot read the theme's _nc_gift line property).",
+      "The \"buys\" side is the whole device product. To count only the first variant (the one the offer adds), use customerBuys.items.products.productVariantsToAdd [\"<<GID:variant:novacare-anti-choking-device:first>>\"] instead."
     ]
   },
   "mutation": "discountAutomaticBxgyCreate",
@@ -88,7 +29,6 @@
         "orderDiscounts": false,
         "shippingDiscounts": true
       },
-      "usesPerOrderLimit": "4",
       "customerBuys": {
         "items": {
           "products": {

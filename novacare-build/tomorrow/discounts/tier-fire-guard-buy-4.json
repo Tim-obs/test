@@ -1,0 +1,54 @@
+{
+  "_meta": {
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "combines": "combinesWith (spec section 10): every discount combines with other product discounts (several gift and tier discounts share one cart: the warranty gift D4 must apply next to a fire guard or visor tier) and with shipping discounts (free shipping). orderDiscounts=false: none planned; with it a discount code competes with these discounts (merchant's choice). Kaching's own combination settings are not public; compare with the source store's Kaching app discount (PLAN S2 DiscountsFull).",
+    "prices": "US (USD) unit prices from src/apps/offers/rebuild_config.json prices_us_cents (US capture build/specs/product-main/data/); the CA numbers in that file are not used.",
+    "id": "D5b",
+    "what": "Tier price: 4 x novacare-fire-guard at $89.96 instead of 4 x $37.99.",
+    "pairs_with": [
+      "Theme editor: Online Store > Themes > Nova theme > Customize > Products > fire-guard > section \"Product information\" > block \"Bundle offer\"",
+      "tier_3 \"BUY 4\": quantity 4, price rule \"fixed\" 89.96",
+      "tier 1 \"Buy 1\" $37.99 = 1 x $37.99: no discount"
+    ],
+    "rule": "$62.00 off the novacare-fire-guard line(s), once per order (appliesOnEachItem false), when the cart has at least 4 of them: 4 x $37.99 - $62.00 = $89.96.",
+    "title_note": "Title = the tier title, as live shows the bar title on the discounted line.",
+    "expected_carts": "BUY 4 + free warranty = $89.96.",
+    "stacking_test": "Run first (spec 10.2): with all D5 tiers active, a cart of 4 x novacare-fire-guard must total $89.96. If it is lower, the tiers stack on the same line: change this amount to the increment $46.00 and re-run verify-draft-orders.json. Also check that the minimum quantity counts only novacare-fire-guard items, not the free warranty (the \"Fire guard Buy 1\" case of verify-draft-orders.json must stay at $37.99).",
+    "if_tiers_stack": {
+      "amount": "46.00"
+    }
+  },
+  "mutation": "discountAutomaticBasicCreate",
+  "variables": {
+    "automaticBasicDiscount": {
+      "title": "BUY 4",
+      "startsAt": "2026-12-11T00:00:00Z",
+      "combinesWith": {
+        "productDiscounts": true,
+        "orderDiscounts": false,
+        "shippingDiscounts": true
+      },
+      "minimumRequirement": {
+        "quantity": {
+          "greaterThanOrEqualToQuantity": "4"
+        }
+      },
+      "customerGets": {
+        "items": {
+          "products": {
+            "productsToAdd": [
+              "<<GID:product:novacare-fire-guard>>"
+            ]
+          }
+        },
+        "value": {
+          "discountAmount": {
+            "amount": "62.00",
+            "appliesOnEachItem": false
+          }
+        }
+      }
+    }
+  }
+}

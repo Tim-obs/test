@@ -5,19 +5,59 @@
     "live_product_id": 15492056482025,
     "live_published_at": "2026-11-22T07:03:39-04:00",
     "sources": [
-      "src/json/product_novacare-2-in-1-day-night-anti-glare-visor.js.json",
+      "src/json/product_novacare-2-in-1-day-night-anti-glare-visor.js.json (everything except prices)",
       "src/html/products__novacare-2-in-1-day-night-anti-glare-visor.html",
-      "src/apps/offers/*.json (inventoryPolicy per variant)"
+      "src/apps/offers/*.json (inventoryPolicy per variant)",
+      "US price captures: see prices.variants[].evidence"
     ],
     "api_version": "2025-07",
     "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
     "template": "product.visor.json",
+    "prices": {
+      "market": "US (USD). Nova sells in USD.",
+      "not_used": "The crawl JSON (src/json/product_<handle>.js.json) was served the CA market (CAD price list); its prices are not used anywhere in this file.",
+      "variants": [
+        {
+          "title": "1 Visor",
+          "price": "36.99",
+          "compareAtPrice": null,
+          "evidence": [
+            "build/specs/product-main/data/others_desktop.json (US market product pages): \"Regular price $36.99\" (no struck-through price) and offer bar \"1 Visor ... $36.99\"",
+            "build/specs/other-pages/data/collections-all_desktop.json and search_desktop.json (US market product cards; the device card reads $59.99): \"From $36.99\"",
+            "compareAtPrice null: UNVERIFIED stored value. The US page shows no compare-at; the CA price list stores a compare-at equal to the price. Any stored value <= $36.99 displays the same and gives the same offer math (struck-through 2 x / 3 x $36.99 = $73.98 / $110.97)."
+          ]
+        },
+        {
+          "title": "2 Visors (Most Popular – driver + passenger)",
+          "price": "<<SOURCE:price:novacare-2-in-1-day-night-anti-glare-visor:2 Visors>>",
+          "compareAtPrice": "<<SOURCE:compareAtPrice:novacare-2-in-1-day-night-anti-glare-visor:2 Visors>>",
+          "evidence": [
+            "UNVERIFIED: the US price and compare-at of this variant were not captured (the US page shows the variant title in the sticky dropdown only; the crawl JSON carries CA prices). Fill both placeholders from the SOURCE store's Products answer in S3 (ids.json; JSON null = no compare-at).",
+            "Facts that the source value must satisfy (US captures): \"From $36.99\" (the lowest variant price is $36.99) and the /collections/all price filter tops out at $89.99 (build/specs/other-pages/data/collections-all_desktop.json and search_desktop.json (US market product cards; the device card reads $59.99))."
+          ]
+        },
+        {
+          "title": "3 Visors (Best Value – one for every car)",
+          "price": "<<SOURCE:price:novacare-2-in-1-day-night-anti-glare-visor:3 Visors>>",
+          "compareAtPrice": "<<SOURCE:compareAtPrice:novacare-2-in-1-day-night-anti-glare-visor:3 Visors>>",
+          "evidence": [
+            "UNVERIFIED: as for \"2 Visors\": fill price and compare-at from the SOURCE store's Products answer in S3."
+          ]
+        }
+      ],
+      "UNVERIFIED": [
+        "2 Visors (Most Popular – driver + passenger): price and compareAtPrice not captured in the US market -> <<SOURCE:...>> placeholders, filled in S3 from the source Products answer",
+        "3 Visors (Best Value – one for every car): price and compareAtPrice not captured in the US market -> <<SOURCE:...>> placeholders, filled in S3 from the source Products answer"
+      ],
+      "check_in_S3": "Compare every price and compareAtPrice with the SOURCE store's Products answer (S2). The source admin values are the US base prices; if one differs, the source wins: fix US_PRICES in tools/build_products.py, rebuild, and tell the theme team if an offer total changes."
+    },
     "inferred_or_guessed": [
       "variant 1 Visor inventoryPolicy DENY: from Kaching storefront capture (public data)",
       "variant 2 Visors (Most Popular – driver + passenger) inventoryPolicy DENY: from Kaching storefront capture (public data)",
       "variant 3 Visors (Best Value – one for every car) inventoryPolicy DENY: from Kaching storefront capture (public data)",
       "inventoryItem.tracked=false: live variant JSON has inventory_management=null (not tracked) [inferred]",
       "requiresShipping/taxable/sku/weight: from live /products/<handle>.js variant fields",
+      "price/compareAtPrice: US market captures, see _meta.prices (the crawl's CA prices are not used)",
       "inventoryQuantities omitted: inventory is not tracked live; Kaching shows a capped placeholder 100"
     ],
     "not_available_publicly": [
@@ -32,7 +72,10 @@
     "notes": [
       "seo.description: the live meta description is Shopify's automatic fallback (description text, cut at 320 chars). Kept explicit so Nova renders the same; you may drop seo.description to let Nova generate it from the description instead.",
       "seo.title: live <title> \"NovaCare™ 2-in-1 Day & Night Anti-Glare Visor\" minus the theme suffix \" – NovaCare\" (= product title).",
-      "Keeps the e-mail support@novacareus.com unchanged (by convention)."
+      "Keeps the e-mail support@novacareus.com unchanged (by convention).",
+      "Live: \"1 Visor / 2 Visors ... / 3 Visors ...\" are REAL variants (crawl: option \"Bundle\", 3 variants, SKUs NC-VISOR-1/2/3, each with its own price and compare-at; the US card reads \"From $36.99\", i.e. the prices vary). The offer bars are Kaching tiers on top of them: each bar adds the \"1 Visor\" variant x 1 / 2 / 3 (src/apps/offers/rebuild_config.json cart_observed_ca: variant 68104098578665 in every bar).",
+      "Theme (build/specs/product-main/main_instance_visor.json, template product.visor.json): offer \"Match tiers to variants\" on (tier N = variant N in the sticky-bar dropdown, labels = variant titles), tiers priced on the FIRST variant: fixed totals $36.99 / $59.99 / $74.99, struck-through 2 x / 3 x the first variant's price. So Nova keeps the 3 variants in this order with these exact titles, and \"1 Visor\" at $36.99 with no compare-at above the price. The cart always gets \"1 Visor\" x tier quantity; discounts D6a/D6b make it $59.99 / $74.99.",
+      "Choosing \"2 Visors ...\" or \"3 Visors ...\" in the sticky dropdown makes the price block show THAT variant's own price and compare-at (assets/product-form.js), while the cart still gets \"1 Visor\" x 2 / x 3. Their prices therefore come from the source (S3). If they differ from the bar totals ($59.99 / $74.99), tell the theme team (it can hide the dropdown or set its labels)."
     ],
     "remap_report": {
       "images": 0,
@@ -83,8 +126,8 @@
             }
           ],
           "position": 1,
-          "price": "55.00",
-          "compareAtPrice": "55.00",
+          "price": "36.99",
+          "compareAtPrice": null,
           "taxable": true,
           "inventoryPolicy": "DENY",
           "inventoryItem": {
@@ -101,8 +144,8 @@
             }
           ],
           "position": 2,
-          "price": "88.00",
-          "compareAtPrice": "109.00",
+          "price": "<<SOURCE:price:novacare-2-in-1-day-night-anti-glare-visor:2 Visors>>",
+          "compareAtPrice": "<<SOURCE:compareAtPrice:novacare-2-in-1-day-night-anti-glare-visor:2 Visors>>",
           "taxable": true,
           "inventoryPolicy": "DENY",
           "inventoryItem": {
@@ -119,8 +162,8 @@
             }
           ],
           "position": 3,
-          "price": "110.00",
-          "compareAtPrice": "163.00",
+          "price": "<<SOURCE:price:novacare-2-in-1-day-night-anti-glare-visor:3 Visors>>",
+          "compareAtPrice": "<<SOURCE:compareAtPrice:novacare-2-in-1-day-night-anti-glare-visor:3 Visors>>",
           "taxable": true,
           "inventoryPolicy": "DENY",
           "inventoryItem": {

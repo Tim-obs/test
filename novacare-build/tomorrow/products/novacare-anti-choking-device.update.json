@@ -10,16 +10,22 @@
     "api_version": "2025-07",
     "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
     "template": "product.json (default) -> templateSuffix null",
-    "price_rule": "Set ONLY the first variant price to 69.99 (the bundle offer = first variant x quantity: 1 = $69.99, 2 = $139.98, 4 = $279.96). Do NOT touch the supplier's other variants (2PCS / 3PCS), options, SKUs or inventory.",
+    "price_rule": "Set ONLY the first variant price to 59.99, the live US price (the bundle offer = first variant x quantity: 1 = $59.99, 2 = $119.98, 4 = $239.96; the gifts are made free by the automatic discounts in discounts/). Nova's first variant \"1PCS\" already shows $59.99 (nova_product.js.json), so step 2 only confirms it: skip it if the lookup returns price 59.99. Do NOT touch the supplier's other variants (2PCS / 3PCS), options, SKUs or inventory.",
+    "price_evidence": [
+      "build/specs/product-main/data/main_desktop.json (market US, USD, rate 1.0) and info_desktop.txt (device offer): offer bar \"Buy 1 $59.99\"",
+      "build/specs/other-pages/data/collections-all_desktop.json and search_desktop.json (US market product cards; the device card reads $59.99): \"NovaCare™ One-Button Anti-Choking Device\" $59.99 (no compare-at)",
+      "build/specs/product-main/data/nova_product.js.json: Nova's first variant \"1PCS\" is already 5999 cents (no compare-at)"
+    ],
     "live_first_variant_reference": {
-      "price": "69.99",
-      "compareAtPrice": null,
+      "price (US market)": "59.99",
+      "compareAtPrice (US market)": null,
       "sku": "QJ1053-NovaCare",
       "taxable": true,
       "requiresShipping": true,
       "weight_grams": 1000,
       "inventoryPolicy (live)": "CONTINUE",
-      "inventory tracked (live)": false
+      "inventory tracked (live)": false,
+      "note": "The crawl JSON carries the CA-market price; it is not used."
     },
     "optional_after_review": [
       "compareAtPrice: live has none (null). If Nova's first variant has a supplier compare-at price the theme will show a sale badge/strike-through the live site does not show -> set compareAtPrice null on the FIRST variant only if the merchant agrees.",
@@ -36,8 +42,9 @@
     "unmapped_media": []
   },
   "lookup": {
-    "query": "query NovaMainProduct { products(first: 1, query: \"handle:novacare-anti-choking-device\") { nodes { id title handle status vendor templateSuffix seo { title description } options { id name optionValues { id name } } variants(first: 20) { nodes { id title position price compareAtPrice sku taxable inventoryPolicy selectedOptions { name value } inventoryItem { id tracked requiresShipping measurement { weight { unit value } } } } } media(first: 50) { nodes { id alt mediaContentType status } } resourcePublicationsV2(first: 10) { nodes { publication { id name } isPublished } } } } }",
-    "pick": "product id -> <<GID:product:novacare-anti-choking-device>>; variant with position 1 -> <<GID:variant:novacare-anti-choking-device:first>>"
+    "query": "query NovaMainProduct { products(first: 1, query: \"handle:novacare-anti-choking-device\") { nodes { id title handle status vendor templateSuffix seo { title description } options { id name optionValues { id name } } variants(first: 20) { nodes { id title position price compareAtPrice sku taxable inventoryPolicy availableForSale inventoryQuantity selectedOptions { name value } inventoryItem { id tracked requiresShipping measurement { weight { unit value } } } } } media(first: 50) { nodes { id alt mediaContentType status } } resourcePublicationsV2(first: 10) { nodes { publication { id name } isPublished } } } } }",
+    "pick": "product id -> <<GID:product:novacare-anti-choking-device>>; variant with position 1 -> <<GID:variant:novacare-anti-choking-device:first>>",
+    "check": "The variant with position 1 (\"1PCS\") must have availableForSale true. The theme's bundle offer adds product.first_available_variant x tier quantity: if \"1PCS\" is not available (tracked stock 0 with inventoryPolicy DENY), the offer adds the next available variant (\"2PCS\") at its own price per unit and every tier total is wrong. Then stop and ask the merchant (stock, or inventoryPolicy CONTINUE as on live: _meta.live_first_variant_reference) before going on. Nova's \"1PCS\" was available in the capture of 2026-12-10 (scratchpad build/specs/product-main/data/nova_product.js.json)."
   },
   "steps": [
     {
@@ -59,17 +66,18 @@
     },
     {
       "step": 2,
-      "name": "First variant price 69.99 (other variants untouched)",
+      "name": "First variant price 59.99 (US; other variants untouched)",
       "mutation": "productVariantsBulkUpdate",
       "variables": {
         "productId": "<<GID:product:novacare-anti-choking-device>>",
         "variants": [
           {
             "id": "<<GID:variant:novacare-anti-choking-device:first>>",
-            "price": "69.99"
+            "price": "59.99"
           }
         ]
-      }
+      },
+      "note": "Only confirms the price: Nova's \"1PCS\" is already 59.99 (nova_product.js.json). Skip the call if the lookup returns price 59.99 and compareAtPrice null on the first variant."
     },
     {
       "step": 3,

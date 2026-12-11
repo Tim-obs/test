@@ -2,80 +2,20 @@
   "_meta": {
     "api_version": "2025-07",
     "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
-    "combines": "combinesWith: Kaching's own discount combinations are not public. productDiscounts=true so every gift discount (each on its own gift line) and the visor tiers can apply together; shippingDiscounts=true so free shipping still applies; orderDiscounts=false (a discount code then competes with the gifts) - copy the combinesWith of the source store's Kaching automatic app discount (PLAN step S2, Discounts query) if it differs.",
-    "live_offer": [
-      {
-        "bar": "Buy 1",
-        "subtitle": "Every Home Needs One",
-        "device_qty": 1,
-        "price": "$69.99",
-        "gifts": [
-          {
-            "product": "adult-mask-child-mask",
-            "cart_qty": 1,
-            "text": "+ FREE 1 Adult + Child Mask"
-          },
-          {
-            "product": "universal-guide-tube",
-            "cart_qty": 1,
-            "text": "+ FREE 2 Universal Guide Tube"
-          }
-        ]
-      },
-      {
-        "bar": "Buy 2",
-        "subtitle": "Kitchen + Living Room",
-        "device_qty": 2,
-        "price": "$139.98",
-        "gifts": [
-          {
-            "product": "novacare-emergency-access-pouch",
-            "cart_qty": 2,
-            "text": "+ FREE 2 NovaCare Pouch"
-          },
-          {
-            "product": "adult-mask-child-mask",
-            "cart_qty": 2,
-            "text": "+ FREE 2 Adult + Child Mask"
-          },
-          {
-            "product": "universal-guide-tube",
-            "cart_qty": 2,
-            "text": "+ FREE 4 Universal Guide Tube"
-          }
-        ]
-      },
-      {
-        "bar": "Buy 4",
-        "subtitle": "Full Home Protection",
-        "device_qty": 4,
-        "price": "$279.96",
-        "gifts": [
-          {
-            "product": "novacare-emergency-access-pouch",
-            "cart_qty": 4,
-            "text": "+ FREE 4 NovaCare Pouch"
-          },
-          {
-            "product": "adult-mask-child-mask",
-            "cart_qty": 4,
-            "text": "+ FREE 4 Adult + Child Mask"
-          },
-          {
-            "product": "universal-guide-tube",
-            "cart_qty": 4,
-            "text": "+ FREE 8 Universal Guide Tube"
-          }
-        ]
-      }
+    "combines": "combinesWith (spec section 10): every discount combines with other product discounts (several gift and tier discounts share one cart: the warranty gift D4 must apply next to a fire guard or visor tier) and with shipping discounts (free shipping). orderDiscounts=false: none planned; with it a discount code competes with these discounts (merchant's choice). Kaching's own combination settings are not public; compare with the source store's Kaching app discount (PLAN S2 DiscountsFull).",
+    "prices": "US (USD) unit prices from src/apps/offers/rebuild_config.json prices_us_cents (US capture build/specs/product-main/data/); the CA numbers in that file are not used.",
+    "id": "D4",
+    "what": "Free gift: 1 Lifetime Warranty (free-2-years-warranty, $49.99, no shipping) per order with a device, fire guard or visor.",
+    "pairs_with": [
+      "product.json (device) reward_1 \"Lifetime Warranty\" (unlock tier 1, value $49.99)",
+      "product.fire-guard.json reward_1 \"Lifetime Warranty\" (unlock tier 1, value $49.99)",
+      "product.visor.json reward_1 \"Lifetime Warranty\" (unlock tier 1, value $49.99)",
+      "The theme adds a reward product at most once per cart."
     ],
-    "theme_dependency": "Native discounts never ADD items: the Nova product form (<nc-bundle-offer>) must add the gift lines to the cart together with the devices, exactly like Kaching does (same quantities as live, nested under the device line with parent_id if used), and keep them in sync when the device quantity changes.",
-    "gift": "free-2-years-warranty (title \"Lifetime Warranty\", $45.99, no shipping)",
-    "live_rule": "Progressive gift unlocked from bar 1 in all three Kaching offers (anti-choking device, visor, fire guard): exactly 1 warranty per offer added to the cart, 100% off.",
-    "native_rule": "Buy 1 unit of device / visor / fire guard -> 1 warranty free, at most 3 per order (one per offer product).",
+    "rule": "Buy 1 of device / fire guard / visor -> 1 warranty 100% off, once per order (usesPerOrderLimit 1, spec 10.1).",
+    "expected_carts": "Every offer cart has exactly one warranty line at $0.00; see verify-draft-orders.json.",
     "differences": [
-      "The theme must add ONE warranty line per offer product (not per unit); the discount would also cover up to 3 warranties if a shopper adds more by hand (service product, no shipping cost).",
-      "usesPerOrderLimit \"1\" is the strict alternative if the merchant prefers it, but then a second offer product in the same order shows a \"FREE\" warranty that is charged $45.99."
+      "A second warranty added by hand is charged $49.99."
     ]
   },
   "mutation": "discountAutomaticBxgyCreate",
@@ -88,14 +28,13 @@
         "orderDiscounts": false,
         "shippingDiscounts": true
       },
-      "usesPerOrderLimit": "3",
       "customerBuys": {
         "items": {
           "products": {
             "productsToAdd": [
               "<<GID:product:novacare-anti-choking-device>>",
-              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>",
-              "<<GID:product:novacare-fire-guard>>"
+              "<<GID:product:novacare-fire-guard>>",
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
             ]
           }
         },
@@ -119,7 +58,8 @@
             }
           }
         }
-      }
+      },
+      "usesPerOrderLimit": "1"
     }
   }
 }

@@ -1,0 +1,54 @@
+{
+  "_meta": {
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "combines": "combinesWith (spec section 10): every discount combines with other product discounts (several gift and tier discounts share one cart: the warranty gift D4 must apply next to a fire guard or visor tier) and with shipping discounts (free shipping). orderDiscounts=false: none planned; with it a discount code competes with these discounts (merchant's choice). Kaching's own combination settings are not public; compare with the source store's Kaching app discount (PLAN S2 DiscountsFull).",
+    "prices": "US (USD) unit prices from src/apps/offers/rebuild_config.json prices_us_cents (US capture build/specs/product-main/data/); the CA numbers in that file are not used.",
+    "id": "D6a",
+    "what": "Tier price: 2 x novacare-2-in-1-day-night-anti-glare-visor at $59.99 instead of 2 x $36.99.",
+    "pairs_with": [
+      "Theme editor: Online Store > Themes > Nova theme > Customize > Products > visor > section \"Product information\" > block \"Bundle offer\"",
+      "tier_2 \"2 Visors\": quantity 2, price rule \"fixed\" 59.99",
+      "tier 1 \"1 Visor\" $36.99 = 1 x $36.99: no discount"
+    ],
+    "rule": "$13.99 off the novacare-2-in-1-day-night-anti-glare-visor line(s), once per order (appliesOnEachItem false), when the cart has at least 2 of them: 2 x $36.99 - $13.99 = $59.99.",
+    "title_note": "Title = the tier title, as live shows the bar title on the discounted line.",
+    "expected_carts": "2 Visors + free warranty = $59.99.",
+    "stacking_test": "This is the lowest tier: its amount stays $13.99 even if the tiers stack. Check that the minimum quantity counts only novacare-2-in-1-day-night-anti-glare-visor items, not the free warranty (the \"Visor 1 Visor\" case of verify-draft-orders.json must stay at $36.99).",
+    "if_tiers_stack": {
+      "amount": "13.99"
+    }
+  },
+  "mutation": "discountAutomaticBasicCreate",
+  "variables": {
+    "automaticBasicDiscount": {
+      "title": "2 Visors",
+      "startsAt": "2026-12-11T00:00:00Z",
+      "combinesWith": {
+        "productDiscounts": true,
+        "orderDiscounts": false,
+        "shippingDiscounts": true
+      },
+      "minimumRequirement": {
+        "quantity": {
+          "greaterThanOrEqualToQuantity": "2"
+        }
+      },
+      "customerGets": {
+        "items": {
+          "products": {
+            "productsToAdd": [
+              "<<GID:product:novacare-2-in-1-day-night-anti-glare-visor>>"
+            ]
+          }
+        },
+        "value": {
+          "discountAmount": {
+            "amount": "13.99",
+            "appliesOnEachItem": false
+          }
+        }
+      }
+    }
+  }
+}

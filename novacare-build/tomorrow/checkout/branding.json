@@ -1,0 +1,254 @@
+{
+  "_meta": {
+    "status": "FALLBACK. PLAN N14 first copies the SOURCE store's own checkout branding (S2 CheckoutProfiles + Branding answers). Use this file only if the source branding cannot be read (no access, empty answer), and only with the merchant's OK: the checkout is global and buyers see the change at once.",
+    "what": "checkoutBrandingUpsert input for Nova's published checkout profile, built from the storefront look (the new theme's settings and the measured live tokens). The checkout itself was never captured (checkout host blocked in the build session): compare with the source checkout by hand (checkout/checkout.md, \"Compare\").",
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping. Some checkout branding fields may be limited to certain Shopify plans; if the mutation is refused, apply the same values by hand in the checkout editor (checkout/checkout.md).",
+    "mutation_text": "mutation Branding($checkoutProfileId: ID!, $checkoutBrandingInput: CheckoutBrandingInput!) { checkoutBrandingUpsert(checkoutProfileId: $checkoutProfileId, checkoutBrandingInput: $checkoutBrandingInput) { checkoutBranding { designSystem { colors { global { brand accent critical success } } cornerRadius { small base large } } customizations { header { logo { image { url } maxWidth } } primaryButton { cornerRadius } orderSummary { colorScheme } } } userErrors { field message code } } }",
+    "lookup": {
+      "query": "query NovaCheckout { checkoutProfiles(first: 10) { nodes { id name isPublished } } logo: node(id: \"gid://shopify/MediaImage/47670301393132\") { ... on MediaImage { id fileStatus image { url width height } } } favicon: node(id: \"gid://shopify/MediaImage/47670337536236\") { ... on MediaImage { id fileStatus image { url width height } } } }",
+      "pick": "the profile with isPublished true -> <<GID:checkoutProfile:published>>. Both files must answer READY (Nova files from the earlier upload, scratchpad opt/nova_files.json).",
+      "before_writing": "Read Nova's current branding (the Branding query of the source extraction, run on Nova with this profile id) and save it as tomorrow/source/NovaBrandingBefore.json so the change can be reverted."
+    },
+    "values": [
+      {
+        "field": "colors.global.brand / accent, buttons, links",
+        "value": "#1F4F7A",
+        "source": "novacare-theme/config/settings_data.json color_button / color_accent / color_link; build/specs/global/tokens.json colors.accent, buttons.primary.bg"
+      },
+      {
+        "field": "colors.global.critical",
+        "value": "#D72C2C",
+        "source": "novacare-theme/config/settings_data.json color_error"
+      },
+      {
+        "field": "colors.global.success",
+        "value": "#1E7B4F",
+        "source": "novacare-theme/config/settings_data.json color_success"
+      },
+      {
+        "field": "scheme1 (main column): background / text",
+        "value": "#FFFFFF / #121212",
+        "source": "novacare-theme/config/settings_data.json color_background / color_text; build/specs/global/tokens.json colors.background, colors.text"
+      },
+      {
+        "field": "scheme2 (order summary): background",
+        "value": "#F3F3F3",
+        "source": "novacare-theme/config/settings_data.json color_background_2. Choice: the storefront's secondary background stands in for Shopify's grey summary column; compare with the source checkout."
+      },
+      {
+        "field": "primary button: background / text, hover unchanged",
+        "value": "#1F4F7A / #FFFFFF",
+        "source": "build/specs/global/tokens.json buttons.primary (bg, color) and primary_hover (\"colours unchanged\")"
+      },
+      {
+        "field": "secondary button: outline",
+        "value": "background #FFFFFF, text and border #1F4F7A",
+        "source": "build/specs/global/tokens.json core_additions.secondary_button (transparent bg, ring and label in accent)"
+      },
+      {
+        "field": "form controls",
+        "value": "background #FFFFFF, text #121212, accent #1F4F7A, corner radius SMALL",
+        "source": "build/specs/global/tokens.json inputs (bg #FFFFFF, radius 6px); novacare-theme/config/settings_data.json input_radius"
+      },
+      {
+        "field": "typography primary (body) / secondary (headings)",
+        "value": "Poppins 400 / Poppins, headings BOLD",
+        "source": "novacare-theme/config/settings_data.json type_body_font poppins_n4, type_heading_font poppins_n7; build/specs/global/tokens.json fonts.body (bold 700), fonts.heading (700)"
+      },
+      {
+        "field": "typography.size.base",
+        "value": 16,
+        "source": "novacare-theme/config/settings_data.json body_font_size (build/specs/global/tokens.json size_desktop_750up). Shopify's default is 14; drop \"size\" to keep it."
+      },
+      {
+        "field": "cornerRadius small / base / large",
+        "value": "6 / 8 / 12 px",
+        "source": "novacare-theme/config/settings_data.json input_radius, button_radius, card_radius"
+      },
+      {
+        "field": "buttons: weight BOLD, letter case NONE, corner radius BASE",
+        "value": "Poppins 700",
+        "source": "build/specs/global/tokens.json buttons.primary font and text_transform; novacare-theme/config/settings_data.json button_uppercase"
+      },
+      {
+        "field": "header logo",
+        "value": "Untitled_design_15.jpg, max width 200 px",
+        "source": "novacare-theme/config/settings_data.json logo and logo_width; Nova file id from scratchpad opt/nova_files.json"
+      },
+      {
+        "field": "favicon",
+        "value": "Untitled_design_1_cfbe1fcb-47b1-4ddd-8fab-69eb0de3cb6c.jpg",
+        "source": "novacare-theme/config/settings_data.json favicon; Nova file id from scratchpad opt/nova_files.json"
+      }
+    ],
+    "not_set": "Header alignment and position, footer, dividers, thumbnails and background images keep Shopify's defaults because the source checkout was not captured; checkout.md lists them for the comparison."
+  },
+  "mutation": "checkoutBrandingUpsert",
+  "variables": {
+    "checkoutProfileId": "<<GID:checkoutProfile:published>>",
+    "checkoutBrandingInput": {
+      "designSystem": {
+        "colors": {
+          "global": {
+            "brand": "#1F4F7A",
+            "accent": "#1F4F7A",
+            "critical": "#D72C2C",
+            "success": "#1E7B4F"
+          },
+          "schemes": {
+            "scheme1": {
+              "base": {
+                "background": "#FFFFFF",
+                "text": "#121212",
+                "accent": "#1F4F7A"
+              },
+              "control": {
+                "background": "#FFFFFF",
+                "text": "#121212",
+                "accent": "#1F4F7A"
+              },
+              "primaryButton": {
+                "background": "#1F4F7A",
+                "text": "#FFFFFF",
+                "border": "#1F4F7A",
+                "hover": {
+                  "background": "#1F4F7A",
+                  "text": "#FFFFFF",
+                  "border": "#1F4F7A"
+                }
+              },
+              "secondaryButton": {
+                "background": "#FFFFFF",
+                "text": "#1F4F7A",
+                "border": "#1F4F7A",
+                "hover": {
+                  "background": "#FFFFFF",
+                  "text": "#1F4F7A",
+                  "border": "#1F4F7A"
+                }
+              }
+            },
+            "scheme2": {
+              "base": {
+                "background": "#F3F3F3",
+                "text": "#121212",
+                "accent": "#1F4F7A"
+              },
+              "control": {
+                "background": "#FFFFFF",
+                "text": "#121212",
+                "accent": "#1F4F7A"
+              },
+              "primaryButton": {
+                "background": "#1F4F7A",
+                "text": "#FFFFFF",
+                "border": "#1F4F7A",
+                "hover": {
+                  "background": "#1F4F7A",
+                  "text": "#FFFFFF",
+                  "border": "#1F4F7A"
+                }
+              },
+              "secondaryButton": {
+                "background": "#FFFFFF",
+                "text": "#1F4F7A",
+                "border": "#1F4F7A",
+                "hover": {
+                  "background": "#FFFFFF",
+                  "text": "#1F4F7A",
+                  "border": "#1F4F7A"
+                }
+              }
+            }
+          }
+        },
+        "typography": {
+          "primary": {
+            "shopifyFontGroup": {
+              "name": "Poppins",
+              "baseWeight": 400,
+              "boldWeight": 700
+            }
+          },
+          "secondary": {
+            "shopifyFontGroup": {
+              "name": "Poppins",
+              "baseWeight": 400,
+              "boldWeight": 700
+            }
+          },
+          "size": {
+            "base": 16.0
+          }
+        },
+        "cornerRadius": {
+          "small": 6,
+          "base": 8,
+          "large": 12
+        }
+      },
+      "customizations": {
+        "header": {
+          "logo": {
+            "image": {
+              "mediaImageId": "gid://shopify/MediaImage/47670301393132"
+            },
+            "maxWidth": 200
+          }
+        },
+        "favicon": {
+          "mediaImageId": "gid://shopify/MediaImage/47670337536236"
+        },
+        "main": {
+          "colorScheme": "COLOR_SCHEME1"
+        },
+        "orderSummary": {
+          "colorScheme": "COLOR_SCHEME2"
+        },
+        "primaryButton": {
+          "cornerRadius": "BASE",
+          "typography": {
+            "font": "PRIMARY",
+            "weight": "BOLD",
+            "letterCase": "NONE"
+          }
+        },
+        "secondaryButton": {
+          "cornerRadius": "BASE",
+          "typography": {
+            "font": "PRIMARY",
+            "weight": "BOLD",
+            "letterCase": "NONE"
+          }
+        },
+        "control": {
+          "cornerRadius": "SMALL"
+        },
+        "expressCheckout": {
+          "button": {
+            "cornerRadius": "BASE"
+          }
+        },
+        "headingLevel1": {
+          "typography": {
+            "font": "SECONDARY",
+            "weight": "BOLD"
+          }
+        },
+        "headingLevel2": {
+          "typography": {
+            "font": "SECONDARY",
+            "weight": "BOLD"
+          }
+        },
+        "headingLevel3": {
+          "typography": {
+            "font": "SECONDARY",
+            "weight": "BOLD"
+          }
+        }
+      }
+    }
+  }
+}

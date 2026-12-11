@@ -1,12 +1,13 @@
 """Validate every JSON file under tomorrow/ (json.load) and list the placeholders each payload needs.
 
 Checks: parses; no live-domain URL inside payload sections (only support@novacareus.com allowed); lists
-<<GID:...>> placeholders. Run: python3 -I validate.py
+<<GID:...>> placeholders (ids learnt tomorrow) and <<SOURCE:...>> placeholders (values read from the source store
+in S3). Run: python3 -I validate.py
 """
 import sys, json, glob, re, os, collections
 
 ROOT = '/home/user/test/novacare-build/tomorrow'
-PH = re.compile(r'<<GID:[^>]+>>')
+PH = re.compile(r'<<(?:GID|SOURCE):[^>]+>>')
 
 
 def strip_meta(x):
@@ -38,7 +39,9 @@ def main():
     print('problems: %d' % len(bad))
     for b in bad:
         print('  ', b)
-    print('distinct placeholders: %d' % len(placeholders))
+    n_src = sum(1 for p in placeholders if p.startswith('<<SOURCE:'))
+    print('distinct placeholders: %d (%d GID, %d SOURCE values to fill in S3)'
+          % (len(placeholders), len(placeholders) - n_src, n_src))
     for p, c in sorted(placeholders.items()):
         print('  %-75s used in %d file(s)' % (p, c))
     return 1 if bad else 0

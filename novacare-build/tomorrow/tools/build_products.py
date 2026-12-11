@@ -1,9 +1,99 @@
 """Build products/<handle>.json (productSet inputs) for the 12 non-main live products and
-products/novacare-anti-choking-device.update.json for the existing Nova main product."""
+products/novacare-anti-choking-device.update.json for the existing Nova main product.
+
+Prices: Nova sells in USD, so every price comes from the US-market captures (US_PRICES below, with the evidence
+per value). The crawl (src/json/product_*.js.json) was served the CA market (CAD price list): it is used for
+everything except prices and compare-at prices."""
 import sys, re, json, os, glob
 sys.path.insert(0, '/home/user/test/novacare-build/tomorrow/tools')
 import lib
 from bs4 import BeautifulSoup
+
+# ---- US market prices (USD) --------------------------------------------------------------------------------------
+# Evidence files (all US market, captured 2026-12-10; paths relative to the build scratchpad
+# /tmp/claude-0/s/025389632190/scratchpad):
+EV_CARDS = ('build/specs/other-pages/data/collections-all_desktop.json and search_desktop.json (US market product '
+            'cards; the device card reads $59.99)')
+EV_MAIN = ('build/specs/product-main/data/main_desktop.json (market US, USD, rate 1.0) and info_desktop.txt '
+           '(device offer)')
+EV_OTHERS = 'build/specs/product-main/data/others_desktop.json (US market product pages)'
+EV_FG_SHOT = 'build/specs/product-main/shots/other_novacare-fire-guard_desktop.png and _mobile.png (US deal)'
+VISOR = 'novacare-2-in-1-day-night-anti-glare-visor'
+VISOR_2 = '2 Visors (Most Popular – driver + passenger)'
+VISOR_3 = '3 Visors (Best Value – one for every car)'
+NO_CMP = ('compareAtPrice null: no compare-at price is shown for this product in the US captures. A stored '
+          'compare-at <= price would display the same; S3 compares with the source Products answer.')
+
+
+def src_ph(field, handle, short):
+    """Value placeholder: filled in S3 from the SOURCE store's Products answer (resolve.py refuses to print while
+    it is left)."""
+    return '<<SOURCE:%s:%s:%s>>' % (field, handle, short)
+
+
+# handle -> [(variant title as on live, price, compareAtPrice, [evidence / notes]), ...] in variant order
+US_PRICES = {
+    'adult-mask-child-mask': [('Default Title', '18.00', None, [
+        EV_CARDS + ': "Adult Mask + Child Mask" $18.00', EV_OTHERS + ': "Regular price $18.00"', NO_CMP])],
+    'christmas-gift-service-🎁': [('Default Title', '6.99', None, [
+        EV_CARDS + ': "Christmas Gift Service 🎁" $6.99', NO_CMP])],
+    'express-shipping-protection': [('Default Title', '3.99', None, [
+        EV_CARDS + ': "Express Shipping Protection" $3.99', EV_MAIN + ': device offer upsell "$3.99"',
+        EV_FG_SHOT + ': fire guard upsell "$3.99"', NO_CMP])],
+    'free-2-years-warranty': [('Default Title', '49.99', None, [
+        EV_CARDS + ': "Lifetime Warranty" $49.99', EV_MAIN + ': reward tile "FREE $49.99"',
+        EV_FG_SHOT + ': reward tile "FREE $49.99"', NO_CMP])],
+    VISOR: [
+        ('1 Visor', '36.99', None, [
+            EV_OTHERS + ': "Regular price $36.99" (no struck-through price) and offer bar "1 Visor ... $36.99"',
+            EV_CARDS + ': "From $36.99"',
+            'compareAtPrice null: UNVERIFIED stored value. The US page shows no compare-at; the CA price list stores '
+            'a compare-at equal to the price. Any stored value <= $36.99 displays the same and gives the same offer '
+            'math (struck-through 2 x / 3 x $36.99 = $73.98 / $110.97).']),
+        (VISOR_2, src_ph('price', VISOR, '2 Visors'), src_ph('compareAtPrice', VISOR, '2 Visors'), [
+            'UNVERIFIED: the US price and compare-at of this variant were not captured (the US page shows the variant '
+            'title in the sticky dropdown only; the crawl JSON carries CA prices). Fill both placeholders from the '
+            'SOURCE store\'s Products answer in S3 (ids.json; JSON null = no compare-at).',
+            'Facts that the source value must satisfy (US captures): "From $36.99" (the lowest variant price is '
+            '$36.99) and the /collections/all price filter tops out at $89.99 (' + EV_CARDS + ').']),
+        (VISOR_3, src_ph('price', VISOR, '3 Visors'), src_ph('compareAtPrice', VISOR, '3 Visors'), [
+            'UNVERIFIED: as for "2 Visors": fill price and compare-at from the SOURCE store\'s Products answer in S3.']),
+    ],
+    'novacare-emergency-access-pouch': [('Default Title', '9.99', None, [
+        EV_CARDS + ': "NovaCare Emergency Access Pouch" $9.99', EV_MAIN + ': device offer upsell "$9.99"', NO_CMP])],
+    'novacare-emergency-fire-blanket': [('Default Title', '19.99', None, [
+        EV_CARDS + ': "NovaCare™ Emergency Fire Blanket" $19.99', NO_CMP])],
+    'novacare-family-hero-kit': [('Default Title', '89.99', '152.95', [
+        EV_CARDS + ': "NovaCare™ Family Hero Kit" $89.99 with struck-through $152.95'])],
+    'novacare-fire-guard': [('Default Title', '37.99', None, [
+        EV_CARDS + ': "NovaCare™ Fire Guard — Self-Activating Fire Extinguisher" $37.99',
+        EV_OTHERS + ': offer bar "Buy 1 ... $37.99"', EV_FG_SHOT + ': "Buy 1 $37.99"', NO_CMP])],
+    'novacare-first-aid-kit': [('Default Title', '24.99', None, [
+        EV_CARDS + ': "NovaCare™ 74-in-1 First Aid Kit" $24.99', NO_CMP])],
+    'universal-guide-tube': [('Default Title', '12.00', None, [
+        EV_CARDS + ': "Universal Guide Tube" $12.00', NO_CMP])],
+    'xl-mask-extended-coverage': [('Default Title', '19.99', None, [
+        EV_CARDS + ': "NovaCare™ XL Mask — Extended Coverage" $19.99', NO_CMP])],
+}
+MAIN_US_PRICE = ('59.99', [EV_MAIN + ': offer bar "Buy 1 $59.99"', EV_CARDS + ': "NovaCare™ One-Button '
+                           'Anti-Choking Device" $59.99 (no compare-at)',
+                           'build/specs/product-main/data/nova_product.js.json: Nova\'s first variant "1PCS" is '
+                           'already 5999 cents (no compare-at)'])
+VISOR_THEME_NOTE = [
+    'Live: "1 Visor / 2 Visors ... / 3 Visors ..." are REAL variants (crawl: option "Bundle", 3 variants, SKUs '
+    'NC-VISOR-1/2/3, each with its own price and compare-at; the US card reads "From $36.99", i.e. the prices vary). '
+    'The offer bars are Kaching tiers on top of them: each bar adds the "1 Visor" variant x 1 / 2 / 3 '
+    '(src/apps/offers/rebuild_config.json cart_observed_ca: variant 68104098578665 in every bar).',
+    'Theme (build/specs/product-main/main_instance_visor.json, template product.visor.json): offer "Match tiers to '
+    'variants" on (tier N = variant N in the sticky-bar dropdown, labels = variant titles), tiers priced on the '
+    'FIRST variant: fixed totals $36.99 / $59.99 / $74.99, struck-through 2 x / 3 x the first variant\'s price. '
+    'So Nova keeps the 3 variants in this order with these exact titles, and "1 Visor" at $36.99 with no compare-at '
+    'above the price. The cart always gets "1 Visor" x tier quantity; discounts D6a/D6b make it $59.99 / $74.99.',
+    'Choosing "2 Visors ..." or "3 Visors ..." in the sticky dropdown makes the price block show THAT variant\'s own '
+    'price and compare-at (assets/product-form.js), while the cart still gets "1 Visor" x 2 / x 3. Their prices '
+    'therefore come from the source (S3). If they differ from the bar totals ($59.99 / $74.99), tell the theme '
+    'team (it can hide the dropdown or set its labels).',
+]
 
 TEMPLATE = {  # from CONVENTIONS.md "Template names"
     'christmas-gift-service-🎁': None,
@@ -33,10 +123,6 @@ def kaching_variant_data():
                 out[v['id']] = {'inventoryPolicy': v.get('inventoryPolicy'),
                                 'inventoryManagement': v.get('inventoryManagement')}
     return out
-
-
-def money(cents):
-    return None if cents is None else '%d.%02d' % (cents // 100, cents % 100)
 
 
 def page_seo(handle):
@@ -122,11 +208,37 @@ def media_block(items, product_ref):
     return blk
 
 
+def us_prices(d, handle):
+    """US price rows for the crawl's variants (same titles, same order) or stop: CA prices must never be used."""
+    rows = US_PRICES.get(handle)
+    titles = [v['title'] for v in d['variants']]
+    if not rows or [r[0] for r in rows] != titles:
+        raise SystemExit('US_PRICES has no matching rows for %s (variants %s): add them with their evidence '
+                         'before rebuilding.' % (handle, titles))
+    return rows
+
+
+def price_meta(rows):
+    unverified = [r[0] for r in rows if any(str(x).startswith('<<SOURCE:') for x in (r[1], r[2]))]
+    return {
+        'market': 'US (USD). Nova sells in USD.',
+        'not_used': 'The crawl JSON (src/json/product_<handle>.js.json) was served the CA market (CAD price list); '
+                    'its prices are not used anywhere in this file.',
+        'variants': [{'title': t, 'price': p, 'compareAtPrice': c, 'evidence': ev} for t, p, c, ev in rows],
+        'UNVERIFIED': (['%s: price and compareAtPrice not captured in the US market -> <<SOURCE:...>> placeholders, '
+                        'filled in S3 from the source Products answer' % t for t in unverified]),
+        'check_in_S3': 'Compare every price and compareAtPrice with the SOURCE store\'s Products answer (S2). The '
+                       'source admin values are the US base prices; if one differs, the source wins: fix US_PRICES '
+                       'in tools/build_products.py, rebuild, and tell the theme team if an offer total changes.',
+    }
+
+
 def build_variants(d, kv, handle):
     opts = d['options']
     product_options = [{'name': o['name'], 'position': o['position'], 'values': [{'name': v} for v in o['values']]}
                        for o in opts]
     variants, inferred = [], []
+    rows = us_prices(d, handle)
     for i, v in enumerate(d['variants'], 1):
         k = kv.get(v['id'], {})
         pol = (k.get('inventoryPolicy') or '').upper() or None
@@ -136,9 +248,7 @@ def build_variants(d, kv, handle):
             inv['sku'] = v['sku']
         if v.get('weight'):
             inv['measurement'] = {'weight': {'unit': 'GRAMS', 'value': v['weight']}}
-        var = {'optionValues': ov, 'position': i, 'price': money(v['price'])}
-        if v.get('compare_at_price') is not None:
-            var['compareAtPrice'] = money(v['compare_at_price'])
+        var = {'optionValues': ov, 'position': i, 'price': rows[i - 1][1], 'compareAtPrice': rows[i - 1][2]}
         var['taxable'] = bool(v['taxable'])
         var['inventoryPolicy'] = pol or 'DENY'
         if v.get('barcode'):
@@ -151,8 +261,9 @@ def build_variants(d, kv, handle):
             inferred.append('variant %s inventoryPolicy %s: from Kaching storefront capture (public data)' % (v['title'], pol))
     inferred.append('inventoryItem.tracked=false: live variant JSON has inventory_management=null (not tracked) [inferred]')
     inferred.append('requiresShipping/taxable/sku/weight: from live /products/<handle>.js variant fields')
+    inferred.append('price/compareAtPrice: US market captures, see _meta.prices (the crawl\'s CA prices are not used)')
     inferred.append('inventoryQuantities omitted: inventory is not tracked live; Kaching shows a capped placeholder 100')
-    return product_options, variants, inferred
+    return product_options, variants, inferred, rows
 
 
 def main():
@@ -179,7 +290,7 @@ def main():
             summary.append((h, 'main-update', len(items), unmapped))
             continue
         product_ref = '<<GID:product:%s>>' % h
-        opts, variants, inferred = build_variants(d, kv, h)
+        opts, variants, inferred, price_rows = build_variants(d, kv, h)
         tmpl = TEMPLATE[h]
         inp = {
             'title': d['title'],
@@ -219,17 +330,21 @@ def main():
                          'redirects.json adds /products/novacare-family-safety-kit -> /products/novacare-family-hero-kit.')
         if 'support@novacareus.com' in desc:
             notes.append('Keeps the e-mail support@novacareus.com unchanged (by convention).')
+        if h == VISOR:
+            notes.extend(VISOR_THEME_NOTE)
         out = {
             '_meta': {
                 'handle': h,
                 'live_url': 'https://novacareus.com/products/%s' % h,
                 'live_product_id': d['id'],
                 'live_published_at': d.get('published_at'),
-                'sources': ['src/json/product_%s.js.json' % h, 'src/html/%s' % fn,
-                            'src/apps/offers/*.json (inventoryPolicy per variant)'],
+                'sources': ['src/json/product_%s.js.json (everything except prices)' % h, 'src/html/%s' % fn,
+                            'src/apps/offers/*.json (inventoryPolicy per variant)',
+                            'US price captures: see prices.variants[].evidence'],
                 'api_version': lib.API_VERSION,
                 'shapes': lib.SHAPES_NOTE,
                 'template': 'product.%s.json' % tmpl if tmpl else 'product.json (default; templateSuffix null)',
+                'prices': price_meta(price_rows),
                 'inferred_or_guessed': inferred,
                 'not_available_publicly': ['metafields', 'collections membership', 'product category (taxonomy)',
                                            'cost per item', 'HS codes', 'inventory quantities',
@@ -268,14 +383,19 @@ def build_main_update(d, desc, rep, fn, seo_t, seo_d, seo_kind, items, unmapped,
             'api_version': lib.API_VERSION,
             'shapes': lib.SHAPES_NOTE,
             'template': 'product.json (default) -> templateSuffix null',
-            'price_rule': 'Set ONLY the first variant price to 69.99 (the bundle offer = first variant x quantity: '
-                          '1 = $69.99, 2 = $139.98, 4 = $279.96). Do NOT touch the supplier\'s other variants '
-                          '(2PCS / 3PCS), options, SKUs or inventory.',
+            'price_rule': 'Set ONLY the first variant price to %s, the live US price (the bundle offer = first variant '
+                          'x quantity: 1 = $59.99, 2 = $119.98, 4 = $239.96; the gifts are made free by the automatic '
+                          'discounts in discounts/). Nova\'s first variant "1PCS" already shows $59.99 '
+                          '(nova_product.js.json), so step 2 only confirms it: skip it if the lookup returns price '
+                          '59.99. Do NOT touch the supplier\'s other variants (2PCS / 3PCS), options, SKUs or '
+                          'inventory.' % MAIN_US_PRICE[0],
+            'price_evidence': MAIN_US_PRICE[1],
             'live_first_variant_reference': {
-                'price': money(v['price']), 'compareAtPrice': money(v['compare_at_price']), 'sku': v.get('sku'),
+                'price (US market)': MAIN_US_PRICE[0], 'compareAtPrice (US market)': None, 'sku': v.get('sku'),
                 'taxable': v['taxable'], 'requiresShipping': v['requires_shipping'], 'weight_grams': v.get('weight'),
                 'inventoryPolicy (live)': (kv.get(v['id'], {}).get('inventoryPolicy') or '').upper() or None,
-                'inventory tracked (live)': False},
+                'inventory tracked (live)': False,
+                'note': 'The crawl JSON carries the CA-market price; it is not used.'},
             'optional_after_review': [
                 'compareAtPrice: live has none (null). If Nova\'s first variant has a supplier compare-at price the '
                 'theme will show a sale badge/strike-through the live site does not show -> set compareAtPrice null '
@@ -296,11 +416,19 @@ def build_main_update(d, desc, rep, fn, seo_t, seo_d, seo_kind, items, unmapped,
             'query': 'query NovaMainProduct { products(first: 1, query: "handle:%s") { nodes { id title handle '
                      'status vendor templateSuffix seo { title description } options { id name optionValues { id name } } '
                      'variants(first: 20) { nodes { id title position price compareAtPrice sku taxable inventoryPolicy '
+                     'availableForSale inventoryQuantity '
                      'selectedOptions { name value } inventoryItem { id tracked requiresShipping measurement { weight '
                      '{ unit value } } } } } media(first: 50) { nodes { id alt mediaContentType status } } '
                      'resourcePublicationsV2(first: 10) { nodes { publication { id name } isPublished } } } } }' % lib.MAIN_NOVA_HANDLE,
             'pick': 'product id -> <<GID:product:%s>>; variant with position 1 -> <<GID:variant:%s:first>>'
                     % (lib.MAIN_NOVA_HANDLE, lib.MAIN_NOVA_HANDLE),
+            'check': 'The variant with position 1 ("1PCS") must have availableForSale true. The theme\'s bundle offer '
+                     'adds product.first_available_variant x tier quantity: if "1PCS" is not available (tracked stock '
+                     '0 with inventoryPolicy DENY), the offer adds the next available variant ("2PCS") at its own '
+                     'price per unit and every tier total is wrong. Then stop and ask the merchant (stock, or '
+                     'inventoryPolicy CONTINUE as on live: _meta.live_first_variant_reference) before going on. '
+                     'Nova\'s "1PCS" was available in the capture of 2026-12-10 (scratchpad '
+                     'build/specs/product-main/data/nova_product.js.json).',
         },
         'steps': [
             {'step': 1, 'name': 'Update title, description, SEO, template',
@@ -309,10 +437,13 @@ def build_main_update(d, desc, rep, fn, seo_t, seo_d, seo_kind, items, unmapped,
                                        'descriptionHtml': desc,
                                        'seo': {'title': seo_t, 'description': seo_d},
                                        'templateSuffix': None}}},
-            {'step': 2, 'name': 'First variant price 69.99 (other variants untouched)',
+            {'step': 2, 'name': 'First variant price %s (US; other variants untouched)' % MAIN_US_PRICE[0],
              'mutation': 'productVariantsBulkUpdate',
              'variables': {'productId': ref,
-                           'variants': [{'id': '<<GID:variant:%s:first>>' % lib.MAIN_NOVA_HANDLE, 'price': '69.99'}]}},
+                           'variants': [{'id': '<<GID:variant:%s:first>>' % lib.MAIN_NOVA_HANDLE,
+                                         'price': MAIN_US_PRICE[0]}]},
+             'note': 'Only confirms the price: Nova\'s "1PCS" is already 59.99 (nova_product.js.json). Skip the call '
+                     'if the lookup returns price 59.99 and compareAtPrice null on the first variant.'},
             {'step': 3, 'name': 'Attach the 13 live media (12 images + 1 video) from Nova Files, in live order',
              'mutation': 'fileUpdate',
              'variables': {'files': [dict({'id': it['nova_file_id'], 'referencesToAdd': [ref]}, **({'alt': it['alt']} if it.get('alt') else {}))

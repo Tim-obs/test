@@ -1,0 +1,54 @@
+{
+  "_meta": {
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "combines": "combinesWith (spec section 10): every discount combines with other product discounts (several gift and tier discounts share one cart: the warranty gift D4 must apply next to a fire guard or visor tier) and with shipping discounts (free shipping). orderDiscounts=false: none planned; with it a discount code competes with these discounts (merchant's choice). Kaching's own combination settings are not public; compare with the source store's Kaching app discount (PLAN S2 DiscountsFull).",
+    "prices": "US (USD) unit prices from src/apps/offers/rebuild_config.json prices_us_cents (US capture build/specs/product-main/data/); the CA numbers in that file are not used.",
+    "id": "D5a",
+    "what": "Tier price: 2 x novacare-fire-guard at $59.98 instead of 2 x $37.99.",
+    "pairs_with": [
+      "Theme editor: Online Store > Themes > Nova theme > Customize > Products > fire-guard > section \"Product information\" > block \"Bundle offer\"",
+      "tier_2 \"Buy 2\": quantity 2, price rule \"fixed\" 59.98",
+      "tier 1 \"Buy 1\" $37.99 = 1 x $37.99: no discount"
+    ],
+    "rule": "$16.00 off the novacare-fire-guard line(s), once per order (appliesOnEachItem false), when the cart has at least 2 of them: 2 x $37.99 - $16.00 = $59.98.",
+    "title_note": "Title = the tier title, as live shows the bar title on the discounted line.",
+    "expected_carts": "Buy 2 + free warranty = $59.98.",
+    "stacking_test": "This is the lowest tier: its amount stays $16.00 even if the tiers stack. Check that the minimum quantity counts only novacare-fire-guard items, not the free warranty (the \"Fire guard Buy 1\" case of verify-draft-orders.json must stay at $37.99).",
+    "if_tiers_stack": {
+      "amount": "16.00"
+    }
+  },
+  "mutation": "discountAutomaticBasicCreate",
+  "variables": {
+    "automaticBasicDiscount": {
+      "title": "Buy 2",
+      "startsAt": "2026-12-11T00:00:00Z",
+      "combinesWith": {
+        "productDiscounts": true,
+        "orderDiscounts": false,
+        "shippingDiscounts": true
+      },
+      "minimumRequirement": {
+        "quantity": {
+          "greaterThanOrEqualToQuantity": "2"
+        }
+      },
+      "customerGets": {
+        "items": {
+          "products": {
+            "productsToAdd": [
+              "<<GID:product:novacare-fire-guard>>"
+            ]
+          }
+        },
+        "value": {
+          "discountAmount": {
+            "amount": "16.00",
+            "appliesOnEachItem": false
+          }
+        }
+      }
+    }
+  }
+}

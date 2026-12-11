@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "id": "D7 option A",
+    "api_version": "2025-07",
+    "shapes": "Input shapes written from knowledge of the Admin GraphQL API 2025-07; NOT verified against shopify.dev today (host blocked in this session) -> \"unverified\". Run each mutation once on a single record first and check userErrors before looping.",
+    "status": "OWNER DECISION (spec 10.3). Create this file only if the merchant picks option A, and only if the source store has no free-shipping rate or discount of its own (PLAN S2 ShipDiscounts / ShipProfiles: copy that instead). Option B = exact: a delivery-discount Function app or per-product shipping profiles (see discounts.md).",
+    "pairs_with": [
+      "product.json (device) reward_2 \"Free shipping\": unlocked from tier 2 \"Buy 2\" ($119.98)",
+      "product.fire-guard.json reward_2 \"Free shipping\": unlocked from tier 1 \"Buy 1\" ($37.99)",
+      "product.visor.json reward_2 \"Free shipping\": unlocked from tier 2 \"2 Visors\" ($59.99)",
+      "Cart drawer setting \"cart_free_shipping_threshold\" (config/settings_data.json, 0 today = no bar): set it to the same minimum, 37, if option A is chosen."
+    ],
+    "rule": "Free shipping on rates up to $9.00 (the device deal's Kaching limit, gifts_map.json excludeRatesAboveThresholdAmount 9), every country, when the subtotal is at least $37.00. That minimum (spec 10.3) lies between the highest offer total below it whose free-shipping tile is locked ($36.99) and the lowest offer total whose tile is unlocked ($37.99), US prices.",
+    "differences": [
+      "Offer totals at or above $37.00 whose free-shipping tile is still locked also ship free: $59.99 (device Buy 1: the theme shows \"Free shipping\" locked until Buy 2).",
+      "Fire guard Buy 1 unlocks free shipping in the theme (reward unlocked from tier 1) as in the CA deal; whether the US deal unlocks it at Buy 1 is UNVERIFIED (the US capture shows Buy 2 selected with \"Free shipping FREE\").",
+      "Live limits only the device deal to rates up to $9; the visor deal and the CA fire guard deal free every rate (gifts_map.json; the US fire guard deal's limit was not captured). Here every product is limited to $9.",
+      "Verify that the minimum is checked against the DISCOUNTED subtotal: a visor 1 cart ($36.99 + the free $49.99 warranty) must not ship free.",
+      "Any non-offer order of $37.00 or more also ships free."
+    ]
+  },
+  "mutation": "discountAutomaticFreeShippingCreate",
+  "variables": {
+    "freeShippingAutomaticDiscount": {
+      "title": "Free shipping",
+      "startsAt": "2026-12-11T00:00:00Z",
+      "combinesWith": {
+        "productDiscounts": true,
+        "orderDiscounts": false,
+        "shippingDiscounts": false
+      },
+      "minimumRequirement": {
+        "subtotal": {
+          "greaterThanOrEqualToSubtotal": "37.00"
+        }
+      },
+      "destination": {
+        "all": true
+      },
+      "maximumShippingPrice": "9.00"
+    }
+  }
+}
