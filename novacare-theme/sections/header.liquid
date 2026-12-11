@@ -1,0 +1,248 @@
+{%- comment -%}
+  Header: wrapped inline menu (left), centered logo, search / account / cart icons (right).
+  The last menu link can be shown as a pill call-to-action ("Share your life saved story" on the live site).
+  Mobile: hamburger drawer (left), logo, search + cart. Sticky behaviour: assets/header.js.
+{%- endcomment -%}
+{{ 'section-header.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'header.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign h_menu = section.settings.menu
+  assign h_cta_index = 0
+  if section.settings.highlight_last_item and h_menu.links.size > 1
+    assign h_cta_index = h_menu.links.size
+  endif
+  assign h_logo_alt = settings.logo.alt | default: shop.name
+  assign h_logo_width_2x = settings.logo_width | times: 2
+  assign h_logo_widths = settings.logo_width_mobile | append: ', ' | append: settings.logo_width | append: ', ' | append: h_logo_width_2x
+  assign h_logo_sizes = '(min-width: 750px) ' | append: settings.logo_width | append: 'px, ' | append: settings.logo_width_mobile | append: 'px'
+-%}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nc-header-pt: {{ section.settings.padding_top_mobile }}px;
+    --nc-header-pb: {{ section.settings.padding_bottom_mobile }}px;
+    --nc-header-cta-bg: {{ section.settings.cta_color }};
+    --nc-header-cta-color: {{ section.settings.cta_text_color }};
+    --nc-header-cta-mobile-bg: {{ section.settings.cta_color_mobile }};
+    {%- if section.settings.sticky_header_type != 'none' %}
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    {%- endif %}
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} {
+      --nc-header-pt: {{ section.settings.padding_top }}px;
+      --nc-header-pb: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<nc-sticky-header
+  class="nc-header-wrapper{% if section.settings.show_border %} nc-header-wrapper--border{% endif %}"
+  data-sticky="{{ section.settings.sticky_header_type }}"
+>
+  <header class="nc-header nc-page-width">
+    {%- comment -%} Mobile / tablet drawer {%- endcomment -%}
+    <nc-menu-drawer class="nc-header__drawer">
+      <details class="nc-menu-drawer-container">
+        <summary class="nc-header__icon nc-header__icon--menu" aria-label="{{ 'header.menu.open' | t }}">
+          {%- render 'icon-menu', size: 24 -%}
+        </summary>
+        <div class="nc-menu-drawer" id="NcMenuDrawer-{{ section.id }}" tabindex="-1" role="dialog" aria-modal="true" aria-label="{{ 'header.menu.title' | t }}">
+          <div class="nc-menu-drawer__header">
+            <p class="nc-menu-drawer__title">{{ 'header.menu.title' | t }}</p>
+            <button type="button" class="nc-menu-drawer__close" data-nc-drawer-close aria-label="{{ 'header.menu.close' | t }}">
+              {%- render 'icon-close', size: 16 -%}
+            </button>
+          </div>
+          <nav class="nc-menu-drawer__nav" aria-label="{{ 'header.menu.label' | t }}">
+            <ul class="nc-menu-drawer__list" role="list">
+              {%- for link in h_menu.links -%}
+                {%- if forloop.index == h_cta_index -%}
+                  <li class="nc-menu-drawer__cta-item">
+                    <a href="{{ link.url }}" class="nc-menu-drawer__cta"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+                  </li>
+                {%- elsif link.links != blank -%}
+                  <li>
+                    <details class="nc-menu-drawer__sub">
+                      <summary class="nc-menu-drawer__item">
+                        <span>{{ link.title | escape }}</span>
+                        {%- render 'icon-chevron-down', size: 14 -%}
+                      </summary>
+                      <ul class="nc-menu-drawer__sublist" role="list">
+                        {%- for child in link.links -%}
+                          <li>
+                            <a href="{{ child.url }}" class="nc-menu-drawer__item nc-menu-drawer__item--child{% if child.current %} is-active{% endif %}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </details>
+                  </li>
+                {%- else -%}
+                  <li>
+                    <a href="{{ link.url }}" class="nc-menu-drawer__item{% if link.current %} is-active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </nav>
+          <div class="nc-menu-drawer__utility">
+            {%- if shop.customer_accounts_enabled -%}
+              <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="nc-menu-drawer__account">
+                {%- render 'icon-account', size: 22 -%}
+                <span>{% if customer %}{{ 'header.account.account' | t }}{% else %}{{ 'header.account.log_in' | t }}{% endif %}</span>
+              </a>
+            {%- endif -%}
+            {%- if section.settings.show_country_selector and localization.available_countries.size > 1 -%}
+              {%- form 'localization', id: 'NcDrawerLocalization', class: 'nc-menu-drawer__localization' -%}
+                <label class="nc-visually-hidden" for="NcDrawerCountry-{{ section.id }}">{{ 'header.localization.country' | t }}</label>
+                <div class="nc-menu-drawer__select-wrap">
+                  <select id="NcDrawerCountry-{{ section.id }}" name="country_code" class="nc-menu-drawer__select" data-nc-autosubmit>
+                    {%- for country in localization.available_countries -%}
+                      <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>
+                        {{- country.name }} | {{ country.currency.iso_code }} {{ country.currency.symbol -}}
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                  {%- render 'icon-chevron-down', size: 14 -%}
+                </div>
+                <noscript><button type="submit" class="nc-button nc-button--small">{{ 'header.localization.update' | t }}</button></noscript>
+              {%- endform -%}
+            {%- endif -%}
+          </div>
+        </div>
+        <div class="nc-overlay nc-menu-drawer__overlay" data-nc-drawer-close></div>
+      </details>
+    </nc-menu-drawer>
+
+    {%- comment -%} Desktop inline menu {%- endcomment -%}
+    <nav class="nc-header__nav" aria-label="{{ 'header.menu.label' | t }}">
+      <ul class="nc-header__menu" role="list">
+        {%- for link in h_menu.links -%}
+          <li class="nc-header__menu-li">
+            {%- if forloop.index == h_cta_index -%}
+              <a href="{{ link.url }}" class="nc-header__cta"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- elsif link.links != blank -%}
+              <details class="nc-header__dropdown" data-nc-close-outside>
+                <summary class="nc-header__menu-item">
+                  <span class="nc-header__menu-text{% if link.child_active or link.active %} is-active{% endif %}">{{ link.title | escape }}</span>
+                  {%- render 'icon-chevron-down', size: 12 -%}
+                </summary>
+                <ul class="nc-header__submenu" role="list">
+                  {%- for child in link.links -%}
+                    <li>
+                      <a href="{{ child.url }}" class="nc-header__submenu-item"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}" class="nc-header__menu-item"{% if link.current %} aria-current="page"{% endif %}>
+                <span class="nc-header__menu-text{% if link.current or link.active %} is-active{% endif %}">{{ link.title | escape }}</span>
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="nc-header__logo-wrap">
+      {%- if request.page_type == 'index' -%}<h1 class="nc-header__heading">{%- else -%}<div class="nc-header__heading">{%- endif -%}
+        <a href="{{ routes.root_url }}" class="nc-header__logo-link">
+          {%- if settings.logo != blank -%}
+            {%- render 'image', image: settings.logo, widths: h_logo_widths, sizes: h_logo_sizes, loading: 'eager', class: 'nc-header__logo', alt: h_logo_alt -%}
+          {%- else -%}
+            <span class="nc-header__logo-text">{{ shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+      {%- if request.page_type == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
+    </div>
+
+    <div class="nc-header__icons">
+      {%- if section.settings.show_search -%}
+        <details class="nc-header__search" data-nc-close-outside data-nc-search-modal>
+          <summary class="nc-header__icon nc-header__icon--search" aria-label="{{ 'general.search.open' | t }}">
+            {%- render 'icon-search', size: 20 -%}
+          </summary>
+          <div class="nc-search-modal" role="dialog" aria-modal="true" aria-label="{{ 'general.search.title' | t }}">
+            <div class="nc-search-modal__content">
+              <form action="{{ routes.search_url }}" method="get" role="search" class="nc-search-modal__form">
+                <div class="nc-field nc-field--with-button">
+                  <input
+                    class="nc-field__input"
+                    id="NcSearchInput-{{ section.id }}"
+                    type="search"
+                    name="q"
+                    value="{{ search.terms | escape }}"
+                    placeholder="{{ 'general.search.label' | t }}"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                  >
+                  <label class="nc-field__label" for="NcSearchInput-{{ section.id }}">{{ 'general.search.label' | t }}</label>
+                  <input type="hidden" name="options[prefix]" value="last">
+                  <button type="submit" class="nc-field__button" aria-label="{{ 'general.search.submit' | t }}">
+                    {%- render 'icon-search', size: 18 -%}
+                  </button>
+                </div>
+              </form>
+              <button type="button" class="nc-search-modal__close nc-icon-button" data-nc-details-close aria-label="{{ 'general.search.close' | t }}">
+                {%- render 'icon-close', size: 20 -%}
+              </button>
+            </div>
+          </div>
+          <div class="nc-overlay nc-search-modal__overlay" data-nc-details-close></div>
+        </details>
+      {%- endif -%}
+      {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="nc-header__icon nc-header__icon--account">
+          {%- render 'icon-account', size: 22 -%}
+          <span class="nc-visually-hidden">{% if customer %}{{ 'header.account.account' | t }}{% else %}{{ 'header.account.log_in' | t }}{% endif %}</span>
+        </a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="nc-header__icon nc-header__icon--cart" id="NcCartIcon" data-nc-cart-open>
+        {%- render 'icon-cart', size: 24 -%}
+        <span class="nc-visually-hidden">{{ 'header.cart.label' | t }}</span>
+        <span class="nc-header__cart-count" data-nc-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>
+          {%- if cart.item_count > 99 -%}99+{%- else -%}{{ cart.item_count }}{%- endif -%}
+        </span>
+      </a>
+    </div>
+  </header>
+</nc-sticky-header>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "div",
+  "class": "nc-header-section",
+  "settings": [
+    { "type": "paragraph", "content": "Logo and logo size are set in Theme settings > Logo and favicon." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "highlight_last_item", "label": "Show the last menu item as a button", "default": true },
+    { "type": "color", "id": "cta_color", "label": "Menu button background (desktop)", "default": "#1F4F7A" },
+    { "type": "color", "id": "cta_text_color", "label": "Menu button text", "default": "#FFFFFF" },
+    { "type": "color", "id": "cta_color_mobile", "label": "Menu button background (mobile menu)", "default": "#DC3545" },
+    {
+      "type": "select",
+      "id": "sticky_header_type",
+      "label": "Sticky header",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "on-scroll-up", "label": "On scroll up" },
+        { "value": "always", "label": "Always" }
+      ],
+      "default": "on-scroll-up"
+    },
+    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
+    { "type": "checkbox", "id": "show_account", "label": "Show account icon", "default": true },
+    { "type": "checkbox", "id": "show_country_selector", "label": "Show country selector in the mobile menu", "default": true },
+    { "type": "checkbox", "id": "show_border", "label": "Show bottom border", "default": true },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "label": "Top (desktop)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom (desktop)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top (mobile)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 10 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom (mobile)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 10 }
+  ]
+}
+{% endschema %}

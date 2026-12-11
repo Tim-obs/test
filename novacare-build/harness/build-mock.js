@@ -83,7 +83,8 @@ const PRODUCT_SUFFIX = {
   'novacare-first-aid-kit': 'first-aid-kit', 'xl-mask-extended-coverage': 'xl-mask',
   'novacare-2-in-1-day-night-anti-glare-visor': 'visor',
 };
-const PAGE_SUFFIX = { 'contact-us': 'contact', 'track-order': 'track-order' };
+// CONVENTIONS: contact-us uses the default page.json (renders page.content); page.contact.json exists for a contact form.
+const PAGE_SUFFIX = { 'track-order': 'track-order' };
 
 // Inner HTML of the element whose opening tag starts at `start` (balanced on the same tag name;
 // script/style/comment content is skipped while counting).
@@ -367,15 +368,16 @@ function buildCarts(products) {
     .map((g) => {
       const p = byId.get(String(g.pid));
       if (!p) return null;
-      return { variant_id: p.variants[0].id, quantity: g.qty, properties: { _nc_gift: 'true' }, note: `${p.handle} (${g.text || 'gift'})` };
+      // docs/CONTRACTS.md section 2: gift lines carry _nc_gift = "1" and _nc_bundle = tier title.
+      return { variant_id: p.variants[0].id, quantity: g.qty, properties: { _nc_gift: '1', _nc_bundle: 'Buy 2' }, note: `${p.handle} (${g.text || 'gift'})` };
     })
     .filter(Boolean);
   return {
     empty: { description: 'Empty cart', lines: [] },
     device1: { description: '1 x device (1PCS variant)', lines: [{ variant_id: mainV1, quantity: 1 }] },
     device2gifts: {
-      description: '2 x device (1PCS) + free gift lines at $0 (properties._nc_gift = "true"); gifts drop out with --missing-gifts',
-      lines: [{ variant_id: mainV1, quantity: 2 }, ...giftLines.map(({ note, ...l }) => l)],
+      description: '2 x device (1PCS, _nc_bundle "Buy 2") + free gift lines (_nc_gift "1") at $0 through a simulated automatic discount; gifts drop out with --missing-gifts',
+      lines: [{ variant_id: mainV1, quantity: 2, properties: { _nc_bundle: 'Buy 2' } }, ...giftLines.map(({ note, ...l }) => l)],
       gift_notes: giftLines.map((l) => l.note),
     },
   };

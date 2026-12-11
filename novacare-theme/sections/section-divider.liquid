@@ -1,0 +1,58 @@
+{%- comment -%}
+  Decorative divider between two sections: a layered wave (or curve / slant) in the colour of the next section.
+  Original artwork (inline SVG). Measured live height: 60px desktop / 30px mobile.
+{%- endcomment -%}
+{{ 'section-section-divider.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} .nc-divider {
+    --nc-divider-height: {{ section.settings.height_mobile }}px;
+    background-color: {{ section.settings.color_top }};
+    color: {{ section.settings.color_shape }};
+  }
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .nc-divider {
+      --nc-divider-height: {{ section.settings.height }}px;
+    }
+  }
+{%- endstyle -%}
+<div class="nc-divider nc-divider--{{ section.settings.shape }}{% if section.settings.flip %} nc-divider--flip{% endif %}" aria-hidden="true">
+  <svg class="nc-divider__svg" viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    {%- case section.settings.shape -%}
+      {%- when 'curve' -%}
+        <path d="M0 100V60Q720-20 1440 60v40Z" fill="currentColor"/>
+      {%- when 'slant' -%}
+        <path d="M0 100 1440 0v100Z" fill="currentColor"/>
+      {%- else -%}
+        <path d="M0 74C190 36 430 4 700 6c250 2 500 34 740 30v64H0Z" fill="currentColor" opacity=".35"/>
+        <path d="M0 62c260 10 520 22 760 30 260 8 480-10 680-38v46H0Z" fill="currentColor" opacity=".45"/>
+        <path d="M0 52c300 26 620 50 900 40 210-8 380-42 540-52v60H0Z" fill="currentColor"/>
+    {%- endcase -%}
+  </svg>
+</div>
+
+{% schema %}
+{
+  "name": "Section divider",
+  "tag": "div",
+  "class": "nc-divider-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "shape",
+      "label": "Shape",
+      "options": [
+        { "value": "wave", "label": "Wave" },
+        { "value": "curve", "label": "Curve" },
+        { "value": "slant", "label": "Slant" }
+      ],
+      "default": "wave"
+    },
+    { "type": "color", "id": "color_top", "label": "Background (section above)", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_shape", "label": "Shape (section below)", "default": "#1F4F7A" },
+    { "type": "checkbox", "id": "flip", "label": "Flip horizontally", "default": false },
+    { "type": "range", "id": "height", "label": "Height (desktop)", "min": 10, "max": 200, "step": 5, "unit": "px", "default": 60 },
+    { "type": "range", "id": "height_mobile", "label": "Height (mobile)", "min": 10, "max": 120, "step": 5, "unit": "px", "default": 30 }
+  ],
+  "presets": [{ "name": "Section divider" }]
+}
+{% endschema %}

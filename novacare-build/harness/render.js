@@ -15,6 +15,7 @@ const USAGE = `Usage: node harness/render.js --template <name> [options]
   --handle <h>         product / collection / page / blog handle (defaults: main product, all, about-us
                        (or the page whose template_suffix matches), news)
   --article <b/h>      article as <blog handle>/<article handle> (default: newest news article)
+  --variant <id>       selected variant for product templates (like ?variant=<id>)
   --cart <state>       empty | device1 | device2gifts            (default: empty)
   --cart-json <file>   cart lines [{ "variant_id": ..., "quantity": ..., "properties": {...} }] instead of --cart
   --missing-gifts      simulate Nova today: only the main product exists (all_products['x'] -> nil)
@@ -82,6 +83,7 @@ async function main() {
   const base = {
     handle: typeof args.handle === 'string' ? args.handle : undefined,
     article: typeof args.article === 'string' ? args.article : undefined,
+    variant: args.variant != null && args.variant !== true ? String(args.variant) : undefined,
     cart: typeof args.cart === 'string' ? args.cart : 'empty',
     cartLines: args['cart-json'] ? readJsonFile(path.resolve(args['cart-json'])) : undefined,
     q: args.q === true ? '' : args.q,

@@ -1,0 +1,43 @@
+{%- comment -%}
+  Floating "back to top" button (40px circle, bottom right). Shown after scrolling down; behaviour in assets/global.js
+  ([data-nc-scroll-top]).
+{%- endcomment -%}
+{{ 'section-scroll-to-top.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} .nc-scroll-top {
+    --nc-scroll-top-bg: {{ section.settings.color_background }};
+    --nc-scroll-top-color: {{ section.settings.color_icon }};
+  }
+{%- endstyle -%}
+<button
+  type="button"
+  class="nc-scroll-top nc-scroll-top--{{ section.settings.position }}{% unless section.settings.show_on_mobile %} nc-scroll-top--desktop-only{% endunless %}"
+  data-nc-scroll-top
+  aria-label="{{ 'general.accessibility.scroll_to_top' | t }}"
+>
+  {%- render 'icon-chevron-up', size: 22 -%}
+</button>
+
+{% schema %}
+{
+  "name": "Scroll to top",
+  "tag": "div",
+  "class": "nc-scroll-top-section",
+  "settings": [
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#1F4F7A" },
+    { "type": "color", "id": "color_icon", "label": "Icon", "default": "#FFFFFF" },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        { "value": "right", "label": "Bottom right" },
+        { "value": "left", "label": "Bottom left" }
+      ],
+      "default": "right"
+    },
+    { "type": "checkbox", "id": "show_on_mobile", "label": "Show on mobile", "default": true }
+  ],
+  "presets": [{ "name": "Scroll to top" }]
+}
+{% endschema %}

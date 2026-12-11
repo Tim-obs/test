@@ -1,0 +1,82 @@
+{%- comment -%}
+  Search results page: search form, result count, product cards + article/page cards, pagination.
+{%- endcomment -%}
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} .nc-search {
+    --nc-section-pt: {{ section.settings.padding_top }}px;
+    --nc-section-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+<div class="nc-search nc-section nc-page-width">
+  <h1 class="nc-collection-banner__title nc-h1">{{ 'search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="nc-search__form">
+    <div class="nc-field nc-field--with-button">
+      <input class="nc-field__input" type="search" id="NcSearchPage-{{ section.id }}" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.label' | t }}" autocomplete="off">
+      <label class="nc-field__label" for="NcSearchPage-{{ section.id }}">{{ 'general.search.label' | t }}</label>
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="nc-field__button" aria-label="{{ 'general.search.submit' | t }}">{%- render 'icon-search', size: 18 -%}</button>
+    </div>
+  </form>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by section.settings.results_per_page -%}
+      <p class="nc-search__count" role="status">
+        {%- if search.results_count == 0 -%}
+          {{ 'search.no_results' | t: terms: search.terms }}
+        {%- else -%}
+          {{ 'search.results_count' | t: count: search.results_count, terms: search.terms }}
+        {%- endif -%}
+      </p>
+      {%- if search.results_count > 0 -%}
+        <ul class="nc-product-grid nc-search__results" role="list" style="--nc-cols: {{ section.settings.columns_desktop }}; --nc-cols-tablet: 3; --nc-cols-mobile: 2;">
+          {%- for item in search.results -%}
+            <li class="nc-product-grid__item">
+              {%- case item.object_type -%}
+                {%- when 'product' -%}
+                  {%- render 'product-card', product: item, heading_tag: 'h2' -%}
+                {%- else -%}
+                  {%- assign sr_image = item.image -%}
+                  <a href="{{ item.url }}" class="nc-card nc-search__card">
+                    <div class="nc-card__media nc-card__media--square">
+                      {%- if sr_image != blank -%}
+                        {%- render 'image', image: sr_image, widths: '165, 250, 330, 450, 600', sizes: '(min-width: 990px) 25vw, 50vw', class: 'nc-card__img', alt: item.title -%}
+                      {%- else -%}
+                        <span class="nc-search__card-type">{{ item.object_type | capitalize }}</span>
+                      {%- endif -%}
+                    </div>
+                    <div class="nc-card__content">
+                      <div class="nc-card__info">
+                        <h2 class="nc-card__title">{{ item.title | escape }}</h2>
+                        {%- if item.object_type == 'article' and item.published_at -%}
+                          <p class="nc-caption-upper">{{ item.published_at | time_tag: format: 'date' }}</p>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  </a>
+              {%- endcase -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if paginate.pages > 1 -%}
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Search results",
+  "tag": "section",
+  "class": "nc-search-section",
+  "settings": [
+    { "type": "range", "id": "results_per_page", "label": "Results per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "range", "id": "columns_desktop", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+{%- comment -%}
+  Free-shipping progress message + bar, driven by Theme settings > Cart (cart_free_shipping_threshold in the store
+  currency; 0 = off). Renders nothing when the threshold is 0 or the cart is empty.
+  Styles: assets/component-cart-item.css (.nc-free-shipping)
+
+  Usage: {% render 'cart-free-shipping' %}
+{%- endcomment -%}
+{%- liquid
+  assign fs_threshold = settings.cart_free_shipping_threshold | default: 0 | times: 100 | round
+-%}
+{%- if fs_threshold > 0 and cart.item_count > 0 -%}
+  {%- liquid
+    assign fs_total = cart.total_price | default: 0
+    assign fs_remaining = fs_threshold | minus: fs_total
+    assign fs_percent = fs_total | times: 100 | divided_by: fs_threshold | at_most: 100 | at_least: 0
+    assign fs_remaining_money = fs_remaining | money
+  -%}
+  <div class="nc-free-shipping{% if fs_remaining <= 0 %} nc-free-shipping--done{% endif %}">
+    <p class="nc-free-shipping__text">
+      {%- if fs_remaining > 0 -%}
+        {{- settings.cart_free_shipping_text | default: 'You are [amount] away from free shipping' | escape | replace: '[amount]', fs_remaining_money -}}
+      {%- else -%}
+        {{- settings.cart_free_shipping_success | default: 'You have unlocked free shipping!' | escape -}}
+      {%- endif -%}
+    </p>
+    <div class="nc-free-shipping__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ fs_percent }}" aria-label="{{ 'general.cart.free_shipping_progress' | t }}">
+      <span class="nc-free-shipping__fill" style="width: {{ fs_percent }}%;"></span>
+    </div>
+  </div>
+{%- endif -%}

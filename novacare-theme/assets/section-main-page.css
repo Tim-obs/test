@@ -1,0 +1,84 @@
+/* Shared by main-page, main-contact, main-404, main-track-order */
+.nc-main-page__title {
+  margin: 0 0 3rem;
+  text-align: center;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-main-page__title {
+    margin-bottom: 4rem;
+  }
+}
+
+.nc-main-page__content > :first-child {
+  margin-top: 0;
+}
+
+.nc-main-page__content > :last-child {
+  margin-bottom: 0;
+}
+
+/* Contact form */
+.nc-contact {
+  margin-top: 4rem;
+}
+
+.nc-contact__heading {
+  margin: 0 0 2rem;
+}
+
+.nc-contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.nc-contact__submit {
+  align-self: flex-start;
+}
+
+/* 404 */
+.nc-main-404 {
+  text-align: center;
+}
+
+.nc-main-404__code {
+  margin: 1.6rem 0;
+  color: var(--nc-color-body-text);
+}
+
+.nc-main-404__title {
+  margin: 5rem 0 3rem;
+}
+
+.nc-main-404 .nc-button {
+  margin-top: 2rem;
+}
+
+/* Order tracking */
+.nc-track-order__intro {
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.nc-track-order__form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 50rem;
+  margin: 0 auto;
+}
+
+.nc-track-order__tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0 0 2rem;
+}
+
+.nc-track-order__help {
+  margin: 3rem auto 0;
+  color: var(--nc-color-text-muted);
+  font-size: 1.4rem;
+  text-align: center;
+}

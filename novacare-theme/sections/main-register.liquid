@@ -1,0 +1,34 @@
+{%- comment -%} Customer registration. {%- endcomment -%}
+{{ 'component-customer.css' | asset_url | stylesheet_tag }}
+<div class="nc-customer nc-customer--narrow nc-page-width">
+  <h1 class="nc-customer__title nc-h1">{{ 'customer.register.title' | t }}</h1>
+  {%- form 'create_customer', class: 'nc-customer__form', novalidate: 'novalidate' -%}
+    {%- render 'form-errors', form: form -%}
+    <div class="nc-field">
+      <input class="nc-field__input" type="text" id="NcRegisterFirstName" name="customer[first_name]" autocomplete="given-name" placeholder="{{ 'customer.register.first_name' | t }}">
+      <label class="nc-field__label" for="NcRegisterFirstName">{{ 'customer.register.first_name' | t }}</label>
+    </div>
+    <div class="nc-field">
+      <input class="nc-field__input" type="text" id="NcRegisterLastName" name="customer[last_name]" autocomplete="family-name" placeholder="{{ 'customer.register.last_name' | t }}">
+      <label class="nc-field__label" for="NcRegisterLastName">{{ 'customer.register.last_name' | t }}</label>
+    </div>
+    <div class="nc-field">
+      <input class="nc-field__input" type="email" id="NcRegisterEmail" name="customer[email]" autocomplete="email" autocorrect="off" autocapitalize="off" required placeholder="{{ 'customer.register.email' | t }}"{% if form.errors contains 'email' %} aria-invalid="true"{% endif %}>
+      <label class="nc-field__label" for="NcRegisterEmail">{{ 'customer.register.email' | t }}</label>
+    </div>
+    <div class="nc-field">
+      <input class="nc-field__input" type="password" id="NcRegisterPassword" name="customer[password]" autocomplete="new-password" required placeholder="{{ 'customer.register.password' | t }}"{% if form.errors contains 'password' %} aria-invalid="true"{% endif %}>
+      <label class="nc-field__label" for="NcRegisterPassword">{{ 'customer.register.password' | t }}</label>
+    </div>
+    <button type="submit" class="nc-button nc-button--full">{{ 'customer.register.submit' | t }}</button>
+    <a href="{{ routes.account_login_url }}" class="nc-customer__link">{{ 'customer.register.login' | t }}</a>
+  {%- endform -%}
+</div>
+
+{% schema %}
+{
+  "name": "Customer register",
+  "tag": "section",
+  "class": "nc-customer-section"
+}
+{% endschema %}

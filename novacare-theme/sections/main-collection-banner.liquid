@@ -1,0 +1,24 @@
+{%- comment -%}
+  Collection title (+ optional description). Measured live: 39px 700 centered, 25px margins.
+{%- endcomment -%}
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+<div class="nc-collection-banner nc-page-width">
+  <h1 class="nc-collection-banner__title nc-h1">
+    <span class="nc-visually-hidden">{{ 'collections.label' | t }}</span>
+    {{- collection.title | escape -}}
+  </h1>
+  {%- if section.settings.show_description and collection.description != blank -%}
+    <div class="nc-collection-banner__description nc-rte">{{ collection.description }}</div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection banner",
+  "tag": "section",
+  "class": "nc-collection-banner-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true }
+  ]
+}
+{% endschema %}

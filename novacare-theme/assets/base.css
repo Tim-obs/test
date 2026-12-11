@@ -1,0 +1,1442 @@
+/*
+  NovaCare theme - base styles (original code).
+  Tokens (CSS custom properties) are generated from the theme settings in snippets/theme-styles.liquid.
+  Reference for builders: novacare-build/docs/CORE.md
+  Breakpoints: mobile < 750px, tablet 750-989px, desktop >= 990px.
+*/
+
+/* ==========================================================================
+   1. Reset
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px, like the live site */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--nc-font-body-family);
+  font-style: var(--nc-font-body-style);
+  font-weight: var(--nc-font-body-weight);
+  font-size: var(--nc-font-body-size);
+  line-height: var(--nc-body-line-height);
+  letter-spacing: var(--nc-body-letter-spacing);
+  color: var(--nc-color-body-text);
+  background-color: var(--nc-color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word;
+}
+
+.nc-main:focus {
+  outline: none;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+img {
+  border-style: none;
+}
+
+svg {
+  overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+hr {
+  height: 1px;
+  margin: 2.4rem 0;
+  border: 0;
+  background-color: var(--nc-color-border);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. Typography
+   ========================================================================== */
+:root {
+  /* Heading sizes = base size x heading scale (1.3 on the live site) */
+  --nc-h0-size: calc(var(--nc-heading-scale) * 32.5px); /* 42.25px */
+  --nc-h1-size: calc(var(--nc-heading-scale) * 22.5px); /* 29.25px */
+  --nc-h2-size: calc(var(--nc-heading-scale) * 20px);   /* 26px    */
+  --nc-h3-size: calc(var(--nc-heading-scale) * 17px);   /* 22.1px  */
+  --nc-h4-size: calc(var(--nc-heading-scale) * 15px);   /* 19.5px  */
+  --nc-h5-size: calc(var(--nc-heading-scale) * 10px);   /* 13px    */
+  --nc-h6-size: calc(var(--nc-heading-scale) * 10px);   /* 13px    */
+}
+
+@media screen and (min-width: 750px) {
+  :root {
+    --nc-h0-size: calc(var(--nc-heading-scale) * 42.5px); /* 55.25px */
+    --nc-h1-size: calc(var(--nc-heading-scale) * 30px);   /* 39px    */
+    --nc-h2-size: calc(var(--nc-heading-scale) * 24px);   /* 31.2px  */
+    --nc-h3-size: calc(var(--nc-heading-scale) * 18px);   /* 23.4px  */
+    --nc-h5-size: calc(var(--nc-heading-scale) * 13px);   /* 16.9px  */
+  }
+}
+
+h1, h2, h3, h4, h5, h6,
+.nc-h0, .nc-h1, .nc-h2, .nc-h3, .nc-h4, .nc-h5, .nc-h6 {
+  font-family: var(--nc-font-heading-family);
+  font-style: var(--nc-font-heading-style);
+  font-weight: var(--nc-font-heading-weight);
+  letter-spacing: var(--nc-heading-letter-spacing);
+  line-height: var(--nc-heading-line-height);
+  color: var(--nc-color-heading);
+  overflow-wrap: break-word;
+}
+
+.nc-h0 { font-size: var(--nc-h0-size); }
+h1, .nc-h1 { font-size: var(--nc-h1-size); }
+h2, .nc-h2 { font-size: var(--nc-h2-size); }
+h3, .nc-h3 { font-size: var(--nc-h3-size); }
+h4, .nc-h4 { font-size: var(--nc-h4-size); }
+h5, .nc-h5 { font-size: var(--nc-h5-size); }
+h6, .nc-h6 { font-size: var(--nc-h6-size); }
+
+b,
+strong {
+  font-weight: var(--nc-font-body-weight-bold);
+}
+
+a {
+  color: var(--nc-color-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:not([href]) {
+  cursor: default;
+}
+
+blockquote {
+  margin: 2.4rem 0;
+  padding: 0.4rem 0 0.4rem 2rem;
+  border-left: 3px solid var(--nc-color-accent);
+  font-style: italic;
+}
+
+.nc-text-body { font-family: var(--nc-font-body-family); }
+.nc-text-heading { font-family: var(--nc-font-heading-family); }
+.nc-text-small { font-size: 1.4rem; line-height: 1.6; }
+.nc-text-large { font-size: 1.8rem; }
+.nc-caption {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  letter-spacing: 0.07rem;
+}
+.nc-caption-upper {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  letter-spacing: 0.13rem;
+  text-transform: uppercase;
+}
+.nc-text-muted { color: var(--nc-color-text-muted); }
+.nc-text-accent { color: var(--nc-color-accent); }
+.nc-text-error { color: var(--nc-color-error); }
+.nc-text-success { color: var(--nc-color-success); }
+.nc-text-bold { font-weight: var(--nc-font-body-weight-bold); }
+.nc-text-uppercase { text-transform: uppercase; }
+
+.nc-text-left { text-align: left; }
+.nc-text-center { text-align: center; }
+.nc-text-right { text-align: right; }
+
+@media screen and (max-width: 749px) {
+  .nc-text-left-mobile { text-align: left; }
+  .nc-text-center-mobile { text-align: center; }
+  .nc-text-right-mobile { text-align: right; }
+}
+
+.nc-link {
+  color: var(--nc-color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.nc-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.nc-link--plain {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nc-link--plain:hover {
+  text-decoration: underline;
+}
+
+/* Rich text (page / article / product description content, richtext settings) */
+.nc-rte {
+  overflow-wrap: break-word;
+}
+
+.nc-rte > :first-child { margin-top: 0; }
+.nc-rte > :last-child { margin-bottom: 0; }
+
+.nc-rte p,
+.nc-rte ul,
+.nc-rte ol,
+.nc-rte table {
+  margin: 1em 0;
+}
+
+.nc-rte h1 { margin: 0.67em 0; }
+.nc-rte h2 { margin: 0.83em 0; }
+.nc-rte h3,
+.nc-rte h4 { margin: 1em 0; }
+.nc-rte h5,
+.nc-rte h6 { margin: 1.33em 0; }
+
+.nc-rte ul,
+.nc-rte ol {
+  padding-left: 2rem;
+}
+
+.nc-rte li + li {
+  margin-top: 0.2em;
+}
+
+.nc-rte a {
+  color: rgba(var(--nc-color-accent-rgb), 0.85);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-thickness var(--nc-duration-short) ease;
+}
+
+.nc-rte a:hover {
+  color: var(--nc-color-link);
+  text-decoration-thickness: 2px;
+}
+
+.nc-rte img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+.nc-rte iframe,
+.nc-rte video {
+  max-width: 100%;
+}
+
+.nc-rte iframe[src*="youtube"],
+.nc-rte iframe[src*="vimeo"] {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.nc-rte table {
+  width: 100%;
+  table-layout: auto;
+  font-size: 0.95em;
+}
+
+.nc-rte th,
+.nc-rte td {
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--nc-color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.nc-rte th {
+  background-color: var(--nc-color-background-2);
+  font-weight: var(--nc-font-body-weight-bold);
+}
+
+.nc-rte .nc-table-scroll,
+.nc-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==========================================================================
+   3. Layout: containers, sections, grid, flex
+   ========================================================================== */
+.nc-page-width {
+  width: 100%;
+  max-width: var(--nc-page-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--nc-page-padding);
+  padding-right: var(--nc-page-padding);
+}
+
+.nc-page-width--narrow {
+  max-width: calc(var(--nc-page-width-narrow) + 2 * var(--nc-page-padding));
+}
+
+.nc-page-width--full {
+  max-width: none;
+}
+
+.nc-page-width--flush {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .nc-page-width--flush-mobile {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Section spacing: set --nc-section-pt / --nc-section-pb (desktop values, px) per section instance in its
+   {% style %} block; mobile uses 75% of them automatically. */
+.nc-section {
+  padding-top: calc(var(--nc-section-pt, 0px) * 0.75);
+  padding-bottom: calc(var(--nc-section-pb, 0px) * 0.75);
+}
+
+@media screen and (min-width: 750px) {
+  .nc-section {
+    padding-top: var(--nc-section-pt, 0px);
+    padding-bottom: var(--nc-section-pb, 0px);
+  }
+}
+
+.nc-section--bg-2 {
+  background-color: var(--nc-color-background-2);
+}
+
+.nc-section--accent {
+  background-color: var(--nc-color-accent);
+  color: var(--nc-color-sale-text);
+}
+
+.nc-section--accent :is(h1, h2, h3, h4, h5, h6, .nc-h0, .nc-h1, .nc-h2, .nc-h3, .nc-h4, .nc-h5, .nc-h6) {
+  color: inherit;
+}
+
+/* Spacing utilities (desktop = mobile) */
+.nc-mt-0 { margin-top: 0 !important; }
+.nc-mb-0 { margin-bottom: 0 !important; }
+.nc-m-0 { margin: 0 !important; }
+.nc-mt-10 { margin-top: 1rem; }
+.nc-mt-20 { margin-top: 2rem; }
+.nc-mt-30 { margin-top: 3rem; }
+.nc-mt-40 { margin-top: 4rem; }
+.nc-mb-10 { margin-bottom: 1rem; }
+.nc-mb-20 { margin-bottom: 2rem; }
+.nc-mb-30 { margin-bottom: 3rem; }
+.nc-mb-40 { margin-bottom: 4rem; }
+.nc-pt-section { padding-top: 3.6rem; }
+.nc-pb-section { padding-bottom: 3.6rem; }
+
+@media screen and (min-width: 750px) {
+  .nc-pt-section { padding-top: 5rem; }
+  .nc-pb-section { padding-bottom: 5rem; }
+}
+
+/* Grid: columns via custom properties or modifier classes.
+   <div class="nc-grid nc-grid--4 nc-grid--mobile-2"> ... </div>
+   or style="--nc-cols: 3; --nc-cols-tablet: 2; --nc-cols-mobile: 1" */
+.nc-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--nc-cols-mobile, 1), minmax(0, 1fr));
+  gap: var(--nc-grid-gap-y, var(--nc-grid-gap)) var(--nc-grid-gap-x, var(--nc-grid-gap));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-grid--mobile-1 { --nc-cols-mobile: 1; }
+.nc-grid--mobile-2 { --nc-cols-mobile: 2; }
+.nc-grid--mobile-3 { --nc-cols-mobile: 3; }
+
+@media screen and (min-width: 750px) {
+  .nc-grid {
+    grid-template-columns: repeat(var(--nc-cols-tablet, var(--nc-cols, 2)), minmax(0, 1fr));
+  }
+  .nc-grid--1 { --nc-cols: 1; }
+  .nc-grid--2 { --nc-cols: 2; }
+  .nc-grid--3 { --nc-cols: 3; --nc-cols-tablet: 2; }
+  .nc-grid--4 { --nc-cols: 4; --nc-cols-tablet: 3; }
+  .nc-grid--5 { --nc-cols: 5; --nc-cols-tablet: 3; }
+  .nc-grid--6 { --nc-cols: 6; --nc-cols-tablet: 3; }
+}
+
+@media screen and (min-width: 990px) {
+  .nc-grid {
+    grid-template-columns: repeat(var(--nc-cols, 4), minmax(0, 1fr));
+  }
+}
+
+.nc-grid--gap-0 { --nc-grid-gap: 0px; }
+.nc-grid--gap-10 { --nc-grid-gap: 10px; }
+.nc-grid--gap-20 { --nc-grid-gap: 20px; }
+
+.nc-flex { display: flex; }
+.nc-flex--wrap { flex-wrap: wrap; }
+.nc-flex--column { flex-direction: column; }
+.nc-flex--center { align-items: center; justify-content: center; }
+.nc-flex--between { justify-content: space-between; }
+.nc-flex--middle { align-items: center; }
+.nc-gap-5 { gap: 0.5rem; }
+.nc-gap-10 { gap: 1rem; }
+.nc-gap-20 { gap: 2rem; }
+.nc-gap-30 { gap: 3rem; }
+
+/* Two-column split used by image-with-text style sections */
+.nc-split {
+  display: grid;
+  gap: var(--nc-grid-gap);
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .nc-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6rem;
+  }
+  .nc-split--reverse > :first-child {
+    order: 2;
+  }
+}
+
+/* Visibility */
+@media screen and (max-width: 749px) {
+  .nc-hidden-mobile { display: none !important; }
+}
+
+@media screen and (min-width: 750px) {
+  .nc-hidden-tablet-up { display: none !important; }
+}
+
+@media screen and (max-width: 989px) {
+  .nc-hidden-below-desktop { display: none !important; }
+}
+
+@media screen and (min-width: 990px) {
+  .nc-hidden-desktop { display: none !important; }
+}
+
+.nc-visually-hidden {
+  position: absolute !important;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  word-wrap: normal !important;
+}
+
+.nc-visually-hidden--focusable:focus,
+.nc-visually-hidden--focusable:focus-within {
+  position: static !important;
+  overflow: visible;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+}
+
+.nc-list-unstyled {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-full-width { width: 100%; }
+
+.nc-scroll-lock {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   4. Buttons
+   ========================================================================== */
+.nc-button,
+.shopify-challenge__button,
+.shopify-payment-button__button--unbranded {
+  --nc-btn-bg: var(--nc-color-button);
+  --nc-btn-color: var(--nc-color-button-text);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: var(--nc-button-height);
+  min-width: 12rem;
+  margin: 0;
+  padding: 0 var(--nc-button-padding);
+  border: 0;
+  border-radius: var(--nc-radius-button);
+  background-color: var(--nc-btn-bg);
+  color: var(--nc-btn-color);
+  font-family: var(--nc-font-body-family);
+  font-size: var(--nc-button-font-size);
+  font-weight: var(--nc-font-body-weight-bold);
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-transform: var(--nc-button-text-transform);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: all var(--nc-duration-default) ease-in-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nc-button:hover {
+  color: var(--nc-btn-color);
+}
+
+/* Hover arrow (live site: the button grows by 30px and a 32x10 arrow slides in from the right) */
+.nc-buttons--arrow .nc-button:not(.nc-button--no-arrow):not(.nc-button--icon):not(.nc-button--link)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(var(--nc-button-padding) * 0.5);
+  width: 32px;
+  height: 10px;
+  margin-top: -5px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 10'%3E%3Cpath d='M0 4.25h29.2L25.6.9 26.6 0 32 5l-5.4 5-1-.9 3.6-3.35H0z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 10'%3E%3Cpath d='M0 4.25h29.2L25.6.9 26.6 0 32 5l-5.4 5-1-.9 3.6-3.35H0z'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+  transform: translateX(12px);
+  transition: opacity var(--nc-duration-default) ease-in-out, transform var(--nc-duration-default) ease-in-out;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .nc-buttons--arrow .nc-button:not(.nc-button--no-arrow):not(.nc-button--icon):not(.nc-button--link):not(.nc-button--full):not([disabled]):not([aria-disabled='true']):hover {
+    padding-right: calc(var(--nc-button-padding) * 2);
+  }
+  .nc-buttons--arrow .nc-button:not(.nc-button--no-arrow):not(.nc-button--icon):not(.nc-button--link):not(.nc-button--full):not([disabled]):not([aria-disabled='true']):hover::after {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.nc-button--secondary {
+  --nc-btn-bg: transparent;
+  --nc-btn-color: var(--nc-color-button-secondary);
+  box-shadow: inset 0 0 0 1px var(--nc-color-button-secondary);
+}
+
+.nc-button--secondary:hover {
+  box-shadow: inset 0 0 0 2px var(--nc-color-button-secondary);
+}
+
+.nc-button--dark {
+  --nc-btn-bg: var(--nc-color-text);
+  --nc-btn-color: var(--nc-color-background-2);
+}
+
+.nc-button--light {
+  --nc-btn-bg: var(--nc-color-background);
+  --nc-btn-color: var(--nc-color-text);
+}
+
+.nc-button--full {
+  width: 100%;
+}
+
+.nc-button--large {
+  font-size: calc(var(--nc-button-font-size) + 3px);
+}
+
+.nc-button--small {
+  min-height: 38px;
+  min-width: 0;
+  padding: 0 1.5rem;
+  font-size: 1.3rem;
+}
+
+.nc-button--pill {
+  min-height: 0;
+  min-width: 0;
+  padding: 1rem 2rem;
+  border-radius: 30px;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+.nc-button--icon {
+  min-width: 4.4rem;
+  min-height: 4.4rem;
+  padding: 0;
+}
+
+.nc-button--link {
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  color: var(--nc-color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nc-button:disabled,
+.nc-button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Loading state: <button class="nc-button is-loading"> (global.js sets it while a cart request runs) */
+.nc-button.is-loading {
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.nc-button.is-loading > * {
+  visibility: hidden;
+}
+
+.nc-button.is-loading::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2rem;
+  height: 2rem;
+  margin: -1rem 0 0 -1rem;
+  border: 2px solid var(--nc-btn-color);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: nc-spin 0.7s linear infinite;
+}
+
+.nc-skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1000;
+  transform: translateY(-200%);
+}
+
+.nc-skip-link:focus {
+  transform: none;
+}
+
+/* ==========================================================================
+   5. Forms
+   ========================================================================== */
+.nc-input,
+.nc-select,
+.nc-textarea,
+.nc-field__input {
+  display: block;
+  width: 100%;
+  min-height: var(--nc-input-height);
+  margin: 0;
+  padding: 1.2rem 1.5rem;
+  border: 0;
+  border-radius: var(--nc-radius-input);
+  background-color: var(--nc-input-bg, var(--nc-color-background));
+  box-shadow: 0 0 0 1px var(--nc-input-border);
+  color: var(--nc-color-text);
+  font-size: 1.6rem;
+  line-height: 1.5;
+  letter-spacing: 0.04rem;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: box-shadow var(--nc-duration-short) ease;
+}
+
+.nc-textarea {
+  min-height: 12rem;
+  resize: vertical;
+}
+
+.nc-select {
+  padding-right: 4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.4rem center;
+  background-size: 1.6rem;
+  cursor: pointer;
+}
+
+.nc-input:hover,
+.nc-select:hover,
+.nc-textarea:hover,
+.nc-field__input:hover {
+  box-shadow: 0 0 0 1px rgba(var(--nc-color-text-rgb), 0.85);
+}
+
+.nc-input:focus,
+.nc-select:focus,
+.nc-textarea:focus,
+.nc-field__input:focus {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--nc-color-text);
+}
+
+.nc-input:focus-visible,
+.nc-select:focus-visible,
+.nc-textarea:focus-visible,
+.nc-field__input:focus-visible {
+  box-shadow: 0 0 0 1px var(--nc-color-text), 0 0 0 4px rgba(var(--nc-color-text-rgb), 0.15);
+}
+
+.nc-input[aria-invalid='true'],
+.nc-field__input[aria-invalid='true'],
+.nc-textarea[aria-invalid='true'] {
+  box-shadow: 0 0 0 1px var(--nc-color-error);
+}
+
+::placeholder {
+  color: rgba(var(--nc-color-text-rgb), 0.6);
+  opacity: 1;
+}
+
+.nc-label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1.4rem;
+  letter-spacing: 0.04rem;
+}
+
+/* Floating label field:
+   <div class="nc-field">
+     <input class="nc-field__input" id="x" type="email" placeholder="Email">
+     <label class="nc-field__label" for="x">Email</label>
+   </div> */
+.nc-field {
+  position: relative;
+  width: 100%;
+}
+
+.nc-field__input {
+  height: var(--nc-input-height);
+  padding: 1.5rem 1.5rem;
+}
+
+.nc-field__input::placeholder {
+  opacity: 0;
+}
+
+textarea.nc-field__input {
+  height: auto;
+  min-height: 12rem;
+  padding-top: 2.2rem;
+}
+
+.nc-field__label {
+  position: absolute;
+  top: calc(var(--nc-input-height) / 2);
+  left: 1.5rem;
+  max-width: calc(100% - 3rem);
+  overflow: hidden;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  letter-spacing: 0.1rem;
+  color: var(--nc-color-body-text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: top var(--nc-duration-short) ease, font-size var(--nc-duration-short) ease;
+}
+
+.nc-field__input:focus ~ .nc-field__label,
+.nc-field__input:not(:placeholder-shown) ~ .nc-field__label,
+.nc-field__input:-webkit-autofill ~ .nc-field__label {
+  top: 0.6rem;
+  font-size: 1rem;
+  letter-spacing: 0.04rem;
+  transform: none;
+}
+
+.nc-field__input:focus,
+.nc-field__input:not(:placeholder-shown),
+.nc-field__input:-webkit-autofill {
+  padding-top: 2.2rem;
+  padding-bottom: 0.8rem;
+}
+
+textarea.nc-field__input ~ .nc-field__label {
+  top: 2.2rem;
+}
+
+/* Inline submit button inside a field (newsletter arrow) */
+.nc-field__button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: var(--nc-input-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nc-color-text);
+}
+
+.nc-field--with-button .nc-field__input {
+  padding-right: 5rem;
+}
+
+.nc-form-row + .nc-form-row {
+  margin-top: 1.6rem;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-form-row--split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+}
+
+.nc-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.nc-checkbox input[type='checkbox'] {
+  width: 1.8rem;
+  height: 1.8rem;
+  margin: 0;
+  accent-color: var(--nc-color-accent);
+}
+
+.nc-form-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin: 1rem 0 0;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.nc-form-message .nc-icon {
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-top: 0.1rem;
+}
+
+.nc-form-message--error {
+  color: var(--nc-color-error);
+}
+
+.nc-form-message--success {
+  color: var(--nc-color-success);
+}
+
+.nc-form-message:empty {
+  display: none;
+}
+
+/* Quantity selector: used by product forms, cart drawer and cart page.
+   <div class="nc-quantity"><button class="nc-quantity__button" ...>-</button><input class="nc-quantity__input" ...><button ...>+</button></div> */
+.nc-quantity {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  width: 9.6rem;
+  min-height: 3.2rem;
+  border-radius: var(--nc-radius-input);
+  box-shadow: 0 0 0 1px var(--nc-input-border);
+  background-color: var(--nc-color-background);
+  color: var(--nc-color-text);
+}
+
+.nc-quantity__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 3.2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.nc-quantity__button .nc-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.nc-quantity__button:disabled {
+  opacity: 0.35;
+}
+
+.nc-quantity__input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.4rem;
+  font-weight: var(--nc-font-body-weight);
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.nc-quantity__input::-webkit-outer-spin-button,
+.nc-quantity__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.nc-quantity__input:focus {
+  outline: none;
+}
+
+.nc-quantity:focus-within {
+  box-shadow: 0 0 0 1px var(--nc-color-text);
+}
+
+/* ==========================================================================
+   6. Media
+   ========================================================================== */
+/* Ratio box: <div class="nc-media nc-media--square"> <img ...> </div>  (or style="--nc-ratio: 1.5") */
+.nc-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--nc-ratio, auto);
+  border-radius: var(--nc-radius-media);
+  background-color: var(--nc-color-background-2);
+}
+
+.nc-media > img,
+.nc-media > video,
+.nc-media > svg,
+.nc-media > iframe,
+.nc-media > picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nc-media--contain > img,
+.nc-media--contain > video {
+  object-fit: contain;
+}
+
+.nc-media--square { --nc-ratio: 1; }
+.nc-media--portrait { --nc-ratio: 0.8; }
+.nc-media--landscape { --nc-ratio: 1.5; }
+.nc-media--wide { --nc-ratio: 16 / 9; }
+.nc-media--flat { border-radius: 0; }
+.nc-media--transparent { background-color: transparent; }
+
+.nc-radius { border-radius: var(--nc-radius-media); }
+.nc-radius-card { border-radius: var(--nc-radius-card); }
+
+.nc-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: transparent;
+}
+
+.nc-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--nc-color-background-2);
+  fill: rgba(var(--nc-color-text-rgb), 0.35);
+}
+
+.nc-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   7. Price, badges, rating stars
+   ========================================================================== */
+.nc-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  color: var(--nc-color-text);
+  font-size: 1.6rem;
+  line-height: 1.4;
+  letter-spacing: 1px;
+}
+
+.nc-price__current {
+  color: var(--nc-color-price);
+  font-weight: var(--nc-font-body-weight-bold);
+}
+
+.nc-price__compare {
+  color: var(--nc-color-body-text);
+  font-size: 0.8125em;
+  font-weight: var(--nc-font-body-weight-bold);
+  text-decoration: line-through;
+}
+
+.nc-price__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.9rem;
+  border-radius: 0.6rem;
+  background-color: var(--nc-color-sale);
+  color: var(--nc-color-sale-text);
+  font-size: 1.2rem;
+  font-weight: var(--nc-font-body-weight-bold);
+  letter-spacing: 1px;
+}
+
+.nc-price__sold-out {
+  color: var(--nc-color-text-muted);
+  font-size: 0.875em;
+}
+
+.nc-price--small { font-size: 1.4rem; }
+.nc-price--large { font-size: 2.2rem; }
+
+.nc-price--card {
+  justify-content: center;
+}
+
+@media screen and (max-width: 749px) {
+  .nc-price--card.nc-price--on-sale {
+    font-size: 1.3rem;
+  }
+}
+
+.nc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.9rem;
+  border-radius: 0.6rem;
+  background-color: var(--nc-color-sale);
+  color: var(--nc-color-sale-text);
+  font-size: 1.2rem;
+  font-weight: var(--nc-font-body-weight-bold);
+  line-height: 1.9;
+  letter-spacing: 1px;
+}
+
+.nc-badge--outline {
+  background-color: transparent;
+  color: var(--nc-color-accent);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.nc-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--nc-color-text);
+  font-size: 1.6rem;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+a.nc-stars:hover .nc-stars__count {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nc-stars__icons {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nc-star-gap, 2px);
+  color: var(--nc-color-star);
+}
+
+.nc-stars__star {
+  display: block;
+  width: var(--nc-star-size, 16px);
+  height: var(--nc-star-size, 16px);
+}
+
+.nc-stars__empty {
+  fill: var(--nc-color-star-empty);
+}
+
+@media screen and (max-width: 749px) {
+  .nc-stars { font-size: 1.5rem; }
+}
+
+/* ==========================================================================
+   8. Focus and accessibility
+   ========================================================================== */
+:focus {
+  outline: 0;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(var(--nc-color-text-rgb), 0.5);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--nc-color-background), 0 0 0.5rem 0.4rem rgba(var(--nc-color-text-rgb), 0.3);
+}
+
+/* Menu-style links and icon buttons: inset ring like the live header */
+.nc-focus-inset:focus-visible {
+  outline: 2px solid rgba(var(--nc-color-text-rgb), 0.5);
+  outline-offset: -2px;
+  box-shadow: 0 0 2px 0 rgba(var(--nc-color-text-rgb), 0.3);
+}
+
+.nc-focus-none:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+/* Fallback for browsers without :focus-visible */
+@supports not selector(:focus-visible) {
+  :focus {
+    outline: 2px solid rgba(var(--nc-color-text-rgb), 0.5);
+    outline-offset: 3px;
+  }
+}
+
+.nc-skip-link:focus-visible {
+  box-shadow: 0 0 0 2.3px rgba(255, 255, 255, 0.77), 0 0 0 3.8px rgba(var(--nc-color-text-rgb), 0.38), 0 0 3.8px 3px rgba(var(--nc-color-text-rgb), 0.23);
+}
+
+/* ==========================================================================
+   9. Shared UI: overlays, drawers, modals, accordions, pagination, loading
+   ========================================================================== */
+.nc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--nc-color-overlay);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--nc-duration-default) ease, visibility var(--nc-duration-default) ease;
+}
+
+.nc-overlay.is-visible,
+.is-open > .nc-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Close / icon button (square, light grey like the live drawer close button) */
+.nc-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  background: none;
+  color: var(--nc-color-text);
+  text-decoration: none;
+}
+
+.nc-icon-button--filled {
+  background-color: var(--nc-color-background-2);
+}
+
+.nc-icon-button .nc-icon {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+/* Accordion: <details class="nc-accordion"><summary class="nc-accordion__summary">Title</summary><div class="nc-accordion__content">...</div></details> */
+.nc-accordion {
+  border-bottom: 1px solid var(--nc-color-border);
+}
+
+.nc-accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: var(--nc-font-body-weight-bold);
+}
+
+.nc-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.nc-accordion__summary::after {
+  content: '';
+  flex-shrink: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--nc-duration-default) ease;
+}
+
+.nc-accordion[open] > .nc-accordion__summary::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.nc-accordion__content {
+  padding: 0 0 1.5rem;
+}
+
+.nc-pagination {
+  margin-top: 4rem;
+}
+
+.nc-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-pagination__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.4rem;
+  height: 4.4rem;
+  padding: 0 0.8rem;
+  border-radius: var(--nc-radius-button);
+  color: var(--nc-color-text);
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+a.nc-pagination__item:hover {
+  background-color: var(--nc-color-background-2);
+}
+
+.nc-pagination__item--current {
+  background-color: var(--nc-color-accent);
+  color: var(--nc-color-sale-text);
+  font-weight: var(--nc-font-body-weight-bold);
+}
+
+.nc-pagination__item--gap {
+  min-width: 2rem;
+}
+
+.nc-spinner {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: nc-spin 0.7s linear infinite;
+}
+
+.is-loading {
+  cursor: progress;
+}
+
+.nc-empty-state {
+  padding: 4rem 0;
+  text-align: center;
+}
+
+/* Social icons list (footer etc.) */
+.nc-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  color: inherit;
+}
+
+.nc-social .nc-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Payment icons list */
+.nc-payment-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-payment-icons svg,
+.nc-payment-icon {
+  display: block;
+  width: 3.8rem;
+  height: 2.4rem;
+}
+
+/* ==========================================================================
+   10. Animations
+   ========================================================================== */
+@keyframes nc-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nc-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes nc-fade-up {
+  from { opacity: 0; transform: translateY(2rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes nc-slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+
+@keyframes nc-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+/* Reveal on scroll (live site: opacity 0 + blur(1px) -> visible, .65s, staggered .15s per item).
+   Add class "nc-reveal" (+ style="--nc-reveal-index: N" for staggered children). global.js adds .is-revealed when
+   the element enters the viewport. Only active when JS runs and the theme setting is on. */
+.js .nc-reveal-on .nc-reveal {
+  opacity: 0;
+  filter: blur(1px);
+  transition: opacity var(--nc-duration-reveal) ease, filter var(--nc-duration-reveal) ease, transform var(--nc-duration-reveal) ease;
+  transition-delay: calc(0.15s + var(--nc-reveal-index, 0) * 0.15s);
+}
+
+.js .nc-reveal-on .nc-reveal--up {
+  transform: translateY(2rem);
+}
+
+.js .nc-reveal-on .nc-reveal.is-revealed {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+/* Image zoom on hover: <a class="nc-hover-zoom"><img ...></a> */
+.nc-hover-zoom img {
+  transition: transform 0.5s ease;
+}
+
+@media (hover: hover) {
+  .nc-hover-on .nc-hover-zoom:hover img {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .js .nc-reveal-on .nc-reveal {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   11. Shopify defaults
+   ========================================================================== */
+.shopify-policy__container {
+  max-width: calc(var(--nc-page-width-narrow) + 2 * var(--nc-page-padding));
+  margin: 0 auto;
+  padding: 4rem var(--nc-page-padding);
+}
+
+.shopify-policy__title h1 {
+  margin: 0 0 3rem;
+  font-size: var(--nc-h0-size);
+  text-align: center;
+}
+
+.shopify-challenge__container {
+  margin: 6rem auto;
+  max-width: var(--nc-page-width-narrow);
+  padding: 0 var(--nc-page-padding);
+  text-align: center;
+}
+
+.shopify-payment-button__button--unbranded {
+  width: 100%;
+}

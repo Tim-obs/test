@@ -53,6 +53,15 @@ class EmptyDrop extends Drop {
   }
 }
 
+// Container of the Shopify global objects. LiquidJS answers an undefined top-level `size` with the number of keys
+// of the globals object ({{ size | default: 'medium' }} printed "32"); Shopify/Ruby Liquid returns nil. For a Drop,
+// liquidMethodMissing is consulted before that fallback, so unknown globals are nil as on Shopify.
+class GlobalsDrop extends Drop {
+  liquidMethodMissing() {
+    return undefined;
+  }
+}
+
 function parseTemplateName(t) {
   const full = String(t || 'index').replace(/\.(json|liquid)$/, '');
   let directory = null;
@@ -130,8 +139,40 @@ class Harness {
     this.parsed.clear();
   }
 
+  // LiquidJS file system: like the default one, plus a fallback for snippets that do not exist (yet).
+  // Shopify renders "Liquid error: Could not find asset snippets/x.liquid" inline and carries on; the
+  // harness does the same (and warns) so one missing snippet does not block a whole page.
+  liquidFs() {
+    const missingDir = path.join(this.themeDir, 'snippets', '__harness_missing__');
+    const isMissing = (f) => String(f).startsWith(missingDir + path.sep);
+    const inside = (root, file) => {
+      const r = path.resolve(root);
+      const f = path.resolve(file);
+      return f === r || f.startsWith(r + path.sep);
+    };
+    const read = (f) => {
+      if (!isMissing(f)) return fs.readFileSync(f, 'utf8');
+      const name = path.relative(missingDir, f).replace(/\.liquid$/, '').split(path.sep).join('/');
+      warn(`{% render '${name}' %}: snippets/${name}.liquid not found - rendered Shopify's inline "Liquid error" text instead`);
+      return `Liquid error: Could not find asset snippets/${name.replace(/[{}%<>]/g, '')}.liquid`;
+    };
+    return {
+      exists: async (f) => isMissing(f) || fs.existsSync(f),
+      existsSync: (f) => isMissing(f) || fs.existsSync(f),
+      readFile: async (f) => read(f),
+      readFileSync: (f) => read(f),
+      resolve: (root, file, ext) => path.resolve(root, path.extname(file) ? file : file + ext),
+      contains: async (root, file) => inside(root, file),
+      containsSync: (root, file) => inside(root, file),
+      dirname: (f) => path.dirname(f),
+      sep: path.sep,
+      fallback: (file) => path.join(missingDir, `${String(file).replace(/\.liquid$/, '')}.liquid`),
+    };
+  }
+
   createEngine() {
     const engine = new Liquid({
+      fs: this.liquidFs(),
       root: [this.themeDir],
       partials: [path.join(this.themeDir, 'snippets')],
       extname: '.liquid',
@@ -378,7 +419,7 @@ class Harness {
   async buildState(opts, t) {
     const st = this.store;
     const shop = st.shop;
-    const g = {};
+    const g = new GlobalsDrop();
     const pageType = t.pageType;
     let p = '/';
     let pageTitle = shop.name;
@@ -423,7 +464,7 @@ class Harness {
         pageTitle = 'Your Shopping Cart';
         break;
       case 'page': {
-        const bySuffix = t.suffix ? st.pages.find((x) => x.template_suffix === t.suffix) : null;
+        const bySuffix = t.suffix ? st.pages.find((x) => x.template_suffix === t.suffix) || st.pages.find((x) => x.handle === `${t.suffix}-us` || x.handle === t.suffix) : null;
         const def = bySuffix ? bySuffix.handle : st.pages.some((x) => x.handle === 'about-us') ? 'about-us' : (st.pages[0] || {}).handle;
         const h = opts.handle || def;
         g.page = pick(st.pages, h, 'Page');
@@ -565,7 +606,8 @@ class Harness {
       '<script>window.Shopify = window.Shopify || {}; Shopify.shop = "nova-preview.myshopify.com"; Shopify.locale = "en"; ' +
       'Shopify.currency = {"active":"USD","rate":"1.0"}; Shopify.country = "US"; ' +
       'Shopify.theme = {"name":"NovaCare (harness preview)","id":1,"role":"main"}; Shopify.routes = Shopify.routes || {}; Shopify.routes.root = "/"; ' +
-      `window.__HARNESS__ = ${JSON.stringify(info)};</script>`
+      `window.__HARNESS__ = ${JSON.stringify(info)};</script>` +
+      `<meta name="harness-theme" content="${escapeHtml(this.themeDir)}">`
     );
   }
 
@@ -602,6 +644,12 @@ class Harness {
   }
 
   async renderSectionInstance({ type, id, data = {}, location, index, groupName, where }, state) {
+    if (!fs.existsSync(path.join(this.themeDir, 'sections', `${type}.liquid`))) {
+      // Shopify would reject a template that names a missing section type; while the theme is being built the
+      // harness renders a visible placeholder instead so the rest of the page can still be checked.
+      warn(`${where}: sections/${type}.liquid not found - rendered a red placeholder (Shopify would reject this template)`);
+      return `<div id="shopify-section-${id}" class="shopify-section"><p style="margin:0;padding:12px 16px;border:2px dashed #c00;color:#c00;font:14px/1.4 monospace;background:#fff5f5">harness: section type '${escapeHtml(type)}' (sections/${escapeHtml(type)}.liquid) does not exist yet</p></div>`;
+    }
     const { file, src, schema } = this.sectionSource(type, where);
     const defs = (schema && schema.settings) || [];
     checkUnknownSettings(defs, data.settings, where);
@@ -636,6 +684,10 @@ class Harness {
   async renderStaticSection(name, state) {
     if (!state) throw new HarnessError('{% section %} rendered outside a harness page context');
     const where = `{% section '${name}' %}`;
+    if (!fs.existsSync(path.join(this.themeDir, 'sections', `${name}.liquid`))) {
+      warn(`${where}: sections/${name}.liquid not found - rendered Shopify's inline "Liquid error" text instead`);
+      return `Liquid error: Error in tag 'section' - '${escapeHtml(name)}' is not a valid section type`;
+    }
     let data = this.sectionsData[name];
     if (!data) {
       const { schema } = this.sectionSource(name, where);
@@ -754,9 +806,11 @@ class Harness {
     return { html, state, layout: opts.noLayout ? null : layout, template: this.rel(t.file) };
   }
 
-  async renderIsolatedSection({ type, data, template = 'index', handle, article, cart, noGroups = false, noLayout = false, key }) {
+  // Renders one section (preset data, or the data given) inside layout/theme.liquid with the context of `template`.
+  // pageOpts: handle, article, cart, cartLines, variant, q, page, path, noGroups (same as renderPage).
+  async renderIsolatedSection({ type, data, template = 'index', noLayout = false, key, ...pageOpts }) {
     const t = this.findTemplateOrVirtual(template);
-    const state = await this.buildState({ handle, article, cart, noGroups }, t);
+    const state = await this.buildState({ ...pageOpts, template }, t);
     const { schema } = this.sectionSource(type, `section ${type}`);
     const d = data || this.presetData(schema, type);
     const id = `template--1__${key || type.replace(/-/g, '_')}`;

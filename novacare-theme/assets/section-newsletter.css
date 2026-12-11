@@ -1,0 +1,48 @@
+.nc-newsletter__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.nc-newsletter__heading {
+  margin: 0;
+}
+
+.nc-newsletter__text {
+  max-width: 70rem;
+  margin-top: 2rem;
+}
+
+.nc-newsletter__text > :first-child {
+  margin-top: 0;
+}
+
+.nc-newsletter__text > :last-child {
+  margin-bottom: 0;
+}
+
+.nc-newsletter__form-wrap {
+  width: 100%;
+  max-width: 36rem;
+  margin-top: 2.4rem;
+}
+
+.nc-newsletter__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+}
+
+.nc-newsletter .nc-field__input {
+  --nc-input-bg: transparent;
+}
+
+.nc-newsletter__button {
+  min-height: var(--nc-button-height);
+}
+
+.nc-newsletter .nc-form-message {
+  justify-content: center;
+}

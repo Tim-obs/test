@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-contact",
+      "settings": {
+        "show_title": true,
+        "show_content": true,
+        "show_form": true,
+        "form_heading": "Send us a message",
+        "padding_top": 0,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

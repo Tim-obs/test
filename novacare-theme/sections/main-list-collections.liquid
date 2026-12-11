@@ -1,0 +1,85 @@
+{%- comment -%}
+  All collections page (templates/list-collections.json).
+{%- endcomment -%}
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  case section.settings.sort
+    when 'products_high', 'products_low'
+      assign lc_collections = collections | sort: 'all_products_count'
+    when 'date', 'date_reversed'
+      assign lc_collections = collections | sort: 'published_at'
+    else
+      assign lc_collections = collections
+  endcase
+  if section.settings.sort == 'products_high' or section.settings.sort == 'date_reversed'
+    assign lc_collections = lc_collections | reverse
+  endif
+-%}
+{%- style -%}
+  #shopify-section-{{ section.id }} .nc-list-collections {
+    --nc-section-pt: {{ section.settings.padding_top }}px;
+    --nc-section-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+<div class="nc-list-collections nc-section nc-page-width">
+  {%- if section.settings.title != blank -%}
+    <h1 class="nc-collection-banner__title nc-h1">{{ section.settings.title | escape }}</h1>
+  {%- endif -%}
+  <ul class="nc-grid nc-grid--{{ section.settings.columns_desktop }} nc-grid--mobile-{{ section.settings.columns_mobile }} nc-list-unstyled" role="list">
+    {%- for collection in lc_collections -%}
+      {%- assign lc_image = collection.featured_image | default: collection.products.first.featured_media.preview_image -%}
+      <li>
+        <a href="{{ collection.url }}" class="nc-collection-card">
+          <div class="nc-collection-card__media nc-media nc-media--square">
+            {%- if lc_image != blank -%}
+              {%- render 'image', image: lc_image, widths: '275, 400, 550, 750', sizes: '(min-width: 990px) 33vw, 50vw', class: 'nc-collection-card__image', alt: collection.title -%}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'nc-placeholder' }}
+            {%- endif -%}
+          </div>
+          <h2 class="nc-collection-card__title nc-h4">
+            {{- collection.title | escape }}
+            {%- render 'icon-arrow-right', size: 16 -%}
+          </h2>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Collections list page",
+  "tag": "section",
+  "class": "nc-list-collections-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Collections" },
+    {
+      "type": "select",
+      "id": "sort",
+      "label": "Sort collections by",
+      "options": [
+        { "value": "alphabetical", "label": "Alphabetically, A-Z" },
+        { "value": "products_high", "label": "Product count, high to low" },
+        { "value": "products_low", "label": "Product count, low to high" },
+        { "value": "date", "label": "Date, old to new" },
+        { "value": "date_reversed", "label": "Date, new to old" }
+      ],
+      "default": "alphabetical"
+    },
+    { "type": "range", "id": "columns_desktop", "label": "Columns on desktop", "min": 1, "max": 5, "step": 1, "default": 3 },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 }
+  ]
+}
+{% endschema %}

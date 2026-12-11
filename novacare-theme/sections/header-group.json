@@ -1,0 +1,73 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-device": {
+          "type": "announcement",
+          "settings": {
+            "text": "📦 Buy 2+ = Free Shipping | Express Shipping Protection 3-5 Days",
+            "link": "",
+            "paths": "/products/novacare-anti-choking-device, /collections/all/products/novacare-anti-choking-device",
+            "countries": "US, IE, CA, NZ, AU"
+          }
+        },
+        "announcement-uk": {
+          "type": "announcement",
+          "settings": {
+            "text": "📦 Buy 2+ & Get Free Shipping · Ends May 31 · Ship from UK",
+            "link": "",
+            "paths": "",
+            "countries": "GB"
+          }
+        },
+        "announcement-fire-guard": {
+          "type": "announcement",
+          "settings": {
+            "text": "📦  Free Shipping On All Orders · End October 31",
+            "link": "",
+            "paths": "/products/novacare-fire-guard, /collections/all/products/novacare-fire-guard",
+            "countries": "US, IE, CA, NZ, AU"
+          }
+        }
+      },
+      "block_order": [
+        "announcement-device",
+        "announcement-uk",
+        "announcement-fire-guard"
+      ],
+      "settings": {
+        "color_background": "#1F4F7A",
+        "color_text": "#FFFFFF",
+        "font_size": 21,
+        "font_size_mobile": 21,
+        "autoplay_speed": 5
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "highlight_last_item": true,
+        "cta_color": "#1F4F7A",
+        "cta_text_color": "#FFFFFF",
+        "cta_color_mobile": "#DC3545",
+        "sticky_header_type": "on-scroll-up",
+        "show_search": true,
+        "show_account": true,
+        "show_country_selector": true,
+        "show_border": true,
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "padding_top_mobile": 10,
+        "padding_bottom_mobile": 10
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

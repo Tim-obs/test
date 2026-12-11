@@ -1,0 +1,88 @@
+{%- comment -%}
+  Blog listing (templates/blog.json): title, optional tag filter, article cards, pagination.
+{%- endcomment -%}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} .nc-blog {
+    --nc-section-pt: {{ section.settings.padding_top }}px;
+    --nc-section-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+<div class="nc-blog nc-section nc-page-width">
+  <h1 class="nc-blog__title nc-h1">{{ blog.title | escape }}</h1>
+  {%- if section.settings.show_tags and blog.all_tags.size > 0 -%}
+    <ul class="nc-blog__tags" role="list">
+      <li><a href="{{ blog.url }}" class="nc-blog__tag{% if current_tags == blank %} is-active{% endif %}">{{ 'blogs.all' | t }}</a></li>
+      {%- for tag in blog.all_tags -%}
+        <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="nc-blog__tag{% if current_tags contains tag %} is-active{% endif %}">{{ tag | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+  {%- paginate blog.articles by section.settings.articles_per_page -%}
+    {%- if blog.articles.size == 0 -%}
+      <p class="nc-empty-state">{{ 'blogs.empty' | t }}</p>
+    {%- else -%}
+      <ul class="nc-blog__grid nc-grid nc-grid--{{ section.settings.columns_desktop }} nc-grid--mobile-1 nc-list-unstyled" role="list">
+        {%- for article in blog.articles -%}
+          {%- liquid
+            assign bl_reveal = ''
+            if settings.animations_reveal_on_scroll
+              assign bl_reveal = ' nc-reveal'
+            endif
+            assign bl_loading = 'lazy'
+            if forloop.index <= section.settings.columns_desktop
+              assign bl_loading = 'eager'
+            endif
+          -%}
+          <li class="nc-article-card-wrap{{ bl_reveal }}" style="--nc-reveal-index: {{ forloop.index0 | modulo: 3 }};">
+            <article class="nc-article-card">
+              <a href="{{ article.url }}" class="nc-article-card__media nc-media nc-media--landscape" tabindex="-1" aria-hidden="true">
+                {%- if article.image != blank -%}
+                  {%- render 'image', image: article.image, widths: '330, 450, 600, 750, 900', sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw', loading: bl_loading, class: 'nc-article-card__image', alt: '' -%}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'nc-placeholder' }}
+                {%- endif -%}
+              </a>
+              <div class="nc-article-card__content">
+                {%- if section.settings.show_date -%}
+                  <p class="nc-article-card__date nc-caption-upper">{{ article.published_at | time_tag: format: 'date' }}</p>
+                {%- endif -%}
+                <h2 class="nc-article-card__title nc-h4">
+                  <a href="{{ article.url }}" class="nc-article-card__link">{{ article.title | escape }}</a>
+                </h2>
+                {%- if section.settings.show_excerpt -%}
+                  {%- if article.excerpt != blank -%}
+                    <p class="nc-article-card__excerpt">{{ article.excerpt | strip_html | truncatewords: 30 }}</p>
+                  {%- else -%}
+                    <p class="nc-article-card__excerpt">{{ article.content | strip_html | truncatewords: 30 }}</p>
+                  {%- endif -%}
+                {%- endif -%}
+                <span class="nc-article-card__more" aria-hidden="true">{{ 'blogs.read_more' | t }} {% render 'icon-arrow-right', size: 14 %}</span>
+              </div>
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}
+        {%- render 'pagination', paginate: paginate -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "tag": "section",
+  "class": "nc-blog-section",
+  "settings": [
+    { "type": "range", "id": "articles_per_page", "label": "Posts per page", "min": 3, "max": 24, "step": 3, "default": 12 },
+    { "type": "range", "id": "columns_desktop", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": true },
+    { "type": "checkbox", "id": "show_excerpt", "label": "Show excerpt", "default": true },
+    { "type": "checkbox", "id": "show_tags", "label": "Show tag filter", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 52 }
+  ]
+}
+{% endschema %}

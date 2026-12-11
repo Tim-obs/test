@@ -1,0 +1,59 @@
+{%- comment -%} Customer account: order history + default address. {%- endcomment -%}
+{{ 'component-customer.css' | asset_url | stylesheet_tag }}
+<div class="nc-customer nc-page-width">
+  <div class="nc-customer__head">
+    <h1 class="nc-customer__title nc-h1">{{ 'customer.account.title' | t }}</h1>
+    <a href="{{ routes.account_logout_url }}" class="nc-customer__link">{%- render 'icon-account', size: 18 -%}{{ 'customer.account.log_out' | t }}</a>
+  </div>
+  <div class="nc-customer__columns">
+    <div class="nc-customer__orders">
+      <h2 class="nc-h3">{{ 'customer.orders.title' | t }}</h2>
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size > 0 -%}
+          <div class="nc-table-scroll">
+            <table class="nc-customer__table">
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'customer.orders.order_number' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.date' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.payment_status' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.fulfillment_status' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.total' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <td><a href="{{ order.customer_url }}" aria-label="{{ 'customer.orders.order_number_link' | t: number: order.name }}">{{ order.name }}</a></td>
+                    <td>{{ order.created_at | time_tag: format: 'date' }}</td>
+                    <td>{{ order.financial_status_label }}</td>
+                    <td>{{ order.fulfillment_status_label }}</td>
+                    <td>{{ order.total_net_amount | money }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        {%- else -%}
+          <p>{{ 'customer.orders.none' | t }}</p>
+        {%- endif -%}
+        {%- if paginate.pages > 1 -%}{%- render 'pagination', paginate: paginate -%}{%- endif -%}
+      {%- endpaginate -%}
+    </div>
+    <div class="nc-customer__details">
+      <h2 class="nc-h3">{{ 'customer.account.details' | t }}</h2>
+      {%- if customer.default_address != blank -%}
+        {%- render 'customer-address', address: customer.default_address -%}
+      {%- endif -%}
+      <a href="{{ routes.account_addresses_url }}" class="nc-customer__link">{{ 'customer.account.view_addresses' | t: count: customer.addresses_count }}</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer account",
+  "tag": "section",
+  "class": "nc-customer-section"
+}
+{% endschema %}

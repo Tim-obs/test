@@ -1,0 +1,127 @@
+{%- comment -%}
+  Announcement bar (native rebuild of the live Annify bar): one or more messages, each optionally limited to
+  certain page paths and visitor countries. Several visible messages rotate (assets/announcement-bar.js).
+{%- endcomment -%}
+{{ 'section-announcement-bar.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign ab_country = localization.country.iso_code | default: '' | upcase
+  assign ab_path = request.path | default: '/' | downcase
+  assign ab_count = 0
+-%}
+{%- capture ab_slides -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign ab_show = true
+      assign ab_paths = block.settings.paths | strip | downcase
+      if ab_paths != blank
+        assign ab_show = false
+        assign ab_list = ab_paths | split: ','
+        for ab_p in ab_list
+          assign ab_p = ab_p | strip
+          if ab_p == blank
+            continue
+          endif
+          assign ab_last = ab_p | slice: -1
+          if ab_last == '*'
+            assign ab_len = ab_p.size | minus: 1
+            assign ab_prefix = ab_p | slice: 0, ab_len
+            assign ab_head = ab_path | slice: 0, ab_len
+            if ab_head == ab_prefix
+              assign ab_show = true
+            endif
+          elsif ab_path == ab_p
+            assign ab_show = true
+          endif
+        endfor
+      endif
+      assign ab_countries = block.settings.countries | strip | upcase | remove: ' '
+      if ab_show and ab_countries != blank
+        assign ab_codes = ab_countries | split: ','
+        unless ab_codes contains ab_country
+          assign ab_show = false
+        endunless
+      endif
+      if block.settings.text == blank
+        assign ab_show = false
+      endif
+      if request.design_mode and block.settings.text != blank
+        assign ab_show = true
+      endif
+    -%}
+    {%- if ab_show -%}
+      {%- assign ab_count = ab_count | plus: 1 -%}
+      <div
+        class="nc-announcement__slide{% if ab_count == 1 %} is-active{% endif %}"
+        {% if ab_count > 1 %}aria-hidden="true"{% endif %}
+        data-nc-announcement-slide
+        {{ block.shopify_attributes }}
+      >
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}" class="nc-announcement__text nc-announcement__link">{{ block.settings.text | escape }}</a>
+        {%- else -%}
+          <p class="nc-announcement__text">{{ block.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if ab_count > 0 -%}
+  {%- style -%}
+    #shopify-section-{{ section.id }} {
+      --nc-ab-bg: {{ section.settings.color_background }};
+      --nc-ab-color: {{ section.settings.color_text }};
+      --nc-ab-font-size: {{ section.settings.font_size_mobile }}px;
+    }
+    @media screen and (min-width: 750px) {
+      #shopify-section-{{ section.id }} {
+        --nc-ab-font-size: {{ section.settings.font_size }}px;
+      }
+    }
+  {%- endstyle -%}
+  <div class="nc-announcement" role="region" aria-label="{{ 'general.announcement.label' | t }}">
+    <nc-announcement
+      class="nc-announcement__track"
+      data-interval="{{ section.settings.autoplay_speed | times: 1000 }}"
+      {% if ab_count > 1 %}data-rotate{% endif %}
+    >
+      {{- ab_slides -}}
+    </nc-announcement>
+  </div>
+  {%- if ab_count > 1 -%}
+    <script src="{{ 'announcement-bar.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "tag": "div",
+  "class": "nc-announcement-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#1F4F7A" },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#FFFFFF" },
+    { "type": "range", "id": "font_size", "label": "Text size (desktop)", "min": 10, "max": 30, "step": 1, "unit": "px", "default": 21 },
+    { "type": "range", "id": "font_size_mobile", "label": "Text size (mobile)", "min": 10, "max": 30, "step": 1, "unit": "px", "default": 21 },
+    { "type": "range", "id": "autoplay_speed", "label": "Change message every", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5, "info": "Used when more than one message is visible." }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Welcome to our store" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "paths", "label": "Show only on these pages", "info": "Comma-separated paths, e.g. /products/novacare-anti-choking-device. End a path with * to include everything below it (e.g. /products/*). Leave empty to show on every page." },
+        { "type": "text", "id": "countries", "label": "Show only to visitors from", "info": "Comma-separated two-letter country codes, e.g. US, CA, AU. Leave empty for all countries." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [{ "type": "announcement" }]
+    }
+  ]
+}
+{% endschema %}

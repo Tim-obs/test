@@ -1,0 +1,51 @@
+/* Announcement bar: measured 40px min height, #1F4F7A, Poppins 700 21px white, centered, padding 5px 10px */
+.nc-announcement {
+  background-color: var(--nc-ab-bg, var(--nc-color-accent));
+  color: var(--nc-ab-color, #fff);
+}
+
+.nc-announcement__track {
+  display: grid;
+  min-height: 4rem;
+  padding: 0.5rem 1rem;
+  text-align: center;
+}
+
+.nc-announcement__slide {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.nc-announcement__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nc-announcement__text {
+  margin: 0;
+  color: inherit;
+  font-size: var(--nc-ab-font-size, 2.1rem);
+  font-weight: var(--nc-font-body-weight-bold);
+  line-height: 1.4;
+  letter-spacing: 0.05rem;
+}
+
+.nc-announcement__link {
+  text-decoration: none;
+}
+
+.nc-announcement__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-announcement__slide {
+    transition: none;
+  }
+}

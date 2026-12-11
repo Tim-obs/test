@@ -1,0 +1,209 @@
+/* Cart line (snippets/cart-line-item.liquid) and free-shipping bar (snippets/cart-free-shipping.liquid).
+   Measured in the live cart drawer: 75px image, 16px bold title, qty box 30px tall, accent line price. */
+.nc-cart-item {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.2rem;
+  padding: 1.2rem 0;
+  transition: opacity 0.2s ease;
+}
+
+.nc-cart-item.is-loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.nc-cart-item__media {
+  position: relative;
+  width: 7.5rem;
+  height: 7.5rem;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background-color: var(--nc-color-background);
+  box-shadow: 0 0 0.6rem rgba(var(--nc-color-text-rgb), 0.08);
+}
+
+.nc-cart-item__image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.nc-cart-item__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.nc-cart-item__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.nc-cart-item__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nc-cart-item__title {
+  color: var(--nc-color-heading);
+  font-family: var(--nc-font-heading-family);
+  font-size: 1.6rem;
+  font-weight: var(--nc-font-heading-weight);
+  line-height: 1.3;
+  letter-spacing: 0.1rem;
+  text-decoration: none;
+}
+
+.nc-cart-item__title:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.nc-cart-item__remove {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin: -0.4rem -0.6rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nc-color-text);
+  cursor: pointer;
+}
+
+.nc-cart-item__remove:hover {
+  color: var(--nc-color-error);
+}
+
+.nc-cart-item__vendor {
+  margin: 0.2rem 0 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--nc-color-text-muted);
+}
+
+.nc-cart-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8rem;
+  margin: 0;
+  color: var(--nc-color-text-muted);
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.nc-cart-item__unit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.nc-cart-item__unit-compare,
+.nc-cart-item__line-compare {
+  color: var(--nc-color-text-muted);
+  font-weight: var(--nc-font-body-weight);
+}
+
+.nc-cart-item__unit-price {
+  color: var(--nc-color-price);
+  font-weight: var(--nc-font-body-weight-bold);
+}
+
+.nc-cart-item__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
+  background-color: rgba(var(--nc-color-text-rgb), 0.06);
+  color: var(--nc-color-text);
+  font-size: 1rem;
+  font-weight: var(--nc-font-body-weight-bold);
+  line-height: 1.3;
+}
+
+.nc-cart-item__tag--gift {
+  background-color: var(--nc-color-accent);
+  color: #fff;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+}
+
+.nc-cart-item__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.nc-cart-item__quantity {
+  width: 9.6rem;
+  min-height: 3rem;
+}
+
+.nc-cart-item__totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0 0.6rem;
+  margin-left: auto;
+  text-align: right;
+}
+
+.nc-cart-item__line-price {
+  color: var(--nc-color-price);
+  font-size: 1.6rem;
+  font-weight: var(--nc-font-body-weight-bold);
+  letter-spacing: 0.1rem;
+}
+
+.nc-cart-item__saving {
+  flex-basis: 100%;
+  color: var(--nc-color-text);
+  font-size: 1.4rem;
+  font-weight: var(--nc-font-body-weight-bold);
+}
+
+/* Free-shipping bar */
+.nc-free-shipping {
+  margin: 0 0 1.2rem;
+  text-align: center;
+}
+
+.nc-free-shipping__text {
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.nc-free-shipping__bar {
+  position: relative;
+  height: 0.8rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: rgba(var(--nc-color-accent-rgb), 0.15);
+}
+
+.nc-free-shipping__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background-color: var(--nc-color-accent);
+  transition: width 0.4s ease;
+}

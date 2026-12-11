@@ -1,0 +1,75 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "section-divider": {
+      "type": "section-divider",
+      "settings": {
+        "shape": "wave",
+        "color_top": "#FFFFFF",
+        "color_shape": "#1F4F7A",
+        "flip": false,
+        "height": 60,
+        "height_mobile": 30
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "logo": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/novacore_3.jpg",
+            "image_width": 100,
+            "radius": 12,
+            "link": "",
+            "alignment": "center"
+          }
+        },
+        "customer-care": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Customer Care",
+            "menu": "footer"
+          }
+        },
+        "terms": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Terms",
+            "menu": "terms"
+          }
+        }
+      },
+      "block_order": [
+        "logo",
+        "customer-care",
+        "terms"
+      ],
+      "settings": {
+        "color_background": "#1F4F7A",
+        "color_text": "#FFFFFF",
+        "color_heading": "#FFFFFF",
+        "show_payment_icons": true,
+        "show_social": false,
+        "copyright_text": "© 2026, NovaCare, Top C Group LLC® All rights reserved.",
+        "padding_top": 32,
+        "padding_bottom": 20
+      }
+    },
+    "scroll-to-top": {
+      "type": "scroll-to-top",
+      "settings": {
+        "color_background": "#1F4F7A",
+        "color_icon": "#FFFFFF",
+        "position": "right",
+        "show_on_mobile": true
+      }
+    }
+  },
+  "order": [
+    "section-divider",
+    "footer",
+    "scroll-to-top"
+  ]
+}

@@ -9,7 +9,7 @@
   - loading {String} 'lazy' (default) | 'eager'. Eager images get fetchpriority="high" unless fetchpriority is passed.
   - fetchpriority {String} 'high' | 'low' | 'auto' (optional)
   - class {String} class attribute. Default: 'nc-image'
-  - alt {String} alt text. Default: image.alt (escaped). Pass alt: '' for decorative images.
+  - alt {String} alt text. Default: image.alt (image_tag escapes it; do not pre-escape). Pass alt: '' for decorative images.
   - width / height {Number} request a fixed size; with both, the image is cropped (see crop). Optional.
   - crop {String} crop position when width and height are both given: 'center' (default) | 'top' | 'bottom' | 'left' | 'right'
   - placeholder {String} placeholder_svg_tag name used when image is blank ('product-1', 'image', 'lifestyle-1' ...). Optional.
@@ -32,9 +32,9 @@
     endif
   endif
   if alt == nil
-    assign img_alt = image.alt | escape
+    assign img_alt = image.alt
   else
-    assign img_alt = alt | escape
+    assign img_alt = alt
   endif
   assign img_class = class | default: 'nc-image'
   assign img_crop = crop | default: 'center'

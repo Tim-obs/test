@@ -1,0 +1,53 @@
+/* BASIC product layout (core placeholder; replaced by the product agent) */
+.nc-product__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+@media screen and (min-width: 990px) {
+  .nc-product__grid {
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    gap: 5rem;
+  }
+}
+
+.nc-product__thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-product__thumb {
+  border-radius: 0.6rem;
+}
+
+.nc-product__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.nc-product__title {
+  margin: 0;
+}
+
+.nc-product__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.nc-product__option,
+.nc-product__qty {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.nc-product__submit {
+  min-height: 5.4rem;
+  font-size: 1.8rem;
+}

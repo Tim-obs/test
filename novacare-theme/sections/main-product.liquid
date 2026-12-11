@@ -1,0 +1,111 @@
+{%- comment -%}
+  BASIC product section (core placeholder so every product template renders). The product agent replaces this file
+  with the full live layout (gallery, bundle offer, sticky add to cart, tabs).
+  Variant select + quantity + AJAX add to cart (form[data-nc-ajax-cart] -> global.js), price update: product-basic.js.
+{%- endcomment -%}
+{{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-basic.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign mp_variant = product.selected_or_first_available_variant
+  assign mp_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media
+  assign mp_price_id = 'NcPrice-' | append: section.id
+  assign mp_form_id = 'NcProductForm-' | append: section.id
+-%}
+{%- style -%}
+  #shopify-section-{{ section.id }} .nc-product {
+    --nc-section-pt: {{ section.settings.padding_top }}px;
+    --nc-section-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+<div class="nc-product nc-section nc-page-width" data-nc-product data-section="{{ section.id }}" data-url="{{ product.url }}">
+  <div class="nc-product__grid">
+    <div class="nc-product__media">
+      <div class="nc-product__main-media nc-media nc-media--square">
+        {%- if mp_media != blank -%}
+          {%- render 'image', image: mp_media.preview_image, widths: '375, 550, 750, 1100, 1500', sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', class: 'nc-product__image', alt: mp_media.alt, attributes: 'data-nc-product-image' -%}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'nc-placeholder' }}
+        {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <ul class="nc-product__thumbs" role="list">
+          {%- for media in product.media limit: 10 -%}
+            <li>
+              <a href="{{ media.preview_image | image_url: width: 1500 }}" class="nc-product__thumb nc-media nc-media--square" data-nc-thumb data-media-id="{{ media.id }}" target="_blank" rel="noopener" aria-label="{{ 'products.basic.view_media' | t: index: forloop.index }}">
+                {%- render 'image', image: media.preview_image, widths: '80, 160', sizes: '80px', class: 'nc-product__thumb-img', alt: '' -%}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="nc-product__info">
+      <h1 class="nc-product__title nc-h1">{{ product.title | escape }}</h1>
+      {%- render 'review-badge', product: product, style: 'main' -%}
+      <div id="{{ mp_price_id }}" class="nc-product__price" role="status">
+        {%- render 'price', product: product, use_variant: true, size: 'large', show_badge: true -%}
+      </div>
+
+      {%- form 'product', product, id: mp_form_id, class: 'nc-product__form', data-nc-ajax-cart: '', novalidate: 'novalidate' -%}
+        {%- unless product.has_only_default_variant -%}
+          <div class="nc-product__option">
+            <label class="nc-label" for="NcVariant-{{ section.id }}">{{ product.options | join: ' / ' | escape }}</label>
+            <select class="nc-select" id="NcVariant-{{ section.id }}" name="id" data-nc-variant-select>
+              {%- for variant in product.variants -%}
+                <option
+                  value="{{ variant.id }}"
+                  data-price="{{ variant.price }}"
+                  data-compare="{{ variant.compare_at_price | default: 0 }}"
+                  data-available="{{ variant.available }}"
+                  data-media="{{ variant.featured_media.id }}"
+                  {% if variant == mp_variant %}selected{% endif %}
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  {{- variant.title | escape }}{% unless variant.available %} - {{ 'general.price.sold_out' | t }}{% endunless -%}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ mp_variant.id }}">
+        {%- endunless -%}
+        <div class="nc-product__qty">
+          <label class="nc-label" for="NcQuantity-{{ section.id }}">{{ 'products.basic.quantity' | t }}</label>
+          <div class="nc-quantity">
+            <button type="button" class="nc-quantity__button" data-nc-step="-1" aria-label="{{ 'products.basic.decrease' | t }}">{%- render 'icon-minus', size: 14 -%}</button>
+            <input class="nc-quantity__input" type="number" id="NcQuantity-{{ section.id }}" name="quantity" value="1" min="1" inputmode="numeric">
+            <button type="button" class="nc-quantity__button" data-nc-step="1" aria-label="{{ 'products.basic.increase' | t }}">{%- render 'icon-plus', size: 14 -%}</button>
+          </div>
+        </div>
+        <button type="submit" class="nc-button nc-button--full nc-product__submit" data-nc-add-button{% unless mp_variant.available %} disabled{% endunless %}>
+          <span data-nc-add-label>{% if mp_variant.available %}{{ 'products.card.add_to_cart' | t }}{% else %}{{ 'general.price.sold_out' | t }}{% endif %}</span>
+        </button>
+        <p class="nc-form-message nc-form-message--error" data-nc-form-error hidden></p>
+      {%- endform -%}
+
+      {%- if product.description != blank -%}
+        <div class="nc-product__description nc-rte">{{ product.description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+  <script type="application/json" data-nc-strings>
+    {"addToCart": {{ 'products.card.add_to_cart' | t | json }}, "soldOut": {{ 'general.price.sold_out' | t | json }}, "moneyFormat": {{ shop.money_format | json }}}
+  </script>
+</div>
+{%- assign mp_structured = product | structured_data -%}
+{%- if mp_structured != blank -%}
+  <script type="application/ld+json">{{ mp_structured }}</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "section",
+  "class": "nc-main-product-section",
+  "settings": [
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,76 @@
+{%- comment -%}
+  Contact page (templates/page.contact.json): page title + page content + optional contact form.
+{%- endcomment -%}
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} .nc-main-page {
+    --nc-section-pt: {{ section.settings.padding_top }}px;
+    --nc-section-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+<div class="nc-main-page nc-section nc-page-width nc-page-width--narrow">
+  {%- if section.settings.show_title -%}
+    <h1 class="nc-main-page__title nc-h0">{{ page.title | escape }}</h1>
+  {%- endif -%}
+  {%- if section.settings.show_content and page.content != blank -%}
+    <div class="nc-main-page__content nc-rte">{{ page.content }}</div>
+  {%- endif -%}
+  {%- if section.settings.show_form -%}
+    <div class="nc-contact">
+      {%- if section.settings.form_heading != blank -%}
+        <h2 class="nc-contact__heading nc-h2">{{ section.settings.form_heading | escape }}</h2>
+      {%- endif -%}
+      {%- form 'contact', id: 'NcContactForm', class: 'nc-contact__form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="nc-form-message nc-form-message--success" role="status" tabindex="-1" autofocus>
+            {%- render 'icon-check', size: 16 -%}{{ 'templates.contact.success' | t }}
+          </p>
+        {%- elsif form.errors -%}
+          <div class="nc-form-message nc-form-message--error" role="alert" tabindex="-1" autofocus>
+            {%- render 'icon-error', size: 16 -%}
+            <ul class="nc-list-unstyled">
+              {%- for field in form.errors -%}
+                <li>{% if field != 'form' %}{{ form.errors.translated_fields[field] | capitalize }} {% endif %}{{ form.errors.messages[field] }}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+        <div class="nc-form-row nc-form-row--split">
+          <div class="nc-field">
+            <input class="nc-field__input" type="text" id="NcContactName" name="contact[name]" autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" placeholder="{{ 'templates.contact.name' | t }}">
+            <label class="nc-field__label" for="NcContactName">{{ 'templates.contact.name' | t }}</label>
+          </div>
+          <div class="nc-field">
+            <input class="nc-field__input" type="email" id="NcContactEmail" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" required aria-required="true" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" placeholder="{{ 'templates.contact.email' | t }}"{% if form.errors contains 'email' %} aria-invalid="true"{% endif %}>
+            <label class="nc-field__label" for="NcContactEmail">{{ 'templates.contact.email' | t }} <span aria-hidden="true">*</span></label>
+          </div>
+        </div>
+        <div class="nc-field">
+          <input class="nc-field__input" type="tel" id="NcContactPhone" name="contact[phone]" autocomplete="tel" pattern="[0-9\-\+\s\(\)]*" value="{{ form.phone }}" placeholder="{{ 'templates.contact.phone' | t }}">
+          <label class="nc-field__label" for="NcContactPhone">{{ 'templates.contact.phone' | t }}</label>
+        </div>
+        <div class="nc-field">
+          <textarea class="nc-field__input" rows="8" id="NcContactBody" name="contact[body]" placeholder="{{ 'templates.contact.message' | t }}">{{ form.body }}</textarea>
+          <label class="nc-field__label" for="NcContactBody">{{ 'templates.contact.message' | t }}</label>
+        </div>
+        <button type="submit" class="nc-button nc-contact__submit">{{ 'templates.contact.send' | t }}</button>
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Contact page",
+  "tag": "section",
+  "class": "nc-main-contact-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_title", "label": "Show page title", "default": true },
+    { "type": "checkbox", "id": "show_content", "label": "Show page content", "default": true },
+    { "type": "checkbox", "id": "show_form", "label": "Show contact form", "default": true },
+    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Send us a message" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 52 }
+  ]
+}
+{% endschema %}

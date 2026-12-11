@@ -1,0 +1,102 @@
+{%- comment -%}
+  Blog post (templates/article.json). Measured live: 39px title, 10px uppercase date, full page-width content,
+  18px accent "Back to blog" link centered.
+{%- endcomment -%}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} .nc-article {
+    --nc-section-pt: {{ section.settings.padding_top }}px;
+    --nc-section-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+<article class="nc-article nc-section" itemscope itemtype="http://schema.org/BlogPosting">
+  {%- if section.settings.show_image and article.image != blank -%}
+    <div class="nc-article__hero nc-page-width">
+      {%- render 'image', image: article.image, widths: '375, 550, 750, 1100, 1500, 2000', sizes: '(min-width: 1400px) 1300px, calc(100vw - 30px)', loading: 'eager', class: 'nc-article__image', alt: article.title -%}
+    </div>
+  {%- endif -%}
+  <header class="nc-article__header nc-page-width nc-page-width--narrow">
+    {%- if section.settings.show_date -%}
+      <p class="nc-article__date nc-caption-upper">{{ article.published_at | time_tag: format: 'date' }}</p>
+    {%- endif -%}
+    <h1 class="nc-article__title nc-h1" itemprop="headline">{{ article.title | escape }}</h1>
+    {%- if section.settings.show_author and article.author != blank -%}
+      <p class="nc-article__author nc-caption" itemprop="author">{{ 'blogs.by_author' | t: author: article.author }}</p>
+    {%- endif -%}
+  </header>
+  <div class="nc-article__content nc-rte nc-page-width{% if section.settings.narrow %} nc-page-width--narrow{% endif %}" itemprop="articleBody">
+    {{ article.content }}
+  </div>
+  {%- if article.tags.size > 0 and section.settings.show_tags -%}
+    <ul class="nc-article__tags nc-blog__tags nc-page-width" role="list">
+      {%- for tag in article.tags -%}
+        <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="nc-blog__tag">{{ tag | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+  <div class="nc-article__back nc-page-width">
+    <a href="{{ blog.url }}" class="nc-article__back-link">{%- render 'icon-arrow-left', size: 16 -%}{{ 'blogs.back_to_blog' | t }}</a>
+  </div>
+
+  {%- if blog.comments_enabled? -%}
+    <div class="nc-article__comments nc-page-width nc-page-width--narrow">
+      {%- if article.comments_count > 0 -%}
+        <h2 class="nc-h3">{{ 'blogs.comments.count' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 10 -%}
+          <ul class="nc-list-unstyled nc-article__comment-list" role="list">
+            {%- for comment in article.comments -%}
+              <li class="nc-article__comment">
+                <div class="nc-rte">{{ comment.content }}</div>
+                <p class="nc-caption">{{ comment.author | escape }} &middot; {{ comment.created_at | time_tag: format: 'date' }}</p>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if paginate.pages > 1 -%}{%- render 'pagination', paginate: paginate, anchor: '#comments' -%}{%- endif -%}
+        {%- endpaginate -%}
+      {%- endif -%}
+      {%- form 'new_comment', article, class: 'nc-article__comment-form' -%}
+        <h2 class="nc-h3" id="comments">{{ 'blogs.comments.title' | t }}</h2>
+        {%- if form.posted_successfully? -%}
+          <p class="nc-form-message nc-form-message--success" role="status">
+            {%- if blog.moderated? -%}{{ 'blogs.comments.success_moderated' | t }}{%- else -%}{{ 'blogs.comments.success' | t }}{%- endif -%}
+          </p>
+        {%- elsif form.errors -%}
+          <p class="nc-form-message nc-form-message--error" role="alert">{{ 'blogs.comments.error' | t }}</p>
+        {%- endif -%}
+        <div class="nc-form-row nc-form-row--split">
+          <div class="nc-field">
+            <input class="nc-field__input" type="text" name="comment[author]" id="NcCommentAuthor" autocomplete="name" value="{{ form.author }}" placeholder="{{ 'blogs.comments.name' | t }}" required>
+            <label class="nc-field__label" for="NcCommentAuthor">{{ 'blogs.comments.name' | t }}</label>
+          </div>
+          <div class="nc-field">
+            <input class="nc-field__input" type="email" name="comment[email]" id="NcCommentEmail" autocomplete="email" value="{{ form.email }}" placeholder="{{ 'blogs.comments.email' | t }}" required>
+            <label class="nc-field__label" for="NcCommentEmail">{{ 'blogs.comments.email' | t }}</label>
+          </div>
+        </div>
+        <div class="nc-field">
+          <textarea class="nc-field__input" rows="5" name="comment[body]" id="NcCommentBody" placeholder="{{ 'blogs.comments.message' | t }}" required>{{ form.body }}</textarea>
+          <label class="nc-field__label" for="NcCommentBody">{{ 'blogs.comments.message' | t }}</label>
+        </div>
+        {%- if blog.moderated? -%}<p class="nc-caption">{{ 'blogs.comments.moderated' | t }}</p>{%- endif -%}
+        <button type="submit" class="nc-button">{{ 'blogs.comments.post' | t }}</button>
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+</article>
+
+{% schema %}
+{
+  "name": "Blog post",
+  "tag": "section",
+  "class": "nc-article-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_image", "label": "Show featured image", "default": true },
+    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": true },
+    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": false },
+    { "type": "checkbox", "id": "show_tags", "label": "Show tags", "default": false },
+    { "type": "checkbox", "id": "narrow", "label": "Narrow content width", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 52 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,81 @@
+{%- layout none -%}
+{%- comment -%}
+  Gift card page (self-contained: Shopify renders it without the theme layout).
+{%- endcomment -%}
+{%- liquid
+  assign gc_balance = gift_card.balance | money
+  assign gc_initial = gift_card.initial_value | money
+  assign gc_logo_alt = settings.logo.alt | default: shop.name
+-%}
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_accent }}">
+    <meta name="robots" content="noindex">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+    <title>{{ 'gift_card.title' | t: value: gc_initial, shop: shop.name }}</title>
+    {{ content_for_header }}
+    {%- render 'theme-styles' -%}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'template-gift-card.css' | asset_url | stylesheet_tag }}
+  </head>
+  <body class="nc-body nc-template-gift-card">
+    <main class="nc-gift-card nc-page-width" id="MainContent">
+      <header class="nc-gift-card__header">
+        <a href="{{ routes.root_url }}" class="nc-gift-card__logo-link">
+          {%- if settings.logo != blank -%}
+            {%- render 'image', image: settings.logo, widths: '200, 400', sizes: '200px', loading: 'eager', class: 'nc-gift-card__logo', alt: gc_logo_alt -%}
+          {%- else -%}
+            <span class="nc-h2">{{ shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+      </header>
+      <div class="nc-gift-card__card">
+        <h1 class="nc-gift-card__title nc-h2">{{ 'gift_card.heading' | t: shop: shop.name }}</h1>
+        <p class="nc-gift-card__balance">{{ gc_balance }}</p>
+        {%- if gift_card.balance != gift_card.initial_value -%}
+          <p class="nc-caption">{{ 'gift_card.initial_value' | t: value: gc_initial }}</p>
+        {%- endif -%}
+        {%- if gift_card.expired or gift_card.enabled == false -%}
+          <p class="nc-badge">{% if gift_card.expired %}{{ 'gift_card.expired' | t }}{% else %}{{ 'gift_card.disabled' | t }}{% endif %}</p>
+        {%- elsif gift_card.expires_on -%}
+          {%- assign gc_expires = gift_card.expires_on | date: '%B %-d, %Y' -%}
+          <p class="nc-caption">{{ 'gift_card.expires_on' | t: date: gc_expires }}</p>
+        {%- endif -%}
+        <div class="nc-gift-card__code-wrap">
+          <label class="nc-label" for="NcGiftCardCode">{{ 'gift_card.code_label' | t }}</label>
+          <div class="nc-field nc-field--with-button">
+            <input class="nc-field__input nc-gift-card__code" id="NcGiftCardCode" type="text" value="{{ gift_card.code | escape }}" readonly>
+            <button type="button" class="nc-field__button" data-nc-copy="{{ gift_card.code | escape }}" aria-label="{{ 'gift_card.copy' | t }}">{%- render 'icon-check', size: 18 -%}</button>
+          </div>
+          <p class="nc-caption" data-nc-copy-success hidden role="status">{{ 'gift_card.copied' | t }}</p>
+        </div>
+        {%- if gift_card.message != blank -%}
+          <blockquote class="nc-gift-card__message">{{ gift_card.message | escape }}</blockquote>
+        {%- endif -%}
+        <div class="nc-gift-card__actions">
+          <a href="{{ shop.url }}" class="nc-button">{{ 'gift_card.shop_link' | t }}</a>
+          <button type="button" class="nc-button nc-button--secondary nc-button--no-arrow" onclick="window.print();">{{ 'gift_card.print' | t }}</button>
+          {%- if gift_card.pass_url != blank -%}
+            <a href="{{ gift_card.pass_url }}" class="nc-button nc-button--secondary nc-button--no-arrow">{{ 'gift_card.apple_wallet' | t }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </main>
+    <script>
+      document.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-nc-copy]');
+        if (!button || !navigator.clipboard) return;
+        navigator.clipboard.writeText(button.getAttribute('data-nc-copy')).then(function () {
+          var ok = document.querySelector('[data-nc-copy-success]');
+          if (ok) ok.hidden = false;
+        });
+      });
+    </script>
+  </body>
+</html>

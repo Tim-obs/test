@@ -1,0 +1,2 @@
+ready 2026-12-11T00:28:55Z
+usage: harness/README.md   self-test: cd harness && npm test

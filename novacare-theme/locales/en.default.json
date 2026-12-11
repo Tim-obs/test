@@ -1,0 +1,325 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "loading": "Loading...",
+      "new_window": "Opens in a new window.",
+      "scroll_to_top": "Back to top"
+    },
+    "announcement": {
+      "label": "Announcement"
+    },
+    "search": {
+      "title": "Search our site",
+      "label": "Search",
+      "open": "Search",
+      "submit": "Search",
+      "close": "Close search"
+    },
+    "price": {
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "from": "From",
+      "sold_out": "Sold out"
+    },
+    "stars": {
+      "rating": "Rated {{ rating }} out of 5 stars",
+      "count_label": "{{ count }} reviews",
+      "count_reviews": "{{ count }} reviews"
+    },
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{ number }}"
+    },
+    "cart": {
+      "error": "Something went wrong. Please try again.",
+      "quantity_error": "You can only add [quantity] of this item to your cart.",
+      "free": "FREE",
+      "free_gift": "Free gift",
+      "you_save": "(You save {{ amount }})",
+      "remove": "Remove {{ title }}",
+      "decrease": "Decrease quantity for {{ title }}",
+      "increase": "Increase quantity for {{ title }}",
+      "quantity": "Quantity for {{ title }}",
+      "free_shipping_progress": "Free shipping progress"
+    }
+  },
+  "header": {
+    "menu": {
+      "title": "Menu",
+      "label": "Main menu",
+      "open": "Open menu",
+      "close": "Close menu"
+    },
+    "account": {
+      "log_in": "Log in",
+      "account": "Account"
+    },
+    "cart": {
+      "label": "Cart"
+    },
+    "localization": {
+      "country": "Country/region",
+      "update": "Update country/region"
+    }
+  },
+  "footer": {
+    "payment": "Payment methods"
+  },
+  "cart_drawer": {
+    "title": "Cart",
+    "item_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "close": "Close cart",
+    "empty": "Your cart is empty",
+    "login_title": "Have an account?",
+    "login_link": "Log in",
+    "login_text": "to check out faster.",
+    "savings": "Savings",
+    "subtotal": "Subtotal",
+    "discounts": "Discounts",
+    "taxes_note": "Taxes and shipping calculated at checkout",
+    "checkout": "Check out"
+  },
+  "products": {
+    "card": {
+      "add_to_cart": "Add to cart",
+      "add_to_cart_label": "Add {{ title }} to cart",
+      "choose_options": "Choose options",
+      "choose_options_label": "Choose options for {{ title }}"
+    },
+    "basic": {
+      "quantity": "Quantity",
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity",
+      "view_media": "View image {{ index }}"
+    }
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty",
+    "login_title": "Have an account?",
+    "login_text_html": "<a href=\"{{ link }}\">Log in</a> to check out faster.",
+    "items_label": "Cart items",
+    "update": "Update",
+    "note": "Order special instructions",
+    "savings": "Savings",
+    "discounts": "Discounts",
+    "subtotal": "Subtotal",
+    "taxes_note": "Taxes and shipping calculated at checkout",
+    "checkout": "Check out"
+  },
+  "collections": {
+    "label": "Collection: ",
+    "empty": "No products found",
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "filter": {
+      "label": "Filter:",
+      "from": "From",
+      "to": "To",
+      "reset": "Reset",
+      "apply": "Apply",
+      "remove": "Remove filter",
+      "clear_all": "Remove all"
+    },
+    "sort": {
+      "label": "Sort by:",
+      "apply": "Sort"
+    }
+  },
+  "search": {
+    "title": "Search results",
+    "results_count": {
+      "one": "{{ count }} result for \"{{ terms }}\"",
+      "other": "{{ count }} results for \"{{ terms }}\""
+    },
+    "no_results": "No results found for \"{{ terms }}\". Check the spelling or use a different word or phrase."
+  },
+  "blogs": {
+    "all": "All",
+    "empty": "There are no posts yet.",
+    "read_more": "Read more",
+    "by_author": "by {{ author }}",
+    "back_to_blog": "Back to blog",
+    "comments": {
+      "title": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Comment",
+      "post": "Post comment",
+      "moderated": "Please note, comments need to be approved before they are published.",
+      "success": "Your comment was posted! Thank you!",
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
+      "error": "Your comment could not be posted. Please check the fields and try again.",
+      "count": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      }
+    }
+  },
+  "newsletter": {
+    "label": "Email",
+    "button": "Subscribe",
+    "success": "Thanks for subscribing"
+  },
+  "templates": {
+    "404": {
+      "code": "404",
+      "title": "Page not found",
+      "continue_shopping": "Continue shopping"
+    },
+    "contact": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone number",
+      "message": "Comment",
+      "send": "Send",
+      "success": "Thanks for contacting us. We'll get back to you as soon as possible."
+    },
+    "password": {
+      "enter_using_password": "Enter using password",
+      "password": "Password",
+      "enter": "Enter",
+      "admin_link_html": "Are you the store owner? <a href=\"/admin\" class=\"link underlined-link\">Log in here</a>"
+    }
+  },
+  "track_order": {
+    "by_number_title": "Track with your tracking number",
+    "tracking_number": "Tracking number",
+    "track": "Track",
+    "by_order_title": "Don't have a tracking number?",
+    "order_number": "Order number",
+    "email": "Email used for the order",
+    "send_request": "Send me my tracking details",
+    "request_success": "Thanks! We received your request and will email your tracking details shortly.",
+    "account_html": "Have an account? <a href=\"{{ link }}\">Log in</a> to see all your orders."
+  },
+  "customer": {
+    "account": {
+      "title": "Account",
+      "details": "Account details",
+      "log_out": "Log out",
+      "return": "Return to account details",
+      "view_addresses": {
+        "one": "View addresses ({{ count }})",
+        "other": "View addresses ({{ count }})"
+      }
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "order_number_link": "Order number {{ number }}",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order cancelled on {{ date }}",
+      "product": "Product",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "fulfilled_at_html": "Fulfilled {{ date }}",
+      "track_shipment": "Track shipment",
+      "billing_address": "Billing address",
+      "shipping_address": "Shipping address",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "default": "Default",
+      "add_new": "Add a new address",
+      "add": "Add address",
+      "edit": "Edit",
+      "update": "Update address",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "zip": "Postal/ZIP code",
+      "country": "Country/region",
+      "province": "Province/State",
+      "phone": "Phone",
+      "set_default": "Set as default address"
+    },
+    "login_page": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "forgot_password": "Forgot your password?",
+      "sign_in": "Sign in",
+      "create_account": "Create account",
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "guest_title": "Continue as a guest",
+      "guest_continue": "Continue"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create",
+      "login": "Already have an account? Log in"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    }
+  },
+  "gift_card": {
+    "title": "Your {{ value }} gift card for {{ shop }}",
+    "heading": "Here is your gift card for {{ shop }}!",
+    "initial_value": "Initial value: {{ value }}",
+    "expired": "Expired",
+    "disabled": "Disabled",
+    "expires_on": "Expires on {{ date }}",
+    "code_label": "Gift card code",
+    "copy": "Copy code",
+    "copied": "Code copied to clipboard",
+    "shop_link": "Start shopping",
+    "print": "Print gift card",
+    "apple_wallet": "Add to Apple Wallet"
+  }
+}

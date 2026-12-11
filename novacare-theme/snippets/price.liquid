@@ -21,7 +21,9 @@
 
   Usage:
   {% render 'price', product: product, show_badge: true %}
-  {% render 'price', variant: product.selected_or_first_available_variant, size: 'large', id: 'Price-' | append: section.id %}
+  {% assign price_id = 'Price-' | append: section.id %}
+  {% render 'price', variant: product.selected_or_first_available_variant, size: 'large', id: price_id %}
+  (render arguments cannot take filters: assign first)
   {% render 'price', price: 11998, compare_at_price: 13998 %}
 {%- endcomment -%}
 {%- liquid

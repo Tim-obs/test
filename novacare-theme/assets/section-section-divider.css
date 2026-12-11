@@ -1,0 +1,16 @@
+.nc-divider {
+  display: block;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.nc-divider__svg {
+  display: block;
+  width: 100%;
+  height: var(--nc-divider-height, 60px);
+  margin-bottom: -1px;
+}
+
+.nc-divider--flip .nc-divider__svg {
+  transform: scaleX(-1);
+}

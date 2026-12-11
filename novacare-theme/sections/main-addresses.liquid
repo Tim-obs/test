@@ -1,0 +1,55 @@
+{%- comment -%} Customer addresses: list, edit, delete, add new. {%- endcomment -%}
+{{ 'component-customer.css' | asset_url | stylesheet_tag }}
+<div class="nc-customer nc-page-width">
+  <div class="nc-customer__head">
+    <h1 class="nc-customer__title nc-h1">{{ 'customer.addresses.title' | t }}</h1>
+    <a href="{{ routes.account_url }}" class="nc-customer__link">{{ 'customer.account.return' | t }}</a>
+  </div>
+
+  <details class="nc-customer__add"{% if customer.addresses.size == 0 %} open{% endif %}>
+    <summary class="nc-button">{{ 'customer.addresses.add_new' | t }}</summary>
+    {%- form 'customer_address', customer.new_address, class: 'nc-customer__form nc-customer__address-form' -%}
+      {%- render 'form-errors', form: form -%}
+      {%- render 'customer-address-fields', form: form, prefix: 'new' -%}
+      <button type="submit" class="nc-button">{{ 'customer.addresses.add' | t }}</button>
+    {%- endform -%}
+  </details>
+
+  <ul class="nc-customer__address-list" role="list">
+    {%- paginate customer.addresses by 10 -%}
+      {%- for address in customer.addresses -%}
+        <li class="nc-customer__address">
+          {%- if address == customer.default_address -%}<p class="nc-badge">{{ 'customer.addresses.default' | t }}</p>{%- endif -%}
+          {%- render 'customer-address', address: address -%}
+          <details class="nc-customer__edit">
+            <summary class="nc-button nc-button--secondary nc-button--small">{{ 'customer.addresses.edit' | t }}</summary>
+            {%- form 'customer_address', address, class: 'nc-customer__form nc-customer__address-form' -%}
+              {%- render 'form-errors', form: form -%}
+              {%- render 'customer-address-fields', form: form, prefix: address.id -%}
+              <button type="submit" class="nc-button">{{ 'customer.addresses.update' | t }}</button>
+            {%- endform -%}
+          </details>
+          <form method="post" action="{{ address.url }}" class="nc-customer__delete" data-nc-confirm="{{ 'customer.addresses.delete_confirm' | t | escape }}">
+            <input type="hidden" name="_method" value="delete">
+            <button type="submit" class="nc-button nc-button--link">{{ 'customer.addresses.delete' | t }}</button>
+          </form>
+        </li>
+      {%- endfor -%}
+      {%- if paginate.pages > 1 -%}{%- render 'pagination', paginate: paginate -%}{%- endif -%}
+    {%- endpaginate -%}
+  </ul>
+</div>
+<script>
+  document.addEventListener('submit', function (event) {
+    var form = event.target.closest && event.target.closest('form[data-nc-confirm]');
+    if (form && !window.confirm(form.getAttribute('data-nc-confirm'))) event.preventDefault();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Customer addresses",
+  "tag": "section",
+  "class": "nc-customer-section"
+}
+{% endschema %}

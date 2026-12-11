@@ -1,0 +1,256 @@
+/* Product card (snippets/product-card.liquid) + product grid helper.
+   Measured on the live collection grid: white card, radius 12px (6px mobile), shadow 2px 6px 15px rgba(18,18,18,.1),
+   square image, centered bold title, accent price, "SAVE x%" tag badge, full-width add-to-cart button. */
+
+/* Grid: <ul class="nc-product-grid" style="--nc-cols: 4;"> <li class="nc-product-grid__item">{% render 'product-card' %}</li> </ul>
+   4 columns / 40px gap on desktop, 3 on tablet, 2 columns / 20px gap on mobile. */
+.nc-product-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--nc-cols-mobile, 2), minmax(0, 1fr));
+  gap: var(--nc-grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-product-grid__item {
+  display: flex;
+  min-width: 0;
+}
+
+.nc-product-grid__item > .nc-card {
+  width: 100%;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-product-grid {
+    grid-template-columns: repeat(var(--nc-cols-tablet, 3), minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .nc-product-grid {
+    grid-template-columns: repeat(var(--nc-cols, 4), minmax(0, 1fr));
+  }
+}
+
+/* Card */
+.nc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--nc-radius-card);
+  background-color: var(--nc-color-background);
+  box-shadow: var(--nc-card-shadow);
+  color: var(--nc-color-text);
+}
+
+.nc-card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--nc-ratio, 1);
+  background-color: var(--nc-color-background-2);
+}
+
+.nc-card__media--square { --nc-ratio: 1; }
+.nc-card__media--portrait { --nc-ratio: 0.8; }
+
+.nc-card__media .nc-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.nc-card__img--second {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .nc-hover-on .nc-card:hover .nc-card__img {
+    transform: scale(1.03);
+  }
+  .nc-hover-on .nc-card--has-second:hover .nc-card__img--second {
+    opacity: 1;
+  }
+}
+
+/* "SAVE 41%" badge: bottom-left on the image, flat left edge, rounded right edge */
+.nc-card__badge {
+  position: absolute;
+  bottom: 1.3rem;
+  left: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border-radius: 0 0.6rem 0.6rem 0;
+  background-color: var(--nc-color-sale);
+  color: var(--nc-color-sale-text);
+  font-size: 1.2rem;
+  font-weight: var(--nc-font-body-weight-bold);
+  line-height: 1;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.nc-card__badge .nc-icon {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.nc-card__badge--sold-out {
+  background-color: var(--nc-color-text);
+  color: var(--nc-color-background);
+}
+
+.nc-card__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.nc-card__info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 0 1rem;
+  text-align: center;
+}
+
+.nc-card__title {
+  margin: 0;
+  color: var(--nc-color-heading);
+  font-family: var(--nc-font-body-family);
+  font-size: 1.3rem;
+  font-weight: var(--nc-font-body-weight-bold);
+  line-height: 1.6rem;
+  letter-spacing: 0.078rem;
+  word-break: break-word;
+}
+
+/* Stretched link: the whole card is clickable; the add-to-cart button sits above it */
+.nc-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nc-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.nc-card__link:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+.nc-card:has(.nc-card__link:focus-visible) {
+  outline: 2px solid rgba(var(--nc-color-text-rgb), 0.5);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .nc-card:hover .nc-card__link {
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+    text-decoration-thickness: 1px;
+  }
+}
+
+.nc-card__info > :not(.nc-card__title) {
+  margin-top: 0.7rem;
+}
+
+.nc-card__info .nc-stars {
+  justify-content: center;
+}
+
+.nc-card__price {
+  justify-content: center;
+  color: var(--nc-color-price);
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+}
+
+.nc-card__price .nc-price__compare {
+  color: rgba(var(--nc-color-text-rgb), 0.9);
+  font-size: 1rem;
+}
+
+.nc-card__actions {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+}
+
+.nc-card__form {
+  margin: 0;
+}
+
+.nc-card__button {
+  min-height: 3.8rem;
+  padding: 0 1rem;
+  font-size: 1.3rem;
+}
+
+.nc-card__actions .nc-form-message {
+  margin-top: 0.6rem;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-card__info {
+    padding: 1rem;
+  }
+
+  .nc-card__title {
+    font-size: 1.69rem;
+    line-height: 2.08rem;
+  }
+
+  .nc-card__price {
+    font-size: 1.6rem;
+  }
+
+  .nc-card__price .nc-price__compare {
+    font-size: 1.3rem;
+  }
+
+  .nc-card__actions {
+    margin: 0 1.3rem 1rem;
+  }
+
+  .nc-card__button {
+    min-height: var(--nc-button-height);
+    padding: 0 var(--nc-button-padding);
+    font-size: var(--nc-button-font-size);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .nc-card__badge {
+    bottom: 0.8rem;
+    min-height: 2rem;
+    padding: 0 0.6rem;
+    font-size: 1rem;
+  }
+
+  .nc-card__badge .nc-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+}

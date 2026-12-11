@@ -1,0 +1,25 @@
+{%- comment -%}
+  Lists the errors of a Shopify form (replacement for the default_errors filter).
+
+  Parameters:
+  - form {Object} the form object inside {% form %}. Required.
+  - id {String} id attribute for aria-describedby (optional)
+
+  Usage (inside a form tag): {% render 'form-errors', form: form, id: 'LoginErrors' %}
+{%- endcomment -%}
+{%- if form.errors -%}
+  <div class="nc-form-message nc-form-message--error" role="alert"{% if id %} id="{{ id }}"{% endif %} tabindex="-1">
+    {%- render 'icon-error', size: 16 -%}
+    <ul class="nc-list-unstyled">
+      {%- for field in form.errors -%}
+        <li>
+          {%- if field == 'form' -%}
+            {{ form.errors.messages[field] }}
+          {%- else -%}
+            {{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

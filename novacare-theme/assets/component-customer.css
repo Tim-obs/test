@@ -1,0 +1,159 @@
+/* Customer account pages */
+.nc-customer {
+  padding-top: 3.6rem;
+  padding-bottom: 5.2rem;
+}
+
+.nc-customer--narrow {
+  max-width: calc(48rem + 2 * var(--nc-page-padding));
+  text-align: center;
+}
+
+.nc-customer__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 3rem;
+}
+
+.nc-customer__title {
+  margin: 0 0 2rem;
+}
+
+.nc-customer__head .nc-customer__title {
+  margin: 0;
+}
+
+.nc-customer__text {
+  margin: 0 0 2rem;
+}
+
+.nc-customer__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  text-align: left;
+}
+
+.nc-customer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--nc-color-text);
+  font-size: 1.4rem;
+}
+
+.nc-customer--narrow .nc-customer__link {
+  align-self: center;
+}
+
+/* Login / recover toggle (#recover target) */
+.nc-customer__recover {
+  display: none;
+}
+
+.nc-customer__recover:target {
+  display: block;
+}
+
+.nc-customer__recover:target ~ .nc-customer__login {
+  display: none;
+}
+
+.nc-customer__guest {
+  margin-top: 4rem;
+}
+
+.nc-customer__columns {
+  display: grid;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+@media screen and (min-width: 990px) {
+  .nc-customer__columns {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.nc-customer__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.4rem;
+}
+
+.nc-customer__table th,
+.nc-customer__table td {
+  padding: 1.2rem 1rem;
+  border-bottom: 1px solid var(--nc-color-border);
+  text-align: left;
+}
+
+.nc-customer__table thead th {
+  font-weight: var(--nc-font-body-weight-bold);
+}
+
+.nc-customer__table--order td:last-child,
+.nc-customer__table--order th:last-child,
+.nc-customer__table tfoot td {
+  text-align: right;
+}
+
+.nc-customer__total th,
+.nc-customer__total td {
+  font-weight: var(--nc-font-body-weight-bold);
+}
+
+.nc-address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.nc-customer__add {
+  margin-bottom: 3rem;
+}
+
+.nc-customer__add > summary,
+.nc-customer__edit > summary {
+  list-style: none;
+}
+
+.nc-customer__add > summary::-webkit-details-marker,
+.nc-customer__edit > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nc-customer__address-form {
+  max-width: 60rem;
+  margin-top: 2rem;
+}
+
+.nc-customer__address-list {
+  display: grid;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media screen and (min-width: 750px) {
+  .nc-customer__address-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.nc-customer__address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 2rem;
+  border-radius: var(--nc-radius-card);
+  box-shadow: var(--nc-card-shadow);
+}
+
+.nc-customer__delete {
+  margin: 0;
+}

@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-track-order",
+      "settings": {
+        "heading": "Track Your Order",
+        "tracking_url": "https://t.17track.net/en#nums=[number]",
+        "padding_top": 0,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

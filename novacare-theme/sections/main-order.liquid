@@ -1,0 +1,87 @@
+{%- comment -%} Customer order detail. {%- endcomment -%}
+{{ 'component-customer.css' | asset_url | stylesheet_tag }}
+<div class="nc-customer nc-page-width">
+  <div class="nc-customer__head">
+    <h1 class="nc-customer__title nc-h1">{{ 'customer.order.title' | t: name: order.name }}</h1>
+    <a href="{{ routes.account_url }}" class="nc-customer__link">{{ 'customer.account.return' | t }}</a>
+  </div>
+  {%- assign co_date = order.created_at | time_tag: format: 'date_at_time' -%}
+  <p>{{ 'customer.order.date_html' | t: date: co_date }}</p>
+  {%- if order.cancelled -%}
+    {%- assign co_cancelled = order.cancelled_at | time_tag: format: 'date_at_time' -%}
+    <p class="nc-form-message nc-form-message--error">{{ 'customer.order.cancelled_html' | t: date: co_cancelled }} {{ order.cancel_reason_label }}</p>
+  {%- endif -%}
+
+  <div class="nc-table-scroll">
+    <table class="nc-customer__table nc-customer__table--order">
+      <thead>
+        <tr>
+          <th scope="col">{{ 'customer.order.product' | t }}</th>
+          <th scope="col">{{ 'customer.order.price' | t }}</th>
+          <th scope="col">{{ 'customer.order.quantity' | t }}</th>
+          <th scope="col">{{ 'customer.order.total' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for line_item in order.line_items -%}
+          <tr>
+            <td>
+              {%- if line_item.url != blank -%}<a href="{{ line_item.url }}">{{ line_item.title | escape }}</a>{%- else -%}{{ line_item.title | escape }}{%- endif -%}
+              {%- for property in line_item.properties -%}
+                {%- assign op_first = property.first | slice: 0 -%}
+                {%- if property.last != blank and op_first != '_' -%}<br><span class="nc-caption">{{ property.first | escape }}: {{ property.last | escape }}</span>{%- endif -%}
+              {%- endfor -%}
+              {%- if line_item.fulfillment -%}
+                {%- assign co_fulfilled = line_item.fulfillment.created_at | time_tag: format: 'date' -%}
+                <br><span class="nc-caption">{{ 'customer.order.fulfilled_at_html' | t: date: co_fulfilled }}</span>
+                {%- if line_item.fulfillment.tracking_url -%}
+                  <br><a href="{{ line_item.fulfillment.tracking_url }}" target="_blank" rel="noopener">{{ 'customer.order.track_shipment' | t }}</a>
+                {%- endif -%}
+              {%- endif -%}
+            </td>
+            <td>
+              {%- if line_item.original_price > line_item.final_price -%}<s>{{ line_item.original_price | money }}</s> {% endif -%}
+              {{- line_item.final_price | money -}}
+            </td>
+            <td>{{ line_item.quantity }}</td>
+            <td>{{ line_item.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+      <tfoot>
+        <tr><th scope="row" colspan="3">{{ 'customer.order.subtotal' | t }}</th><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+        {%- for discount_application in order.cart_level_discount_applications -%}
+          <tr><th scope="row" colspan="3">{{ 'customer.order.discount' | t }} ({{ discount_application.title | escape }})</th><td>-{{ discount_application.total_allocated_amount | money }}</td></tr>
+        {%- endfor -%}
+        {%- for shipping_method in order.shipping_methods -%}
+          <tr><th scope="row" colspan="3">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title | escape }})</th><td>{{ shipping_method.price | money }}</td></tr>
+        {%- endfor -%}
+        {%- for tax_line in order.tax_lines -%}
+          <tr><th scope="row" colspan="3">{{ 'customer.order.tax' | t }} ({{ tax_line.title | escape }} {{ tax_line.rate_percentage }}%)</th><td>{{ tax_line.price | money }}</td></tr>
+        {%- endfor -%}
+        <tr class="nc-customer__total"><th scope="row" colspan="3">{{ 'customer.order.total' | t }}</th><td>{{ order.total_net_amount | money_with_currency }}</td></tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="nc-customer__columns">
+    <div>
+      <h2 class="nc-h4">{{ 'customer.order.billing_address' | t }}</h2>
+      <p><strong>{{ 'customer.order.payment_status' | t }}:</strong> {{ order.financial_status_label }}</p>
+      {%- render 'customer-address', address: order.billing_address -%}
+    </div>
+    <div>
+      <h2 class="nc-h4">{{ 'customer.order.shipping_address' | t }}</h2>
+      <p><strong>{{ 'customer.order.fulfillment_status' | t }}:</strong> {{ order.fulfillment_status_label }}</p>
+      {%- render 'customer-address', address: order.shipping_address -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer order",
+  "tag": "section",
+  "class": "nc-customer-section"
+}
+{% endschema %}

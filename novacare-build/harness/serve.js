@@ -17,7 +17,7 @@ const http = require('http');
 const { Harness } = require('./lib/theme');
 const { MemoryCart } = require('./lib/cart');
 const { routeFor } = require('./lib/router');
-const { HARNESS_DIR, parseArgs, takeWarnings, escapeHtml } = require('./lib/util');
+const { HARNESS_DIR, parseArgs, takeWarnings, escapeHtml, decodeEntities } = require('./lib/util');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8',
@@ -116,6 +116,11 @@ async function readBody(req) {
 
 function queryObject(url) {
   return pairsToObject([...url.searchParams.entries()]);
+}
+
+function themeOfHtml(html) {
+  const m = String(html).match(/<meta name="harness-theme" content="([^"]+)">/);
+  return m ? decodeEntities(m[1]) : null;
 }
 
 // ------------------------------------------------------------------ server
@@ -266,6 +271,29 @@ function createServer(opts = {}) {
 <h2>Pre-rendered (harness/out)</h2><ul>${files.map((f) => `<li><a href="/${encodeURIComponent(f)}">${escapeHtml(f)}</a></li>`).join('') || '<li>(none yet: node harness/render.js ...)</li>'}</ul>`;
   }
 
+  // A pre-rendered harness/out/*.html file may come from another theme (e.g. --theme harness/test-theme):
+  // its content_for_header carries <meta name="harness-theme">, and its asset requests (Referer) use that theme.
+  const htmlThemeCache = new Map();
+  function assetThemeFor(req) {
+    const fallback = state.harness.themeDir;
+    try {
+      const ref = req.headers.referer ? decodeURIComponent(new URL(req.headers.referer).pathname) : '';
+      if (!/\.html$/.test(ref)) return fallback;
+      const rel = path.normalize(ref.replace(/^\/(out\/)?/, ''));
+      if (rel.startsWith('..')) return fallback;
+      const file = path.join(outDir, rel);
+      const st = fs.statSync(file);
+      let c = htmlThemeCache.get(file);
+      if (!c || c.mtime !== st.mtimeMs) {
+        c = { mtime: st.mtimeMs, theme: themeOfHtml(fs.readFileSync(file, 'utf8')) };
+        htmlThemeCache.set(file, c);
+      }
+      return c.theme && fs.existsSync(path.join(c.theme, 'assets')) ? c.theme : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
   const server = http.createServer(async (req, res) => {
     const t0 = Date.now();
     let url;
@@ -277,7 +305,7 @@ function createServer(opts = {}) {
       if (p.startsWith('/assets/')) {
         const rel = path.normalize(p.slice('/assets/'.length));
         if (rel.startsWith('..')) return send(res, 400, 'bad path');
-        return sendFile(res, path.join(state.harness.themeDir, 'assets', rel), req);
+        return sendFile(res, path.join(assetThemeFor(req), 'assets', rel), req);
       }
       if (/\.html$/.test(p) && !p.startsWith('/__harness')) {
         const rel = path.normalize(p.replace(/^\/(out\/)?/, ''));
@@ -385,4 +413,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { createServer, start, pairsToObject, parseMultipart };
+module.exports = { createServer, start, pairsToObject, parseMultipart, themeOfHtml };

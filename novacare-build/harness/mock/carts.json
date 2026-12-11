@@ -13,38 +13,45 @@
   ]
  },
  "device2gifts": {
-  "description": "2 x device (1PCS) + free gift lines at $0 (properties._nc_gift = \"true\"); gifts drop out with --missing-gifts",
+  "description": "2 x device (1PCS, _nc_bundle \"Buy 2\") + free gift lines (_nc_gift \"1\") at $0 through a simulated automatic discount; gifts drop out with --missing-gifts",
   "lines": [
    {
     "variant_id": 68781809860844,
-    "quantity": 2
+    "quantity": 2,
+    "properties": {
+     "_nc_bundle": "Buy 2"
+    }
    },
    {
     "variant_id": 51510576939241,
     "quantity": 2,
     "properties": {
-     "_nc_gift": "true"
+     "_nc_gift": "1",
+     "_nc_bundle": "Buy 2"
     }
    },
    {
     "variant_id": 50108147859689,
     "quantity": 2,
     "properties": {
-     "_nc_gift": "true"
+     "_nc_gift": "1",
+     "_nc_bundle": "Buy 2"
     }
    },
    {
     "variant_id": 50108148154601,
     "quantity": 2,
     "properties": {
-     "_nc_gift": "true"
+     "_nc_gift": "1",
+     "_nc_bundle": "Buy 2"
     }
    },
    {
     "variant_id": 50107807269097,
     "quantity": 1,
     "properties": {
-     "_nc_gift": "true"
+     "_nc_gift": "1",
+     "_nc_bundle": "Buy 2"
     }
    }
   ],

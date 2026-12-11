@@ -1,0 +1,56 @@
+{%- comment -%} Customer login + password recovery (toggled with #recover). {%- endcomment -%}
+{{ 'component-customer.css' | asset_url | stylesheet_tag }}
+<div class="nc-customer nc-customer--narrow nc-page-width">
+  <div class="nc-customer__recover" id="recover" tabindex="-1">
+    <h1 class="nc-customer__title nc-h1">{{ 'customer.recover_password.title' | t }}</h1>
+    <p class="nc-customer__text">{{ 'customer.recover_password.subtext' | t }}</p>
+    {%- form 'recover_customer_password', class: 'nc-customer__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="nc-form-message nc-form-message--success" role="status" tabindex="-1" autofocus>{%- render 'icon-check', size: 14 -%}{{ 'customer.recover_password.success' | t }}</p>
+      {%- endif -%}
+      {%- render 'form-errors', form: form -%}
+      <div class="nc-field">
+        <input class="nc-field__input" type="email" id="NcRecoverEmail" name="email" autocomplete="email" autocorrect="off" autocapitalize="off" required placeholder="{{ 'customer.login_page.email' | t }}">
+        <label class="nc-field__label" for="NcRecoverEmail">{{ 'customer.login_page.email' | t }}</label>
+      </div>
+      <button type="submit" class="nc-button nc-button--full">{{ 'customer.login_page.submit' | t }}</button>
+      <a href="#login" class="nc-customer__link">{{ 'customer.login_page.cancel' | t }}</a>
+    {%- endform -%}
+  </div>
+
+  <div class="nc-customer__login" id="login">
+    <h1 class="nc-customer__title nc-h1">{{ 'customer.login_page.title' | t }}</h1>
+    {%- form 'customer_login', class: 'nc-customer__form', novalidate: 'novalidate' -%}
+      {%- render 'form-errors', form: form -%}
+      <div class="nc-field">
+        <input class="nc-field__input" type="email" id="NcLoginEmail" name="customer[email]" autocomplete="email" autocorrect="off" autocapitalize="off" required placeholder="{{ 'customer.login_page.email' | t }}">
+        <label class="nc-field__label" for="NcLoginEmail">{{ 'customer.login_page.email' | t }}</label>
+      </div>
+      {%- if form.password_needed -%}
+        <div class="nc-field">
+          <input class="nc-field__input" type="password" id="NcLoginPassword" name="customer[password]" autocomplete="current-password" required placeholder="{{ 'customer.login_page.password' | t }}">
+          <label class="nc-field__label" for="NcLoginPassword">{{ 'customer.login_page.password' | t }}</label>
+        </div>
+        <a href="#recover" class="nc-customer__link">{{ 'customer.login_page.forgot_password' | t }}</a>
+      {%- endif -%}
+      <button type="submit" class="nc-button nc-button--full">{{ 'customer.login_page.sign_in' | t }}</button>
+      <a href="{{ routes.account_register_url }}" class="nc-customer__link">{{ 'customer.login_page.create_account' | t }}</a>
+    {%- endform -%}
+    {%- if shop.checkout.guest_login -%}
+      <div class="nc-customer__guest">
+        <h2 class="nc-h3">{{ 'customer.login_page.guest_title' | t }}</h2>
+        {%- form 'guest_login' -%}
+          <button type="submit" class="nc-button nc-button--secondary nc-button--full">{{ 'customer.login_page.guest_continue' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer login",
+  "tag": "section",
+  "class": "nc-customer-section"
+}
+{% endschema %}

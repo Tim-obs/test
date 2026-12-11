@@ -78,6 +78,19 @@ function registerFilters(engine, h) {
   const money = makeMoneyFilters(() => h.store.shop);
 
   // ---- standard-filter fixes (Ruby Liquid semantics)
+  // LiquidJS's default() unwraps Drops through valueOf(), so `media.preview_image | default: product.featured_image`
+  // returned a URL string instead of the image object. Shopify returns the input object itself when it is not
+  // nil / false / empty.
+  reg('default', function (v, def, ...args) {
+    const { named } = kwargs(args);
+    const prim = v instanceof liquidjs.Drop ? v.valueOf() : v;
+    if (prim === false) return named.allow_false ? false : def;
+    if (prim == null) return def;
+    if ((typeof prim === 'string' || Array.isArray(prim)) && prim.length === 0) return def;
+    if (prim instanceof liquidjs.Drop && typeof prim.valueOf === 'function' && prim.valueOf() == null) return def;
+    if (prim && typeof prim === 'object' && !(prim instanceof liquidjs.Drop) && !Array.isArray(prim) && Object.keys(prim).length === 0 && Object.getPrototypeOf(prim) === Object.prototype) return def;
+    return v;
+  });
   reg('divided_by', function (v, arg) {
     const a = Number(v);
     const b = Number(arg);

@@ -1,0 +1,236 @@
+/* Collection banner + product grid toolbar/filters, collection list page, search page */
+.nc-collection-banner {
+  text-align: center;
+}
+
+.nc-collection-banner__title {
+  margin: 2.5rem 0;
+  text-align: center;
+}
+
+.nc-collection-banner__description {
+  max-width: 72.6rem;
+  margin: -1rem auto 2.5rem;
+}
+
+/* Toolbar: filters left, sort + count right */
+.nc-collection-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.nc-collection-toolbar__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.4rem;
+  margin-left: auto;
+}
+
+.nc-collection-toolbar__count {
+  margin: 0;
+  color: var(--nc-color-body-text);
+  font-size: 1.4rem;
+}
+
+.nc-facets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  margin: 0;
+}
+
+.nc-facets__label,
+.nc-sort__label {
+  color: var(--nc-color-body-text);
+  font-size: 1.4rem;
+}
+
+.nc-facets__filter {
+  position: relative;
+}
+
+.nc-facets__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0;
+  font-size: 1.4rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nc-facets__summary::-webkit-details-marker {
+  display: none;
+}
+
+.nc-facets__filter[open] .nc-facets__summary .nc-icon {
+  transform: rotate(180deg);
+}
+
+.nc-facets__panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 4;
+  min-width: 26rem;
+  padding: 1.6rem;
+  border: 1px solid var(--nc-color-border);
+  border-radius: 0.6rem;
+  background-color: var(--nc-color-background);
+  box-shadow: 0 4px 15px rgba(var(--nc-color-text-rgb), 0.08);
+}
+
+.nc-facets__list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-facets__price {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.nc-facets__reset {
+  display: inline-block;
+  margin-top: 1.2rem;
+  color: var(--nc-color-text);
+  font-size: 1.4rem;
+}
+
+.nc-facets__active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-facets__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 1.2rem;
+  border-radius: 2rem;
+  box-shadow: inset 0 0 0 1px var(--nc-color-border);
+  color: var(--nc-color-text);
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+.nc-facets__clear {
+  color: var(--nc-color-text);
+  font-size: 1.3rem;
+}
+
+.nc-sort {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+}
+
+.nc-sort__select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nc-sort__select {
+  padding: 0.6rem 2.4rem 0.6rem 0.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--nc-color-text);
+  font-family: var(--nc-font-body-family);
+  font-size: 1.4rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+.nc-sort__select-wrap .nc-icon {
+  position: absolute;
+  right: 0.4rem;
+  pointer-events: none;
+}
+
+@media screen and (max-width: 749px) {
+  .nc-collection-toolbar__right {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+
+  .nc-facets__panel {
+    position: fixed;
+    top: auto;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    min-width: 0;
+  }
+}
+
+/* Collection list page cards */
+.nc-collection-card {
+  display: block;
+  color: var(--nc-color-text);
+  text-decoration: none;
+}
+
+.nc-collection-card__media {
+  border-radius: var(--nc-radius-card);
+}
+
+.nc-collection-card__image {
+  transition: transform 0.5s ease;
+}
+
+.nc-hover-on .nc-collection-card:hover .nc-collection-card__image {
+  transform: scale(1.03);
+}
+
+.nc-collection-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.2rem 0 0;
+}
+
+/* Search page */
+.nc-search__form {
+  max-width: 74.2rem;
+  margin: 0 auto 2.4rem;
+}
+
+.nc-search__count {
+  margin: 0 0 2.4rem;
+  text-align: center;
+}
+
+.nc-search__card {
+  text-decoration: none;
+}
+
+.nc-search__card-type {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nc-color-text-muted);
+  font-size: 1.4rem;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+}

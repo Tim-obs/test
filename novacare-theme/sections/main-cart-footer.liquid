@@ -1,0 +1,64 @@
+{%- comment -%}
+  Cart page footer: order note, savings, subtotal, cart discounts, checkout button (submits #NcCartForm with the
+  quantities), payment icons. Re-rendered by global.js after every cart change.
+{%- endcomment -%}
+{{ 'section-main-cart.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} .nc-cart-footer {
+    --nc-section-pt: {{ section.settings.padding_top }}px;
+    --nc-section-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+<div class="nc-cart-footer nc-section nc-page-width" data-nc-refresh-section="{{ section.id }}">
+  {%- if cart.item_count > 0 -%}
+    <div class="nc-cart-footer__inner">
+      {%- if section.settings.show_note -%}
+        <div class="nc-cart-footer__note">
+          <label class="nc-label" for="NcCartNote">{{ 'cart.note' | t }}</label>
+          <textarea class="nc-textarea" id="NcCartNote" name="note" form="NcCartForm" rows="4" data-nc-cart-note>{{ cart.note }}</textarea>
+        </div>
+      {%- endif -%}
+      <div class="nc-cart-footer__summary">
+        {%- if cart.total_discount > 0 -%}
+          <div class="nc-cart-footer__row nc-cart-footer__row--savings">
+            <span>{{ 'cart.savings' | t }}</span>
+            <span>-{{ cart.total_discount | money }}</span>
+          </div>
+        {%- endif -%}
+        {%- if cart.cart_level_discount_applications.size > 0 -%}
+          <ul class="nc-cart-footer__discounts" role="list" aria-label="{{ 'cart.discounts' | t }}">
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <li class="nc-cart-item__tag">{%- render 'icon-tag', size: 10 -%}{{ discount.title | escape }} (-{{ discount.total_allocated_amount | money }})</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <div class="nc-cart-footer__row nc-cart-footer__row--subtotal">
+          <span>{{ 'cart.subtotal' | t }}</span>
+          <span>{% if settings.currency_code_enabled %}{{ cart.total_price | money_with_currency }}{% else %}{{ cart.total_price | money }}{% endif %}</span>
+        </div>
+        <p class="nc-cart-footer__taxes">{{ 'cart.taxes_note' | t }}</p>
+        <button type="submit" name="checkout" form="NcCartForm" class="nc-button nc-button--full nc-cart-footer__checkout">{{ 'cart.checkout' | t }}</button>
+        {%- if settings.cart_show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+          <ul class="nc-payment-icons nc-cart-footer__payment" role="list" aria-label="{{ 'footer.payment' | t }}">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>{{ type | payment_type_svg_tag: class: 'nc-payment-icon' }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart footer",
+  "tag": "section",
+  "class": "nc-cart-footer-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_note", "label": "Show order note", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 52 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,21 @@
+{%- comment -%}
+  Prints a postal address (replacement for the format_address filter).
+
+  Parameters:
+  - address {Object} customer / order address. Required.
+
+  Usage: {% render 'customer-address', address: order.shipping_address %}
+{%- endcomment -%}
+{%- if address != blank -%}
+  <address class="nc-address">
+    {%- if address.name != blank -%}{{ address.name | escape }}<br>{%- endif -%}
+    {%- if address.company != blank -%}{{ address.company | escape }}<br>{%- endif -%}
+    {%- if address.address1 != blank -%}{{ address.address1 | escape }}<br>{%- endif -%}
+    {%- if address.address2 != blank -%}{{ address.address2 | escape }}<br>{%- endif -%}
+    {%- if address.city != blank or address.province_code != blank or address.zip != blank -%}
+      {{ address.city | escape }}{% if address.province_code != blank %} {{ address.province_code | escape }}{% endif %}{% if address.zip != blank %} {{ address.zip | escape }}{% endif %}<br>
+    {%- endif -%}
+    {%- if address.country != blank -%}{{ address.country | escape }}<br>{%- endif -%}
+    {%- if address.phone != blank -%}{{ address.phone | escape }}{%- endif -%}
+  </address>
+{%- endif -%}
