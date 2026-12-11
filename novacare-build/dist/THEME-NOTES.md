@@ -21,7 +21,7 @@ What is set up in the store:
   hidden from search, compare-at = their real value. The offer adds them to the cart; checkout shows them at $0.
   This replaces Kaching. Native "Buy X get Y" discounts cannot free several gifts per device, so they were not used.
 - **Bundle prices:** automatic discounts "Buy 2" and "BUY 4" (fire guard) and "2 Visors" / "3 Visors".
-- **Pages (11), blogs (News, Life Saved Stories), articles, menus** (Main menu, Customer Care footer, Terms),
+- **Pages (11), blogs (News, Life Saved Stories) with all 56 articles, menus** (Main menu, Customer Care footer, Terms),
   **14 URL redirects** (old handles, the old order-tracking app URL, dead blog links).
 - **Review photos:** 488 photos in Content › Files, served from Shopify's CDN instead of Loox. Files also holds 239
   small `*_thumb` copies that the theme does not use (Shopify renamed them on upload); they are harmless and can be

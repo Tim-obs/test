@@ -1,0 +1,543 @@
+{
+  "summary": "Create the 9 pages and 56 blog articles on the Nova Shopify store from prepared payload files",
+  "agentCount": 5,
+  "logs": [],
+  "result": [
+    {
+      "batch": "pages",
+      "result": {
+        "created": [
+          {
+            "file": "pages/about-us.json",
+            "handle": "about-us",
+            "id": "gid://shopify/Page/167745847532",
+            "note": "userErrors empty; isPublished true, templateSuffix null. When read back, body, title and description_tag are identical to the payload."
+          },
+          {
+            "file": "pages/contact-us.json",
+            "handle": "contact-us",
+            "id": "gid://shopify/Page/167745880300",
+            "note": "userErrors empty; isPublished true, templateSuffix null. Body read back identical to the payload."
+          },
+          {
+            "file": "pages/legal-disclaimer.json",
+            "handle": "legal-disclaimer",
+            "id": "gid://shopify/Page/167745913068",
+            "note": "userErrors empty; isPublished true, templateSuffix null. Body read back identical to the payload."
+          },
+          {
+            "file": "pages/register-warranty.json",
+            "handle": "register-warranty",
+            "id": "gid://shopify/Page/167746044140",
+            "note": "userErrors empty; isPublished true, templateSuffix null; title_tag and description_tag match. The stored body is NOT exactly the payload in one place. In the geo script's norm() function, the regex text [̀-ͯ] (written as escape sequences) was stored as the two literal combining characters U+0300 and U+036F. The body is 36621 characters instead of 36631. Nothing else differs. The regex still behaves the same. I did not re-send because the rules allow only one mutation per file. A pageUpdate with the payload body would make it byte-identical."
+          },
+          {
+            "file": "pages/regulatory-notice.json",
+            "handle": "regulatory-notice",
+            "id": "gid://shopify/Page/167746076908",
+            "note": "userErrors empty; isPublished true, templateSuffix null. Body read back identical to the payload, including the literal &amp;amp; and the NBSPs."
+          },
+          {
+            "file": "pages/share-your-life-saved-story.json",
+            "handle": "share-your-life-saved-story",
+            "id": "gid://shopify/Page/167746175212",
+            "note": "userErrors empty; isPublished true, templateSuffix null. Body read back identical to the payload."
+          },
+          {
+            "file": "pages/shipping-refund-policy.json",
+            "handle": "shipping-refund-policy",
+            "id": "gid://shopify/Page/167746207980",
+            "note": "userErrors empty; isPublished true, templateSuffix null. Body read back identical to the payload, including all 11 NBSPs."
+          },
+          {
+            "file": "pages/terms-conditions.json",
+            "handle": "terms-conditions",
+            "id": "gid://shopify/Page/167746240748",
+            "note": "userErrors empty; isPublished true, templateSuffix null. Body read back identical to the payload."
+          },
+          {
+            "file": "pages/track-order.json",
+            "handle": "track-order",
+            "id": "gid://shopify/Page/167746273516",
+            "note": "userErrors empty; isPublished true, templateSuffix track-order, body empty as in the payload."
+          }
+        ],
+        "skipped_existing": [],
+        "failed": []
+      }
+    },
+    {
+      "batch": "articles-1",
+      "result": {
+        "created": [
+          {
+            "file": "blogs/articles/news__baby-gag-reflex-explained-why-babies-gag.json",
+            "handle": "baby-gag-reflex-explained-why-babies-gag",
+            "id": "gid://shopify/Article/628917272812",
+            "note": "No userErrors. isPublished true. publishedAt 2026-06-07T08:08:23Z matches publishDate. Image set. I read the stored body and summary back in full and they matched the payload."
+          },
+          {
+            "file": "blogs/articles/news__choking-first-aid.json",
+            "handle": "choking-first-aid",
+            "id": "gid://shopify/Article/628917305580",
+            "note": "No userErrors. isPublished true. publishedAt 2026-04-16T09:51:19Z matches publishDate. Image set."
+          },
+          {
+            "file": "blogs/articles/news__daycare-choking-prevention-questions-parents-2026.json",
+            "handle": "daycare-choking-prevention-questions-parents-2026",
+            "id": "gid://shopify/Article/628917338348",
+            "note": "No userErrors. isPublished true. publishedAt 2026-05-08T04:54:20Z matches publishDate. Image set."
+          },
+          {
+            "file": "blogs/articles/news__do-anti-choking-devices-work.json",
+            "handle": "do-anti-choking-devices-work",
+            "id": "gid://shopify/Article/628917371116",
+            "note": "No userErrors. isPublished true. publishedAt 2026-04-16T06:57:12Z matches publishDate. Image set."
+          },
+          {
+            "file": "blogs/articles/news__drug-induced-choking-seniors-medications.json",
+            "handle": "drug-induced-choking-seniors-medications",
+            "id": "gid://shopify/Article/628917403884",
+            "note": "No userErrors. isPublished true. publishedAt 2026-05-10T10:41:03Z matches publishDate. Image set. The payload has no summary field, so none was sent."
+          },
+          {
+            "file": "blogs/articles/news__foods-that-cause-choking.json",
+            "handle": "foods-that-cause-choking",
+            "id": "gid://shopify/Article/628917436652",
+            "note": "No userErrors. isPublished true. publishedAt 2026-04-14T07:04:46Z matches publishDate. Image set."
+          },
+          {
+            "file": "blogs/articles/news__how-novacare-suction-works.json",
+            "handle": "how-novacare-suction-works",
+            "id": "gid://shopify/Article/628917469420",
+            "note": "No userErrors. isPublished true. publishedAt 2026-05-03T00:31:33Z matches publishDate. Image set."
+          },
+          {
+            "file": "blogs/articles/news__how-to-use-anti-choking-device.json",
+            "handle": "how-to-use-anti-choking-device",
+            "id": "gid://shopify/Article/628917534956",
+            "note": "No userErrors. isPublished true. publishedAt 2026-04-16T07:25:38Z matches publishDate. Image set."
+          },
+          {
+            "file": "blogs/articles/news__parent-choking-faq.json",
+            "handle": "parent-choking-faq",
+            "id": "gid://shopify/Article/628917567724",
+            "note": "No userErrors. isPublished true. publishedAt 2026-05-04T06:22:09Z matches publishDate. Image set."
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-157.json",
+            "handle": "life-saved-157",
+            "id": "gid://shopify/Article/628917633260",
+            "note": "No userErrors. isPublished true. publishedAt 2025-12-18T11:13:00Z matches publishDate. Image set."
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-163.json",
+            "handle": "life-saved-163",
+            "id": "gid://shopify/Article/628917666028",
+            "note": "No userErrors. isPublished true. publishedAt 2026-02-04T11:11:00Z matches publishDate. Image set."
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-165.json",
+            "handle": "life-saved-165",
+            "id": "gid://shopify/Article/628917731564",
+            "note": "No userErrors. isPublished true. publishedAt 2026-02-19T11:11:00Z matches publishDate. Image set."
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-166.json",
+            "handle": "life-saved-166",
+            "id": "gid://shopify/Article/628917764332",
+            "note": "No userErrors. isPublished true. publishedAt 2026-02-26T10:00:00Z matches publishDate. Image set."
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-170.json",
+            "handle": "life-saved-170",
+            "id": "gid://shopify/Article/628917797100",
+            "note": "No userErrors. isPublished true. publishedAt 2026-03-25T10:11:00Z matches publishDate. Image set."
+          },
+          {
+            "file": "blogs/articles/saved-lives__story-160.json",
+            "handle": "story-160",
+            "id": "gid://shopify/Article/628917862636",
+            "note": "No userErrors. isPublished true. publishedAt 2026-01-11T11:11:00Z matches publishDate. Image set."
+          }
+        ],
+        "skipped_existing": [],
+        "failed": []
+      }
+    },
+    {
+      "batch": "articles-2",
+      "result": {
+        "created": [
+          {
+            "file": "blogs/articles/news__anti-choking-device.json",
+            "handle": "anti-choking-device",
+            "id": "gid://shopify/Article/628917502188",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2026-04-12T04:27:36Z, image set. My first call was rejected locally because the tool input could not be parsed as JSON, so nothing reached Shopify. The single resend succeeded."
+          },
+          {
+            "file": "blogs/articles/news__aspiration-pneumonia-seniors-guide.json",
+            "handle": "aspiration-pneumonia-seniors-guide",
+            "id": "gid://shopify/Article/628917600492",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2026-05-09T15:31:21Z, image set."
+          },
+          {
+            "file": "blogs/articles/news__best-anti-choking-device-toddlers.json",
+            "handle": "best-anti-choking-device-toddlers",
+            "id": "gid://shopify/Article/628917698796",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2026-04-12T04:48:54Z, image set."
+          },
+          {
+            "file": "blogs/articles/news__choking-statistics-2026.json",
+            "handle": "choking-statistics-2026",
+            "id": "gid://shopify/Article/628917829868",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2026-04-25T07:29:35Z, image set."
+          },
+          {
+            "file": "blogs/articles/news__heimlich-maneuver.json",
+            "handle": "heimlich-maneuver",
+            "id": "gid://shopify/Article/628917895404",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2026-04-18T07:59:19Z, image set."
+          },
+          {
+            "file": "blogs/articles/news__holiday-choking-seniors-thanksgiving-christmas.json",
+            "handle": "holiday-choking-seniors-thanksgiving-christmas",
+            "id": "gid://shopify/Article/628917928172",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2026-05-10T14:15:01Z, image set. The payload has no summary field, so none was sent."
+          },
+          {
+            "file": "blogs/articles/news__what-is-an-anti-choking-device.json",
+            "handle": "what-is-an-anti-choking-device",
+            "id": "gid://shopify/Article/628918026476",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2026-04-27T08:15:29Z, image set."
+          },
+          {
+            "file": "blogs/articles/news__why-911-cannot-save-choking-4-minute-truth.json",
+            "handle": "why-911-cannot-save-choking-4-minute-truth",
+            "id": "gid://shopify/Article/628918092012",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2026-05-19T07:06:23Z, image set. The payload has no summary field, so none was sent."
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-135.json",
+            "handle": "life-saved-135",
+            "id": "gid://shopify/Article/628918157548",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2025-11-13T11:13:00Z, image set. The title 'Life Saved #153' does not match the handle number 135, but that is how the payload has it."
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-161.json",
+            "handle": "life-saved-161",
+            "id": "gid://shopify/Article/628918223084",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2026-01-19T11:11:00Z, image set."
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-167.json",
+            "handle": "life-saved-167",
+            "id": "gid://shopify/Article/628918255852",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2026-03-05T08:30:00Z, image set."
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-169.json",
+            "handle": "life-saved-169",
+            "id": "gid://shopify/Article/628918321388",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2026-03-18T10:11:00Z, image set."
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-stories-176.json",
+            "handle": "life-saved-stories-176",
+            "id": "gid://shopify/Article/628918354156",
+            "note": "All checks passed: no userErrors, isPublished true, publishedAt 2026-05-27T10:05:00Z, image set."
+          }
+        ],
+        "skipped_existing": [],
+        "failed": []
+      }
+    },
+    {
+      "batch": "articles-3",
+      "result": {
+        "created": [
+          {
+            "file": "blogs/articles/news__ags-beers-criteria-medications-choking-risk.json",
+            "handle": "ags-beers-criteria-medications-choking-risk",
+            "id": "gid://shopify/Article/628917960940",
+            "note": "isPublished true, publishedAt 2026-05-10T13:58:03Z matches, image set. Body read back after create and matched the payload."
+          },
+          {
+            "file": "blogs/articles/news__anti-choking-device-for-seniors.json",
+            "handle": "anti-choking-device-for-seniors",
+            "id": "gid://shopify/Article/628917993708",
+            "note": "isPublished true, publishedAt 2026-05-04T07:04:34Z matches, image set"
+          },
+          {
+            "file": "blogs/articles/news__anti-choking-device-parkinsons.json",
+            "handle": "anti-choking-device-parkinsons",
+            "id": "gid://shopify/Article/628918059244",
+            "note": "isPublished true, publishedAt 2026-05-05T09:58:37Z matches, image set"
+          },
+          {
+            "file": "blogs/articles/news__choking-rescue-device.json",
+            "handle": "choking-rescue-device",
+            "id": "gid://shopify/Article/628918124780",
+            "note": "isPublished true, publishedAt 2026-04-17T13:02:00Z matches, image set"
+          },
+          {
+            "file": "blogs/articles/news__dentures-choking-risk-seniors-hidden-danger.json",
+            "handle": "dentures-choking-risk-seniors-hidden-danger",
+            "id": "gid://shopify/Article/628918288620",
+            "note": "isPublished true, publishedAt 2026-05-19T07:37:43Z matches, image set"
+          },
+          {
+            "file": "blogs/articles/news__resqvac-review.json",
+            "handle": "resqvac-review",
+            "id": "gid://shopify/Article/628918386924",
+            "note": "isPublished true, publishedAt 2026-04-12T05:12:21Z matches, image set"
+          },
+          {
+            "file": "blogs/articles/news__starting-solids-baby-led-weaning-choking-safe-guide.json",
+            "handle": "starting-solids-baby-led-weaning-choking-safe-guide",
+            "id": "gid://shopify/Article/628918419692",
+            "note": "isPublished true, publishedAt 2026-06-06T13:40:56Z matches, image set"
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-154.json",
+            "handle": "life-saved-154",
+            "id": "gid://shopify/Article/628918452460",
+            "note": "isPublished true, publishedAt 2025-11-25T11:13:00Z matches, image set"
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-164.json",
+            "handle": "life-saved-164",
+            "id": "gid://shopify/Article/628918485228",
+            "note": "isPublished true, publishedAt 2026-02-11T11:11:00Z matches, image set"
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-172.json",
+            "handle": "life-saved-172",
+            "id": "gid://shopify/Article/628918517996",
+            "note": "isPublished true, publishedAt 2026-04-05T10:14:00Z matches, image set"
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-173.json",
+            "handle": "life-saved-173",
+            "id": "gid://shopify/Article/628918583532",
+            "note": "isPublished true, publishedAt 2026-04-10T10:14:00Z matches, image set"
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-stories-174.json",
+            "handle": "life-saved-stories-174",
+            "id": "gid://shopify/Article/628918649068",
+            "note": "isPublished true, publishedAt 2026-04-24T12:58:00Z matches, image set"
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-stories-175.json",
+            "handle": "life-saved-stories-175",
+            "id": "gid://shopify/Article/628918681836",
+            "note": "isPublished true, publishedAt 2026-05-13T09:29:00Z matches, image set"
+          }
+        ],
+        "skipped_existing": [],
+        "failed": []
+      }
+    },
+    {
+      "batch": "articles-4",
+      "result": {
+        "created": [
+          {
+            "file": "blogs/articles/news__choking-alone-solo-senior-self-rescue-guide.json",
+            "handle": "choking-alone-solo-senior-self-rescue-guide",
+            "id": "gid://shopify/Article/628918550764"
+          },
+          {
+            "file": "blogs/articles/news__lifevac-review.json",
+            "handle": "lifevac-review",
+            "id": "gid://shopify/Article/628918616300"
+          },
+          {
+            "file": "blogs/articles/news__lives-saved-2026-report.json",
+            "handle": "lives-saved-2026-report",
+            "id": "gid://shopify/Article/628918714604"
+          },
+          {
+            "file": "blogs/articles/news__novacare-vs-sonmol.json",
+            "handle": "novacare-vs-sonmol",
+            "id": "gid://shopify/Article/628918747372"
+          },
+          {
+            "file": "blogs/articles/news__signs-of-choking.json",
+            "handle": "signs-of-choking",
+            "id": "gid://shopify/Article/628918780140"
+          },
+          {
+            "file": "blogs/articles/news__silent-aspiration-elderly-guide.json",
+            "handle": "silent-aspiration-elderly-guide",
+            "id": "gid://shopify/Article/628918812908"
+          },
+          {
+            "file": "blogs/articles/news__sonmol-review.json",
+            "handle": "sonmol-review",
+            "id": "gid://shopify/Article/628918878444"
+          },
+          {
+            "file": "blogs/articles/news__what-to-do-when-grandpa-chokes-grandma-cant-do-heimlich.json",
+            "handle": "what-to-do-when-grandpa-chokes-grandma-cant-do-heimlich",
+            "id": "gid://shopify/Article/628918911212"
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-155.json",
+            "handle": "life-saved-155",
+            "id": "gid://shopify/Article/628918943980",
+            "note": "Sent in the same batch as life-saved-156 instead of strictly one after the other. Both creates succeeded with no userErrors."
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-156.json",
+            "handle": "life-saved-156",
+            "id": "gid://shopify/Article/628918976748",
+            "note": "Sent in the same batch as life-saved-155 instead of strictly one after the other. Both creates succeeded with no userErrors."
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-158.json",
+            "handle": "life-saved-158",
+            "id": "gid://shopify/Article/628919009516"
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-159.json",
+            "handle": "life-saved-159",
+            "id": "gid://shopify/Article/628919042284"
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-162.json",
+            "handle": "life-saved-162",
+            "id": "gid://shopify/Article/628919075052"
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-168.json",
+            "handle": "life-saved-168",
+            "id": "gid://shopify/Article/628919140588"
+          },
+          {
+            "file": "blogs/articles/saved-lives__life-saved-171.json",
+            "handle": "life-saved-171",
+            "id": "gid://shopify/Article/628919173356"
+          }
+        ],
+        "skipped_existing": [],
+        "failed": []
+      }
+    }
+  ],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Create"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "pages",
+      "phaseIndex": 1,
+      "phaseTitle": "Create",
+      "agentId": "acb3816587545a333",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797005995497,
+      "queuedAt": 1797005995483,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are loading 9 online-store pages into a Shopify store (\"Nova\", novahcare.us) through the Shopify MCP tools. The store owner asked for this; it is an exact copy of their own existing store's content.\n\nLoad the tools first: ToolSearch with query \"select:mcp__Shopify__graphql_mutation,mcp__Shopify__graphql_query\". Do NOT call any other Shopify tool (never switch-shop, never theme tools).\n\nWorking…",
+      "promptFramed": true,
+      "lastProgressAt": 1797006522061,
+      "tokens": 231398,
+      "toolCalls": 33,
+      "durationMs": 526562,
+      "resultPreview": "{\"created\":[{\"file\":\"pages/about-us.json\",\"handle\":\"about-us\",\"id\":\"gid://shopify/Page/167745847532\",\"note\":\"userErrors empty; isPublished true, templateSuffix null. When read back, body, title and description_tag are identical to the payload.\"},{\"file\":\"pages/contact-us.json\",\"handle\":\"contact-us\",\"id\":\"gid://shopify/Page/167745880300\",\"note\":\"userErrors empty; isPublished true, templateSuffix nu…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "articles-1",
+      "phaseIndex": 1,
+      "phaseTitle": "Create",
+      "agentId": "aeb5d64bf6fc9c0b8",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797005995498,
+      "queuedAt": 1797005995484,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are loading 15 blog articles into a Shopify store (\"Nova\", novahcare.us) through the Shopify MCP tools. The store owner asked for this; it is an exact copy of their own existing store's content.\n\nLoad the tools first: ToolSearch with query \"select:mcp__Shopify__graphql_mutation,mcp__Shopify__graphql_query\". Do NOT call any other Shopify tool (never switch-shop, never theme tools).\n\nWorking dir…",
+      "promptFramed": true,
+      "lastProgressAt": 1797006908484,
+      "tokens": 354354,
+      "toolCalls": 51,
+      "durationMs": 908635,
+      "resultPreview": "{\"created\":[{\"file\":\"blogs/articles/news__baby-gag-reflex-explained-why-babies-gag.json\",\"handle\":\"baby-gag-reflex-explained-why-babies-gag\",\"id\":\"gid://shopify/Article/628917272812\",\"note\":\"No userErrors. isPublished true. publishedAt 2026-06-07T08:08:23Z matches publishDate. Image set. I read the stored body and summary back in full and they matched the payload.\"},{\"file\":\"blogs/articles/news__c…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "articles-2",
+      "phaseIndex": 1,
+      "phaseTitle": "Create",
+      "agentId": "a23a528609378b2e6",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797006522078,
+      "queuedAt": 1797005995484,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are loading 13 blog articles into a Shopify store (\"Nova\", novahcare.us) through the Shopify MCP tools. The store owner asked for this; it is an exact copy of their own existing store's content.\n\nLoad the tools first: ToolSearch with query \"select:mcp__Shopify__graphql_mutation,mcp__Shopify__graphql_query\". Do NOT call any other Shopify tool (never switch-shop, never theme tools).\n\nWorking dir…",
+      "promptFramed": true,
+      "lastProgressAt": 1797007470632,
+      "tokens": 345203,
+      "toolCalls": 50,
+      "durationMs": 948553,
+      "resultPreview": "{\"created\":[{\"file\":\"blogs/articles/news__anti-choking-device.json\",\"handle\":\"anti-choking-device\",\"id\":\"gid://shopify/Article/628917502188\",\"note\":\"All checks passed: no userErrors, isPublished true, publishedAt 2026-04-12T04:27:36Z, image set. My first call was rejected locally because the tool input could not be parsed as JSON, so nothing reached Shopify. The single resend succeeded.\"},{\"file\":…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "articles-3",
+      "phaseIndex": 1,
+      "phaseTitle": "Create",
+      "agentId": "aaf28096f95d7e885",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797006908496,
+      "queuedAt": 1797005995484,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are loading 13 blog articles into a Shopify store (\"Nova\", novahcare.us) through the Shopify MCP tools. The store owner asked for this; it is an exact copy of their own existing store's content.\n\nLoad the tools first: ToolSearch with query \"select:mcp__Shopify__graphql_mutation,mcp__Shopify__graphql_query\". Do NOT call any other Shopify tool (never switch-shop, never theme tools).\n\nWorking dir…",
+      "promptFramed": true,
+      "lastProgressAt": 1797007788557,
+      "tokens": 348127,
+      "toolCalls": 44,
+      "durationMs": 880060,
+      "resultPreview": "{\"created\":[{\"file\":\"blogs/articles/news__ags-beers-criteria-medications-choking-risk.json\",\"handle\":\"ags-beers-criteria-medications-choking-risk\",\"id\":\"gid://shopify/Article/628917960940\",\"note\":\"isPublished true, publishedAt 2026-05-10T13:58:03Z matches, image set. Body read back after create and matched the payload.\"},{\"file\":\"blogs/articles/news__anti-choking-device-for-seniors.json\",\"handle\":…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "articles-4",
+      "phaseIndex": 1,
+      "phaseTitle": "Create",
+      "agentId": "a80e4441c909cde79",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1797007470643,
+      "queuedAt": 1797005995484,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are loading 15 blog articles into a Shopify store (\"Nova\", novahcare.us) through the Shopify MCP tools. The store owner asked for this; it is an exact copy of their own existing store's content.\n\nLoad the tools first: ToolSearch with query \"select:mcp__Shopify__graphql_mutation,mcp__Shopify__graphql_query\". Do NOT call any other Shopify tool (never switch-shop, never theme tools).\n\nWorking dir…",
+      "promptFramed": true,
+      "lastProgressAt": 1797008386365,
+      "tokens": 346419,
+      "toolCalls": 48,
+      "durationMs": 915721,
+      "resultPreview": "{\"created\":[{\"file\":\"blogs/articles/news__choking-alone-solo-senior-self-rescue-guide.json\",\"handle\":\"choking-alone-solo-senior-self-rescue-guide\",\"id\":\"gid://shopify/Article/628918550764\"},{\"file\":\"blogs/articles/news__lifevac-review.json\",\"handle\":\"lifevac-review\",\"id\":\"gid://shopify/Article/628918616300\"},{\"file\":\"blogs/articles/news__lives-saved-2026-report.json\",\"handle\":\"lives-saved-2026-rep…"
+    }
+  ],
+  "totalTokens": 1625501,
+  "totalToolCalls": 226
+}
