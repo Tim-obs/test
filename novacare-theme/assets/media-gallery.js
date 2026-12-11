@@ -142,7 +142,16 @@
       this.programmaticTimer = setTimeout(() => {
         this.programmatic = false;
       }, 1200);
-      this.track.scrollTo({ left: slide.offsetLeft, behavior: options.behavior || smooth() });
+      const behavior = options.behavior || smooth();
+      if (behavior === 'auto') {
+        // The track has CSS scroll-behavior: smooth, which a plain 'auto' scroll would still follow: jump instead
+        // (theme editor block select, reduced motion).
+        this.track.style.scrollBehavior = 'auto';
+        this.track.scrollLeft = slide.offsetLeft;
+        this.track.style.scrollBehavior = '';
+      } else {
+        this.track.scrollTo({ left: slide.offsetLeft, behavior: behavior });
+      }
       this.setActive(index, options);
     }
 

@@ -79,6 +79,11 @@
   display: none;
 }
 
+/* fewer slides than fit in view: centre them instead of leaving a gap on the right */
+.nc-slider.is-single .nc-slider__track {
+  justify-content: center;
+}
+
 @media screen and (max-width: 749px) {
   .nc-slider--dots-m-off .nc-slider__dots {
     display: none;

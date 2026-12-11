@@ -97,6 +97,20 @@
   padding: 0 var(--nc-rv-gap) var(--nc-rv-gap);
 }
 
+/* Without JavaScript (html.no-js): keep the server-rendered rating and cards, hide the controls that need the script. */
+.no-js .nc-reviews__more,
+.no-js .nc-reviews__sort,
+.no-js .nc-reviews__write[data-nc-write],
+.no-js .nc-reviews__chevron {
+  display: none;
+}
+
+.no-js .nc-reviews__toggle,
+.no-js .nc-review__open,
+.no-js .nc-review__media {
+  cursor: default;
+}
+
 .nc-reviews__toggle {
   display: flex;
   align-items: center;
@@ -643,7 +657,7 @@
   right: 8px;
   display: flex;
   align-items: center;
-  gap: 1px;
+  gap: 0;
   padding: 4px;
   border-radius: 90px;
   background: rgba(255, 255, 255, 0.8);
@@ -1090,6 +1104,7 @@
   font-size: 1.3rem;
   line-height: 2rem;
   text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .nc-rqv__about p + p {
@@ -1132,8 +1147,11 @@
 
 .nc-rqv__meta {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 0 6px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   margin-top: 16px !important;
   padding: 4px 12px;
   border-radius: 8px;
@@ -1143,6 +1161,7 @@
 }
 
 .nc-rqv__meta strong {
+  min-width: 0;
   font-weight: 600;
 }
 

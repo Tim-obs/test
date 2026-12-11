@@ -129,6 +129,17 @@
     assign mp_atc_text = mp_atc_label
   endif
 
+  # First-paint prices while an offer is shown: the preselected tier total that the offer prints in a hidden
+  # data-nc-bundle-total (button price; sticky bar in "Selected bundle total" mode). 0 = the variant price.
+  assign mp_atc_price = 0
+  if mp_offer_html contains 'data-nc-bundle-total="'
+    assign mp_atc_price = mp_offer_html | split: 'data-nc-bundle-total="' | last | split: '"' | first | plus: 0
+  endif
+  assign mp_sticky_price = 0
+  if section.settings.sticky_atc_price == 'selection'
+    assign mp_sticky_price = mp_atc_price
+  endif
+
   capture mp_badge
     render 'review-badge', product: product, style: 'main'
   endcapture
@@ -403,6 +414,7 @@
                   hover: mp_atc_hover,
                   uppercase: mp_atc_uppercase,
                   show_price: mp_atc_show_price,
+                  price: mp_atc_price,
                   show_buy_now: block.settings.show_buy_now
                 -%}
               </div>
@@ -482,6 +494,7 @@
       show_image: section.settings.sticky_atc_image,
       show_select: section.settings.sticky_atc_variant_select,
       labels: section.settings.sticky_atc_select_labels,
+      price: mp_sticky_price,
       uppercase: mp_atc_uppercase,
       hover: mp_atc_hover
     -%}

@@ -106,6 +106,8 @@
 .nc-cb__button,
 .nc-cb__atc {
   max-width: 100%;
+  /* a single word longer than the button breaks instead of pushing the page sideways */
+  overflow-wrap: anywhere;
 }
 
 .nc-cb__form {

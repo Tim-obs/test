@@ -87,7 +87,7 @@
   assign rv_star_half = '<svg class="nc-rv-star" aria-hidden="true" focusable="false"><use href="#nc-rv-sh"/></svg>'
   assign rv_star_empty = '<svg class="nc-rv-star" aria-hidden="true" focusable="false"><use href="#nc-rv-s0"/></svg>'
   assign rv_icon_verified = '<svg class="nc-review__verified-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.7 8.3 2.2 2.2 4.4-4.7" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-  assign rv_icon_photos = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6.5 3h9A1.5 1.5 0 0 1 17 4.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 5 13.5v-9A1.5 1.5 0 0 1 6.5 3Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 12.2 8.6 9l2.3 2.3 1.5-1.4 4 3.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M2.75 6.5v9.25c0 .83.67 1.5 1.5 1.5h9.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
+  assign rv_icon_photos = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6.5 4.75 6.4 2.5l11.55.95-1 12.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="2.45" y="5.95" width="11.5" height="11.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.25 11.15 4.55 9.85l3.9 3.75 2.6-2.35 2.1 1.95v3.55H3.25Z" fill="currentColor"/><circle cx="10.65" cy="9.15" r="1.15" fill="currentColor"/></svg>'
   assign rv_icon_play = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.6v12.8a.8.8 0 0 0 1.22.68l10.1-6.4a.8.8 0 0 0 0-1.36L9.72 4.92a.8.8 0 0 0-1.22.68Z" fill="currentColor"/></svg>'
 -%}
 {%- if rv_render -%}
@@ -595,6 +595,27 @@
 
 {%- if rv_has and rv_product != blank -%}
   {%- assign rv_ld_id = shop.url | append: rv_product.url | append: '#product' -%}
+  {%- capture rv_ld_reviews -%}
+    {%- assign rv_ld_n = 0 -%}
+    {%- for rec in rv_records -%}
+      {%- assign f = rec | split: '~~F~~' -%}
+      {%- if f.size < 17 -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- if rv_ld_n > 0 -%},{%- endif -%}
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": {{ f[2] | json }} },
+        "datePublished": {{ f[4] | json }},
+        "reviewBody": {{ f[6] | json }},
+        "reviewRating": { "@type": "Rating", "ratingValue": {{ f[1] | plus: 0 }}, "bestRating": 5, "worstRating": 1 }
+      }
+      {%- assign rv_ld_n = rv_ld_n | plus: 1 -%}
+      {%- if rv_ld_n >= 5 -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -608,19 +629,8 @@
         "bestRating": 5,
         "worstRating": 1
       }
-      {%- if rv_records.size > 0 -%},
-      "review": [
-        {%- for rec in rv_records limit: 5 -%}
-          {%- assign f = rec | split: '~~F~~' -%}
-          {
-            "@type": "Review",
-            "author": { "@type": "Person", "name": {{ f[2] | json }} },
-            "datePublished": {{ f[4] | json }},
-            "reviewBody": {{ f[6] | json }},
-            "reviewRating": { "@type": "Rating", "ratingValue": {{ f[1] | plus: 0 }}, "bestRating": 5, "worstRating": 1 }
-          }{% unless forloop.last %},{% endunless %}
-        {%- endfor -%}
-      ]
+      {%- if rv_ld_reviews != blank -%},
+      "review": [{{ rv_ld_reviews }}]
       {%- endif %}
     }
   </script>

@@ -64,7 +64,8 @@
       assign c_percent = c_compare | minus: c_price | times: 100.0 | divided_by: c_compare | round
     endif
     assign c_percent_str = c_percent | append: ''
-    assign c_badge_text = settings.card_sale_badge_text | default: 'SAVE [percent]%' | replace: '[percent]', c_percent_str | replace: '[amount]', ''
+    assign c_saved_str = c_compare | minus: c_price | money
+    assign c_badge_text = settings.card_sale_badge_text | default: 'SAVE [percent]%' | replace: '[percent]', c_percent_str | replace: '[amount]', c_saved_str
 
     assign c_ratio_style = ''
     if c_ratio == 'adapt' and c_image and c_image.aspect_ratio > 0
@@ -89,7 +90,7 @@
       {%- if product.available == false -%}
         <span class="nc-card__badge nc-card__badge--sold-out">{{ 'general.price.sold_out' | t }}</span>
       {%- elsif c_show_badge and c_percent > 0 -%}
-        <span class="nc-card__badge">{%- render 'icon-tag', size: 12 -%}<span>{{ c_badge_text | escape }}</span></span>
+        <span class="nc-card__badge">{%- render 'icon-tag', size: 16 -%}<span>{{ c_badge_text | escape }}</span></span>
       {%- endif -%}
     </div>
     <div class="nc-card__content">
@@ -108,8 +109,9 @@
             {%- form 'product', product, class: 'nc-card__form', data-nc-ajax-cart: '', novalidate: 'novalidate' -%}
               <input type="hidden" name="id" value="{{ c_variant.id }}">
               <input type="hidden" name="quantity" value="1">
-              <button type="submit" class="nc-button nc-button--full nc-button--no-arrow nc-button--wipe nc-card__button" aria-label="{{ 'products.card.add_to_cart_label' | t: title: product.title | escape }}">
-                <span>{{ 'products.card.add_to_cart' | t }}</span>
+              {%- comment -%} Accessible name = visible text + product title (WCAG 2.5.3 label in name) {%- endcomment -%}
+              <button type="submit" class="nc-button nc-button--full nc-button--no-arrow nc-button--wipe nc-card__button">
+                <span>{{ 'products.card.add_to_cart' | t }}</span><span class="nc-visually-hidden">: {{ product.title | escape }}</span>
               </button>
               <p class="nc-form-message nc-form-message--error nc-card__error" data-nc-form-error role="alert" hidden></p>
             {%- endform -%}

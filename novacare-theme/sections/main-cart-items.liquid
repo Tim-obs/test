@@ -24,7 +24,7 @@
   <div class="nc-page-width">
     {%- if cart.item_count == 0 -%}
       <div class="nc-main-cart__empty">
-        <h1 class="nc-main-cart__empty-title">{{ 'cart.empty' | t }}</h1>
+        <h1 class="nc-main-cart__empty-title nc-focus-none" tabindex="-1" data-nc-cart-empty-title>{{ 'cart.empty' | t }}</h1>
         <a href="{{ ci_link }}" class="nc-button nc-main-cart__empty-button">{{ ci_label | escape }}</a>
         {%- if section.settings.show_login_prompt and shop.customer_accounts_enabled and customer == nil -%}
           <h2 class="nc-main-cart__login-title">{{ 'cart.login_title' | t }}</h2>

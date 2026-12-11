@@ -49,7 +49,7 @@
     verified:
       '<svg class="nc-review__verified-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.7 8.3 2.2 2.2 4.4-4.7" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     photos:
-      '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6.5 3h9A1.5 1.5 0 0 1 17 4.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 5 13.5v-9A1.5 1.5 0 0 1 6.5 3Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 12.2 8.6 9l2.3 2.3 1.5-1.4 4 3.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M2.75 6.5v9.25c0 .83.67 1.5 1.5 1.5h9.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+      '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6.5 4.75 6.4 2.5l11.55.95-1 12.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="2.45" y="5.95" width="11.5" height="11.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.25 11.15 4.55 9.85l3.9 3.75 2.6-2.35 2.1 1.95v3.55H3.25Z" fill="currentColor"/><circle cx="10.65" cy="9.15" r="1.15" fill="currentColor"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.6v12.8a.8.8 0 0 0 1.22.68l10.1-6.4a.8.8 0 0 0 0-1.36L9.72 4.92a.8.8 0 0 0-1.22.68Z" fill="currentColor"/></svg>',
     close:
       '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 4.5 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
@@ -1065,11 +1065,24 @@
       dialog.addEventListener('close', () => this.onFormClose());
       if (this.form) this.form.addEventListener('submit', (event) => this.submitReview(event));
 
-      // After a normal (non-AJAX) post the page reloads: show the result in the dialog.
-      if (dialog.querySelector('[data-nc-form-posted]')) {
+      // After a normal (non-AJAX) post the page reloads: show the result in the dialog. The server marks every contact
+      // form on the page as posted, so skip it when the URL hash points at another form (the hash is the posted form's id).
+      const posted = dialog.querySelector('[data-nc-form-posted]');
+      const serverError = dialog.querySelector('.nc-rform__message--error:not([hidden]):not([data-nc-form-message])');
+      if (!posted && !serverError) return;
+      let hashTarget = null;
+      try {
+        hashTarget = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
+      } catch (error) {
+        hashTarget = null;
+      }
+      if (hashTarget instanceof HTMLFormElement && hashTarget !== this.form) {
+        if (posted) posted.hidden = true;
+        if (serverError) serverError.hidden = true;
+      } else if (posted) {
         dialog.classList.add('is-sent');
         this.openForm(null);
-      } else if (dialog.querySelector('.nc-rform__message--error:not([hidden])')) {
+      } else {
         dialog.classList.add('is-rated');
         this.openForm(null);
       }

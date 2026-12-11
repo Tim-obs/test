@@ -14,10 +14,15 @@
   - show_image {Boolean} default true
   - show_select {Boolean} show a variant dropdown (products with several variants; tablet and desktop only, like live)
   - labels {String} optional dropdown labels, one per line in variant order (blank line = variant name)
+  - price {Number} optional first-paint price in cents (the bundle offer's preselected total in "selection" mode)
   - uppercase {Boolean}, hover {String} 'collapse' | 'theme' (same look as the main button)
 {%- endcomment -%}
 {%- liquid
   assign sa_variant = variant | default: product.selected_or_first_available_variant
+  assign sa_price = sa_variant.price
+  if price > 0
+    assign sa_price = price
+  endif
   assign sa_label = 'products.product.add_to_cart' | t
   if label != blank
     assign sa_label = label
@@ -42,7 +47,7 @@
     {%- endif -%}
     <div class="nc-sticky-atc__text">
       <p class="nc-sticky-atc__title">{{ title | escape }}</p>
-      <p class="nc-sticky-atc__price" data-nc-sticky-price>{{ sa_variant.price | money }}</p>
+      <p class="nc-sticky-atc__price" data-nc-sticky-price>{{ sa_price | money }}</p>
     </div>
     {%- if sa_select -%}
       <div class="nc-sticky-atc__select-wrap">

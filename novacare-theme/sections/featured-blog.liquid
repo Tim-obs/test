@@ -183,13 +183,13 @@
         {%- if ss.mobile_slider and card_count > 1 -%}
           <div class="nc-blog__nav">
             <button type="button" class="nc-blog__nav-button nc-blog__nav-button--prev" data-nc-slider-prev aria-label="{{ 'sections.featured_blog.previous' | t | escape }}" disabled>
-              <svg width="6" height="10" viewBox="0 0 6 10" aria-hidden="true" focusable="false"><path d="M5 1 1 5l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg width="6" height="10" viewBox="0 0 6 10" aria-hidden="true" focusable="false"><path d="M5 1 1 5l4 4" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <p class="nc-blog__counter">
               <span data-nc-slider-current>1</span><span aria-hidden="true">/</span><span class="nc-visually-hidden"> {{ 'sections.slider.counter_of' | t }} </span><span data-nc-slider-total>{{ card_count }}</span>
             </p>
             <button type="button" class="nc-blog__nav-button nc-blog__nav-button--next" data-nc-slider-next aria-label="{{ 'sections.featured_blog.next' | t | escape }}">
-              <svg width="6" height="10" viewBox="0 0 6 10" aria-hidden="true" focusable="false"><path d="m1 1 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg width="6" height="10" viewBox="0 0 6 10" aria-hidden="true" focusable="false"><path d="m1 1 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
         {%- endif -%}

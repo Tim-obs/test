@@ -14,6 +14,7 @@
   align-items: center;
   justify-content: center;
   max-width: calc(100% - 2 * var(--nc-page-padding, 15px));
+  overflow-wrap: anywhere;
   padding: var(--nc-glow-pad, 16px 40px);
   border: 0;
   border-radius: var(--nc-glow-radius, 6px);

@@ -42,11 +42,12 @@
   color: var(--nc-color-text);
 }
 
+/* Live: only the top corners are rounded (the image bottom edge is straight). */
 .nc-card__media {
   position: relative;
   overflow: hidden;
   aspect-ratio: var(--nc-ratio, 1);
-  border-radius: var(--nc-radius-card);
+  border-radius: var(--nc-radius-card) var(--nc-radius-card) 0 0;
   background-color: var(--nc-color-background);
 }
 
@@ -83,10 +84,11 @@
   }
 }
 
-/* "SAVE 41%" badge: bottom-left on the media, flush left, flat left edge, 10px above the media bottom */
+/* "SAVE 41%" badge: bottom-left on the media, flush left, flat left edge. Live: centred in a 28.8px wrapper whose
+   bottom is 10px above the media bottom -> the 24.8px box ends ~12.6px above it. Text/icon at 90% white. */
 .nc-card__badge {
   position: absolute;
-  bottom: 1rem;
+  bottom: 1.26rem;
   left: 0;
   z-index: 1;
   display: inline-flex;
@@ -106,10 +108,17 @@
   pointer-events: none;
 }
 
+.nc-card__badge > * {
+  opacity: 0.9;
+}
+
+/* 16px icon box with -2px margins: the tag glyph is 12px like live, mirrored (hole top-right) */
 .nc-card__badge .nc-icon {
   flex: none;
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: -0.2rem;
+  transform: scaleX(-1);
 }
 
 .nc-card__badge--sold-out {
@@ -181,8 +190,10 @@
   margin-top: 0.7rem;
 }
 
+/* Rating row is 22.4px high on live at every width (mobile content 21px, centred) */
 .nc-card__info .nc-stars {
   justify-content: center;
+  min-height: 2.24rem;
 }
 
 .nc-card .nc-card__price {

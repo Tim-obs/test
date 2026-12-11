@@ -139,7 +139,7 @@ nc-facets {
 }
 
 .nc-facets__panel-body {
-  padding: 0.7rem 2rem 0.5rem;
+  padding: 0.55rem 2rem;
 }
 
 .nc-facets__values {
@@ -163,7 +163,7 @@ nc-facets {
   color: rgba(var(--nc-color-text-rgb), 0.9);
   font-size: 1.4rem;
   line-height: 2rem;
-  letter-spacing: 0.06rem;
+  letter-spacing: 0.096rem;
   cursor: pointer;
 }
 
@@ -185,7 +185,7 @@ nc-facets {
   justify-content: center;
   width: 1.8rem;
   height: 1.8rem;
-  border: 1px solid var(--nc-color-text);
+  border: 2px solid rgba(var(--nc-color-text-rgb), 0.9);
   border-radius: 0.2rem;
   background-color: var(--nc-color-background);
   color: var(--nc-color-background);
@@ -225,7 +225,7 @@ nc-facets {
   text-decoration: none;
 }
 
-/* Price range: "$0" / "$89.99" labels + dual-handle slider (3px accent line, 18px white handles with an accent ring) */
+/* Price range: "$0" / "$89.99" labels (16px) + dual-handle slider (4px accent line, 20px white handles with a 3px accent ring) */
 .nc-price-range {
   margin: 0;
   padding: 1.7rem 0 1.9rem;
@@ -237,16 +237,16 @@ nc-facets {
   justify-content: space-between;
   gap: 1rem;
   color: rgba(var(--nc-color-text-rgb), 0.9);
-  font-size: 1.4rem;
-  line-height: 2.1rem;
-  letter-spacing: 0.06rem;
+  font-size: 1.6rem;
+  line-height: 2.2rem;
+  letter-spacing: 0.096rem;
 }
 
 .nc-price-range__slider {
-  --nc-pr-thumb: 1.8rem;
+  --nc-pr-thumb: 2rem;
   position: relative;
   height: 2.2rem;
-  margin-top: 1rem;
+  margin-top: 0.7rem;
 }
 
 .nc-price-range__slider::before,
@@ -254,9 +254,9 @@ nc-facets {
   content: '';
   position: absolute;
   top: 50%;
-  height: 3px;
-  margin-top: -1.5px;
-  border-radius: 3px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 4px;
 }
 
 .nc-price-range__slider::before {
@@ -309,7 +309,7 @@ nc-facets {
   position: relative;
   width: var(--nc-pr-thumb);
   height: var(--nc-pr-thumb);
-  border: 2.5px solid var(--nc-color-accent);
+  border: 3px solid var(--nc-color-accent);
   border-radius: 50%;
   background-color: var(--nc-color-background);
   cursor: grab;
@@ -322,7 +322,7 @@ nc-facets {
   box-sizing: border-box;
   width: var(--nc-pr-thumb);
   height: var(--nc-pr-thumb);
-  border: 2.5px solid var(--nc-color-accent);
+  border: 3px solid var(--nc-color-accent);
   border-radius: 50%;
   background-color: var(--nc-color-background);
   cursor: grab;

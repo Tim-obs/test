@@ -601,28 +601,6 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
   min-height: 4.5rem;
 }
 
-/* Placeholder of the bundle offer heading (snippets/bundle-offer.liquid, replaced by the full offer) */
-.nc-offer-placeholder__heading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  color: var(--mp-text);
-  font-size: 13px;
-  font-weight: var(--nc-font-body-weight-bold);
-  line-height: 18.2px;
-  letter-spacing: 1px;
-  text-align: center;
-}
-
-.nc-offer-placeholder__heading::before,
-.nc-offer-placeholder__heading::after {
-  content: '';
-  flex: 1 1 0;
-  height: 2px;
-  background-color: rgba(31, 79, 122, 0.3);
-}
-
 /* --------------------------------------------------------------------------------- 4. Variant picker */
 .nc-variant-picker__group {
   min-width: 0;

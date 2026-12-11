@@ -71,6 +71,7 @@
   display: block;
   width: 27.5px;
   height: 27.5px;
+  overflow: visible; /* the left dot of the glyph reaches 1px past the 28-unit box */
   opacity: 0.9;
 }
 

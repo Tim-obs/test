@@ -167,6 +167,16 @@
   text-decoration: line-through;
 }
 
+.nc-bundle__compare[hidden] {
+  display: none;
+}
+
+/* Typed shop-currency amounts while the customer browses in another currency: hidden (space kept) until
+   bundle-offer.js has converted them, then the attribute is removed. Without JS they stay visible, unconverted. */
+.js .nc-bundle[data-convert] :is(.nc-bundle__price, .nc-bundle__compare, .nc-bundle__savings-amount, [data-shop-cents]) {
+  visibility: hidden;
+}
+
 /* Badge with folded "ears" on both sides of the top edge */
 .nc-bundle__badge {
   position: absolute;

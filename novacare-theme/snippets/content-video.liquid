@@ -47,7 +47,8 @@
   if muted or cv_autoplay
     assign cv_muted = true
   endif
-  if cv_autoplay
+  # click mode loads nothing until played; without a poster, metadata shows the first frame instead of an empty box
+  if cv_autoplay or poster == blank
     assign cv_preload = 'metadata'
   else
     assign cv_preload = 'none'

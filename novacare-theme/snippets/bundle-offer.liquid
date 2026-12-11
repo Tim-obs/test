@@ -10,7 +10,8 @@
   picker blocks set to "Hide when a bundle offer is shown" are hidden, no quantity selector, no form quantity field:
   the tier radios below are the form's `quantity` field through form="ProductForm-<section id>").
 
-  Prices, in cents, computed here (bundle-offer.js never recomputes them). V = product.first_available_variant.
+  Prices, in cents, computed here (bundle-offer.js only converts typed amounts, see Currencies). V = the first
+  available variant.
   - unit = V.price; unit_full = max(V.price, V.compare_at_price)
   - tier price: "none" = q x unit; "percentage" = q x unit x (100 - p) / 100; "amount" = q x unit - amount;
     "fixed" = the typed total; always kept between 0 and q x unit
@@ -19,6 +20,11 @@
   - saved = q x unit_full - tier price + every gift row value of the tier + values of the gift cards the tier unlocks
     that are counted in the savings line (card value = gift product price, or the typed struck-through value)
   The cart price itself comes from automatic discounts set up in Shopify admin: the theme never fakes cart prices.
+
+  Currencies: product prices are in the customer's currency, typed amounts (fixed / amount rules, compare-at
+  overrides, fallback gift values, typed card values) are in the shop currency. When they differ (Shopify Markets),
+  the offer gets data-convert: those amounts are hidden and carry their shop-currency parts (data-shop-cents, the
+  tier data-rule... attributes) until bundle-offer.js converts them with Shopify.currency.rate, as the bundle app did.
 
   Cart lines (bundle-offer.js, CONTRACTS section 2): V x tier quantity with properties._nc_bundle = tier title;
   with "Add free gifts to the cart": gift rows / unlocked cards whose product exists, properties._nc_gift = "1" and
@@ -63,6 +69,10 @@
     assign bo_unit = bo_v.price
     assign bo_unit_full = bo_v.compare_at_price | default: 0 | at_least: bo_unit
     assign bo_missing = ''
+    assign bo_convert = false
+    if cart.currency.iso_code != blank and cart.currency.iso_code != shop.currency
+      assign bo_convert = true
+    endif
 
     assign bo_sel = bo.preselected_tier | plus: 0
     assign bo_key = '[' | append: bo_sel | append: ']'
@@ -97,14 +107,16 @@
         endif
         if bo_rw_product.id != blank
           assign bo_rw_cents = bo_rw_product.first_available_variant.price | default: bo_rw_product.price
+          assign bo_rw_typed = 0
         else
           assign bo_key = bo_k | append: 'value'
           capture bo_rw_cents
             render 'bundle-offer-cents', amount: bo[bo_key]
           endcapture
           assign bo_rw_cents = bo_rw_cents | strip | plus: 0
+          assign bo_rw_typed = 1
         endif
-        assign bo_rw_list = bo_rw_list | append: bo_rw_unlock | append: ':' | append: bo_rw_cents | append: ','
+        assign bo_rw_list = bo_rw_list | append: bo_rw_unlock | append: ':' | append: bo_rw_cents | append: ':' | append: bo_rw_typed | append: ','
       endif
     endfor
     assign bo_rw_pairs = bo_rw_list | split: ','
@@ -133,6 +145,8 @@
     data-skip-cart="{{ bo.skip_cart }}"
     data-add-gifts="{{ bo.add_gifts }}"
     data-error="{{ 'offer.error' | t | escape }}"
+    data-shop-currency="{{ shop.currency }}"
+    {%- if bo_convert %} data-convert{% endif %}
     {%- if bo.sync_variants %} data-variant-ids="{{ product.variants | map: 'id' | join: ',' }}"{% endif %}
     style="--nc-bundle-s: {{ bo_s }}; --nc-bundle-radius: {{ bo.radius | default: 8 }}px; --nc-bundle-accent: {{ bo_accent }}; --nc-bundle-ring: {{ bo_ring }}; --nc-bundle-bar: {{ bo.color_bar | default: '#EFF3F6' }}; --nc-bundle-bar-selected: {{ bo.color_bar_selected | default: '#FFFFFF' }}; --nc-bundle-heading: {{ bo.color_heading | default: '#000000' }}; --nc-bundle-title: {{ bo.color_title | default: '#000000' }}; --nc-bundle-subtitle: {{ bo.color_subtitle | default: '#555555' }}; --nc-bundle-compare: {{ bo.color_compare | default: '#555555' }}; --nc-bundle-gift: {{ bo.color_gift | default: '#BCCAD7' }}; --nc-bundle-gift-text: {{ bo.color_gift_text | default: '#000000' }}; --nc-bundle-gift-selected: {{ bo.color_gift_selected | default: '#1F4F7A' }}; --nc-bundle-gift-selected-text: {{ bo.color_gift_selected_text | default: '#FFFFFF' }}; --nc-bundle-pill: {{ bo.color_pill | default: '#DDE5EB' }}; --nc-bundle-pill-text: {{ bo.color_pill_text | default: '#000000' }}; --nc-bundle-locked-ring: {{ bo_locked_ring }}; --nc-bundle-lock: {{ bo.color_lock | default: '#667085' }}; --nc-bundle-savings-bg: {{ bo.color_savings_bg | default: '#F5FCF7' }}; --nc-bundle-savings-border: {{ bo.color_savings_border | default: '#457757' }}; --nc-bundle-savings-text: {{ bo.color_savings_text | default: '#1B5933' }}; --nc-bundle-savings-amount: {{ bo.color_savings_amount | default: '#000000' }}; --nc-bundle-heading-size: {{ bo.heading_size | default: 13 }}px; --nc-bundle-title-size: {{ bo.title_size | default: 17 }}px; --nc-bundle-subtitle-size: {{ bo.subtitle_size | default: 13 }}px; --nc-bundle-pill-size: {{ bo.pill_size | default: 9 }}px;"
   >
@@ -195,7 +209,9 @@
           assign bo_price = bo_price | at_least: 0 | at_most: bo_regular
 
           assign bo_gift_total = 0
+          assign bo_gift_shop = 0
           assign bo_compare_extra = 0
+          assign bo_compare_extra_shop = 0
         -%}
         {%- capture bo_gifts_html -%}
           {%- for bo_m in (1..3) -%}
@@ -225,6 +241,7 @@
               endif
 
               assign bo_g_variant = nil
+              assign bo_g_typed = false
               if bo_g_product.id != blank
                 assign bo_g_variant = bo_g_product.first_available_variant
                 assign bo_g_unit = bo_g_variant.price | default: bo_g_product.price
@@ -235,10 +252,17 @@
                   render 'bundle-offer-cents', amount: bo[bo_key]
                 endcapture
                 assign bo_g_value = bo_g_value | strip | plus: 0
+                assign bo_g_typed = true
               endif
               assign bo_gift_total = bo_gift_total | plus: bo_g_value
+              if bo_g_typed
+                assign bo_gift_shop = bo_gift_shop | plus: bo_g_value
+              endif
               if bo_g_in_compare
                 assign bo_compare_extra = bo_compare_extra | plus: bo_g_value
+                if bo_g_typed
+                  assign bo_compare_extra_shop = bo_compare_extra_shop | plus: bo_g_value
+                endif
               endif
             -%}
             <li
@@ -261,7 +285,9 @@
                 <span class="nc-bundle__gift-text">{{ bo_g_label | escape }}</span>
               </span>
               {%- if bo_g_value > 0 -%}
-                <s class="nc-bundle__gift-value"
+                <s
+                  class="nc-bundle__gift-value"
+                  {%- if bo_convert and bo_g_typed %} data-shop-cents="{{ bo_g_value }}"{% endif -%}
                   ><span class="nc-visually-hidden">{{ bo_regular_label }} </span>{{ bo_g_value | money }}</s
                 >
               {%- endif -%}
@@ -274,6 +300,7 @@
             render 'bundle-offer-cents', amount: bo[bo_key]
           endcapture
           assign bo_compare = bo_compare | strip | plus: 0
+          assign bo_compare_typed = bo_compare
           if bo_compare == 0
             assign bo_compare = bo_full | plus: bo_compare_extra
           endif
@@ -282,16 +309,24 @@
           endif
 
           assign bo_saved = bo_full | minus: bo_price | plus: bo_gift_total
+          assign bo_rw_p = 0
+          assign bo_rw_s = 0
           for bo_pair in bo_rw_pairs
             assign bo_pair_parts = bo_pair | split: ':'
             assign bo_pair_unlock = bo_pair_parts[0] | plus: 0
             if bo_pair_unlock <= bo_n
               assign bo_saved = bo_saved | plus: bo_pair_parts[1]
+              if bo_pair_parts[2] == '1'
+                assign bo_rw_s = bo_rw_s | plus: bo_pair_parts[1]
+              else
+                assign bo_rw_p = bo_rw_p | plus: bo_pair_parts[1]
+              endif
             endif
           endfor
           assign bo_saved = bo_saved | at_least: 0
           if bo_selected
             assign bo_sel_saved = bo_saved
+            assign bo_sel_price = bo_price
           endif
 
           assign bo_input_id = bo_uid | append: '-' | append: bo_n
@@ -313,6 +348,18 @@
             data-compare="{{ bo_compare }}"
             data-saved="{{ bo_saved }}"
             data-title="{{ bo_title | escape }}"
+            {%- if bo_convert -%}
+              {%- liquid
+                assign bo_compare_base = bo_compare_extra | minus: bo_compare_extra_shop | plus: bo_full
+                assign bo_saved_base = bo_gift_total | minus: bo_gift_shop | plus: bo_rw_p | plus: bo_full
+                assign bo_saved_shop = bo_gift_shop | plus: bo_rw_s
+              -%}
+              {{ ' ' -}}
+              data-rule="{{ bo_rule }}" data-rule-cents="{{ bo_amount }}" data-regular="{{ bo_regular }}"
+              data-compare-shop="{{ bo_compare_typed }}" data-compare-base="{{ bo_compare_base }}"
+              data-compare-base-shop="{{ bo_compare_extra_shop }}" data-saved-base="{{ bo_saved_base }}"
+              data-saved-shop="{{ bo_saved_shop }}"
+            {%- endif -%}
             {%- if bo_gifts_html != blank %} aria-describedby="{{ bo_gifts_id }}"{% endif %}
             {%- if bo_selected %} checked{% endif %}
           >
@@ -328,8 +375,8 @@
                 </span>
                 <span class="nc-bundle__pricing">
                   <span class="nc-bundle__price">{{ bo_price | money }}</span>
-                  {%- if bo_compare > 0 -%}
-                    <s class="nc-bundle__compare"
+                  {%- if bo_compare > 0 or bo_convert -%}
+                    <s class="nc-bundle__compare"{% if bo_compare == 0 %} hidden{% endif %}
                       ><span class="nc-visually-hidden">{{ bo_regular_label }} </span>{{ bo_compare | money }}</s
                     >
                   {%- endif -%}
@@ -360,6 +407,13 @@
         </div>
       {%- endfor -%}
     </fieldset>
+    {%- comment -%}
+      Total of the preselected tier, read by sections/main-product.liquid so the button / sticky bar prices are right
+      at first paint (bundle-offer.js updates them after that). Not printed while amounts still need converting.
+    {%- endcomment -%}
+    {%- unless bo_convert -%}
+      <span hidden data-nc-bundle-total="{{ bo_sel_price }}"></span>
+    {%- endunless -%}
 
     {%- capture bo_addons_html -%}
       {%- for bo_a in (1..3) -%}
@@ -469,11 +523,17 @@
 
           assign bo_key = bo_k | append: 'value'
           assign bo_rw_value = bo[bo_key] | escape
+          assign bo_rw_shop_cents = 0
           if bo_rw_product.id != blank
             assign bo_rw_cents = bo_rw_variant.price | default: bo_rw_product.price
             if bo_rw_cents > 0
               assign bo_rw_value = bo_rw_cents | money
             endif
+          elsif bo_convert and bo_rw_value != blank
+            capture bo_rw_shop_cents
+              render 'bundle-offer-cents', amount: bo[bo_key]
+            endcapture
+            assign bo_rw_shop_cents = bo_rw_shop_cents | strip | plus: 0
           endif
 
           assign bo_key = bo_k | append: 'image'
@@ -495,7 +555,9 @@
             <span class="nc-bundle__reward-label">
               {%- if bo_rw_tag != blank -%}<span>{{ bo_rw_tag | escape }}</span>{%- endif -%}
               {%- if bo_rw_value != blank -%}
-                <s><span class="nc-visually-hidden">{{ bo_regular_label }} </span>{{ bo_rw_value }}</s>
+                <s {%- if bo_rw_shop_cents > 0 %} data-shop-cents="{{ bo_rw_shop_cents }}"{% endif -%}
+                  ><span class="nc-visually-hidden">{{ bo_regular_label }} </span>{{ bo_rw_value }}</s
+                >
               {%- endif -%}
             </span>
           {%- endif -%}

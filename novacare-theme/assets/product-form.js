@@ -472,6 +472,8 @@
           return;
         }
       }
+      // A message about the previous choice (e.g. "You can only add 3...") no longer applies.
+      this.clearError();
       this.setTotal(detail.total_cents);
       this.setDisplayPrice(detail.price_cents, detail.compare_at_cents);
     }

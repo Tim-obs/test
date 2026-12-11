@@ -13,11 +13,16 @@
   - label {String} button label (already translated)
   - hover {String} 'collapse' (default) | 'theme'
   - uppercase {Boolean}, show_price {Boolean} ("Add to cart — $59.99"), show_buy_now {Boolean}
+  - price {Number} optional first-paint price in cents for show_price (the bundle offer's preselected total)
   - fallback {Boolean} hidden form without buttons (section without a buy buttons block; the bundle offer and the
                        quantity input still need a form to link to)
 {%- endcomment -%}
 {%- liquid
   assign bb_variant = variant | default: product.selected_or_first_available_variant
+  assign bb_price = bb_variant.price
+  if price > 0
+    assign bb_price = price
+  endif
   assign bb_label = label
   if bb_label == blank
     assign bb_label = 'products.product.add_to_cart' | t
@@ -49,7 +54,7 @@
           {%- if bb_variant.available -%}{{ bb_label | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
         </span>
         {%- if show_price -%}
-          <span class="nc-atc__price"> &mdash; <span data-nc-atc-price>{{ bb_variant.price | money }}</span></span>
+          <span class="nc-atc__price"> &mdash; <span data-nc-atc-price>{{ bb_price | money }}</span></span>
         {%- endif -%}
       </span>
     </button>

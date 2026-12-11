@@ -72,7 +72,8 @@
   color: var(--nc-color-link);
   font-size: 1.5rem;
   line-height: 1.8;
-  letter-spacing: 0.06rem;
+  /* live: 0.96px at 16px desktop, 0.9px at 15px mobile */
+  letter-spacing: 0.06em;
   text-decoration: none;
 }
 
@@ -187,9 +188,10 @@
   color: var(--nc-color-accent);
 }
 
+/* Live trash glyph is 13 x 14 px (15px icon box with no inner padding); our 24-grid icon needs a 19px box */
 .nc-cart-item--page .nc-cart-item__remove .nc-icon {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.9rem;
+  height: 1.9rem;
 }
 
 .nc-cart-item--page .nc-cart-item__remove:hover {
@@ -216,15 +218,22 @@
   cursor: pointer;
 }
 
+/* Live +/- glyphs are 10 px wide with a ~1.2px stroke */
 .nc-cart-item--page .nc-quantity__button .nc-icon {
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  stroke-width: 1.8;
 }
 
-/* Live disables "-" at quantity 1 (the trash icon removes the line). The value attribute is the server quantity. */
-.nc-cart-item--page .nc-quantity:has(.nc-quantity__input[value='1']) [data-nc-qty-step='-1'] {
+/* Live disables "-" at quantity 1 (the trash icon removes the line). The value attribute is the server quantity;
+   main-cart.js also sets aria-disabled on it and ignores Enter / Space there. On live the button's own tinted
+   background fades with it, so its third of the box is lighter: a white background at 50% gives the same colour. */
+.nc-cart-item--page .nc-quantity:has(.nc-quantity__input[value='1']) [data-nc-qty-step='-1'],
+.nc-cart-item--page [data-nc-qty-step='-1'][aria-disabled='true'] {
   opacity: 0.5;
   pointer-events: none;
+  border-radius: 0.8rem 0 0 0.8rem;
+  background-color: var(--nc-color-background);
 }
 
 .nc-cart-item--page .nc-quantity__input {

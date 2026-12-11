@@ -10,12 +10,19 @@
   - gift cards li.nc-bundle__reward[data-unlock] (+ data-gift-variant-id when a gift product exists);
   - savings line [data-bundle-savings] with [data-bundle-savings-amount];
   - root data: data-section-id, data-variant-id (first available variant), data-skip-cart, data-add-gifts,
-    data-error (fallback message), data-variant-ids (only with "Match tiers to variants").
+    data-error (fallback message), data-variant-ids (only with "Match tiers to variants"), data-shop-currency and
+    data-convert (the customer's currency is not the shop currency).
+
+  Currency (data-convert only): amounts typed in the theme editor are in the shop currency. They are converted once,
+  on connect, with Shopify.currency.rate (the storefront rate, as the bundle app did): [data-shop-cents] texts and each
+  tier's price / compare-at / saved from its data-rule, data-rule-cents, data-regular, data-compare-shop,
+  data-compare-base(-shop), data-saved-base / data-saved-shop parts. Then data-convert is removed (CSS shows them).
 
   Selecting a tier (radio change: click or arrow keys; click on a gift row of another tier; click on a locked card;
   the sticky bar variant dropdown when data-variant-ids is set): toggles .is-selected, the gift links' tabindex, the
-  cards' .is-locked (.is-unlocking runs the unlock animation, not on load, none with reduced motion) and the savings
-  line, then dispatches 'nc:bundle:change' (bubbles) { section_id, total_cents, index, quantity, title,
+  cards' .is-locked (.is-unlocking runs the unlock animation, not on load, none with reduced motion), the savings
+  line and (with data-variant-ids, also on load) the sticky bar dropdown, then dispatches 'nc:bundle:change'
+  (bubbles) { section_id, total_cents, index, quantity, title,
   compare_cents, savings_cents }: the product form shows total_cents in the sticky bar ("Selected bundle total") and in
   the button price.
 
@@ -47,6 +54,15 @@
     return isFinite(n) ? n : 0;
   }
 
+  // Replaces a money text, keeping its visually hidden "Regular price" prefix.
+  function setMoney(el, cents) {
+    if (!el) return;
+    const prefix = el.querySelector('.nc-visually-hidden');
+    el.textContent = '';
+    if (prefix) el.appendChild(prefix);
+    el.appendChild(document.createTextNode(money(cents)));
+  }
+
   class NcBundleOffer extends HTMLElement {
     connectedCallback() {
       this.sectionId = this.getAttribute('data-section-id') || '';
@@ -63,6 +79,7 @@
       document.addEventListener('nc:product:submit', this.onSubmit);
       document.addEventListener('nc:variant:change', this.onVariantChange);
       window.addEventListener('pageshow', this.onPageShow);
+      this.convertCurrency();
       this.restore();
 
       // The product form may be upgraded after this element: send it the state once it exists.
@@ -90,6 +107,41 @@
     get productForm() {
       const form = document.getElementById('ProductForm-' + this.sectionId);
       return this.closest('nc-product-form') || (form && form.closest('nc-product-form')) || null;
+    }
+
+    /* --------------------------------------------------------------- currency */
+    convertCurrency() {
+      if (!this.hasAttribute('data-convert')) return;
+      const info = window.Shopify && window.Shopify.currency;
+      const rate = info && info.active && info.active !== this.getAttribute('data-shop-currency') ? num(info.rate) : 0;
+      if (rate > 0 && rate !== 1) {
+        const convert = (cents) => Math.round(num(cents) * rate);
+        this.querySelectorAll('[data-shop-cents]').forEach((el) => setMoney(el, convert(el.getAttribute('data-shop-cents'))));
+        this.inputs.forEach((input) => {
+          const data = (name) => num(input.getAttribute('data-' + name));
+          const rule = input.getAttribute('data-rule');
+          const regular = data('regular');
+          let price = data('price');
+          if (rule === 'fixed' && data('rule-cents') > 0) price = convert(data('rule-cents'));
+          else if (rule === 'amount') price = regular - convert(data('rule-cents'));
+          price = Math.min(Math.max(price, 0), regular);
+          let compare = data('compare-shop') > 0 ? convert(data('compare-shop')) : data('compare-base') + convert(data('compare-base-shop'));
+          if (compare <= price) compare = 0;
+          const saved = Math.max(0, data('saved-base') - price + convert(data('saved-shop')));
+          input.setAttribute('data-price', price);
+          input.setAttribute('data-compare', compare);
+          input.setAttribute('data-saved', saved);
+
+          const bar = input.closest('.nc-bundle__bar') || this;
+          setMoney(bar.querySelector('.nc-bundle__price'), price);
+          const compareEl = bar.querySelector('.nc-bundle__compare');
+          if (compareEl) {
+            compareEl.hidden = compare <= 0;
+            if (compare > 0) setMoney(compareEl, compare);
+          }
+        });
+      }
+      this.removeAttribute('data-convert');
     }
 
     /* ------------------------------------------------------------------ state */
@@ -144,7 +196,8 @@
       }
 
       this.showError('');
-      if (animate) this.syncVariantSelect(index);
+      // Also on load: the preselected tier and the dropdown must agree before the shopper touches anything.
+      this.syncVariantSelect(index);
       this.emitChange();
     }
 
@@ -197,9 +250,12 @@
       const target = event.target;
       if (!target || !target.closest) return;
 
+      // The radio itself (also the click the browser fires for arrow keys and label clicks) is handled by 'change'.
+      if (target.closest('.nc-bundle__input, .nc-bundle__head')) return;
+
       // A click on a gift row of another tier selects that tier (the gift links only work in the selected tier).
       const bar = target.closest('.nc-bundle__bar');
-      if (bar && !bar.classList.contains('is-selected') && !target.closest('.nc-bundle__head')) {
+      if (bar && !bar.classList.contains('is-selected')) {
         const input = bar.querySelector('.nc-bundle__input');
         if (input) this.select(input, true);
         return;
