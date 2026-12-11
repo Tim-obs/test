@@ -14,7 +14,7 @@
 }
 
 /* Paragraphs take the body size themselves instead of inheriting it: on live a merchant wrapper with font-size:15px
-   (lifevac-review "German Engineered" footer) still had 16px paragraphs on desktop. */
+   (lifevac-review origin footer) still had 16px paragraphs on desktop. */
 :where(.nc-prose) :where(p) {
   font-size: var(--nc-font-body-size);
 }
