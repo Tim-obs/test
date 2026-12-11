@@ -1,0 +1,15 @@
+{%- comment -%}
+  Outputs the cents a gift is worth: the variant's compare-at price when it is higher than its price ($0.00 gift
+  products, tag nc-free-gift, keep their real value there), else the price.
+
+  Parameters:
+  - variant {Object} the gift variant
+  - product {Object} the gift product (price fallback)
+{%- endcomment -%}
+{%- liquid
+  assign gv_cents = variant.price | default: product.price | default: 0
+  if variant.compare_at_price > gv_cents
+    assign gv_cents = variant.compare_at_price
+  endif
+  echo gv_cents
+-%}

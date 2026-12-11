@@ -841,6 +841,15 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
   margin: 0;
 }
 
+.nc-product__gift-only {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(var(--nc-color-text-rgb), 0.05);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 /* --------------------------------------------------------------------------------- 6. Collapsible tabs */
 /* Closed: 55.6px = summary 53.6 (padding 12.5 + 28.6px icon) + 2px divider. Content padding 0 10 10. */
 .nc-product__info > .nc-tab {

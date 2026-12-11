@@ -297,6 +297,38 @@
           excess -= cut;
         });
     });
+    // Free gift products ($0.00, product type "Free gift") stay only as gifts of a bundle line in the cart:
+    // a reward gift needs some bundle line, a tier gift its own bundle line, at most _nc_per gift units per
+    // bundle unit ("gifts/bundle units" at add time). Anything else is removed.
+    var bundleUnits = {};
+    items.forEach(function (item) {
+      var props = item.properties || {};
+      if (isGiftItem(item) || !props._nc_bundle) return;
+      var id = props._nc_bundle_id || 'title:' + props._nc_bundle;
+      bundleUnits[id] = (bundleUnits[id] || 0) + (Number(item.quantity) || 0);
+    });
+    var anyBundle = Object.keys(bundleUnits).length > 0;
+    items.forEach(function (item) {
+      if (String(item.product_type || '').toLowerCase() !== 'free gift') return;
+      var props = item.properties || {};
+      var qty = Number(item.quantity) || 0;
+      var allowed = 0;
+      if (isGiftItem(item) && props._nc_reward) {
+        allowed = anyBundle ? 1 : 0;
+      } else if (isGiftItem(item)) {
+        var units = bundleUnits[props._nc_bundle_id || 'title:' + props._nc_bundle] || 0;
+        allowed = units > 0 ? qty : 0;
+        var per = String(props._nc_per || '').split('/');
+        var g = parseInt(per[0], 10);
+        var m = parseInt(per[1], 10);
+        if (units > 0 && g > 0 && m > 0) allowed = Math.floor((units * g) / m);
+      }
+      var current = updates && Object.prototype.hasOwnProperty.call(updates, item.key) ? updates[item.key] : qty;
+      if (allowed < current) {
+        updates = updates || {};
+        updates[item.key] = Math.max(0, allowed);
+      }
+    });
     return updates;
   }
 

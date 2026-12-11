@@ -128,7 +128,8 @@
       "quantity_increase": "Increase quantity for {{ title }}",
       "variant_label": "Options",
       "sticky_label": "Add {{ title }} to cart",
-      "rating_placeholder": "Rating stars appear here when this product has reviews."
+      "rating_placeholder": "Rating stars appear here when this product has reviews.",
+      "gift_only": "Free gift: included with NovaCare offers, not sold on its own."
     },
     "gallery": {
       "label": "Product media",

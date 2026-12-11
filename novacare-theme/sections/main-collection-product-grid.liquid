@@ -68,6 +68,7 @@
           <h2 class="nc-visually-hidden">{{ 'general.search.products' | t }}</h2>
           <ul class="nc-product-grid nc-main-collection__grid" role="list" style="--nc-cols: {{ pg_cols }}; --nc-cols-mobile: {{ pg_cols_m }};">
             {%- for product in collection.products -%}
+              {%- if product.tags contains 'nc-free-gift' or product.metafields.seo.hidden == 1 -%}{%- continue -%}{%- endif -%}
               {%- liquid
                 assign pg_loading = 'lazy'
                 assign pg_priority = 'auto'

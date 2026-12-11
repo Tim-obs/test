@@ -106,7 +106,10 @@
           assign bo_rw_product = all_products[bo_rw_handle]
         endif
         if bo_rw_product.id != blank
-          assign bo_rw_cents = bo_rw_product.first_available_variant.price | default: bo_rw_product.price
+          capture bo_rw_cents
+            render 'gift-value-cents', variant: bo_rw_product.first_available_variant, product: bo_rw_product
+          endcapture
+          assign bo_rw_cents = bo_rw_cents | strip | plus: 0
           assign bo_rw_typed = 0
         else
           assign bo_key = bo_k | append: 'value'
@@ -244,7 +247,10 @@
               assign bo_g_typed = false
               if bo_g_product.id != blank
                 assign bo_g_variant = bo_g_product.first_available_variant
-                assign bo_g_unit = bo_g_variant.price | default: bo_g_product.price
+                capture bo_g_unit
+                  render 'gift-value-cents', variant: bo_g_variant, product: bo_g_product
+                endcapture
+                assign bo_g_unit = bo_g_unit | strip | plus: 0
                 assign bo_g_value = bo_g_unit | times: bo_g_qty
               else
                 assign bo_key = bo_g | append: 'fallback'
@@ -525,7 +531,10 @@
           assign bo_rw_value = bo[bo_key] | escape
           assign bo_rw_shop_cents = 0
           if bo_rw_product.id != blank
-            assign bo_rw_cents = bo_rw_variant.price | default: bo_rw_product.price
+            capture bo_rw_cents
+              render 'gift-value-cents', variant: bo_rw_variant, product: bo_rw_product
+            endcapture
+            assign bo_rw_cents = bo_rw_cents | strip | plus: 0
             if bo_rw_cents > 0
               assign bo_rw_value = bo_rw_cents | money
             endif

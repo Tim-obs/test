@@ -46,7 +46,12 @@
     endif
     assign cl_bundle = item.properties['_nc_bundle'] | default: ''
     assign cl_bundle_id = item.properties['_nc_bundle_id'] | default: ''
-    assign cl_line_saving = item.original_line_price | minus: item.final_line_price
+    assign cl_line_compare = item.original_line_price
+    # A $0.00 gift product keeps its real value in compare-at: show that value struck through.
+    if cl_is_gift and item.variant.compare_at_price > item.variant.price
+      assign cl_line_compare = item.variant.compare_at_price | times: item.quantity
+    endif
+    assign cl_line_saving = cl_line_compare | minus: item.final_line_price
     assign cl_id = 'NcCartLine-' | append: cl_context | append: '-' | append: cl_index
     assign cl_title = item.product.title | default: item.title
   -%}
@@ -160,7 +165,7 @@
         {%- endif -%}
         <div class="nc-cart-item__totals">
           {%- if cl_line_saving > 0 -%}
-            <s class="nc-cart-item__line-compare"><span class="nc-visually-hidden">{{ 'general.price.regular_price' | t }}</span>{{ item.original_line_price | money }}</s>
+            <s class="nc-cart-item__line-compare"><span class="nc-visually-hidden">{{ 'general.price.regular_price' | t }}</span>{{ cl_line_compare | money }}</s>
           {%- endif -%}
           <span class="nc-cart-item__line-price">
             {%- if item.final_line_price == 0 -%}{{ 'general.cart.free' | t }}{%- else -%}{{ item.final_line_price | money }}{%- endif -%}

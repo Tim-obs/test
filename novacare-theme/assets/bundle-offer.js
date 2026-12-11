@@ -332,7 +332,7 @@
             current = null;
           }
           main.properties._nc_bundle_id = this.bundleId(current, title, main.id);
-          gifts = this.giftItems(input, title, main.properties._nc_bundle_id, current);
+          gifts = this.giftItems(input, title, main.properties._nc_bundle_id, current, main.quantity);
         }
         let cart;
         try {
@@ -375,16 +375,19 @@
     }
 
     // Gift lines of the selected tier + unlocked cards with a product (a card's product only once per cart).
-    giftItems(input, title, bundleId, cart) {
+    // A tier gift line carries _nc_per = "<gift units>/<bundle units>" so the cart can cut its gifts when the
+    // bundle line is reduced (NC.cart.trimGifts).
+    giftItems(input, title, bundleId, cart, bundleQty) {
       const items = [];
       const props = { _nc_gift: '1', _nc_bundle: title, _nc_bundle_id: bundleId };
       const bar = input.closest('.nc-bundle__bar');
       if (bar) {
         bar.querySelectorAll('[data-gift-variant-id]').forEach((row) => {
+          const quantity = Math.max(1, parseInt(row.getAttribute('data-gift-quantity'), 10) || 1);
           items.push({
             id: num(row.getAttribute('data-gift-variant-id')),
-            quantity: Math.max(1, parseInt(row.getAttribute('data-gift-quantity'), 10) || 1),
-            properties: Object.assign({}, props)
+            quantity: quantity,
+            properties: Object.assign({ _nc_per: quantity + '/' + Math.max(1, bundleQty || 1) }, props)
           });
         });
       }
@@ -409,14 +412,14 @@
       return items.filter((item) => item.id);
     }
 
-    // Safety net: gift units that are still charged (their automatic discount is missing) are removed again.
+    // Safety net: gift units that are still charged, or free gifts without their bundle line, are removed again.
     async trimGifts(cart, options) {
       const NC = window.NC;
       const result = await NC.cart.trimGifts(cart, options);
       const trimmed = (result && result.trimmedGifts) || [];
       if (!trimmed.length) return cart;
       console.warn(
-        '[bundle offer] Removed gift lines that were still charged (create the automatic "Buy X get Y" discounts first):',
+        '[bundle offer] Removed gift lines that were charged or had no bundle line:',
         trimmed.map((line) => line.title + (line.to ? ' (' + line.from + ' -> ' + line.to + ')' : ''))
       );
       if (!options.sections || options.sections.length) NC.dispatch('nc:cart:updated', result);

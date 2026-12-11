@@ -12,8 +12,14 @@
   endif
   assign fc_limit = section.settings.products_to_show | default: 4
   assign fc_count = 0
-  for product in fc_collection.products limit: fc_limit
+  for product in fc_collection.products limit: 50
+    if product.tags contains 'nc-free-gift' or product.metafields.seo.hidden == 1
+      continue
+    endif
     assign fc_count = fc_count | plus: 1
+    if fc_count >= fc_limit
+      break
+    endif
   endfor
   assign fc_heading_tag = 'h2'
   assign fc_per_mobile = section.settings.slides_mobile | default: '2' | plus: 0
@@ -48,7 +54,11 @@
       {%- if section.settings.slider_mobile -%}
         <nc-slider class="nc-featured-collection__slider" data-mode="scroll">
           <ul class="nc-featured-collection__list nc-slider__track" role="list" aria-label="{{ section.settings.heading | strip_html | escape }}">
-            {%- for product in fc_collection.products limit: fc_limit -%}
+            {%- assign fc_shown = 0 -%}
+            {%- for product in fc_collection.products limit: 50 -%}
+              {%- if product.tags contains 'nc-free-gift' or product.metafields.seo.hidden == 1 -%}{%- continue -%}{%- endif -%}
+              {%- if fc_shown >= fc_limit -%}{%- break -%}{%- endif -%}
+              {%- assign fc_shown = fc_shown | plus: 1 -%}
               <li class="nc-featured-collection__item">
                 {%- render 'product-card',
                   product: product,
@@ -57,7 +67,7 @@
                   show_quick_add: section.settings.show_quick_add,
                   show_secondary_image: section.settings.show_secondary_image,
                   sizes: fc_sizes,
-                  reveal_index: forloop.index
+                  reveal_index: fc_shown
                 -%}
               </li>
             {%- endfor -%}
@@ -75,7 +85,11 @@
         </nc-slider>
       {%- else -%}
         <ul class="nc-featured-collection__list nc-featured-collection__list--grid" role="list" aria-label="{{ section.settings.heading | strip_html | escape }}">
-          {%- for product in fc_collection.products limit: fc_limit -%}
+          {%- assign fc_shown = 0 -%}
+            {%- for product in fc_collection.products limit: 50 -%}
+              {%- if product.tags contains 'nc-free-gift' or product.metafields.seo.hidden == 1 -%}{%- continue -%}{%- endif -%}
+              {%- if fc_shown >= fc_limit -%}{%- break -%}{%- endif -%}
+              {%- assign fc_shown = fc_shown | plus: 1 -%}
             <li class="nc-featured-collection__item">
               {%- render 'product-card',
                 product: product,
@@ -84,7 +98,7 @@
                 show_quick_add: section.settings.show_quick_add,
                 show_secondary_image: section.settings.show_secondary_image,
                 sizes: fc_sizes,
-                reveal_index: forloop.index
+                reveal_index: fc_shown
               -%}
             </li>
           {%- endfor -%}

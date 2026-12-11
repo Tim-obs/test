@@ -24,7 +24,8 @@ block_order, then settings.
 Guards (exit 1 when one fails, nothing is written):
 - order = "main" + the list order, equal to the live order; the reviews section sits where the live page has it;
 - at most 25 sections per template, block_order consistent with blocks, unique keys;
-- the bundle offer only on product / fire-guard / visor; "Add free gifts to the cart" (add_gifts) OFF everywhere;
+- the bundle offer only on product / fire-guard / visor; "Add free gifts to the cart" (add_gifts) ON, with
+  every gift / reward handle a $0.00 gift product (handle ending in -gift);
   on product.json the offer is limited (only_handles) to the device handles, so the Christmas product shows none;
 - no CA market numbers (CAD prices, the CA fire guard deal) and no fake review counts in any template value;
 - every templateSuffix in novacare-build/tomorrow/products/*.json names a template built here, and the product it
@@ -214,8 +215,12 @@ def guard(name, template):
         problems.append(f'{name}: has a bundle_offer block; only the device, fire guard and visor pages show one')
     for bid, block in offers:
         s = block['settings']
-        if s.get('add_gifts') is not False:
-            problems.append(f'{name}: bundle_offer {bid} add_gifts must be false (got {s.get("add_gifts")!r})')
+        if s.get('add_gifts') is not True:
+            problems.append(f'{name}: bundle_offer {bid} add_gifts must be true (got {s.get("add_gifts")!r})')
+        # Gifts and reward cards add $0.00 gift products (handle ends in -gift, tag nc-free-gift) to the cart.
+        for key, value in sorted(s.items()):
+            if re.fullmatch(r'(tier_\d_gift_\d|reward_\d)_handle', key) and value and not str(value).endswith('-gift'):
+                problems.append(f'{name}: bundle_offer {bid} {key} {value!r} is not a $0 gift product (-gift handle)')
         handles = {h.strip() for h in str(s.get('only_handles') or '').split(',') if h.strip()}
         if name == 'product' and (not handles or not handles <= DEVICE_OFFER_HANDLES):
             problems.append(f'{name}: the device offer must be limited to {sorted(DEVICE_OFFER_HANDLES)} '

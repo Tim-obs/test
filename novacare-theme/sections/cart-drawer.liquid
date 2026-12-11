@@ -89,10 +89,22 @@
               <p class="nc-form-message nc-form-message--error" data-nc-cart-error role="alert" hidden></p>
               <p class="nc-cart-notice" data-nc-cart-notice data-nc-gifts-removed="{{ 'general.cart.gifts_removed' | t | escape }}" role="status"></p>
               <div class="nc-cart-drawer__totals" role="status">
-                {%- if cart.total_discount > 0 -%}
+                {%- liquid
+                  # Savings = discounts + the value of $0.00 gift lines (their compare-at price).
+                  assign cd_savings = cart.total_discount
+                  for cd_item in cart.items
+                    if cd_item.properties['_nc_gift'] != blank and cd_item.variant.compare_at_price > cd_item.variant.price
+                      assign cd_gift_value = cd_item.variant.compare_at_price | times: cd_item.quantity | minus: cd_item.final_line_price
+                      if cd_gift_value > 0
+                        assign cd_savings = cd_savings | plus: cd_gift_value
+                      endif
+                    endif
+                  endfor
+                -%}
+                {%- if cd_savings > 0 -%}
                   <p class="nc-cart-drawer__row nc-cart-drawer__row--savings">
                     <span>{{ 'cart_drawer.savings' | t }}</span>
-                    <span>-{{ cart.total_discount | money }}</span>
+                    <span>-{{ cd_savings | money }}</span>
                   </p>
                 {%- endif -%}
                 <p class="nc-cart-drawer__row nc-cart-drawer__row--subtotal">

@@ -27,12 +27,20 @@
   if bb_label == blank
     assign bb_label = 'products.product.add_to_cart' | t
   endif
+  # Free gift products ($0.00, tag nc-free-gift) come only with an offer: no buttons on their own page.
+  assign bb_gift_only = false
+  if product.tags contains 'nc-free-gift'
+    assign bb_gift_only = true
+  endif
   assign bb_class = 'nc-product__form'
-  if fallback
+  if fallback or bb_gift_only
     assign bb_class = 'nc-product__form nc-product__form--fallback'
   endif
 -%}
-{%- if fallback -%}
+{%- if bb_gift_only and fallback != true -%}
+  <p class="nc-product__gift-only">{{ 'products.product.gift_only' | t }}</p>
+{%- endif -%}
+{%- if fallback or bb_gift_only -%}
   {%- form 'product', product, id: form_id, class: bb_class, data-nc-product-form: '', hidden: 'hidden' -%}
     {%- if with_id -%}<input type="hidden" name="id" value="{{ bb_variant.id }}" data-nc-variant-id>{%- endif -%}
     {%- if with_quantity -%}<input type="hidden" name="quantity" value="1">{%- endif -%}

@@ -17,6 +17,8 @@
   - price {Number} optional first-paint price in cents (the bundle offer's preselected total in "selection" mode)
   - uppercase {Boolean}, hover {String} 'collapse' | 'theme' (same look as the main button)
 {%- endcomment -%}
+{%- comment -%} Free gift products ($0.00, tag nc-free-gift) are not sold on their own: no sticky bar. {%- endcomment -%}
+{%- unless product.tags contains 'nc-free-gift' -%}
 {%- liquid
   assign sa_variant = variant | default: product.selected_or_first_available_variant
   assign sa_price = sa_variant.price
@@ -79,3 +81,4 @@
   </div>
   <p class="nc-sticky-atc__error" data-nc-form-error aria-hidden="true"></p>
 </div>
+{%- endunless -%}
