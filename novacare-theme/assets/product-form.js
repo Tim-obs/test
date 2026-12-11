@@ -15,6 +15,11 @@
   - Otherwise the variant is added with NC.cart.add (line-item properties[...] and selling_plan included), then the
     buy buttons "After adding" setting runs: drawer (NC.cart.open) | cart page | checkout | stay. "Buy it now" always
     goes to checkout. Without window.NC the form is submitted normally (POST /cart/add).
+  - Same-product forms elsewhere on the page: a form[data-nc-follow-main] (content-block "Add to cart" button, e.g.
+    "PROTECT YOUR FAMILY NOW") whose variant id is a variant of this product submits this form instead, with the main
+    button as submitter, so it adds exactly what the main button adds (bundle offer tier, add-ons, skip cart or "After
+    adding"). Its button shares the loading state and its [data-nc-form-error] shows the error. Forms of other products,
+    and every form while the main button is disabled, keep their own add (global.js data-nc-ajax-cart).
 
   Variants: picker (pills / dropdowns), sticky dropdown or el.setVariant(id[, source]) update the form's hidden id, the
   price blocks, the sticky price, the buttons (Sold out / Unavailable), the URL (?variant=, replaceState) and dispatch
@@ -59,6 +64,7 @@
       }
       if (!this.onBundleChange) this.onBundleChange = this.handleBundleChange.bind(this);
       if (!this.onBlockSelect) this.onBlockSelect = this.handleBlockSelect.bind(this);
+      if (!this.onFollowSubmit) this.onFollowSubmit = this.handleFollowSubmit.bind(this);
       if (!this.onPageShow) {
         this.onPageShow = (event) => {
           if (event.persisted) this.setLoading(false);
@@ -66,12 +72,15 @@
       }
       document.addEventListener('nc:bundle:change', this.onBundleChange);
       document.addEventListener('shopify:block:select', this.onBlockSelect);
+      // Capture phase: runs before global.js's data-nc-ajax-cart handler (bubble phase on document) and can stop it.
+      document.addEventListener('submit', this.onFollowSubmit, true);
       window.addEventListener('pageshow', this.onPageShow);
     }
 
     disconnectedCallback() {
       document.removeEventListener('nc:bundle:change', this.onBundleChange);
       document.removeEventListener('shopify:block:select', this.onBlockSelect);
+      document.removeEventListener('submit', this.onFollowSubmit, true);
       window.removeEventListener('pageshow', this.onPageShow);
       this.setStickyVisible(false);
     }
@@ -142,6 +151,7 @@
       this.lastSubmitter = null;
       if (this.busy) return;
       if (submitter && (submitter.disabled || submitter.getAttribute('aria-disabled') === 'true')) return;
+      this.routed = this.pendingRoute || null; // set by handleFollowSubmit for a same-product form elsewhere
 
       const data = new FormData(this.form);
       const variantId = Number(data.get('id')) || (this.variant ? this.variant.id : 0);
@@ -198,6 +208,34 @@
         });
     }
 
+    // A same-product form[data-nc-follow-main] outside this section: submit this form instead (see the header).
+    handleFollowSubmit(event) {
+      const source = event.target;
+      if (!this.form || !this.isConnected || source === this.form) return;
+      if (!source || !source.matches || !source.matches('form[data-nc-follow-main]')) return;
+      const idInput = source.querySelector('input[name="id"]');
+      if (!idInput || !this.findVariant(idInput.value)) return;
+      const atc = this.querySelector('[data-nc-atc]');
+      const mainButton = atc && atc.form === this.form ? atc : null;
+      if (mainButton && mainButton.disabled) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (this.busy) return;
+      this.pendingRoute = { form: source, button: event.submitter || source.querySelector('[type="submit"]') };
+      try {
+        if (typeof this.form.requestSubmit !== 'function') {
+          if (mainButton) mainButton.click();
+          else this.handleSubmit({ preventDefault() {}, submitter: null });
+        } else if (mainButton) {
+          this.form.requestSubmit(mainButton);
+        } else {
+          this.form.requestSubmit();
+        }
+      } finally {
+        this.pendingRoute = null;
+      }
+    }
+
     // After a successful add: 'drawer' (default) | 'cart' | 'checkout' | 'stay'.
     afterAdd(cart, mode) {
       const NC = window.NC || {};
@@ -233,12 +271,28 @@
           button.removeAttribute('aria-busy');
         }
       });
+      const routed = this.routed && this.routed.button;
+      if (routed) {
+        routed.classList.toggle('is-loading', !!loading);
+        if (loading) {
+          routed.setAttribute('aria-busy', 'true');
+          routed.setAttribute('aria-disabled', 'true');
+        } else {
+          routed.removeAttribute('aria-busy');
+          routed.removeAttribute('aria-disabled');
+        }
+      }
     }
 
     showError(message) {
       this.querySelectorAll('[data-nc-form-error]').forEach((el) => {
         el.textContent = message || '';
       });
+      const routedBox = this.routed && this.routed.form && this.routed.form.querySelector('[data-nc-form-error]');
+      if (routedBox) {
+        routedBox.textContent = message || '';
+        routedBox.hidden = !message;
+      }
     }
 
     clearError() {

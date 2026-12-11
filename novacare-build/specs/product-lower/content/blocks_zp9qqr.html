@@ -1,0 +1,46 @@
+{%- comment -%}
+  Shopify-AI generated block "glow button" (live blocks_zp9qqr = same block as home 177608837499b3c7e4).
+  PREFERRED BUILD: the generic `cta-glow` section (home INDEX H) with the JSON in blocks_zp9qqr.md.
+  This file is the fallback for a `custom-liquid` section: the AI block's CSS values verbatim, with the generated
+  hashed class names replaced by short stable ones (ncm-glow-*) and a :focus-visible style added (live has none).
+  Section settings if used: custom-liquid, background blank/#ffffff, paddings 0 / 0 / 0 / 0 (the wrapper has its own 20px).
+{%- endcomment -%}
+<style>
+  .ncm-glow-container { display: block; width: 100%; }
+  .ncm-glow-wrapper { display: flex; justify-content: center; align-items: center; padding: 20px 0; width: 100%; margin: 0 auto; }
+  .ncm-glow-button {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px 40px;
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px #dc2626;
+  }
+  .ncm-glow-button:hover {
+    background-color: #b91c1c;
+    color: #ffffff;
+    box-shadow: 0 0 30px #dc2626;
+    transform: translateY(-2px);
+  }
+  .ncm-glow-button:focus-visible { outline: 2px solid #121212; outline-offset: 4px; }
+  @media screen and (max-width: 749px) {
+    .ncm-glow-wrapper { width: 100%; }
+    .ncm-glow-button { font-size: 16.2px; padding: 14.4px 36.0px; }
+  }
+</style>
+<div class="ncm-glow-container">
+  <div class="ncm-glow-wrapper">
+    <a href="/pages/share-your-life-saved-story" class="ncm-glow-button">
+      Report A Life Saved
+    </a>
+  </div>
+</div>

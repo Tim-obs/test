@@ -1,0 +1,55 @@
+{%- comment -%}
+  Merchant Custom Liquid - "Every Second Counts" (main product page + christmas-gift-service; product.json).
+  Source: live section custom_liquid_9URDYT. Text and CSS values verbatim. Changes:
+  - merchant classes nc-4min-* renamed to ncm-4min-* (no collision with the theme's nc- namespace);
+  - live theme variables var(--font-heading-family) / var(--font-body-family) (do not exist in our theme) replaced by
+    var(--nc-font-heading-family, Poppins, sans-serif) / var(--nc-font-body-family, Poppins, sans-serif);
+  - the section's dead "custom CSS" (.nc-4min-body rules, no matching element on this template) is dropped.
+  Needs Poppins 800 (title) loaded. Section settings: custom-liquid, background #ffffff, paddings 0 / 0 / 0 / 0.
+{%- endcomment -%}
+<style>
+  .ncm-4min-section {
+    box-sizing: border-box;
+    background: #fff;
+    padding: 28px 24px 32px;
+    text-align: center;
+  }
+
+  .ncm-4min-section .ncm-4min-title {
+    margin: 0 0 8px;
+    color: #01396e;
+    font-family: var(--nc-font-heading-family, Poppins, sans-serif);
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: normal;
+    text-transform: none;
+    text-wrap: balance;
+  }
+
+  .ncm-4min-section .ncm-4min-description {
+    max-width: 390px;
+    margin: 0 auto;
+    color: #374151;
+    font-family: var(--nc-font-body-family, Poppins, sans-serif);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-wrap: pretty;
+  }
+
+  .ncm-4min-section .ncm-4min-description strong {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+</style>
+
+<section class="ncm-4min-section" aria-labelledby="ncm-4min-title-{{ section.id }}">
+  <h2 id="ncm-4min-title-{{ section.id }}" class="ncm-4min-title">
+    Every Second Counts
+  </h2>
+  <p class="ncm-4min-description">
+    Without oxygen, permanent brain damage can occur in as little as <strong>4 minutes</strong>.
+  </p>
+</section>

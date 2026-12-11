@@ -1,0 +1,21 @@
+{%- comment -%}
+  Merchant Custom Liquid ncv_guarantee (visor template products/novacare-2-in-1-day-night-anti-glare-visor): "90-Day Money-Back Guarantee" badge, text and support e-mail button (mailto, address kept unchanged).
+  Source: rendered live section (inventory; images already on the Nova CDN). Markup, CSS and script verbatim except:
+  - var(--font-body-family) / var(--font-heading-family) -> var(--nc-font-body-family|--nc-font-heading-family, Poppins, sans-serif);
+  - support@novacareus.com e-mail kept (CONVENTIONS).
+  Section settings: custom-liquid, background #ffffff, paddings 0 / 0 / 0 / 0.
+{%- endcomment -%}
+    <style>
+.ncv{--n:#FFFFFF;--b:#FFC629;--bg:#0B0B0B;--y:#FFC629;--ink:#0B0B0B;--card:#161616;--line:rgba(255,198,41,.35);font-family:var(--nc-font-body-family, Poppins, sans-serif);color:var(--n)}
+.ncv-wrap{padding:56px 18px;max-width:1100px;margin:0 auto}
+.ncv-h{margin:0 0 14px;text-align:center;text-transform:uppercase;font-weight:900;letter-spacing:.4px;line-height:1.15;font-size:clamp(26px,4.6vw,44px);color:#FFFFFF;font-family:var(--nc-font-heading-family, Poppins, sans-serif)}
+.ncv-h mark{background:none;color:var(--y);padding:0;border-radius:0}
+.ncv-sub{text-align:center;max-width:680px;margin:0 auto 26px;font-size:17px;line-height:1.55;color:#C9CED6}
+.ncv-img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid var(--line)}
+</style><section class="ncv" style="background:#141414"><div class="ncv-wrap" style="text-align:center">
+<div style="display:inline-flex;align-items:center;justify-content:center;width:120px;height:120px;border-radius:50%;background:var(--ink);color:var(--y);font-weight:900;line-height:1;flex-direction:column;border:6px solid var(--y);margin-bottom:18px"><span style="font-size:40px">90</span><span style="font-size:12px;letter-spacing:1px">DAY</span><span style="font-size:10px;letter-spacing:1px;color:#fff">GUARANTEE</span></div>
+<h2 class="ncv-h">90-Day <mark>Money-Back</mark> Guarantee</h2>
+<p class="ncv-sub">Not happy with it, or did it arrive damaged or defective? Contact us within 90 days of delivery with your order number and we'll help you with a return or refund.</p>
+<a href="mailto:support@novacareus.com" style="display:inline-block;background:var(--b);color:var(--ink);font-weight:800;padding:14px 28px;border-radius:999px;text-decoration:none">support@novacareus.com</a>
+</div></section>
+  

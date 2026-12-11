@@ -1,0 +1,303 @@
+{%- comment -%}
+  Merchant Custom Liquid - fire-guard FAQ (red theme, 8 cards: TRUST & VERIFICATION, PRODUCT AUTHENTICITY, SAFETY & COMPLIANCE (CE),
+  EASY INSTALLATION, WHERE TO USE, SERVICE LIFE, SHIPPING & DELIVERY, RISK-FREE). Same component as the main FAQ with
+  --qna-red #ca2424 / icon #e04b4b. Texts verbatim. Changes (same as the main FAQ):
+  - "novacareus.com" links -> href "/" with text "novahcare.us" (cards 1 and 2); warranty link stays /pages/register-warranty;
+  - .qna-q font var -> var(--nc-font-heading-family, Poppins, sans-serif) + letter-spacing normal; .qna-icon flex 0 0 40px;
+    .qna-grid align-items start; grid id per section;
+  - stray </em> at the end of card 7 removed.
+  Needs Poppins 700 + 800. Section settings: custom-liquid, background #ffffff, paddings 0 / 0 / 0 / 0.
+{%- endcomment -%}
+    <section class="qna-wrap">
+  <div class="qna-head">
+    <div class="qna-pill">EVERYTHING YOU NEED TO KNOW</div>
+    <h2 class="qna-title">You've Got Questions. We've Got Answers.</h2>
+    <p class="qna-sub">No fine print. No confusion. Just the facts.</p>
+  </div>
+
+  <div class="qna-grid" id="qnaGrid-{{ section.id }}">
+
+    <!-- Item 1 - TRUST & VERIFICATION (open by default) -->
+    <article class="qna-card is-open">
+      <div class="qna-tag">TRUST &amp; VERIFICATION</div>
+      <button class="qna-q" type="button" aria-expanded="true">
+        <span>I saw a similar device elsewhere. Is it the same thing?</span>
+        <span class="qna-icon" aria-hidden="true">×</span>
+      </button>
+      <div class="qna-a">
+        <p>NovaCare™ Fire Guard is only available at <a href="/" style="color:#ca2424;font-weight:700;text-decoration:underline;">novahcare.us</a>. Devices that look similar are not the same. When a fire starts inside your electrical panel, you have seconds — a counterfeit device may trigger too late, or not at all. And by then, the fire is already spreading to nearby flammable materials. A fire suppression device only gets one chance to work. All genuine NovaCare™ Fire Guard units are hand-inspected, CE-certified, and backed by our full warranty. Verify your purchase <a href="/pages/register-warranty" style="color:#ca2424;font-weight:700;text-decoration:underline;">here</a>.</p>
+      </div>
+    </article>
+
+    <!-- Item 2 - PRODUCT AUTHENTICITY -->
+    <article class="qna-card">
+      <div class="qna-tag">PRODUCT AUTHENTICITY</div>
+      <button class="qna-q" type="button" aria-expanded="false">
+        <span>How do I know my Fire Guard is genuine?</span>
+        <span class="qna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="qna-a">
+        <p>Every genuine NovaCare™ Fire Guard is hand-inspected, CE-certified, and only sold through our official store at <a href="/" style="color:var(--qna-red);font-weight:700;text-decoration:underline;">novahcare.us</a>. You can verify your purchase and register your warranty <a href="/pages/register-warranty" style="color:#ca2424;font-weight:700;text-decoration:underline;">here</a>. If your device was not purchased from novahcare.us, it is not a genuine NovaCare™ product — and we cannot guarantee its safety or performance.</p>
+      </div>
+    </article>
+
+    <!-- Item 3 - SAFETY & COMPLIANCE (CE) -->
+    <article class="qna-card">
+      <div class="qna-tag">SAFETY &amp; COMPLIANCE</div>
+      <button class="qna-q" type="button" aria-expanded="false">
+        <span>Is the NovaCare™ Fire Guard certified?</span>
+        <span class="qna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="qna-a">
+        <p><strong>Yes.</strong> The NovaCare™ Fire Guard is CE certified (Certificate No. 0P260410.YSEUW92) and conforms to <strong>international safety standards for aerosol fire extinguishing systems</strong>.</p>
+      </div>
+    </article>
+
+    <!-- Item 4 - EASY INSTALLATION -->
+    <article class="qna-card">
+      <div class="qna-tag">EASY INSTALLATION</div>
+      <button class="qna-q" type="button" aria-expanded="false">
+        <span>Do I need an electrician to install it?</span>
+        <span class="qna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="qna-a">
+        <p><strong>No electrician. No tools. No wiring.</strong> Just peel the 3M adhesive backing and stick it inside your electrical panel or above the area you want to protect. Installation takes 30 seconds — then it stands guard 24/7 on its own.</p>
+      </div>
+    </article>
+
+    <!-- Item 5 - WHERE TO USE -->
+    <article class="qna-card">
+      <div class="qna-tag">WHERE TO USE</div>
+      <button class="qna-q" type="button" aria-expanded="false">
+        <span>Where should I install it?</span>
+        <span class="qna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="qna-a">
+        <p>Anywhere electrical fires start: <strong>breaker panels, fuse boxes, garages, server &amp; media cabinets, EV charger areas, and behind large appliances.</strong> Most homes start with one on the main electrical panel — the #1 source of residential electrical fires — then add more for the garage and car.</p>
+      </div>
+    </article>
+
+    <!-- Item 6 - SERVICE LIFE -->
+    <article class="qna-card">
+      <div class="qna-tag">SERVICE LIFE</div>
+      <button class="qna-q" type="button" aria-expanded="false">
+        <span>Does it expire?</span>
+        <span class="qna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="qna-a">
+        <p>Fire Guard is maintenance-free for its entire <strong>10-year service life</strong> — no refills, no inspections, no batteries. Built with a <strong>corrosion-, rust-, and mold-resistant</strong> housing, it holds up in garages, basements, and humid spaces where other devices break down. Freezing winters or blazing summers — it works the same, standing guard <strong>365 days a year</strong>. Install it once and forget it. We recommend replacing it after 10 years to guarantee full performance.</p>
+      </div>
+    </article>
+
+    <!-- Item 7 - SHIPPING -->
+    <article class="qna-card">
+      <div class="qna-tag">SHIPPING &amp; DELIVERY</div>
+      <button class="qna-q" type="button" aria-expanded="false">
+        <span>How long does shipping take?</span>
+        <span class="qna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="qna-a">
+        <p>Orders are processed within 2 business days. Most orders are delivered within 10 business days, depending on your location. Once shipped, you'll receive a tracking number to follow your order.</p>
+      </div>
+    </article>
+
+    <!-- Item 8 - RISK-FREE -->
+    <article class="qna-card">
+      <div class="qna-tag">RISK-FREE</div>
+      <button class="qna-q" type="button" aria-expanded="false">
+        <span>What if it doesn't work for me?</span>
+        <span class="qna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="qna-a">
+        <p><strong>90-day money-back guarantee.</strong> Install it, live with the peace of mind, and if you're not completely satisfied, return it within 90 days for a full refund. Protecting your home should never feel like a risk.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<style>
+:root{
+  --qna-red: #ca2424;
+  --qna-ink: #0f172a;
+  --qna-muted: #64748b;
+}
+
+.qna-wrap{
+  padding: 68px 18px;
+  background:
+    radial-gradient(circle at 50% 5%, rgba(202,36,36,.12), transparent 55%),
+    linear-gradient(180deg, rgba(202,36,36,.03), transparent 40%);
+}
+
+.qna-head{
+  max-width: 980px;
+  margin: 0 auto 28px;
+  text-align:center;
+}
+
+.qna-pill{
+  display:inline-block;
+  font-size: 12px;
+  letter-spacing: .08em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(202,36,36,.12);
+  color: var(--qna-red);
+  font-weight: 800;
+}
+
+.qna-title{
+  margin: 14px 0 10px;
+  font-size: 44px;
+  line-height: 1.05;
+  color: var(--qna-ink);
+}
+
+.qna-sub{
+  margin:0;
+  color: var(--qna-muted);
+  font-size: 16px;
+}
+
+.qna-grid{
+  max-width: 980px;
+  margin: 0 auto;
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start; /* FIX: closed neighbour of an open card is stretched on live */
+}
+
+.qna-card{
+  background:#fff;
+  border: 1px solid rgba(202,36,36,.18);
+  border-radius: 18px;
+  padding: 16px 16px 14px;
+  box-shadow: 0 8px 24px rgba(2,6,23,.06);
+  transition: all .25s ease;
+}
+
+.qna-card.is-open{
+  border-color: var(--qna-red);
+  box-shadow:
+    0 18px 44px rgba(202,36,36,.22),
+    inset 4px 0 0 var(--qna-red);
+}
+
+.qna-tag{
+  font-size: 12px;
+  letter-spacing: .14em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--qna-red);
+  margin-bottom: 6px;
+}
+
+.qna-q{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  text-align:left;
+  border:0;
+  background:transparent;
+  padding: 5px 0;
+  cursor:pointer;
+  font-family: var(--nc-font-heading-family, Poppins, sans-serif);
+  letter-spacing: normal; /* FIX: base.css makes buttons inherit the body letter-spacing */
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--qna-ink);
+  line-height: 1.25;
+  transition: color .25s ease;
+}
+
+.qna-icon{
+  flex: 0 0 40px; /* FIX: live icons are squeezed next to long questions */
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  background: #e04b4b;
+  color:#ffffff;
+  font-size:20px;
+  font-weight:700;
+  box-shadow: 0 6px 18px rgba(224,75,75,.35);
+  transition: all .25s ease;
+}
+
+.qna-card.is-open .qna-icon{
+  background: var(--qna-red);
+  color: #fff;
+  transform: rotate(180deg);
+}
+
+.qna-a{
+  display:none;
+  padding-top: 10px;
+  color:#334155;
+  font-size: 14px;
+  line-height: 1.65;
+  border-top: 1px solid rgba(15,23,42,.08);
+  margin-top: 10px;
+}
+
+.qna-card.is-open .qna-a{ display:block; }
+
+@media (hover:hover){
+  .qna-card:hover{
+    border-color: rgba(202,36,36,.55);
+    box-shadow: 0 14px 36px rgba(202,36,36,.16);
+  }
+}
+
+@media (max-width: 900px){
+  .qna-title{font-size: 34px;}
+  .qna-grid{grid-template-columns: 1fr;}
+}
+</style>
+
+<script>
+(function(){
+  const grid = document.getElementById('qnaGrid-{{ section.id }}');
+  if(!grid) return;
+
+  const cards = Array.from(grid.querySelectorAll('.qna-card'));
+
+  function closeAll(){
+    cards.forEach(c=>{
+      c.classList.remove('is-open');
+      const btn = c.querySelector('.qna-q');
+      const icon = c.querySelector('.qna-icon');
+      if(btn) btn.setAttribute('aria-expanded','false');
+      if(icon) icon.textContent = '+';
+    });
+  }
+
+  cards.forEach(c=>{
+    const isOpen = c.classList.contains('is-open');
+    const btn = c.querySelector('.qna-q');
+    const icon = c.querySelector('.qna-icon');
+    if(btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if(icon) icon.textContent = isOpen ? '×' : '+';
+  });
+
+  cards.forEach(card=>{
+    const btn = card.querySelector('.qna-q');
+    btn && btn.addEventListener('click', ()=>{
+      const isOpen = card.classList.contains('is-open');
+      closeAll();
+      if(!isOpen){
+        card.classList.add('is-open');
+        btn.setAttribute('aria-expanded','true');
+        const icon = card.querySelector('.qna-icon');
+        if(icon) icon.textContent = '×';
+      }
+    });
+  });
+})();
+</script>
+  

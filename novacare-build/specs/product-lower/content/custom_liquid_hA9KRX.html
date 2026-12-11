@@ -1,0 +1,21 @@
+{%- comment -%}
+  Merchant Custom Liquid - "One Button. VS Old Technology." (product page, before the "It's 2026" video).
+  Source: live section custom_liquid_hA9KRX. Content and CSS values verbatim; ONLY change: the merchant class names
+  nc-vs-header / nc-vs-title / nc-line / nc-vs-word were renamed to ncm-vs-header / ncm-vs-title / ncm-line / ncm-vs-word
+  so they can never collide with the theme's own nc- namespace.
+  Theme dependencies: h2 base rule (heading font = Poppins, needs weight 900).
+  Section settings: custom-liquid, background #ffffff, paddings 0 / 0 / 0 / 0.
+{%- endcomment -%}
+<style>
+  .ncm-vs-header {
+    padding: 0px 24px 20px; text-align: center; }
+  .ncm-vs-title { margin: 0; text-transform: uppercase; font-weight: 900; letter-spacing: .6px; line-height: 1.25; font-size: clamp(26px, 5.2vw, 68px); background: linear-gradient(180deg,#01396E 0%,#0A4F8A 55%,#1B6FAE 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; }
+  .ncm-vs-title .ncm-line { display: block; }
+  .ncm-vs-word { background: linear-gradient(180deg, #c0392b 0%, #ef4444 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; margin-right: 6px; }
+</style>
+<div class="ncm-vs-header">
+  <h2 class="ncm-vs-title">
+    <span class="ncm-line" style="font-size: clamp(28px, 8vw, 90px);">One Button.</span>
+    <span class="ncm-line" style="white-space:nowrap;"><span class="ncm-vs-word">VS</span>Old Technology.</span>
+  </h2>
+</div>

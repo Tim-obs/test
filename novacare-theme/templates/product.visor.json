@@ -2,13 +2,475 @@
   "sections": {
     "main": {
       "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_override": "",
+            "only_handles": "",
+            "size_desktop": 39,
+            "size_mobile": 28
+          }
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "hide_when_offer": false,
+            "size_desktop": 25,
+            "size_mobile": 25,
+            "show_compare": true,
+            "show_sale_badge": false,
+            "note": "",
+            "only_handles": ""
+          }
+        },
+        "checks": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<style>.ncv-checks{list-style:none;margin:6px 0 4px;padding:0}.ncv-checks li{position:relative;padding:5px 0 5px 32px;font-size:16px;font-weight:600;color:#FFFFFF}.ncv-checks li:before{content:\"✓\";position:absolute;left:0;top:5px;width:22px;height:22px;border-radius:50%;background:#FFC629;color:#0B0B0B;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}.ncv-checks mark{background:#FFC629;color:#0B0B0B;padding:0 4px;border-radius:3px}</style>\n<ul class=\"ncv-checks\"><li><mark>Grey lens</mark> tames low, blinding sun</li><li><mark>Amber lens</mark> softens oncoming headlights after dark</li><li>Clips onto most car, SUV &amp; truck sun visors</li></ul>",
+            "only_handles": ""
+          }
+        },
+        "protect_label": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div style=\"display:flex;justify-content:space-between;align-items:center;margin:14px 0 -6px;font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.4px;color:#FFFFFF\">Protect your order <span style=\"font-weight:600;text-transform:none;color:#9CA3AF;font-size:13px\">Optional</span></div>",
+            "only_handles": ""
+          }
+        },
+        "offer": {
+          "type": "bundle_offer",
+          "settings": {
+            "heading": "BUNDLE & SAVE",
+            "only_handles": "novacare-2-in-1-day-night-anti-glare-visor",
+            "preselected_tier": "2",
+            "skip_cart": true,
+            "add_gifts": false,
+            "sync_variants": true,
+            "tier_1_enable": true,
+            "tier_1_quantity": 1,
+            "tier_1_title": "1 Visor",
+            "tier_1_subtitle": "Clear vision, day & night",
+            "tier_1_badge": "",
+            "tier_1_badge_bg": "#1F4F7A",
+            "tier_1_badge_text": "#FFFFFF",
+            "tier_1_price_rule": "none",
+            "tier_1_price_value": "",
+            "tier_1_compare": "",
+            "tier_1_gift_1_label": "",
+            "tier_1_gift_1_handle": "",
+            "tier_1_gift_1_quantity": 1,
+            "tier_1_gift_1_fallback": "",
+            "tier_1_gift_1_in_compare": false,
+            "tier_1_gift_2_label": "",
+            "tier_1_gift_2_handle": "",
+            "tier_1_gift_2_quantity": 1,
+            "tier_1_gift_2_fallback": "",
+            "tier_1_gift_2_in_compare": false,
+            "tier_1_gift_3_label": "",
+            "tier_1_gift_3_handle": "",
+            "tier_1_gift_3_quantity": 1,
+            "tier_1_gift_3_fallback": "",
+            "tier_1_gift_3_in_compare": false,
+            "tier_2_enable": true,
+            "tier_2_quantity": 2,
+            "tier_2_title": "2 Visors",
+            "tier_2_subtitle": "Driver + passenger covered",
+            "tier_2_badge": "MOST POPULAR",
+            "tier_2_badge_bg": "#FFC72C",
+            "tier_2_badge_text": "#000000",
+            "tier_2_price_rule": "fixed",
+            "tier_2_price_value": "59.99",
+            "tier_2_compare": "",
+            "tier_2_gift_1_label": "",
+            "tier_2_gift_1_handle": "",
+            "tier_2_gift_1_quantity": 1,
+            "tier_2_gift_1_fallback": "",
+            "tier_2_gift_1_in_compare": false,
+            "tier_2_gift_2_label": "",
+            "tier_2_gift_2_handle": "",
+            "tier_2_gift_2_quantity": 1,
+            "tier_2_gift_2_fallback": "",
+            "tier_2_gift_2_in_compare": false,
+            "tier_2_gift_3_label": "",
+            "tier_2_gift_3_handle": "",
+            "tier_2_gift_3_quantity": 1,
+            "tier_2_gift_3_fallback": "",
+            "tier_2_gift_3_in_compare": false,
+            "tier_3_enable": true,
+            "tier_3_quantity": 3,
+            "tier_3_title": "3 Visors",
+            "tier_3_subtitle": "Every car in the family",
+            "tier_3_badge": "BEST VALUE",
+            "tier_3_badge_bg": "#FFC72C",
+            "tier_3_badge_text": "#000000",
+            "tier_3_price_rule": "fixed",
+            "tier_3_price_value": "74.99",
+            "tier_3_compare": "",
+            "tier_3_gift_1_label": "",
+            "tier_3_gift_1_handle": "",
+            "tier_3_gift_1_quantity": 1,
+            "tier_3_gift_1_fallback": "",
+            "tier_3_gift_1_in_compare": false,
+            "tier_3_gift_2_label": "",
+            "tier_3_gift_2_handle": "",
+            "tier_3_gift_2_quantity": 1,
+            "tier_3_gift_2_fallback": "",
+            "tier_3_gift_2_in_compare": false,
+            "tier_3_gift_3_label": "",
+            "tier_3_gift_3_handle": "",
+            "tier_3_gift_3_quantity": 1,
+            "tier_3_gift_3_fallback": "",
+            "tier_3_gift_3_in_compare": false,
+            "addon_1_handle": "",
+            "addon_1_title": "",
+            "addon_1_description": "",
+            "addon_1_price": "",
+            "addon_1_checked": false,
+            "addon_2_handle": "",
+            "addon_2_title": "",
+            "addon_2_description": "",
+            "addon_2_price": "",
+            "addon_2_checked": false,
+            "addon_3_handle": "",
+            "addon_3_title": "",
+            "addon_3_description": "",
+            "addon_3_price": "",
+            "addon_3_checked": false,
+            "rewards_heading": "🎁 Our gift to your peace of mind",
+            "reward_1_title": "Lifetime Warranty",
+            "reward_1_locked_title": "Locked",
+            "reward_1_image": "shopify://shop_images/1_0ef1b788-42ab-4aa8-922e-718a3c81e296.jpg",
+            "reward_1_icon": "shield",
+            "reward_1_tag": "FREE",
+            "reward_1_value": "$49.99",
+            "reward_1_unlock": "1",
+            "reward_1_handle": "free-2-years-warranty",
+            "reward_1_in_savings": true,
+            "reward_2_title": "Free shipping",
+            "reward_2_locked_title": "Locked",
+            "reward_2_icon": "truck",
+            "reward_2_tag": "FREE",
+            "reward_2_value": "",
+            "reward_2_unlock": "2",
+            "reward_2_handle": "",
+            "reward_2_in_savings": false,
+            "reward_3_title": "",
+            "reward_3_locked_title": "Locked",
+            "reward_3_icon": "gift",
+            "reward_3_tag": "FREE",
+            "reward_3_value": "",
+            "reward_3_unlock": "3",
+            "reward_3_handle": "",
+            "reward_3_in_savings": false,
+            "show_savings": false,
+            "savings_text": "You're saving [amount] on this order",
+            "savings_icon": "check",
+            "color_accent": "#FFC72C",
+            "color_bar": "#1A1A1A",
+            "color_bar_selected": "#1A1A1A",
+            "color_heading": "#FFC72C",
+            "color_title": "#FFFFFF",
+            "color_subtitle": "#FFFFFF",
+            "color_compare": "#9A9A9A",
+            "color_gift": "#5F4E1F",
+            "color_gift_text": "#FFFFFF",
+            "color_gift_selected": "#FFC72C",
+            "color_gift_selected_text": "#000000",
+            "color_pill": "#FFC72C",
+            "color_pill_text": "#000000",
+            "color_reward_locked_border": "#3A3A3A",
+            "color_lock": "#667085",
+            "color_savings_bg": "#F5FCF7",
+            "color_savings_border": "#457757",
+            "color_savings_text": "#1B5933",
+            "color_savings_amount": "#000000",
+            "border_opacity": 30,
+            "heading_size": 14,
+            "title_size": 20,
+            "subtitle_size": 14,
+            "pill_size": 12,
+            "spacing": 100,
+            "radius": 8
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "hide": false,
+            "picker_type": "pills",
+            "hide_when_offer": true
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "label": "",
+            "show_price": true,
+            "uppercase": true,
+            "show_buy_now": false,
+            "after_add": "drawer",
+            "hover": "collapse"
+          }
+        },
+        "trust": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<style>.ncv-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}.ncv-trust div{background:#161616;border:1px solid rgba(255,198,41,.35);border-radius:10px;padding:10px 6px;text-align:center;font-size:12.5px;font-weight:700;color:#FFFFFF;line-height:1.3}.ncv-trust span{display:block;font-size:20px;margin-bottom:2px}</style>\n<div class=\"ncv-trust\"><div><span>🔒</span>Secure checkout</div><div><span>🚚</span>Tracked shipping</div><div><span>↩️</span>90-day money-back guarantee</div></div>",
+            "only_handles": ""
+          }
+        },
+        "eta": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<style>.ncv-eta{display:flex;gap:10px;align-items:center;border:1.5px dashed #FFC629;border-radius:10px;padding:10px 12px;margin:10px 0 6px;font-size:14.5px;color:#C9CED6;background:#161616}.ncv-eta b{color:#FFC629}</style>\n<div class=\"ncv-eta\"><span style=\"font-size:22px\">📦</span><div>Order today and most orders arrive by <b data-ncv-eta>—</b>. Tracking is emailed as soon as it ships.</div></div>\n<script>(function(){var d=new Date(),n=0;while(n<12){d.setDate(d.getDate()+1);var w=d.getDay();if(w!==0&&w!==6)n++;}var el=document.querySelectorAll('[data-ncv-eta]');for(var i=0;i<el.length;i++){el[i].textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}})();</script>",
+            "only_handles": ""
+          }
+        },
+        "tab_shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping",
+            "icon_image": "shopify://shop_images/delivery_truck_speed_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg",
+            "icon": "truck",
+            "content": "<p>🚚 Orders are processed within 2 business days. Most orders are delivered within 10 business days, depending on your location. Once your order ships, you'll receive a tracking number by email.<br><br>📩 Questions? support@novacareus.com</p>",
+            "content_html": "",
+            "open": false,
+            "only_handles": "",
+            "style": "custom",
+            "color_tab_background": "#161616",
+            "color_tab_heading": "#FFFFFF",
+            "color_tab_text": "#C9CED6",
+            "color_tab_border": "#2E2E2E",
+            "color_tab_active": "#FFC629",
+            "color_tab_icon": "#FFC629"
+          }
+        },
+        "tab_box": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's In The Box",
+            "icon_image": "shopify://shop_images/shopping_bag_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg",
+            "icon": "box",
+            "content": "<p>📦 <strong>In the box:</strong> 1 NovaCare visor with a grey day lens, an amber night lens and a spring clip<br>📏 <strong>Lens size:</strong> 12.6 × 4.7 in (32 × 12 cm) each<br>🚗 <strong>Fit:</strong> clips onto the sun visor of most cars, SUVs and trucks<br>👓 <strong>Works with prescription glasses</strong></p>",
+            "content_html": "",
+            "open": false,
+            "only_handles": "",
+            "style": "custom",
+            "color_tab_background": "#161616",
+            "color_tab_heading": "#FFFFFF",
+            "color_tab_text": "#C9CED6",
+            "color_tab_border": "#2E2E2E",
+            "color_tab_active": "#FFC629",
+            "color_tab_icon": "#FFC629"
+          }
+        },
+        "tab_howto": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "How To Use",
+            "icon_image": "shopify://shop_images/delivery_truck_speed_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg",
+            "icon": "info",
+            "content": "<p>1️⃣ Slide the spring clip over your car's sun visor.<br>2️⃣ Bright sun? Flip the <strong>grey lens</strong> down.<br>3️⃣ After dark, lift the grey lens and lower the <strong>amber lens</strong>.<br>4️⃣ Fold both lenses flat when you don't need them.<br>⚠️ <strong>Never use the grey lens at night.</strong></p>",
+            "content_html": "",
+            "open": false,
+            "only_handles": "",
+            "style": "custom",
+            "color_tab_background": "#161616",
+            "color_tab_heading": "#FFFFFF",
+            "color_tab_text": "#C9CED6",
+            "color_tab_border": "#2E2E2E",
+            "color_tab_active": "#FFC629",
+            "color_tab_icon": "#FFC629"
+          }
+        },
+        "tab_guarantee": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "90-Day Money-Back Guarantee",
+            "icon_image": "shopify://shop_images/delivery_truck_speed_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg",
+            "icon": "return",
+            "content": "<p>↩️ We offer a 90-day return policy from the date of delivery. If you're not satisfied for any reason, or your visor arrives damaged or defective, email support@novacareus.com with your order number and we'll help you with a return or refund.</p>",
+            "content_html": "",
+            "open": false,
+            "only_handles": "",
+            "style": "custom",
+            "color_tab_background": "#161616",
+            "color_tab_heading": "#FFFFFF",
+            "color_tab_text": "#C9CED6",
+            "color_tab_border": "#2E2E2E",
+            "color_tab_active": "#FFC629",
+            "color_tab_icon": "#FFC629"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "rating",
+        "price",
+        "checks",
+        "protect_label",
+        "offer",
+        "variant_picker",
+        "buy_buttons",
+        "trust",
+        "eta",
+        "tab_shipping",
+        "tab_box",
+        "tab_howto",
+        "tab_guarantee"
+      ],
       "settings": {
+        "media_width": "55",
+        "column_gap": 50,
+        "info_max_width": 600,
+        "sticky_columns": true,
+        "sticky_top": 30,
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 36,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 16,
+        "media_ratio": "square",
+        "media_radius": 12,
+        "show_thumbnails": true,
+        "thumbnails_per_view": 5,
+        "mobile_full_bleed": true,
+        "mobile_arrows": true,
+        "mobile_dots": true,
+        "sticky_atc": true,
+        "sticky_atc_image": true,
+        "sticky_atc_variant_select": true,
+        "sticky_atc_select_labels": "",
+        "sticky_atc_price": "selection",
+        "color_background": "#0B0B0B",
+        "color_text": "#C9CED6",
+        "color_heading": "#FFFFFF",
+        "color_accent": "#FFC629",
+        "color_border": "#2E2E2E",
+        "color_button": "#FFC629",
+        "color_button_text": "#0B0B0B"
+      }
+    },
+    "ncv_slider": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n/* Visor page CSS (live: in the main section). Dark page behind every section; the reviews section stays white. */\n#MainContent{background:#0B0B0B}\n[id^=\"shopify-section-\"][id$=\"__17746812050cae0cb9\"]{background:#FFFFFF}\n</style>\n    <style>\n.ncvba{--y:#FFC629;--ink:#0B0B0B;background:#0B0B0B;font-family:var(--nc-font-body-family, Poppins, sans-serif);color:#fff}\n.ncvba-wrap{max-width:1100px;margin:0 auto;padding:56px 18px}\n.ncvba-eyebrow{display:table;margin:0 auto 12px;background:var(--y);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:999px}\n.ncvba-h{margin:0 0 10px;text-align:center;text-transform:uppercase;font-weight:900;letter-spacing:.4px;line-height:1.15;font-size:clamp(26px,4.6vw,44px);color:#fff;font-family:var(--nc-font-heading-family, Poppins, sans-serif)}\n.ncvba-h span{color:var(--y)}\n.ncvba-sub{text-align:center;max-width:640px;margin:0 auto 24px;font-size:17px;line-height:1.55;color:#C9CED6}\n.ncvba-box{position:relative;max-width:820px;margin:0 auto;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,198,41,.45);box-shadow:0 14px 40px rgba(0,0,0,.6);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--pos:50%}\n.ncvba-layer{position:absolute;inset:0;overflow:hidden}\n.ncvba-layer img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}\n.ncvba-crop img{width:100%;left:0%;top:0%}\n.ncvba-full img{width:100%;height:100%;left:0;top:0;object-fit:cover}\n.ncvba-after.ncvba-sim img{filter:brightness(.6) contrast(1.5) saturate(1.25)}\n.ncvba-after.ncvba-sim:after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,26,.35),rgba(20,22,26,.05) 60%);mix-blend-mode:multiply}\n.ncvba-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0);z-index:2}\n.ncvba-tag{position:absolute;top:14px;z-index:4;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;pointer-events:none}\n.ncvba-tag--b{left:14px;background:rgba(11,11,11,.78);color:#fff;border:1px solid rgba(255,255,255,.25)}\n.ncvba-tag--a{right:14px;background:var(--y);color:var(--ink)}\n.ncvba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--y);z-index:3;pointer-events:none;box-shadow:0 0 12px rgba(255,198,41,.6)}\n/* Hidden on live: the paid theme hides every empty div (div:empty{display:none}), so this glowing divider line never\n   shows there (measured: display none). Kept hidden to match; delete this rule to show it. */\n.ncvba-line{display:none}\n.ncvba-handle{position:absolute;top:50%;left:var(--pos);z-index:5;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--y);color:var(--ink);border:3px solid #0B0B0B;box-shadow:0 0 0 2px var(--y),0 8px 22px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;cursor:ew-resize;padding:0;touch-action:none}\n.ncvba-handle:focus-visible{outline:3px solid #fff;outline-offset:3px}\n.ncvba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;z-index:1;pointer-events:none}\n.ncvba-hint{text-align:center;margin:14px 0 0;font-size:13px;color:#9CA3AF;letter-spacing:.04em}\n@media(max-width:749px){.ncvba-wrap{padding:40px 14px}.ncvba-handle{width:46px;height:46px;margin:-23px 0 0 -23px}.ncvba-tag{font-size:11px;top:10px}.ncvba-tag--b{left:10px}.ncvba-tag--a{right:10px}}\n</style>\n<section class=\"ncvba\"><div class=\"ncvba-wrap\">\n<div class=\"ncvba-eyebrow\">Slide to see the effect</div>\n<h2 class=\"ncvba-h\">Slide To See <span>The Difference</span></h2>\n<p class=\"ncvba-sub\">Drag the handle to compare blinding oncoming headlights through a bare windshield with the view through the NovaCare amber night lens.</p>\n<div class=\"ncvba-box\" data-ncvba>\n  <div class=\"ncvba-layer ncvba-after ncvba-crop\"><img src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/ncv-slider-night-after.jpg?width=1600\" alt=\"Night view through the NovaCare amber night lens\" loading=\"lazy\" width=\"1600\" height=\"1000\"></div>\n  <div class=\"ncvba-layer ncvba-before ncvba-crop\"><img src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/ncv-slider-night-before.jpg?width=1600\" alt=\"Blinding headlight glare through a bare windshield\" loading=\"lazy\" width=\"1600\" height=\"1000\"></div>\n  <span class=\"ncvba-tag ncvba-tag--b\">Without Visor</span>\n  <span class=\"ncvba-tag ncvba-tag--a\">With NovaCare Visor</span>\n  <div class=\"ncvba-line\" aria-hidden=\"true\"></div>\n  <button type=\"button\" class=\"ncvba-handle\" role=\"slider\" aria-label=\"Drag to compare without and with the visor\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"50\" aria-valuetext=\"50% without visor\">\n    <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 7l-5 5 5 5M16 7l5 5-5 5\"/></svg>\n  </button>\n  <input class=\"ncvba-range\" type=\"range\" min=\"0\" max=\"100\" value=\"50\" step=\"1\" tabindex=\"-1\" aria-hidden=\"true\">\n</div>\n<p class=\"ncvba-hint\">⟷ Drag or use the arrow keys</p>\n</div></section>\n<script>\n(function(){\n  var boxes=document.querySelectorAll('[data-ncvba]:not([data-ncvba-ready])');\n  Array.prototype.forEach.call(boxes,function(box){\n    box.setAttribute('data-ncvba-ready','1');\n    var handle=box.querySelector('.ncvba-handle'),range=box.querySelector('.ncvba-range'),pos=50,drag=false;\n    function set(p){pos=Math.max(0,Math.min(100,p));box.style.setProperty('--pos',pos+'%');handle.setAttribute('aria-valuenow',Math.round(pos));handle.setAttribute('aria-valuetext',Math.round(pos)+'% without visor');if(range)range.value=Math.round(pos);}\n    function fromX(x){var r=box.getBoundingClientRect();set((x-r.left)/r.width*100);}\n    if(window.PointerEvent){\n      box.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;drag=true;fromX(e.clientX);if(e.target===handle||e.pointerType==='mouse'){try{box.setPointerCapture(e.pointerId);}catch(_){} } });\n      box.addEventListener('pointermove',function(e){if(drag)fromX(e.clientX);});\n      ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){box.addEventListener(t,function(){drag=false;});});\n    }else{\n      box.addEventListener('mousedown',function(e){drag=true;fromX(e.clientX);e.preventDefault();});\n      window.addEventListener('mousemove',function(e){if(drag)fromX(e.clientX);});\n      window.addEventListener('mouseup',function(){drag=false;});\n      box.addEventListener('touchstart',function(e){drag=true;fromX(e.touches[0].clientX);},{passive:true});\n      box.addEventListener('touchmove',function(e){if(drag)fromX(e.touches[0].clientX);},{passive:true});\n      box.addEventListener('touchend',function(){drag=false;});\n    }\n    handle.addEventListener('keydown',function(e){var k=e.key,s=e.shiftKey?10:2;if(k==='ArrowLeft'||k==='ArrowDown'){set(pos-s);e.preventDefault();}else if(k==='ArrowRight'||k==='ArrowUp'){set(pos+s);e.preventDefault();}else if(k==='Home'){set(0);e.preventDefault();}else if(k==='End'){set(100);e.preventDefault();}});\n    if(range)range.addEventListener('input',function(){set(+range.value);});\n    set(50);\n  });\n})();\n</script>\n  \n",
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "ncv_see": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "    <style>\n.ncv{--n:#FFFFFF;--b:#FFC629;--bg:#0B0B0B;--y:#FFC629;--ink:#0B0B0B;--card:#161616;--line:rgba(255,198,41,.35);font-family:var(--nc-font-body-family, Poppins, sans-serif);color:var(--n)}\n.ncv-wrap{padding:56px 18px;max-width:1100px;margin:0 auto}\n.ncv-h{margin:0 0 14px;text-align:center;text-transform:uppercase;font-weight:900;letter-spacing:.4px;line-height:1.15;font-size:clamp(26px,4.6vw,44px);color:#FFFFFF;font-family:var(--nc-font-heading-family, Poppins, sans-serif)}\n.ncv-h mark{background:none;color:var(--y);padding:0;border-radius:0}\n.ncv-sub{text-align:center;max-width:680px;margin:0 auto 26px;font-size:17px;line-height:1.55;color:#C9CED6}\n.ncv-img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid var(--line)}\n</style><section class=\"ncv\" style=\"background:#141414\"><div class=\"ncv-wrap\">\n<h2 class=\"ncv-h\">See It <mark>In The Car</mark></h2>\n<p class=\"ncv-sub\">Clip it on, flip the lens you need, and fold it away when you're done. That's the whole setup.</p><img src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/03.jpg?width=1400\" alt=\"NovaCare™ 2-in-1 Day &amp; Night Anti-Glare Visor\" srcset=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/03.jpg?width=352 352w, https://cdn.shopify.com/s/files/1/0868/9988/4268/files/03.jpg?width=832 832w, https://cdn.shopify.com/s/files/1/0868/9988/4268/files/03.jpg?width=1200 1200w, https://cdn.shopify.com/s/files/1/0868/9988/4268/files/03.jpg?width=1400 1400w\" width=\"1400\" height=\"1400\" loading=\"lazy\" class=\"ncv-img\"></div></section>\n  \n",
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "ncv_faq": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "    <section class=\"vqna-wrap\">\n  <div class=\"vqna-head\">\n    <div class=\"vqna-pill\">EVERYTHING YOU NEED TO KNOW</div>\n    <h2 class=\"vqna-title\">You've Got Questions. <span>We've Got Answers.</span></h2>\n    <p class=\"vqna-sub\">No fine print. No confusion. Just the facts.</p>\n  </div>\n  <div class=\"vqna-grid\" id=\"vqnaGrid-{{ section.id }}\">\n    <article class=\"vqna-card is-open\">\n      <div class=\"vqna-tag\">FIT</div>\n      <button class=\"vqna-q\" type=\"button\" aria-expanded=\"true\">\n        <span>Will it fit my car?</span>\n        <span class=\"vqna-icon\" aria-hidden=\"true\">×</span>\n      </button>\n      <div class=\"vqna-a\"><p>It clips onto the factory sun visor of most cars, SUVs and pickup trucks. Extra-thick visors, or visors with a large built-in screen or mirror housing, may be too wide for the clip.</p></div>\n    </article>\n    <article class=\"vqna-card\">\n      <div class=\"vqna-tag\">FAST DELIVERY</div>\n      <button class=\"vqna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>How long does shipping take?</span>\n        <span class=\"vqna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"vqna-a\"><p>Orders are processed within 2 business days. Most orders are delivered within 10 business days, depending on where you live. You'll get a tracking number by email as soon as your order ships.</p></div>\n    </article>\n    <article class=\"vqna-card\">\n      <div class=\"vqna-tag\">PEACE OF MIND</div>\n      <button class=\"vqna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>What if my visor arrives damaged?</span>\n        <span class=\"vqna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"vqna-a\"><p>You're covered by our 90-day money-back guarantee. Email <a href=\"mailto:support@novacareus.com\">support@novacareus.com</a> with your order number and a quick photo, and we'll send a replacement or refund you.</p></div>\n    </article>\n    <article class=\"vqna-card\">\n      <div class=\"vqna-tag\">GLASSES</div>\n      <button class=\"vqna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>Can I use it if I wear glasses?</span>\n        <span class=\"vqna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"vqna-a\"><p>Yes. The visor mounts on your car, not on your face, so it works the same with prescription glasses.</p></div>\n    </article>\n    <article class=\"vqna-card\">\n      <div class=\"vqna-tag\">EASE OF USE</div>\n      <button class=\"vqna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>How long does it take to install?</span>\n        <span class=\"vqna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"vqna-a\"><p>About 10 seconds. Slide the spring clip over your sun visor, then flip down the lens you need. No tools, no adhesive.</p></div>\n    </article>\n    <article class=\"vqna-card\">\n      <div class=\"vqna-tag\">DAY &amp; NIGHT</div>\n      <button class=\"vqna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>Can I use the grey lens at night?</span>\n        <span class=\"vqna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"vqna-a\"><p>No. The grey lens is for daytime sun only. After dark, use the amber lens or fold both lenses up.</p></div>\n    </article>\n    <article class=\"vqna-card\">\n      <div class=\"vqna-tag\">SAFE DRIVING</div>\n      <button class=\"vqna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>Will it block my view of the road?</span>\n        <span class=\"vqna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"vqna-a\"><p>You look through the lens, not around it, and both lenses fold flat against your sun visor when you don't need them. Always position it so it never blocks your view of the road, and check your local rules on visor accessories.</p></div>\n    </article>\n    <article class=\"vqna-card\">\n      <div class=\"vqna-tag\">BUNDLES</div>\n      <button class=\"vqna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>Which bundle should I choose?</span>\n        <span class=\"vqna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"vqna-a\"><p>One visor covers a single driver. Two is our most popular pick, one for the driver and one for the passenger. Three is the best value if you want one in every car in the household.</p></div>\n    </article>\n    <article class=\"vqna-card\">\n      <div class=\"vqna-tag\">SUPPORT</div>\n      <button class=\"vqna-q\" type=\"button\" aria-expanded=\"false\">\n        <span>How do I contact NovaCare?</span>\n        <span class=\"vqna-icon\" aria-hidden=\"true\">+</span>\n      </button>\n      <div class=\"vqna-a\"><p>Email <a href=\"mailto:support@novacareus.com\">support@novacareus.com</a> with your order number and we'll get back to you as quickly as we can.</p></div>\n    </article>\n  </div>\n</section>\n<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Will it fit my car?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It clips onto the factory sun visor of most cars, SUVs and pickup trucks. Extra-thick visors, or visors with a large built-in screen or mirror housing, may be too wide for the clip.\"}}, {\"@type\": \"Question\", \"name\": \"How long does shipping take?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Orders are processed within 2 business days. Most orders are delivered within 10 business days, depending on where you live. You'll get a tracking number by email as soon as your order ships.\"}}, {\"@type\": \"Question\", \"name\": \"What if my visor arrives damaged?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You're covered by our 90-day money-back guarantee. Email support@novacareus.com with your order number and a quick photo, and we'll send a replacement or refund you.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use it if I wear glasses?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The visor mounts on your car, not on your face, so it works the same with prescription glasses.\"}}, {\"@type\": \"Question\", \"name\": \"How long does it take to install?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"About 10 seconds. Slide the spring clip over your sun visor, then flip down the lens you need. No tools, no adhesive.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use the grey lens at night?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The grey lens is for daytime sun only. After dark, use the amber lens or fold both lenses up.\"}}, {\"@type\": \"Question\", \"name\": \"Will it block my view of the road?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You look through the lens, not around it, and both lenses fold flat against your sun visor when you don't need them. Always position it so it never blocks your view of the road, and check your local rules on visor accessories.\"}}, {\"@type\": \"Question\", \"name\": \"Which bundle should I choose?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One visor covers a single driver. Two is our most popular pick, one for the driver and one for the passenger. Three is the best value if you want one in every car in the household.\"}}, {\"@type\": \"Question\", \"name\": \"How do I contact NovaCare?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Email support@novacareus.com with your order number and we'll get back to you as quickly as we can.\"}}]}</script>\n<style>\n.vqna-wrap{--y:#FFC629;--bg:#0B0B0B;--card:#161616;--txt:#C9CED6;padding:64px 18px;background:radial-gradient(circle at 50% 0%,rgba(255,198,41,.12),transparent 55%),var(--bg);font-family:var(--nc-font-body-family, Poppins, sans-serif)}\n.vqna-head{max-width:980px;margin:0 auto 28px;text-align:center}\n.vqna-pill{display:inline-block;font-size:12px;letter-spacing:.08em;padding:8px 14px;border-radius:999px;background:rgba(255,198,41,.15);color:var(--y);font-weight:800}\n.vqna-title{margin:14px 0 10px;font-size:44px;line-height:1.05;color:#fff;font-family:var(--nc-font-heading-family, Poppins, sans-serif)}\n.vqna-title span{color:var(--y)}\n.vqna-sub{margin:0;color:var(--txt);font-size:16px}\n.vqna-grid{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}\n.vqna-card{background:var(--card);border:1px solid rgba(255,198,41,.2);border-radius:18px;padding:16px 16px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:all .25s ease}\n.vqna-card.is-open{border-color:var(--y);box-shadow:0 18px 44px rgba(255,198,41,.16),inset 4px 0 0 var(--y)}\n.vqna-tag{font-size:12px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--y);margin-bottom:6px}\n/* FIX: base.css makes buttons inherit the body letter-spacing; live buttons keep the UA letter-spacing normal */\n.vqna-q{letter-spacing:normal;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:0;background:transparent;padding:5px 0;cursor:pointer;font-family:var(--nc-font-heading-family, Poppins, sans-serif);font-size:22px;font-weight:800;color:#fff;line-height:1.25}\n.vqna-icon{flex:0 0 40px;width:40px;height:40px;border-radius:999px;display:grid;place-items:center;background:var(--y);color:#0B0B0B;font-size:20px;font-weight:800;box-shadow:0 6px 18px rgba(255,198,41,.3);transition:all .25s ease}\n.vqna-card.is-open .vqna-icon{background:#fff;transform:rotate(180deg)}\n.vqna-a{display:none;padding-top:10px;margin-top:10px;border-top:1px solid rgba(255,255,255,.08);color:var(--txt);font-size:15px;line-height:1.65}\n.vqna-a p{margin:0}\n.vqna-a a{color:var(--y);font-weight:700;text-decoration:underline}\n.vqna-card.is-open .vqna-a{display:block}\n@media (hover:hover){.vqna-card:hover{border-color:rgba(255,198,41,.6)}}\n@media (max-width:900px){.vqna-title{font-size:32px}.vqna-grid{grid-template-columns:1fr}.vqna-q{font-size:19px}}\n/* Visor page only: black-gold footer. Live used the paid theme's footer selectors and its footer-group divider id;\n   mapped here to our theme: .nc-footer* (class names checked against sections/footer.liquid, 2026-12-11) and the footer-group divider. */\n.nc-footer{background-color:#0B0B0B !important;background-image:none !important;--nc-footer-bg:#0B0B0B} /* live's border-top:2px solid #FFC629 is left out: the paid theme's own footer rule hid it, so live shows no gold line */\n.nc-footer .nc-footer__heading{color:#FFC629 !important}\n.nc-footer,.nc-footer p,.nc-footer .nc-footer__text,.nc-footer .nc-footer__copyright,.nc-footer .nc-footer__copyright a{color:#C9CED6 !important}\n.nc-footer .nc-footer__link{color:#E6E8EC !important}\n.nc-footer .nc-footer__link:hover{color:#FFC629 !important}\n.shopify-section-group-footer-group .nc-divider{color:#0B0B0B !important}\n</style>\n<script>\n(function(){\n  var grid=document.getElementById('vqnaGrid-{{ section.id }}'); if(!grid||grid.dataset.ready) return; grid.dataset.ready='1';\n  var cards=[].slice.call(grid.querySelectorAll('.vqna-card'));\n  function set(c,o){c.classList.toggle('is-open',o);var b=c.querySelector('.vqna-q'),i=c.querySelector('.vqna-icon');if(b)b.setAttribute('aria-expanded',o?'true':'false');if(i)i.textContent=o?'×':'+';}\n  cards.forEach(function(c){var b=c.querySelector('.vqna-q');b&&b.addEventListener('click',function(){var w=c.classList.contains('is-open');cards.forEach(function(x){set(x,false)});if(!w)set(c,true);});});\n})();\n</script>\n  \n",
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "ncv_daynight": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "    <style>\n.ncv{--n:#FFFFFF;--b:#FFC629;--bg:#0B0B0B;--y:#FFC629;--ink:#0B0B0B;--card:#161616;--line:rgba(255,198,41,.35);font-family:var(--nc-font-body-family, Poppins, sans-serif);color:var(--n)}\n.ncv-wrap{padding:56px 18px;max-width:1100px;margin:0 auto}\n.ncv-h{margin:0 0 14px;text-align:center;text-transform:uppercase;font-weight:900;letter-spacing:.4px;line-height:1.15;font-size:clamp(26px,4.6vw,44px);color:#FFFFFF;font-family:var(--nc-font-heading-family, Poppins, sans-serif)}\n.ncv-h mark{background:none;color:var(--y);padding:0;border-radius:0}\n.ncv-sub{text-align:center;max-width:680px;margin:0 auto 26px;font-size:17px;line-height:1.55;color:#C9CED6}\n.ncv-img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid var(--line)}\n</style><style>\n.ncv-2col{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}\n@media(max-width:749px){.ncv-2col{grid-template-columns:1fr;gap:20px}}\n.ncv-lens{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);color:#C9CED6;border-radius:12px;padding:14px 16px;margin:0 0 10px;box-shadow:0 2px 10px rgba(0,0,0,.06)}\n.ncv-lens b{display:block;color:#FFFFFF;font-size:17px;font-weight:900;text-transform:uppercase}\n.ncv-dot{flex:0 0 34px;height:34px;border-radius:50%}\n</style>\n<section class=\"ncv\" style=\"background:var(--bg)\"><div class=\"ncv-wrap\"><div class=\"ncv-2col\">\n<div>\n<h2 class=\"ncv-h\" style=\"text-align:left\">Grey Lens By Day. <mark>Amber Lens</mark> At Night.</h2>\n<p style=\"font-size:17px;line-height:1.6;color:#C9CED6;margin:0 0 18px\">Low sun on the morning commute, high beams on the drive home. One visor handles both: drop the grey lens when the sun is in your eyes, swap to the amber lens after dark, and fold them both flat when you don't need them.</p>\n<div class=\"ncv-lens\"><span class=\"ncv-dot\" style=\"background:linear-gradient(135deg,#4b5563,#9ca3af)\"></span><div><b>Grey day lens</b>Takes the harsh edge off low sun and windshield glare.</div></div>\n<div class=\"ncv-lens\"><span class=\"ncv-dot\" style=\"background:linear-gradient(135deg,#f59e0b,#fde68a)\"></span><div><b>Amber night lens</b>Softens the glare from oncoming headlights and wet roads.</div></div>\n</div>\n<div><img src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/04.jpg?width=1200\" alt=\"NovaCare™ 2-in-1 Day &amp; Night Anti-Glare Visor\" srcset=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/04.jpg?width=352 352w, https://cdn.shopify.com/s/files/1/0868/9988/4268/files/04.jpg?width=832 832w, https://cdn.shopify.com/s/files/1/0868/9988/4268/files/04.jpg?width=1200 1200w\" width=\"1200\" height=\"1200\" loading=\"lazy\" class=\"ncv-img\"></div>\n</div></div></section>\n  \n",
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "ncv_guarantee": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "    <style>\n.ncv{--n:#FFFFFF;--b:#FFC629;--bg:#0B0B0B;--y:#FFC629;--ink:#0B0B0B;--card:#161616;--line:rgba(255,198,41,.35);font-family:var(--nc-font-body-family, Poppins, sans-serif);color:var(--n)}\n.ncv-wrap{padding:56px 18px;max-width:1100px;margin:0 auto}\n.ncv-h{margin:0 0 14px;text-align:center;text-transform:uppercase;font-weight:900;letter-spacing:.4px;line-height:1.15;font-size:clamp(26px,4.6vw,44px);color:#FFFFFF;font-family:var(--nc-font-heading-family, Poppins, sans-serif)}\n.ncv-h mark{background:none;color:var(--y);padding:0;border-radius:0}\n.ncv-sub{text-align:center;max-width:680px;margin:0 auto 26px;font-size:17px;line-height:1.55;color:#C9CED6}\n.ncv-img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid var(--line)}\n</style><section class=\"ncv\" style=\"background:#141414\"><div class=\"ncv-wrap\" style=\"text-align:center\">\n<div style=\"display:inline-flex;align-items:center;justify-content:center;width:120px;height:120px;border-radius:50%;background:var(--ink);color:var(--y);font-weight:900;line-height:1;flex-direction:column;border:6px solid var(--y);margin-bottom:18px\"><span style=\"font-size:40px\">90</span><span style=\"font-size:12px;letter-spacing:1px\">DAY</span><span style=\"font-size:10px;letter-spacing:1px;color:#fff\">GUARANTEE</span></div>\n<h2 class=\"ncv-h\">90-Day <mark>Money-Back</mark> Guarantee</h2>\n<p class=\"ncv-sub\">Not happy with it, or did it arrive damaged or defective? Contact us within 90 days of delivery with your order number and we'll help you with a return or refund.</p>\n<a href=\"mailto:support@novacareus.com\" style=\"display:inline-block;background:var(--b);color:var(--ink);font-weight:800;padding:14px 28px;border-radius:999px;text-decoration:none\">support@novacareus.com</a>\n</div></section>\n  \n",
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "ncv_compare": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "    <style>\n.ncv{--n:#FFFFFF;--b:#FFC629;--bg:#0B0B0B;--y:#FFC629;--ink:#0B0B0B;--card:#161616;--line:rgba(255,198,41,.35);font-family:var(--nc-font-body-family, Poppins, sans-serif);color:var(--n)}\n.ncv-wrap{padding:56px 18px;max-width:1100px;margin:0 auto}\n.ncv-h{margin:0 0 14px;text-align:center;text-transform:uppercase;font-weight:900;letter-spacing:.4px;line-height:1.15;font-size:clamp(26px,4.6vw,44px);color:#FFFFFF;font-family:var(--nc-font-heading-family, Poppins, sans-serif)}\n.ncv-h mark{background:none;color:var(--y);padding:0;border-radius:0}\n.ncv-sub{text-align:center;max-width:680px;margin:0 auto 26px;font-size:17px;line-height:1.55;color:#C9CED6}\n.ncv-img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid var(--line)}\n</style><style>\n.ncv-vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;margin:22px auto 0}\n.ncv-vs>div{border-radius:14px;padding:18px}\n.ncv-vs h3{margin:0 0 10px;font-size:18px;font-weight:900;text-transform:uppercase}\n.ncv-vs ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.5}\n.ncv-vs li{padding:4px 0}\n@media(max-width:480px){.ncv-vs{grid-template-columns:1fr}}\n</style>\n<section class=\"ncv\" style=\"background:#141414\"><div class=\"ncv-wrap\">\n<h2 class=\"ncv-h\">Without It vs. <mark>With NovaCare</mark></h2>\n<p class=\"ncv-sub\">When the sun sits low, the whole windshield turns white. The grey lens cuts that glare down so you can see the road again, without driving one-handed behind your palm.</p><img src=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/05_75d91a5d-8462-4ecd-a506-d22911f2e9f7.jpg?width=1400\" alt=\"NovaCare™ 2-in-1 Day &amp; Night Anti-Glare Visor\" srcset=\"https://cdn.shopify.com/s/files/1/0868/9988/4268/files/05_75d91a5d-8462-4ecd-a506-d22911f2e9f7.jpg?width=352 352w, https://cdn.shopify.com/s/files/1/0868/9988/4268/files/05_75d91a5d-8462-4ecd-a506-d22911f2e9f7.jpg?width=832 832w, https://cdn.shopify.com/s/files/1/0868/9988/4268/files/05_75d91a5d-8462-4ecd-a506-d22911f2e9f7.jpg?width=1200 1200w, https://cdn.shopify.com/s/files/1/0868/9988/4268/files/05_75d91a5d-8462-4ecd-a506-d22911f2e9f7.jpg?width=1400 1400w\" width=\"1400\" height=\"1400\" loading=\"lazy\" class=\"ncv-img\"><div class=\"ncv-vs\">\n<div style=\"background:#1C1C1C;color:#C9CED6;border:1px solid #2E2E2E\"><h3 style=\"color:#F87171\">✕ Without</h3><ul><li>Squinting into low sun</li><li>Hand up to block glare</li><li>Blinded by high beams</li><li>Tired, strained eyes</li></ul></div>\n<div style=\"background:var(--card);color:#FFFFFF;border:1.5px solid var(--y)\"><h3 style=\"color:var(--y)\">✓ With NovaCare</h3><ul><li>Grey lens for bright sun</li><li>Both hands on the wheel</li><li>Amber lens for headlights</li><li>More relaxed drives</li></ul></div>\n</div>\n</div></section>\n  \n",
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "ncv_reviews_h": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "    <style>\n.ncv{--n:#FFFFFF;--b:#FFC629;--bg:#0B0B0B;--y:#FFC629;--ink:#0B0B0B;--card:#161616;--line:rgba(255,198,41,.35);font-family:var(--nc-font-body-family, Poppins, sans-serif);color:var(--n)}\n.ncv-wrap{padding:56px 18px;max-width:1100px;margin:0 auto}\n.ncv-h{margin:0 0 14px;text-align:center;text-transform:uppercase;font-weight:900;letter-spacing:.4px;line-height:1.15;font-size:clamp(26px,4.6vw,44px);color:#FFFFFF;font-family:var(--nc-font-heading-family, Poppins, sans-serif)}\n.ncv-h mark{background:none;color:var(--y);padding:0;border-radius:0}\n.ncv-sub{text-align:center;max-width:680px;margin:0 auto 26px;font-size:17px;line-height:1.55;color:#C9CED6}\n.ncv-img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid var(--line)}\n</style><section class=\"ncv\" style=\"background:var(--bg)\"><div class=\"ncv-wrap\" style=\"padding-bottom:10px\">\n<h2 class=\"ncv-h\">What Drivers <mark>Are Saying</mark></h2>\n</div></section>\n  \n",
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "17746812050cae0cb9": {
+      "type": "reviews",
+      "settings": {
+        "max_width": 1080,
+        "initial_count": 4,
+        "per_page": 4,
+        "show_distribution": true,
+        "show_sort": true,
+        "show_photos": true,
+        "show_item_type": true,
+        "show_replies": true,
+        "truncate_lines": 0,
+        "write_review_mode": "form",
+        "write_review_heading": "Your honest rating helps the next family decide before they ever need it.",
+        "write_review_new_tab": false,
+        "color_stars": "#EBBF20",
+        "color_text": "#000000",
+        "color_card": "#FFFFFF",
+        "color_card_hover": "#F8F8F8",
+        "color_verified": "#1F4F7A",
+        "color_reply": "#73777B",
+        "color_button_border": "#E8E8E8",
+        "color_button_hover": "#E8E8E8",
+        "color_bar": "#7A7A7A",
+        "color_track": "#F5F5F5",
+        "padding_top": 20,
+        "padding_bottom": 10
       }
     }
   },
   "order": [
-    "main"
+    "main",
+    "ncv_slider",
+    "ncv_see",
+    "ncv_faq",
+    "ncv_daynight",
+    "ncv_guarantee",
+    "ncv_compare",
+    "ncv_reviews_h",
+    "17746812050cae0cb9"
   ]
 }

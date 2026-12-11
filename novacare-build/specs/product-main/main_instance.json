@@ -1,0 +1,402 @@
+{
+  "type": "main-product",
+  "settings": {
+    "media_width": "55",
+    "column_gap": 50,
+    "info_max_width": 600,
+    "sticky_columns": true,
+    "sticky_top": 30,
+    "padding_top": 36,
+    "padding_bottom": 36,
+    "padding_top_mobile": 0,
+    "padding_bottom_mobile": 16,
+    "media_ratio": "square",
+    "media_radius": 12,
+    "show_thumbnails": true,
+    "thumbnails_per_view": 5,
+    "mobile_full_bleed": true,
+    "mobile_arrows": true,
+    "mobile_dots": true,
+    "sticky_atc": true,
+    "sticky_atc_image": true,
+    "sticky_atc_variant_select": false,
+    "sticky_atc_select_labels": "",
+    "sticky_atc_price": "unit"
+  },
+  "blocks": {
+    "media_1": {
+      "type": "media_image",
+      "settings": {
+        "image": "shopify://shop_images/Product_Hero_Image_2.jpg",
+        "alt": "NovaCare anti-choking device with a clear face mask attached, shown on a white background with promotional text reading 'World's First One Button Anti-Choking Device' and 'Engineered in Germany'.",
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "media_2": {
+      "type": "media_image",
+      "settings": {
+        "image": "shopify://shop_images/vs_0919906b-0bd2-4761-8ef2-c049daa32795.png",
+        "alt": "",
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "media_3": {
+      "type": "media_image",
+      "settings": {
+        "image": "shopify://shop_images/vs_2_33a8ed43-6440-479f-8c5e-d98acc001bbb.png",
+        "alt": "Medical alert message about brain damage and ambulance response time on a black background.",
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "media_4": {
+      "type": "media_image",
+      "settings": {
+        "image": "shopify://shop_images/vs_3_c81717f7-c5c9-45cc-8142-a66a77dc9fb7.png",
+        "alt": "Child using a NovaCare device in a living room with text about its quick use.",
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "media_5": {
+      "type": "media_video",
+      "settings": {
+        "video_url": "https://cdn.shopify.com/videos/c/vp/354b43f57ab74285adb91d4b52d1fc8c/354b43f57ab74285adb91d4b52d1fc8c.HD-1080p-2.5Mbps-104727762.mp4",
+        "video_hls_url": "https://cdn.shopify.com/videos/c/vp/354b43f57ab74285adb91d4b52d1fc8c/354b43f57ab74285adb91d4b52d1fc8c.m3u8",
+        "video_poster": "shopify://shop_images/8520a9148d8e49dfb2a1a836118dbe38.thumbnail.0000000000.jpg",
+        "alt": "",
+        "autoplay": false,
+        "loop": false,
+        "muted": false,
+        "controls": false,
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "media_6": {
+      "type": "media_image",
+      "settings": {
+        "image": "shopify://shop_images/vs_eaedb05e-094e-41b7-b898-6b14bb83349c.png",
+        "alt": "",
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "media_7": {
+      "type": "media_image",
+      "settings": {
+        "image": "shopify://shop_images/CERTIFIED_BY_BV_2.png",
+        "alt": "",
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "media_8": {
+      "type": "media_image",
+      "settings": {
+        "image": "shopify://shop_images/CERTIFIED_BY_BV.png",
+        "alt": "",
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "media_9": {
+      "type": "media_image",
+      "settings": {
+        "image": "shopify://shop_images/vs_2_1.png",
+        "alt": "",
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "media_10": {
+      "type": "media_image",
+      "settings": {
+        "image": "shopify://shop_images/vs_3_1.png",
+        "alt": "",
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "media_11": {
+      "type": "media_image",
+      "settings": {
+        "image": "shopify://shop_images/NovaCare_Festive_Product_Collection_71d27dd6-03cb-495f-8573-6cdfd5be6329.jpg",
+        "alt": "",
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "media_12": {
+      "type": "media_image",
+      "settings": {
+        "image": "shopify://shop_images/Storage_f8f925ff-10c6-4ff1-b307-96cc6764bea7.png",
+        "alt": "",
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "media_13": {
+      "type": "media_image",
+      "settings": {
+        "image": "shopify://shop_images/doctor_review_1_60066fff-8d84-4404-84a1-a715c91e7c5c.png",
+        "alt": "",
+        "only_handles": "novacare-anti-choking-device"
+      }
+    },
+    "title": {
+      "type": "title",
+      "settings": {
+        "title_override": "NovaCare™ One-Button Anti-Choking Device",
+        "only_handles": "novacare-anti-choking-device",
+        "size_desktop": 39,
+        "size_mobile": 28
+      }
+    },
+    "rating": {
+      "type": "rating",
+      "settings": {}
+    },
+    "price": {
+      "type": "price",
+      "settings": {
+        "hide_when_offer": true,
+        "size_desktop": 25,
+        "size_mobile": 25,
+        "show_compare": true,
+        "show_sale_badge": false,
+        "note": "",
+        "only_handles": ""
+      }
+    },
+    "promo_image": {
+      "type": "image",
+      "settings": {
+        "image": "shopify://shop_images/ChatGPT_Image_Jun_1_2026_11_49_23_PM.jpg",
+        "alt": "Buy now, pay later: 0% interest installments with Shop Pay",
+        "link": "",
+        "width": 100,
+        "alignment": "left",
+        "radius": 0,
+        "margin_top": 15,
+        "margin_bottom": 15,
+        "only_handles": ""
+      }
+    },
+    "offer": {
+      "type": "bundle_offer",
+      "settings": {
+        "heading": "BUNDLE & SAVE",
+        "only_handles": "novacare-anti-choking-device, novacare-one-button-anti-choking-device",
+        "preselected_tier": "2",
+        "skip_cart": true,
+        "add_gifts": false,
+        "sync_variants": false,
+        "tier_1_enable": true,
+        "tier_1_quantity": 1,
+        "tier_1_title": "Buy 1",
+        "tier_1_subtitle": "Every Home Needs One",
+        "tier_1_badge": "",
+        "tier_1_badge_bg": "#1F4F7A",
+        "tier_1_badge_text": "#FFFFFF",
+        "tier_1_price_rule": "none",
+        "tier_1_price_value": "",
+        "tier_1_compare": "",
+        "tier_1_gift_1_label": "+ FREE 1 Adult + Child Mask",
+        "tier_1_gift_1_handle": "adult-mask-child-mask",
+        "tier_1_gift_1_quantity": 1,
+        "tier_1_gift_1_fallback": "18.00",
+        "tier_1_gift_1_in_compare": false,
+        "tier_1_gift_2_label": "+ FREE 2 Universal Guide Tube",
+        "tier_1_gift_2_handle": "universal-guide-tube",
+        "tier_1_gift_2_quantity": 1,
+        "tier_1_gift_2_fallback": "12.00",
+        "tier_1_gift_2_in_compare": false,
+        "tier_1_gift_3_label": "",
+        "tier_1_gift_3_handle": "",
+        "tier_1_gift_3_quantity": 1,
+        "tier_1_gift_3_fallback": "",
+        "tier_1_gift_3_in_compare": false,
+        "tier_2_enable": true,
+        "tier_2_quantity": 2,
+        "tier_2_title": "Buy 2",
+        "tier_2_subtitle": "Kitchen + Living Room",
+        "tier_2_badge": "Most Popular",
+        "tier_2_badge_bg": "#1F4F7A",
+        "tier_2_badge_text": "#FFFFFF",
+        "tier_2_price_rule": "none",
+        "tier_2_price_value": "",
+        "tier_2_compare": "",
+        "tier_2_gift_1_label": "+ FREE 2 NovaCare Pouch",
+        "tier_2_gift_1_handle": "novacare-emergency-access-pouch",
+        "tier_2_gift_1_quantity": 2,
+        "tier_2_gift_1_fallback": "19.98",
+        "tier_2_gift_1_in_compare": true,
+        "tier_2_gift_2_label": "+ FREE 2 Adult + Child Mask",
+        "tier_2_gift_2_handle": "adult-mask-child-mask",
+        "tier_2_gift_2_quantity": 2,
+        "tier_2_gift_2_fallback": "36.00",
+        "tier_2_gift_2_in_compare": false,
+        "tier_2_gift_3_label": "+ FREE 4 Universal Guide Tube",
+        "tier_2_gift_3_handle": "universal-guide-tube",
+        "tier_2_gift_3_quantity": 2,
+        "tier_2_gift_3_fallback": "24.00",
+        "tier_2_gift_3_in_compare": false,
+        "tier_3_enable": true,
+        "tier_3_quantity": 4,
+        "tier_3_title": "Buy 4",
+        "tier_3_subtitle": "Full Home Protection",
+        "tier_3_badge": "Best Value",
+        "tier_3_badge_bg": "#1F4F7A",
+        "tier_3_badge_text": "#FFFFFF",
+        "tier_3_price_rule": "none",
+        "tier_3_price_value": "",
+        "tier_3_compare": "",
+        "tier_3_gift_1_label": "+ FREE 4 NovaCare Pouch",
+        "tier_3_gift_1_handle": "novacare-emergency-access-pouch",
+        "tier_3_gift_1_quantity": 4,
+        "tier_3_gift_1_fallback": "39.96",
+        "tier_3_gift_1_in_compare": true,
+        "tier_3_gift_2_label": "+ FREE 4 Adult + Child Mask",
+        "tier_3_gift_2_handle": "adult-mask-child-mask",
+        "tier_3_gift_2_quantity": 4,
+        "tier_3_gift_2_fallback": "72.00",
+        "tier_3_gift_2_in_compare": false,
+        "tier_3_gift_3_label": "+ FREE 8 Universal Guide Tube",
+        "tier_3_gift_3_handle": "universal-guide-tube",
+        "tier_3_gift_3_quantity": 4,
+        "tier_3_gift_3_fallback": "48.00",
+        "tier_3_gift_3_in_compare": false,
+        "addon_1_handle": "express-shipping-protection",
+        "addon_1_title": "Protect Your Family Sooner",
+        "addon_1_description": "Priority 3–5 day shipping + free replacement if anything goes wrong.",
+        "addon_1_price": "",
+        "addon_1_checked": false,
+        "addon_2_handle": "novacare-emergency-access-pouch",
+        "addon_2_title": "",
+        "addon_2_description": "",
+        "addon_2_price": "",
+        "addon_2_checked": false,
+        "addon_3_handle": "",
+        "addon_3_title": "",
+        "addon_3_description": "",
+        "addon_3_price": "",
+        "addon_3_checked": false,
+        "rewards_heading": "🎁 Unlock Your FREE Gifts",
+        "reward_1_title": "Lifetime Warranty",
+        "reward_1_locked_title": "Locked",
+        "reward_1_image": "shopify://shop_images/1_0ef1b788-42ab-4aa8-922e-718a3c81e296.jpg",
+        "reward_1_icon": "shield",
+        "reward_1_tag": "FREE",
+        "reward_1_value": "$49.99",
+        "reward_1_unlock": "1",
+        "reward_1_handle": "free-2-years-warranty",
+        "reward_1_in_savings": true,
+        "reward_2_title": "Free shipping",
+        "reward_2_locked_title": "Buy [quantity] to unlock",
+        "reward_2_icon": "truck",
+        "reward_2_tag": "FREE",
+        "reward_2_value": "$3.99",
+        "reward_2_unlock": "2",
+        "reward_2_handle": "",
+        "reward_2_in_savings": false,
+        "reward_3_title": "Surprise Gift for Your Loved One",
+        "reward_3_locked_title": "Buy [quantity] to unlock",
+        "reward_3_icon": "gift",
+        "reward_3_tag": "FREE",
+        "reward_3_value": "",
+        "reward_3_unlock": "3",
+        "reward_3_handle": "",
+        "reward_3_in_savings": false,
+        "show_savings": true,
+        "savings_text": "You're saving [amount] on this order",
+        "savings_icon": "check",
+        "color_accent": "#1F4F7A",
+        "color_bar": "#EFF3F6",
+        "color_bar_selected": "#FFFFFF",
+        "color_heading": "#000000",
+        "color_title": "#000000",
+        "color_subtitle": "#555555",
+        "color_compare": "#555555",
+        "color_gift": "#BCCAD7",
+        "color_gift_text": "#000000",
+        "color_gift_selected": "#1F4F7A",
+        "color_gift_selected_text": "#FFFFFF",
+        "color_pill": "#DDE5EB",
+        "color_pill_text": "#000000",
+        "color_reward_locked_border": "",
+        "color_lock": "#667085",
+        "color_savings_bg": "#F5FCF7",
+        "color_savings_border": "#457757",
+        "color_savings_text": "#1B5933",
+        "color_savings_amount": "#000000",
+        "border_opacity": 30,
+        "heading_size": 13,
+        "title_size": 17,
+        "subtitle_size": 13,
+        "pill_size": 9,
+        "spacing": 65,
+        "radius": 8
+      }
+    },
+    "variant_picker": {
+      "type": "variant_picker",
+      "settings": {
+        "hide": true,
+        "picker_type": "pills",
+        "hide_when_offer": true
+      }
+    },
+    "buy_buttons": {
+      "type": "buy_buttons",
+      "settings": {
+        "label": "",
+        "show_price": false,
+        "uppercase": false,
+        "show_buy_now": false,
+        "after_add": "drawer",
+        "hover": "collapse"
+      }
+    },
+    "tab_spec": {
+      "type": "collapsible_tab",
+      "settings": {
+        "heading": "Product Specification",
+        "icon_image": "shopify://shop_images/shopping_bag_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg",
+        "icon": "bag",
+        "content": "<p>📏 Device<br>📐 Height: 16 cm / 6.3 in<br>🌀 Suction: 40 kPa<br>🔋 No batteries, no expiry — always ready<br>🧪 BPA-free medical-grade plastic<br>♻️ Fully reusable</p><p>📦 What's In the Box<br>🔵 1× Anti-Choking Device<br>🧑 1× Adult Mask<br>🧒 1× Child Mask<br>➖ 2× Universal Guide Tube<br>📖 1× Instruction Manual</p>",
+        "content_html": "",
+        "open": false,
+        "only_handles": "novacare-anti-choking-device",
+        "style": "theme"
+      }
+    },
+    "tab_shipping": {
+      "type": "collapsible_tab",
+      "settings": {
+        "heading": "Shipping & Returns",
+        "icon_image": "shopify://shop_images/delivery_truck_speed_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg",
+        "icon": "truck",
+        "content": "<p>🚚 <strong>Shipping:</strong><br>Orders are processed within 2 business days. Most orders are delivered within 10 business days, depending on your location. Once shipped, you'll receive a tracking number to follow your order.<br><br>↩️<strong> Returns:</strong><br>We offer a 90-day return policy from the date of delivery. If you're not satisfied for any reason, simply contact us and we'll help you with the return or refund.<br><br>📩 Questions? Contact us:<br>support@novacareus.com</p>",
+        "content_html": "",
+        "open": false,
+        "only_handles": "",
+        "style": "theme"
+      }
+    }
+  },
+  "block_order": [
+    "media_1",
+    "media_2",
+    "media_3",
+    "media_4",
+    "media_5",
+    "media_6",
+    "media_7",
+    "media_8",
+    "media_9",
+    "media_10",
+    "media_11",
+    "media_12",
+    "media_13",
+    "title",
+    "rating",
+    "price",
+    "promo_image",
+    "offer",
+    "variant_picker",
+    "buy_buttons",
+    "tab_spec",
+    "tab_shipping"
+  ]
+}

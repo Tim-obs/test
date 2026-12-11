@@ -1,0 +1,29 @@
+{
+  "type": "reviews",
+  "settings": {
+    "max_width": 1080,
+    "initial_count": 4,
+    "per_page": 4,
+    "show_distribution": true,
+    "show_sort": true,
+    "show_photos": true,
+    "show_item_type": true,
+    "show_replies": true,
+    "truncate_lines": 0,
+    "write_review_mode": "form",
+    "write_review_heading": "Your honest rating helps the next family decide before they ever need it.",
+    "write_review_new_tab": false,
+    "color_stars": "#EBBF20",
+    "color_text": "#000000",
+    "color_card": "#FFFFFF",
+    "color_card_hover": "#F8F8F8",
+    "color_verified": "#1F4F7A",
+    "color_reply": "#73777B",
+    "color_button_border": "#E8E8E8",
+    "color_button_hover": "#E8E8E8",
+    "color_bar": "#7A7A7A",
+    "color_track": "#F5F5F5",
+    "padding_top": 20,
+    "padding_bottom": 10
+  }
+}

@@ -233,7 +233,8 @@
 
   {%- if g_count > 1 and section.settings.show_thumbnails -%}
     {%- assign g_per_view = section.settings.thumbnails_per_view | default: 5 | plus: 0 -%}
-    <div class="nc-gallery__thumbs{% if g_count <= g_per_view %} nc-gallery__thumbs--fit{% endif %}" style="--g-thumbs: {{ g_per_view }};">
+    {%- comment -%} --fit: fewer media than thumbs in view: no arrows, the list takes the full width (live: 4 media or fewer). {%- endcomment -%}
+    <div class="nc-gallery__thumbs{% if g_count < g_per_view %} nc-gallery__thumbs--fit{% endif %}" style="--g-thumbs: {{ g_per_view }};">
       <button type="button" class="nc-gallery__thumbs-arrow nc-gallery__thumbs-arrow--prev" data-nc-thumbs-prev aria-label="{{ 'products.gallery.thumbs_previous' | t }}" disabled>
         {%- render 'product-icon', icon: 'caret' -%}
       </button>

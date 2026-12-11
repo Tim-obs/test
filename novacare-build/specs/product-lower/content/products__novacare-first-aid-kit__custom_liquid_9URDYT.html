@@ -1,0 +1,141 @@
+{%- comment -%}
+  Merchant Custom Liquid - "EVERY SECOND WITHOUT AIR COUNTS. 4 Minutes." (lower-B variant of custom_liquid_9URDYT, used by the
+  accessory template (adult-mask-child-mask, universal-guide-tube, express-shipping-protection, free-2-years-warranty) and by
+  family-hero-kit, emergency-access-pouch, emergency-fire-blanket, first-aid-kit, xl-mask-extended-coverage).
+  Source: rendered live section (inventory). Texts and CSS values verbatim. Changes:
+  - nc-4min-* classes -> ncm-4min-* (the theme owns nc-); keyframes breathe / glow-pulse -> ncm-4min-breathe / ncm-4min-glow-pulse
+    (global names, avoid clashes);
+  - var(--font-heading-family) -> var(--nc-font-heading-family, Poppins, sans-serif);
+  - the section's custom CSS (.nc-4min-body 15px / 600 / #1f4f7a / line-height 1.8; strong 14px / 900 / #ef4444, all !important on
+    live) merged into the base rules;
+  - added prefers-reduced-motion: no breathing glow / pulsing text-shadow;
+  - the three empty decorative divs (.ncm-4min-glow-bg, .ncm-4min-line, .ncm-4min-line2) get display:none - live hides them
+    through the paid theme's global div:empty{display:none} rule (measured: display none, 0 x 0), our theme has no such rule.
+  Needs Poppins 600, 700, 900. Section settings: custom-liquid, background #ffffff, paddings 0 / 0 / 0 / 0.
+{%- endcomment -%}
+    <style>
+  .ncm-4min-section {
+    background: #ffffff;
+    padding: 24px 24px 24px;
+    text-align: center;
+    font-family: var(--nc-font-heading-family, Poppins, sans-serif);
+    position: relative;
+    overflow: hidden;
+  }
+  .ncm-4min-glow-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(239,68,68,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: ncm-4min-breathe 3s ease-in-out infinite;
+  }
+  @keyframes ncm-4min-breathe {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  }
+  .ncm-4min-title {
+    margin: 0 auto 10px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: .6px;
+    line-height: 1.2;
+    font-size: clamp(22px, 4.5vw, 56px);
+    background: linear-gradient(180deg,#01396E 0%,#012d58 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+  .ncm-4min-title .rf-line { display: block; }
+  .ncm-4min-line {
+    width: 36px;
+    height: 1.5px;
+    background: rgba(31,79,122,0.2);
+    margin: 0 auto 10px;
+  }
+  .ncm-4min-number {
+    font-size: 26px;
+    font-weight: 700;
+    color: #ef4444;
+    line-height: 1;
+    white-space: nowrap;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 1;
+    text-shadow:
+      0 0 14px rgba(239,68,68,0.55),
+      0 0 32px rgba(239,68,68,0.30),
+      0 0 60px rgba(239,68,68,0.15);
+    animation: ncm-4min-glow-pulse 2.5s ease-in-out infinite;
+    margin: 0 0 10px;
+  }
+  @keyframes ncm-4min-glow-pulse {
+    0%, 100% {
+      text-shadow:
+        0 0 14px rgba(239,68,68,0.55),
+        0 0 32px rgba(239,68,68,0.30),
+        0 0 60px rgba(239,68,68,0.15);
+    }
+    50% {
+      text-shadow:
+        0 0 22px rgba(239,68,68,0.80),
+        0 0 44px rgba(239,68,68,0.50),
+        0 0 80px rgba(239,68,68,0.25);
+    }
+  }
+  .ncm-4min-subtitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin: 6px 0 12px;
+    line-height: 1.5;
+  }
+  .ncm-4min-line2 {
+    width: 32px;
+    height: 1.5px;
+    background: #111827;
+    opacity: 0.35;
+    margin: 0 auto 12px;
+  }
+  .ncm-4min-body {
+    font-size: 15px;
+    font-weight: 600; /* section custom CSS on live */
+    color: #1f4f7a; /* section custom CSS on live */
+    line-height: 1.8; /* section custom CSS on live */
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .ncm-4min-body strong {
+    color: #ef4444;
+    font-size: 14px; /* section custom CSS on live */
+    font-weight: 900; /* section custom CSS on live */
+  }
+  /* Hidden on live: the paid theme hides every empty div (div:empty{display:none}), so the glow circle and the two
+     divider lines never show there. Kept hidden to match; delete this rule to show them. */
+  .ncm-4min-glow-bg, .ncm-4min-line, .ncm-4min-line2 { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .ncm-4min-glow-bg, .ncm-4min-number { animation: none; }
+  }
+</style>
+<section class="ncm-4min-section">
+  <div class="ncm-4min-glow-bg"></div>
+  <h2 class="ncm-4min-title">
+    <span class="rf-line">EVERY SECOND</span>
+    <span class="rf-line">WITHOUT</span>
+    <span class="rf-line">AIR COUNTS.</span>
+  </h2>
+  <div class="ncm-4min-line"></div>
+  <div class="ncm-4min-number">4 Minutes.</div>
+  <p class="ncm-4min-subtitle">After that, brain damage begins.</p>
+  <div class="ncm-4min-line2"></div>
+  <p class="ncm-4min-body">
+    Parents don't freeze<br>because they don't care.<br>
+    <strong>They freeze because panic takes over.</strong>
+  </p>
+</section>
+  

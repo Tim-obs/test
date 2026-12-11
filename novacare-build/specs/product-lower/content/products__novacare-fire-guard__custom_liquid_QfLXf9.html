@@ -1,0 +1,47 @@
+{%- comment -%}
+  Merchant Custom Liquid - "DON'T TAKE OUR WORD FOR IT. Watch It Happen In Real Time" (fire-guard template; same markup/CSS as the main product's custom_liquid_QfLXf9,
+  only the text differs - see content/custom_liquid_QfLXf9.html for the CSS notes). Changes: nc- classes -> ncm- (theme namespace),
+  theme font variables -> var(--nc-font-*-family, Poppins, sans-serif). Section settings: custom-liquid, background #ffffff, paddings 0 / 0 / 0 / 0.
+{%- endcomment -%}
+    <style>
+  .rf-wrap{
+    padding:30px 16px 28px;
+    text-align: center;
+    background-color: #ffffff;
+}
+  .rf-title{
+    margin: 0;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: .6px;
+    line-height: 1.15;
+    font-size: clamp(26px, 5.2vw, 68px);
+    background: linear-gradient(180deg,#01396E 0%,#012d58 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+  .rf-title .rf-line{ display:block; }
+  .rf-sub{
+    margin: 14px auto 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #64748b;
+    max-width: 340px;
+    line-height: 1.5;
+  }
+  .rf-sub span{
+    color: #01396E;
+    font-weight: 700;
+  }
+</style>
+
+<div class="rf-wrap">
+  <h2 class="rf-title">
+   <span class="rf-line">DON'T TAKE</span>
+<span class="rf-line" style="white-space:nowrap;">OUR WORD FOR IT.</span>
+  </h2>
+  <p class="rf-sub" style="white-space:nowrap;max-width:none;"><span>Watch It Happen In Real Time</span></p>
+</div>
+  

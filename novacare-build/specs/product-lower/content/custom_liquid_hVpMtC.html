@@ -1,0 +1,132 @@
+{%- comment -%}
+  Merchant Custom Liquid - Christmas gift set card. MAIN PRODUCT ONLY (product.json).
+  Source: live section custom_liquid_hVpMtC. Texts, markup and CSS values verbatim. Changes:
+  - wrapped in the product condition below (live hides the section with display:none on other products, e.g. christmas-gift-service);
+  - merchant id #nc-xmas-gift renamed #ncm-xmas-gift (no collision with the theme's nc- namespace);
+  - var(--font-heading-family, ...) -> var(--nc-font-heading-family, Poppins, sans-serif);
+  - VIDEO FIX: live plays the original upload (HEVC/H.265, 540x960) which Chrome/Firefox/Edge cannot decode -> an empty
+    150px box. Here: Nova H.264 renditions (720p 404x720, fallback 480p) + Nova poster (540x960) + width/height (9:16),
+    preload metadata, aria-label. With a playing video the card is 270px taller than in the live Chrome screenshot
+    (video box = card width x max 420px, object-fit contain), exactly like live in Safari.
+  - CTA keeps the merchant behaviour (smooth scroll to the top of the page, where the product form is).
+  Date-sensitive copy: "Order by December 12" - merchant to update/remove after the shipping cut-off.
+  Fonts: system stack (-apple-system / Segoe UI / Arial) + Poppins 800 for the label.
+  Section settings: custom-liquid, background #ffffff, padding_top 40, padding_bottom 52, padding_top_mobile 30, padding_bottom_mobile 39.
+{%- endcomment -%}
+{%- if product.handle == 'novacare-anti-choking-device' or product.handle == 'novacare-one-button-anti-choking-device' -%}
+<style>
+  #ncm-xmas-gift { color-scheme: light; padding: 0 clamp(10px, 4vw, 24px); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+  #ncm-xmas-gift .xmas-story { max-width: 460px; margin: 0 auto; }
+  #ncm-xmas-gift .xmas-story-heading { padding: 0 2px; margin-bottom: 0; }
+  #ncm-xmas-gift .xmas-story-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; margin: 0 0 7px; font-size: 12px; line-height: 1.45; }
+
+  #ncm-xmas-gift .xmas-story-label {
+    color: #01396E;
+    font-family: var(--nc-font-heading-family, Poppins, sans-serif);
+    font-size: clamp(27px, 7vw, 37px);
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  #ncm-xmas-gift .xmas-story-date { color: #58616b; }
+  #ncm-xmas-gift .xmas-story-title { margin: 0 0 15px; padding: 0 2px; color: #01396E; font: inherit; font-size: clamp(27px, 7vw, 37px); font-weight: 770; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+  #ncm-xmas-gift .xmas-card { box-sizing: border-box; padding: clamp(17px, 4vw, 23px); border: 2px solid #1f4f7a; border-radius: 13px; background: #fff; color: #1b2026; }
+  #ncm-xmas-gift .xmas-photo { width: 100%; max-height: 420px; object-fit: contain; border-radius: 9px; display: block; margin: 0 auto 14px; }
+  #ncm-xmas-gift .xmas-kit-name { margin: 0; font: inherit; font-size: 16px; line-height: 1.35; font-weight: 700; }
+  #ncm-xmas-gift .xmas-kit-sub { color: #58616b; font-size: 13px; line-height: 1.5; margin: 3px 0 0; }
+  #ncm-xmas-gift .xmas-list { list-style: none; margin: 13px 0 0; padding: 0; }
+  #ncm-xmas-gift .xmas-list li { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 10px; color: #25292f; font-size: 15px; line-height: 1.5; }
+  #ncm-xmas-gift .xmas-ck { display: grid; flex: 0 0 19px; width: 19px; height: 19px; place-items: center; background: #00885f; color: #fff; font-size: 13px; line-height: 1; margin-top: 2px; }
+  #ncm-xmas-gift .xmas-highlight { padding: 1px 2px; border-radius: 3px; background: #d9f4e6; color: inherit; font-weight: 650; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  #ncm-xmas-gift .xmas-foot { margin: 0; padding-top: 14px; border-top: 1px solid #eceef0; }
+  #ncm-xmas-gift .xmas-cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 12px 22px; border-radius: 8px; background: #DC3545; color: #fff; font-size: 15px; font-weight: 700; letter-spacing: .06em; text-decoration: none; }
+  #ncm-xmas-gift .xmas-cta:hover { background: #c82333; color: #fff; }
+  #ncm-xmas-gift .xmas-stock { display: block; margin-top: 9px; color: #58616b; font-size: 12px; font-weight: 650; text-align: center; }
+
+  @media screen and (max-width: 749px) {
+    #ncm-xmas-gift .xmas-story-heading,
+    #ncm-xmas-gift .xmas-story-title {
+      text-align: center;
+    }
+
+    #ncm-xmas-gift .xmas-story-meta {
+      justify-content: center;
+    }
+  }
+
+  /* Desktop: label on the left; headline and blue-framed gift card on the right. */
+  @media screen and (min-width: 750px) {
+    #ncm-xmas-gift .xmas-story {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-areas: "story card";
+      align-items: center;
+      column-gap: clamp(28px, 5vw, 72px);
+      max-width: 1200px;
+    }
+
+    #ncm-xmas-gift .xmas-story-heading {
+      grid-area: story;
+      align-self: center;
+      text-align: center;
+    }
+
+    #ncm-xmas-gift .xmas-story-copy {
+      grid-area: card;
+    }
+
+    #ncm-xmas-gift .xmas-story-title {
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    #ncm-xmas-gift .xmas-card {
+      width: 100%;
+      max-width: 620px;
+      justify-self: start;
+    }
+  }
+</style>
+
+<div id="ncm-xmas-gift" lang="en">
+  <section class="xmas-story" aria-labelledby="xmas-story-title">
+    <header class="xmas-story-heading">
+      <p class="xmas-story-meta">
+        <span class="xmas-story-label">🎄 Christmas Edition</span>
+        <span class="xmas-story-date">Limited Edition · Only 2,000 sets</span>
+      </p>
+    </header>
+
+    <div class="xmas-story-copy">
+      <h2 id="xmas-story-title" class="xmas-story-title">Some Gifts Last a Season. This One Could Save a Life.</h2>
+
+      <article class="xmas-card" aria-labelledby="xmas-kit-name">
+        <video class="xmas-photo" autoplay muted loop playsinline preload="metadata" width="404" height="720"
+          poster="https://cdn.shopify.com/s/files/1/0868/9988/4268/files/preview_images/3aee97deace645ec9f26043863f08856.thumbnail.0000000000.jpg"
+          aria-label="NovaCare Christmas gift set: festive pouch, canvas tote and keepsake keychain">
+          <source src="https://cdn.shopify.com/videos/c/vp/3aee97deace645ec9f26043863f08856/3aee97deace645ec9f26043863f08856.HD-720p-1.6Mbps-104727777.mp4" type="video/mp4">
+          <source src="https://cdn.shopify.com/videos/c/vp/3aee97deace645ec9f26043863f08856/3aee97deace645ec9f26043863f08856.SD-480p-0.9Mbps-104727777.mp4" type="video/mp4">
+        </video>
+
+        <h3 id="xmas-kit-name" class="xmas-kit-name">The NovaCare Christmas Gift Set</h3>
+        <p class="xmas-kit-sub">The most thoughtful gift for parents, grandparents and new families — wrapped and ready in our limited Christmas set.</p>
+
+        <ul class="xmas-list">
+          <li><span class="xmas-ck" aria-hidden="true">✓</span><span>Unwraps beautifully — festive pouch, canvas tote &amp; keepsake keychain. No wrapping needed.</span></li>
+          <li><span class="xmas-ck" aria-hidden="true">✓</span><span><mark class="xmas-highlight">Limited Christmas Edition — only 2,000 gift sets.</mark> Once they're gone, they're gone.</span></li>
+          <li><span class="xmas-ck" aria-hidden="true">✓</span><span>The Family 4-Pack includes a <strong>FREE gift set with every device — a total of $27.96, free.</strong> Mom's kitchen. Grandma's house. Yours.</span></li>
+          <li><span class="xmas-ck" aria-hidden="true">✓</span><span><strong>Order by December 12</strong> — it's under the tree before Christmas Eve.</span></li>
+        </ul>
+
+        <p class="xmas-foot">
+          <a class="xmas-cta" href="#ProductInfo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">GIVE PROTECTION THIS CHRISTMAS &rarr;</a>
+          <span class="xmas-stock">🎄 Limited to 2,000 sets this Christmas</span>
+        </p>
+      </article>
+    </div>
+  </section>
+</div>
+{%- else -%}
+<style>#shopify-section-{{ section.id }} { display: none; }</style>
+{%- endif -%}

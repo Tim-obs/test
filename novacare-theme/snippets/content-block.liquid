@@ -1,6 +1,9 @@
 {%- comment -%}
   Content block shared by the image-with-text, rich-text and image-banner sections.
   Block types (same setting ids in every section): heading, text, button, atc_button.
+  atc_button: AJAX add (global.js data-nc-ajax-cart). Its form also has data-nc-follow-main: when the block's product is the
+  product of the page's main product section, assets/product-form.js submits the main form instead (bundle offer tier,
+  add-ons, "After adding" / skip cart), so the button does what the main Add to cart button does.
   Styles: assets/component-content-blocks.css (include it in the section). Effects: assets/text-effects.js.
 
   Parameters:
@@ -145,7 +148,7 @@
         endif
       -%}
       <div class="nc-cb nc-cb--button nc-cb--atc{{ cb_align }}" style="{{ cb_style }}" {{ block.shopify_attributes }}>
-        {%- form 'product', atc_product, class: 'nc-cb__form', data-nc-ajax-cart: '', novalidate: 'novalidate' -%}
+        {%- form 'product', atc_product, class: 'nc-cb__form', data-nc-ajax-cart: '', data-nc-follow-main: '', novalidate: 'novalidate' -%}
           <input type="hidden" name="id" value="{{ atc_variant.id }}">
           <input type="hidden" name="quantity" value="1">
           {%- if atc_variant.available -%}

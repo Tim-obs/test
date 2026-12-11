@@ -1,0 +1,19 @@
+{%- comment -%}
+  Merchant Custom Liquid - "Fire Guard. VS Fire Extinguisher." (fire-guard template; same markup/CSS as the main product's custom_liquid_hA9KRX,
+  only the text differs - see content/custom_liquid_hA9KRX.html for the CSS notes). Changes: nc- classes -> ncm- (theme namespace),
+  theme font variables -> var(--nc-font-*-family, Poppins, sans-serif). Section settings: custom-liquid, background #ffffff, paddings 0 / 0 / 0 / 0.
+{%- endcomment -%}
+    <style>
+  .ncm-vs-header {
+    padding: 0px 24px 20px; text-align: center; }
+  .ncm-vs-title { margin: 0; text-transform: uppercase; font-weight: 900; letter-spacing: .6px; line-height: 1.25; font-size: clamp(26px, 5.2vw, 68px); background: linear-gradient(180deg,#01396E 0%,#0A4F8A 55%,#1B6FAE 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; }
+  .ncm-vs-title .ncm-line { display: block; }
+  .ncm-vs-word { background: linear-gradient(180deg, #c0392b 0%, #ef4444 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; margin-right: 6px; }
+</style>
+<div class="ncm-vs-header">
+  <h2 class="ncm-vs-title">
+    <span class="ncm-line" style="font-size: clamp(28px, 8vw, 90px);">Fire Guard.</span>
+    <span class="ncm-line" style="white-space:nowrap;"><span class="ncm-vs-word">VS</span>Fire Extinguisher.</span>
+  </h2>
+</div>
+  

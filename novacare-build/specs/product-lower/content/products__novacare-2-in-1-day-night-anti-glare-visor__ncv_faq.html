@@ -1,0 +1,131 @@
+{%- comment -%}
+  Merchant Custom Liquid ncv_faq (visor template products/novacare-2-in-1-day-night-anti-glare-visor): Black/gold FAQ (9 cards, single-open accordion) + FAQPage JSON-LD + the visor-only black footer override.
+  Source: rendered live section (inventory; images already on the Nova CDN). Markup, CSS and script verbatim except:
+  - var(--font-body-family) / var(--font-heading-family) -> var(--nc-font-body-family|--nc-font-heading-family, Poppins, sans-serif);
+  - support@novacareus.com e-mail kept (CONVENTIONS).
+  - ids made unique per section (vqnaGrid-{{ section.id }});
+  - .vqna-q letter-spacing normal (live buttons keep the UA value; our base.css makes buttons inherit .06em);
+  - the visor-only footer override rewritten from Shrine selectors to our .nc-footer / footer-group divider selectors.
+  Section settings: custom-liquid, background #ffffff, paddings 0 / 0 / 0 / 0.
+{%- endcomment -%}
+    <section class="vqna-wrap">
+  <div class="vqna-head">
+    <div class="vqna-pill">EVERYTHING YOU NEED TO KNOW</div>
+    <h2 class="vqna-title">You've Got Questions. <span>We've Got Answers.</span></h2>
+    <p class="vqna-sub">No fine print. No confusion. Just the facts.</p>
+  </div>
+  <div class="vqna-grid" id="vqnaGrid-{{ section.id }}">
+    <article class="vqna-card is-open">
+      <div class="vqna-tag">FIT</div>
+      <button class="vqna-q" type="button" aria-expanded="true">
+        <span>Will it fit my car?</span>
+        <span class="vqna-icon" aria-hidden="true">×</span>
+      </button>
+      <div class="vqna-a"><p>It clips onto the factory sun visor of most cars, SUVs and pickup trucks. Extra-thick visors, or visors with a large built-in screen or mirror housing, may be too wide for the clip.</p></div>
+    </article>
+    <article class="vqna-card">
+      <div class="vqna-tag">FAST DELIVERY</div>
+      <button class="vqna-q" type="button" aria-expanded="false">
+        <span>How long does shipping take?</span>
+        <span class="vqna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="vqna-a"><p>Orders are processed within 2 business days. Most orders are delivered within 10 business days, depending on where you live. You'll get a tracking number by email as soon as your order ships.</p></div>
+    </article>
+    <article class="vqna-card">
+      <div class="vqna-tag">PEACE OF MIND</div>
+      <button class="vqna-q" type="button" aria-expanded="false">
+        <span>What if my visor arrives damaged?</span>
+        <span class="vqna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="vqna-a"><p>You're covered by our 90-day money-back guarantee. Email <a href="mailto:support@novacareus.com">support@novacareus.com</a> with your order number and a quick photo, and we'll send a replacement or refund you.</p></div>
+    </article>
+    <article class="vqna-card">
+      <div class="vqna-tag">GLASSES</div>
+      <button class="vqna-q" type="button" aria-expanded="false">
+        <span>Can I use it if I wear glasses?</span>
+        <span class="vqna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="vqna-a"><p>Yes. The visor mounts on your car, not on your face, so it works the same with prescription glasses.</p></div>
+    </article>
+    <article class="vqna-card">
+      <div class="vqna-tag">EASE OF USE</div>
+      <button class="vqna-q" type="button" aria-expanded="false">
+        <span>How long does it take to install?</span>
+        <span class="vqna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="vqna-a"><p>About 10 seconds. Slide the spring clip over your sun visor, then flip down the lens you need. No tools, no adhesive.</p></div>
+    </article>
+    <article class="vqna-card">
+      <div class="vqna-tag">DAY &amp; NIGHT</div>
+      <button class="vqna-q" type="button" aria-expanded="false">
+        <span>Can I use the grey lens at night?</span>
+        <span class="vqna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="vqna-a"><p>No. The grey lens is for daytime sun only. After dark, use the amber lens or fold both lenses up.</p></div>
+    </article>
+    <article class="vqna-card">
+      <div class="vqna-tag">SAFE DRIVING</div>
+      <button class="vqna-q" type="button" aria-expanded="false">
+        <span>Will it block my view of the road?</span>
+        <span class="vqna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="vqna-a"><p>You look through the lens, not around it, and both lenses fold flat against your sun visor when you don't need them. Always position it so it never blocks your view of the road, and check your local rules on visor accessories.</p></div>
+    </article>
+    <article class="vqna-card">
+      <div class="vqna-tag">BUNDLES</div>
+      <button class="vqna-q" type="button" aria-expanded="false">
+        <span>Which bundle should I choose?</span>
+        <span class="vqna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="vqna-a"><p>One visor covers a single driver. Two is our most popular pick, one for the driver and one for the passenger. Three is the best value if you want one in every car in the household.</p></div>
+    </article>
+    <article class="vqna-card">
+      <div class="vqna-tag">SUPPORT</div>
+      <button class="vqna-q" type="button" aria-expanded="false">
+        <span>How do I contact NovaCare?</span>
+        <span class="vqna-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="vqna-a"><p>Email <a href="mailto:support@novacareus.com">support@novacareus.com</a> with your order number and we'll get back to you as quickly as we can.</p></div>
+    </article>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will it fit my car?", "acceptedAnswer": {"@type": "Answer", "text": "It clips onto the factory sun visor of most cars, SUVs and pickup trucks. Extra-thick visors, or visors with a large built-in screen or mirror housing, may be too wide for the clip."}}, {"@type": "Question", "name": "How long does shipping take?", "acceptedAnswer": {"@type": "Answer", "text": "Orders are processed within 2 business days. Most orders are delivered within 10 business days, depending on where you live. You'll get a tracking number by email as soon as your order ships."}}, {"@type": "Question", "name": "What if my visor arrives damaged?", "acceptedAnswer": {"@type": "Answer", "text": "You're covered by our 90-day money-back guarantee. Email support@novacareus.com with your order number and a quick photo, and we'll send a replacement or refund you."}}, {"@type": "Question", "name": "Can I use it if I wear glasses?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The visor mounts on your car, not on your face, so it works the same with prescription glasses."}}, {"@type": "Question", "name": "How long does it take to install?", "acceptedAnswer": {"@type": "Answer", "text": "About 10 seconds. Slide the spring clip over your sun visor, then flip down the lens you need. No tools, no adhesive."}}, {"@type": "Question", "name": "Can I use the grey lens at night?", "acceptedAnswer": {"@type": "Answer", "text": "No. The grey lens is for daytime sun only. After dark, use the amber lens or fold both lenses up."}}, {"@type": "Question", "name": "Will it block my view of the road?", "acceptedAnswer": {"@type": "Answer", "text": "You look through the lens, not around it, and both lenses fold flat against your sun visor when you don't need them. Always position it so it never blocks your view of the road, and check your local rules on visor accessories."}}, {"@type": "Question", "name": "Which bundle should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "One visor covers a single driver. Two is our most popular pick, one for the driver and one for the passenger. Three is the best value if you want one in every car in the household."}}, {"@type": "Question", "name": "How do I contact NovaCare?", "acceptedAnswer": {"@type": "Answer", "text": "Email support@novacareus.com with your order number and we'll get back to you as quickly as we can."}}]}</script>
+<style>
+.vqna-wrap{--y:#FFC629;--bg:#0B0B0B;--card:#161616;--txt:#C9CED6;padding:64px 18px;background:radial-gradient(circle at 50% 0%,rgba(255,198,41,.12),transparent 55%),var(--bg);font-family:var(--nc-font-body-family, Poppins, sans-serif)}
+.vqna-head{max-width:980px;margin:0 auto 28px;text-align:center}
+.vqna-pill{display:inline-block;font-size:12px;letter-spacing:.08em;padding:8px 14px;border-radius:999px;background:rgba(255,198,41,.15);color:var(--y);font-weight:800}
+.vqna-title{margin:14px 0 10px;font-size:44px;line-height:1.05;color:#fff;font-family:var(--nc-font-heading-family, Poppins, sans-serif)}
+.vqna-title span{color:var(--y)}
+.vqna-sub{margin:0;color:var(--txt);font-size:16px}
+.vqna-grid{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.vqna-card{background:var(--card);border:1px solid rgba(255,198,41,.2);border-radius:18px;padding:16px 16px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:all .25s ease}
+.vqna-card.is-open{border-color:var(--y);box-shadow:0 18px 44px rgba(255,198,41,.16),inset 4px 0 0 var(--y)}
+.vqna-tag{font-size:12px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--y);margin-bottom:6px}
+/* FIX: base.css makes buttons inherit the body letter-spacing; live buttons keep the UA letter-spacing normal */
+.vqna-q{letter-spacing:normal;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:0;background:transparent;padding:5px 0;cursor:pointer;font-family:var(--nc-font-heading-family, Poppins, sans-serif);font-size:22px;font-weight:800;color:#fff;line-height:1.25}
+.vqna-icon{flex:0 0 40px;width:40px;height:40px;border-radius:999px;display:grid;place-items:center;background:var(--y);color:#0B0B0B;font-size:20px;font-weight:800;box-shadow:0 6px 18px rgba(255,198,41,.3);transition:all .25s ease}
+.vqna-card.is-open .vqna-icon{background:#fff;transform:rotate(180deg)}
+.vqna-a{display:none;padding-top:10px;margin-top:10px;border-top:1px solid rgba(255,255,255,.08);color:var(--txt);font-size:15px;line-height:1.65}
+.vqna-a p{margin:0}
+.vqna-a a{color:var(--y);font-weight:700;text-decoration:underline}
+.vqna-card.is-open .vqna-a{display:block}
+@media (hover:hover){.vqna-card:hover{border-color:rgba(255,198,41,.6)}}
+@media (max-width:900px){.vqna-title{font-size:32px}.vqna-grid{grid-template-columns:1fr}.vqna-q{font-size:19px}}
+/* Visor page only: black-gold footer. Live used the paid theme's footer selectors and its footer-group divider id;
+   mapped here to our theme: .nc-footer* (class names checked against sections/footer.liquid, 2026-12-11) and the footer-group divider. */
+.nc-footer{background-color:#0B0B0B !important;background-image:none !important;--nc-footer-bg:#0B0B0B} /* live's border-top:2px solid #FFC629 is left out: the paid theme's own footer rule hid it, so live shows no gold line */
+.nc-footer .nc-footer__heading{color:#FFC629 !important}
+.nc-footer,.nc-footer p,.nc-footer .nc-footer__text,.nc-footer .nc-footer__copyright,.nc-footer .nc-footer__copyright a{color:#C9CED6 !important}
+.nc-footer .nc-footer__link{color:#E6E8EC !important}
+.nc-footer .nc-footer__link:hover{color:#FFC629 !important}
+.shopify-section-group-footer-group .nc-divider{color:#0B0B0B !important}
+</style>
+<script>
+(function(){
+  var grid=document.getElementById('vqnaGrid-{{ section.id }}'); if(!grid||grid.dataset.ready) return; grid.dataset.ready='1';
+  var cards=[].slice.call(grid.querySelectorAll('.vqna-card'));
+  function set(c,o){c.classList.toggle('is-open',o);var b=c.querySelector('.vqna-q'),i=c.querySelector('.vqna-icon');if(b)b.setAttribute('aria-expanded',o?'true':'false');if(i)i.textContent=o?'×':'+';}
+  cards.forEach(function(c){var b=c.querySelector('.vqna-q');b&&b.addEventListener('click',function(){var w=c.classList.contains('is-open');cards.forEach(function(x){set(x,false)});if(!w)set(c,true);});});
+})();
+</script>
+  

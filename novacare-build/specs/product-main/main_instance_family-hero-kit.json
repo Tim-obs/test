@@ -1,0 +1,107 @@
+{
+  "type": "main-product",
+  "settings": {
+    "media_width": "55",
+    "column_gap": 50,
+    "info_max_width": 600,
+    "sticky_columns": true,
+    "sticky_top": 30,
+    "padding_top": 36,
+    "padding_bottom": 36,
+    "padding_top_mobile": 0,
+    "padding_bottom_mobile": 16,
+    "media_ratio": "square",
+    "media_radius": 12,
+    "show_thumbnails": true,
+    "thumbnails_per_view": 5,
+    "mobile_full_bleed": true,
+    "mobile_arrows": true,
+    "mobile_dots": true,
+    "sticky_atc": true,
+    "sticky_atc_image": true,
+    "sticky_atc_variant_select": false,
+    "sticky_atc_select_labels": "",
+    "sticky_atc_price": "unit"
+  },
+  "blocks": {
+    "title": {
+      "type": "title",
+      "settings": {
+        "title_override": "",
+        "only_handles": "",
+        "size_desktop": 39,
+        "size_mobile": 28
+      }
+    },
+    "rating": {
+      "type": "rating",
+      "settings": {}
+    },
+    "price": {
+      "type": "price",
+      "settings": {
+        "hide_when_offer": true,
+        "size_desktop": 25,
+        "size_mobile": 25,
+        "show_compare": true,
+        "show_sale_badge": true,
+        "note": "",
+        "only_handles": ""
+      }
+    },
+    "variant_picker": {
+      "type": "variant_picker",
+      "settings": {
+        "hide": false,
+        "picker_type": "pills",
+        "hide_when_offer": true
+      }
+    },
+    "buy_buttons": {
+      "type": "buy_buttons",
+      "settings": {
+        "label": "",
+        "show_price": false,
+        "uppercase": false,
+        "show_buy_now": false,
+        "after_add": "drawer",
+        "hover": "collapse"
+      }
+    },
+    "tab_spec": {
+      "type": "collapsible_tab",
+      "settings": {
+        "heading": "Product Specification",
+        "icon_image": "shopify://shop_images/shopping_bag_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg",
+        "icon": "bag",
+        "content": "<p>🏠 NovaCare™ Family Hero Kit — Complete Home Emergency Setup<br>One kit. Every emergency. Whole family peace of mind.<br><br>📦 What's In the Box — $152.95 Value<br><br>🔵 NovaCare™ One-Button Anti-Choking Device — <strong>$59.99</strong><br>(16 cm / 6.3 in · 40 kPa suction · no batteries · reusable)<br> 😷 Includes 1× Adult Mask + 1× Child Mask<br> ➖ Includes 2× Universal Guide Tubes<br><br>🔥 NovaCare™ Fire Guard – Self-Activating Fire Extinguisher — <strong>$37.99</strong><br>(activates automatically at 340°F / 170°C · covers up to 14.1 cu ft / 0.4 m³ · peel-and-stick install · 10-year service life)<br><br>🧯 Emergency Fire Blanket 40\"×40\" — <strong>$19.99</strong><br>(CE EN-1869 · wall-mount pouch · no expiry)<br><br>⛑️ Family First Aid Kit, 74 pieces — <strong>$24.99</strong><br>(bandages, gauze &amp; burn essentials in a grab-and-go pouch)<br><br>👝 NovaCare™ Emergency Access Pouch, wall-mount — <strong>$9.99</strong><br>(keeps your device visible, protected &amp; ready)<br><br>📖 Instruction Manuals &amp; First Aid Guide — FREE<br>✅ 90-Day Money-Back Guarantee — FREE<br><br>━━━━━━━━━━━━━━━━━━<br>💰 Bought separately: $152.95<br>🎁 Family Hero Kit: $89.99<br>✨ You save $62.96 (41% OFF)<br>━━━━━━━━━━━━━━━━━━<br><br>🚫 No batteries, no wiring anywhere in this kit — always ready.</p>",
+        "content_html": "",
+        "open": false,
+        "only_handles": "",
+        "style": "theme"
+      }
+    },
+    "tab_shipping": {
+      "type": "collapsible_tab",
+      "settings": {
+        "heading": "Shipping & Returns",
+        "icon_image": "shopify://shop_images/delivery_truck_speed_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg",
+        "icon": "truck",
+        "content": "<p>🚚 <strong>Shipping:</strong><br>Orders are processed within 2 business days. Most orders are delivered within 10 business days, depending on your location. Once shipped, you'll receive a tracking number to follow your order.<br><br>↩️<strong> Returns:</strong><br>We offer a 90-day return policy from the date of delivery. If you're not satisfied for any reason, simply contact us and we'll help you with the return or refund.<br><br>📩 Questions? Contact us:<br>support@novacareus.com</p>",
+        "content_html": "",
+        "open": false,
+        "only_handles": "",
+        "style": "theme"
+      }
+    }
+  },
+  "block_order": [
+    "title",
+    "rating",
+    "price",
+    "variant_picker",
+    "buy_buttons",
+    "tab_spec",
+    "tab_shipping"
+  ]
+}

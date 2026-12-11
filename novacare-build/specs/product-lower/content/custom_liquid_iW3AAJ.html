@@ -1,0 +1,162 @@
+{%- comment -%}
+  Merchant Custom Liquid - "Real Customer Story" review card (Vivian). MAIN PRODUCT ONLY (product.json).
+  Source: live section custom_liquid_iW3AAJ. Text, markup and CSS values verbatim. Changes:
+  - wrapped in the product condition below: on live the merchant Liquid outputs a display:none style for any other
+    product (verified on christmas-gift-service, which shares product.json);
+  - duplicate .vivian-card rule (1px #e0e3e6 border, always overridden by the following 2px #1f4f7a rule) removed;
+  - var(--font-heading-family, ...) -> var(--nc-font-heading-family, Poppins, sans-serif);
+  - Trustpilot link: domain in the URL replaced by novahcare.us (CONVENTIONS). The live profile is
+    trustpilot.com/review/<old domain> with "4.6 on Trustpilot"; a profile for novahcare.us probably does not exist yet ->
+    MERCHANT DECISION (see INDEX "blocked / unclear"): keep this URL, point to an existing profile, or remove the link + rating.
+  - the section's dead "custom CSS" (.nc-4min-body rules) is dropped.
+  Fonts: system stack (-apple-system / Segoe UI / Arial) for the card, Poppins 800 for the label (needs weight 800).
+  Section settings: custom-liquid, background #ffffff, padding_top 0, padding_bottom 20, padding_top_mobile 0, padding_bottom_mobile 15.
+{%- endcomment -%}
+{%- if product.handle == 'novacare-anti-choking-device' or product.handle == 'novacare-one-button-anti-choking-device' -%}
+<style>
+  #vivian-review-preview { color-scheme: light; padding: 0 clamp(10px, 4vw, 24px); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+  #vivian-review-preview .vivian-story { max-width: 460px; margin: 0 auto; }
+  #vivian-review-preview .vivian-story-heading { padding: 0 2px; margin-bottom: 0; }
+  #vivian-review-preview .vivian-story-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; margin: 0 0 7px; font-size: 12px; line-height: 1.45; }
+
+  #vivian-review-preview .vivian-story-label {
+    color: #01396E;
+    font-family: var(--nc-font-heading-family, Poppins, sans-serif);
+    font-size: clamp(27px, 7vw, 37px);
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  #vivian-review-preview .vivian-story-date { color: #58616b; }
+  #vivian-review-preview .vivian-story-title { margin: 0 0 15px; padding: 0 2px; color: #01396E; font: inherit; font-size: clamp(27px, 7vw, 37px); font-weight: 770; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+  #vivian-review-preview .vivian-card { box-sizing: border-box; padding: clamp(17px, 4vw, 23px); border: 2px solid #1f4f7a; border-radius: 13px; background: #fff; color: #1b2026; }
+  #vivian-review-preview .vivian-name { margin: 0; font: inherit; font-size: 16px; line-height: 1.35; font-weight: 700; }
+  #vivian-review-preview .vivian-origin, #vivian-review-preview .vivian-review-type { color: #58616b; font-size: 12px; line-height: 1.5; }
+  #vivian-review-preview .vivian-rating { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; margin-top: 11px; }
+  #vivian-review-preview .vivian-stars { display: inline-flex; gap: 3px; }
+  #vivian-review-preview .vivian-stars span { display: grid; width: 19px; height: 19px; place-items: center; background: #00885f; color: #fff; font-size: 14px; line-height: 1; }
+  #vivian-review-preview .vivian-quote { margin: 12px 0 0; padding: 0; border: 0; color: #25292f; font-size: 16px; line-height: 1.55; font-style: normal; }
+  #vivian-review-preview .vivian-highlight { padding: 1px 2px; border-radius: 3px; background: #d9f4e6; color: inherit; font-weight: 650; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  #vivian-review-preview .vivian-details summary { display: list-item; width: fit-content; box-sizing: border-box; min-height: 44px; padding: 12px 3px 10px 0; color: #37434e; font-size: 13px; line-height: 1.5; font-weight: 650; cursor: pointer; }
+  #vivian-review-preview .vivian-details summary::-webkit-details-marker { display: inline; }
+
+  #vivian-review-preview .vivian-details[open] .vivian-read-more,
+  #vivian-review-preview .vivian-details:not([open]) .vivian-read-less,
+  #vivian-review-preview .vivian-card:has(.vivian-details[open]) .vivian-excerpt {
+    display: none;
+  }
+
+  #vivian-review-preview .vivian-card:has(.vivian-details[open]) .vivian-details { margin-top: 3px; }
+  #vivian-review-preview .vivian-full { margin: 1px 0 13px; }
+  #vivian-review-preview .vivian-full p { margin: 0 0 10px; }
+  #vivian-review-preview .vivian-full p:last-child { margin-bottom: 0; }
+  #vivian-review-preview .vivian-origin { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 14px; margin: 0; padding-top: 10px; border-top: 1px solid #eceef0; white-space: nowrap; }
+  #vivian-review-preview .vivian-tp-cta { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; color: #01396E; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  #vivian-review-preview .vivian-tp-cta:hover { text-decoration: none; }
+  #vivian-review-preview .vivian-tp-rating { display: inline-flex; align-items: center; gap: 5px; color: #1b2026; font-size: 13px; font-weight: 700; }
+  #vivian-review-preview .vivian-tp-rating .vivian-tp-star { display: grid; width: 17px; height: 17px; place-items: center; background: #00885f; color: #fff; font-size: 12px; line-height: 1; }
+
+  @media screen and (max-width: 749px) {
+    #vivian-review-preview .vivian-story-heading,
+    #vivian-review-preview .vivian-story-title {
+      text-align: center;
+    }
+
+    #vivian-review-preview .vivian-story-meta {
+      justify-content: center;
+    }
+  }
+
+  /* Desktop: story label on the left; headline and blue-framed review on the right. */
+  @media screen and (min-width: 750px) {
+    #vivian-review-preview .vivian-story {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-areas: "story review";
+      align-items: center;
+      column-gap: clamp(28px, 5vw, 72px);
+      max-width: 1200px;
+    }
+
+    #vivian-review-preview .vivian-story-heading {
+      grid-area: story;
+      align-self: center;
+      text-align: center;
+    }
+
+    #vivian-review-preview .vivian-story-meta {
+      justify-content: center;
+    }
+
+    #vivian-review-preview .vivian-story-copy {
+      grid-area: review;
+    }
+
+    #vivian-review-preview .vivian-story-title {
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    #vivian-review-preview .vivian-card {
+      width: 100%;
+      max-width: 620px;
+      justify-self: start;
+      border: 2px solid #1f4f7a;
+    }
+  }
+</style>
+
+<div id="vivian-review-preview" lang="en">
+  <section class="vivian-story" aria-labelledby="vivian-story-title">
+    <header class="vivian-story-heading">
+      <p class="vivian-story-meta">
+        <span class="vivian-story-label">Real Customer Story</span>
+        <span class="vivian-story-date">Review posted <time datetime="2026-11-03">Nov 3, 2026</time></span>
+      </p>
+    </header>
+
+    <div class="vivian-story-copy">
+      <h2 id="vivian-story-title" class="vivian-story-title">Her Son Choked. Then He Could Breathe Again.</h2>
+
+    <article class="vivian-card" aria-labelledby="vivian-reviewer-name">
+      <h3 id="vivian-reviewer-name" class="vivian-name">Vivian Borovickic</h3>
+
+      <div class="vivian-rating">
+        <span class="vivian-stars" role="img" aria-label="5 out of 5 stars">
+          <span aria-hidden="true">★</span>
+          <span aria-hidden="true">★</span>
+          <span aria-hidden="true">★</span>
+          <span aria-hidden="true">★</span>
+          <span aria-hidden="true">★</span>
+        </span>
+        <span class="vivian-review-type">Unprompted review</span>
+      </div>
+
+      <blockquote class="vivian-quote vivian-excerpt">
+        “We used it twice, and although it didn’t completely remove the rock, <mark class="vivian-highlight">it dislodged it enough for him to breathe</mark>. He later needed surgery to remove it.”
+      </blockquote>
+
+      <details class="vivian-details">
+        <summary>
+          <span class="vivian-read-more">Read the full review</span>
+          <span class="vivian-read-less">Show less</span>
+        </summary>
+
+        <blockquote class="vivian-quote vivian-full">
+          <p>I cannot recommend the Nova Care device enough. My son has sensory issues and accidentally lodged a rock the size of a 50-cent coin in his throat. He turned blue, couldn’t breathe, and the veins in his neck were bulging. While I was on the phone to the ambulance, my husband grabbed the device. We used it twice, and although it didn’t completely remove the rock, <mark class="vivian-highlight">it dislodged it enough for him to breathe</mark>. He later needed surgery to remove it.</p>
+          <p>As a nurse, I’ve never experienced anything so terrifying, even working in a hospital. The next day, my son said, “Thank you for not letting me die.” Those words will stay with me forever..I truly believe without this device, I would have lost my son. I recommend it to every parent.</p>
+        </blockquote>
+      </details>
+
+      <p class="vivian-origin">
+        <a class="vivian-tp-cta" href="https://www.trustpilot.com/review/novahcare.us" target="_blank" rel="noopener">Read more reviews &rarr;</a>
+        <span class="vivian-tp-rating"><span class="vivian-tp-star" aria-hidden="true">★</span>4.6 on Trustpilot</span>
+      </p>
+    </article>
+    </div>
+  </section>
+</div>
+{%- else -%}
+<style>#shopify-section-{{ section.id }} { display: none; }</style>
+{%- endif -%}

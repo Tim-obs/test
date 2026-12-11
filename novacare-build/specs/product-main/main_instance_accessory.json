@@ -1,0 +1,93 @@
+{
+  "type": "main-product",
+  "settings": {
+    "media_width": "55",
+    "column_gap": 50,
+    "info_max_width": 600,
+    "sticky_columns": true,
+    "sticky_top": 30,
+    "padding_top": 36,
+    "padding_bottom": 36,
+    "padding_top_mobile": 0,
+    "padding_bottom_mobile": 16,
+    "media_ratio": "square",
+    "media_radius": 12,
+    "show_thumbnails": true,
+    "thumbnails_per_view": 5,
+    "mobile_full_bleed": true,
+    "mobile_arrows": true,
+    "mobile_dots": true,
+    "sticky_atc": true,
+    "sticky_atc_image": true,
+    "sticky_atc_variant_select": false,
+    "sticky_atc_select_labels": "",
+    "sticky_atc_price": "unit"
+  },
+  "blocks": {
+    "title": {
+      "type": "title",
+      "settings": {
+        "title_override": "",
+        "only_handles": "",
+        "size_desktop": 39,
+        "size_mobile": 28
+      }
+    },
+    "rating": {
+      "type": "rating",
+      "settings": {}
+    },
+    "price": {
+      "type": "price",
+      "settings": {
+        "hide_when_offer": true,
+        "size_desktop": 25,
+        "size_mobile": 25,
+        "show_compare": true,
+        "show_sale_badge": false,
+        "note": "",
+        "only_handles": ""
+      }
+    },
+    "variant_picker": {
+      "type": "variant_picker",
+      "settings": {
+        "hide": false,
+        "picker_type": "pills",
+        "hide_when_offer": true
+      }
+    },
+    "buy_buttons": {
+      "type": "buy_buttons",
+      "settings": {
+        "label": "",
+        "show_price": false,
+        "uppercase": false,
+        "show_buy_now": false,
+        "after_add": "drawer",
+        "hover": "collapse"
+      }
+    },
+    "tab_shipping": {
+      "type": "collapsible_tab",
+      "settings": {
+        "heading": "Shipping & Returns",
+        "icon_image": "shopify://shop_images/delivery_truck_speed_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg",
+        "icon": "truck",
+        "content": "<p>🚚 <strong>Shipping:</strong><br>Orders are processed within 2 business days. Most orders are delivered within 10 business days, depending on your location. Once shipped, you'll receive a tracking number to follow your order.<br><br>↩️<strong> Returns:</strong><br>We offer a 90-day return policy from the date of delivery. If you're not satisfied for any reason, simply contact us and we'll help you with the return or refund.<br><br>📩 Questions? Contact us:<br>support@novacareus.com</p>",
+        "content_html": "",
+        "open": false,
+        "only_handles": "",
+        "style": "theme"
+      }
+    }
+  },
+  "block_order": [
+    "title",
+    "rating",
+    "price",
+    "variant_picker",
+    "buy_buttons",
+    "tab_shipping"
+  ]
+}

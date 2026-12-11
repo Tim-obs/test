@@ -375,9 +375,10 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
     cursor: not-allowed;
   }
 
-  /* Every thumbnail fits: no arrows (the strip keeps its place) */
+  /* Fewer media than thumbnails in view (live: 4 media or fewer): no arrows, and the list takes the full width, so the
+     thumbs are 133px at 1440 like the live store. With exactly as many media as fit, both arrows stay (disabled). */
   .nc-gallery__thumbs--fit .nc-gallery__thumbs-arrow {
-    visibility: hidden;
+    display: none;
   }
 
   .nc-gallery__thumb-list {
@@ -1121,6 +1122,12 @@ nc-media-gallery:defined .nc-gallery__img--fade.is-loaded {
   .nc-sticky-atc-visible .nc-scroll-top {
     bottom: calc(var(--nc-sticky-atc-height, 72px) + 2rem);
   }
+}
+
+/* Keep the end of the page (payment icons, copyright) above the bar while it is shown: the footer grows by the bar's
+   height, like the live store (98 px below the copyright at 1440, 85 / 122 px at 390). */
+.nc-sticky-atc-visible .nc-footer {
+  padding-bottom: calc(var(--nc-footer-pb, 15px) + var(--nc-sticky-atc-height, 0px));
 }
 
 @media (prefers-reduced-motion: reduce) {
